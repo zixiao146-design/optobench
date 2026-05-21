@@ -45,6 +45,11 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "docs/license_and_attribution_audit.md" in text
     assert "docs/runtime_compatibility_matrix.md" in text
     assert "docs/clean_install_matrix.md" in text
+    assert "docs/ci_platform_compatibility_matrix.md" in text
+    assert "docs/local_vs_ci_verification_coverage.md" in text
+    assert "docs/ci_safety_policy.md" in text
+    assert "python scripts/audit_ci_workflows.py" in text
+    assert "Current automatic GitHub Actions coverage is Linux/Python 3.11" in text
     assert "Package contents audit must run after a local build" in text
     assert "clean install matrix audit must run after a local" in text
 

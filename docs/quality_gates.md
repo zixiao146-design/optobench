@@ -30,11 +30,16 @@ documented in [`release_dry_run_operations.md`](release_dry_run_operations.md).
 Automatic GitHub CI is intentionally kept lightweight in `ci.yml`; benchmark
 and extended-test workflows are manual-only so push/PR checks do not depend on
 longer report-generation paths.
+CI/platform coverage and safety are documented in
+[`ci_platform_compatibility_matrix.md`](ci_platform_compatibility_matrix.md),
+[`local_vs_ci_verification_coverage.md`](local_vs_ci_verification_coverage.md),
+and [`ci_safety_policy.md`](ci_safety_policy.md).
 
 ## Gate Components
 
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`.
 - Runtime environment audit: `python scripts/audit_runtime_environment.py`.
+- CI workflow audit: `python scripts/audit_ci_workflows.py`.
 - TestPyPI no-upload preflight.
 - Open-source solver validation preflight, availability detection only.
 - Gmsh optional validation pilot default preflight, no Gmsh execution.
@@ -63,6 +68,8 @@ after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 - No upload.
 - No tag creation.
 - No GitHub release creation.
+- Automatic CI must not upload, publish, create tags/releases, or run optional
+  solvers by default.
 - No external solver by default.
 - No solver execution in the open-source solver preflight.
 - No Gmsh execution in the Gmsh optional validation pilot default preflight.

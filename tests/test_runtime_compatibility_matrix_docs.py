@@ -26,4 +26,4 @@ def test_runtime_compatibility_matrix_docs_exist_and_bound_claims():
         assert "osa-solvers" in text
         assert "Elmer" in text
         assert "Do not publish PyPI yet" in text
-
+        assert "CI" not in text or "Python" in text

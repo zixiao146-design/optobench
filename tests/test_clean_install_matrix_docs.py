@@ -25,4 +25,4 @@ def test_clean_install_matrix_docs_exist_and_cover_install_paths():
         assert "Clean Python install should not run solvers" in text
         assert "Wheel/sdist smoke should not run" in text
         assert "PyPI publication remains deferred" in text
-
+        assert "solver" in text.lower()

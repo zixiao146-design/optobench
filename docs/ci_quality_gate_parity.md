@@ -27,6 +27,9 @@ The local one-command gate is:
 
 It is expected to cover:
 
+- packaging metadata audit
+- runtime environment audit
+- CI workflow audit
 - TestPyPI no-upload preflight
 - open-source solver availability preflight without solver execution
 - Gmsh optional validation pilot default preflight without Gmsh execution
@@ -46,6 +49,11 @@ It is expected to cover:
 
 The script prints `NO UPLOAD PERFORMED`, `NO TAG CREATED`, and
 `NO RELEASE CREATED` as part of its summary.
+
+CI/platform coverage is further detailed in
+`docs/ci_platform_compatibility_matrix.md`, local-vs-CI split is documented in
+`docs/local_vs_ci_verification_coverage.md`, and default workflow safety
+boundaries are documented in `docs/ci_safety_policy.md`.
 
 ## CI Parity Expectations
 

@@ -46,5 +46,10 @@ def test_rc9_pypi_publication_decision_review_lists_decision_paths():
         "docs/runtime_compatibility_matrix.md",
         "docs/clean_install_matrix.md",
         "default dependencies do not include external solvers",
+        "docs/ci_platform_compatibility_matrix.md",
+        "docs/local_vs_ci_verification_coverage.md",
+        "docs/ci_safety_policy.md",
+        "python scripts/audit_ci_workflows.py",
+        "Current automatic CI coverage is Linux/Python 3.11",
     ]:
         assert phrase in text

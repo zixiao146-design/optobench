@@ -645,3 +645,17 @@ Current readiness now includes a conservative validation maturity layer:
   records the checks required before future promotion.
 - Promotion review result: no new frozen promotions.
 - Future promotion requires an explicit decision record and maintainer approval.
+
+## CI and Platform Compatibility
+
+- [`ci_platform_compatibility_matrix.md`](ci_platform_compatibility_matrix.md)
+  records current GitHub Actions workflow inventory, Linux/Python 3.11 automatic
+  coverage, local macOS evidence, and Windows coverage as deferred / not
+  currently covered.
+- [`local_vs_ci_verification_coverage.md`](local_vs_ci_verification_coverage.md)
+  separates automatic CI checks from local-only verification such as clean
+  install matrix and package contents audit.
+- [`ci_safety_policy.md`](ci_safety_policy.md) records that automatic CI must
+  not upload TestPyPI/PyPI, create tags/releases, or run optional solvers.
+- `python scripts/audit_ci_workflows.py` must pass before future PyPI/v1.0
+  decisions and is included in `scripts/run_quality_gates.sh`.

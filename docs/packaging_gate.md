@@ -135,3 +135,16 @@ verified public `v0.9.0rc8` prerelease.
 - Do not publish automatically from release scripts.
 - No claim of production-grade physical validation.
 - No claim of formal convergence proof.
+
+## CI and platform compatibility gate
+
+- CI/platform coverage matrix: `docs/ci_platform_compatibility_matrix.md`
+- Local-vs-CI coverage matrix: `docs/local_vs_ci_verification_coverage.md`
+- CI safety policy: `docs/ci_safety_policy.md`
+- CI workflow audit: `python scripts/audit_ci_workflows.py`
+- `scripts/run_quality_gates.sh` includes the CI workflow audit.
+- Platform claims are limited to actual coverage: automatic GitHub Actions
+  currently cover Linux on Python 3.11; macOS is local maintainer evidence;
+  Windows coverage is deferred / not currently covered.
+- Automatic CI must not upload TestPyPI/PyPI, create tags/releases, set
+  `OSA_RUN_OPTIONAL_*_VALIDATION=1`, or execute optional solvers by default.

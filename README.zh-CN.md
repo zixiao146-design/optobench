@@ -96,6 +96,13 @@ runtime compatibility 和 clean install 层新增
 用于在未来 PyPI/v1.0 决策前检查 Python version expectations、wheel/sdist clean
 install 以及默认依赖隔离；这些检查不执行 solver、不安装 frontend、不上传、不创建
 tag/release。
+CI/platform compatibility 层新增
+`docs/ci_platform_compatibility_matrix.zh-CN.md`、
+`docs/local_vs_ci_verification_coverage.zh-CN.md`、`docs/ci_safety_policy.zh-CN.md`
+和 `scripts/audit_ci_workflows.py`，用于区分 automatic GitHub Actions evidence
+与 local-only checks。当前 CI platform claim 限于 Linux/Python 3.11 automatic
+coverage 和 maintainer local checks；CI 默认不得 upload、创建 tag/release 或执行
+optional solvers。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

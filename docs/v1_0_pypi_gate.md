@@ -63,3 +63,17 @@ Keep PyPI deferred. No upload command is authorized, and PyPI publication does
 not imply production-grade validation.
 
 PyPI publication does not imply solver availability.
+
+## CI/platform compatibility gate
+
+Before any v1.0 PyPI decision, review:
+
+- `docs/ci_platform_compatibility_matrix.md`
+- `docs/local_vs_ci_verification_coverage.md`
+- `docs/ci_safety_policy.md`
+- `python scripts/audit_ci_workflows.py`
+
+Automatic CI coverage is Linux/Python 3.11. Platform claims must stay limited to
+actual CI/local evidence. Passing CI does not authorize TestPyPI upload, PyPI
+publication, tag creation, GitHub release creation, or optional solver
+execution.

@@ -24,8 +24,10 @@ def test_quality_gates_script_exists_and_runs_expected_local_gates():
     assert "testpypi_preflight.sh" in text
     assert "audit_packaging_metadata.py" in text
     assert "audit_runtime_environment.py" in text
+    assert "audit_ci_workflows.py" in text
     assert "PACKAGING METADATA AUDIT PASSED" in text
     assert "RUNTIME ENVIRONMENT AUDIT PASSED" in text
+    assert "CI WORKFLOW AUDIT PASSED" in text
     assert "open_solver_validation_preflight.sh" in text
     assert "run_optional_gmsh_validation.sh" in text
     assert "run_optional_meep_validation.sh" in text

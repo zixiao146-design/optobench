@@ -69,3 +69,17 @@ Any future TestPyPI, PyPI, rc9 release draft, or v1.0.0 decision must include:
 
 Current recommendation remains: PyPI no, TestPyPI no, tag/release no, and
 continue backend hardening yes.
+
+## CI/platform compatibility gates
+
+Any future rc9 release draft, PyPI decision, or v1.0.0 planning step must also
+include:
+
+- `docs/ci_platform_compatibility_matrix.md`
+- `docs/local_vs_ci_verification_coverage.md`
+- `docs/ci_safety_policy.md`
+- `python scripts/audit_ci_workflows.py`
+
+Current recommendation: expand CI only by explicit decision. Automatic CI
+claims remain Linux/Python 3.11, with macOS local evidence and Windows deferred
+/ not currently covered.

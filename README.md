@@ -129,6 +129,14 @@ The runtime compatibility and clean install layer adds
 Python version expectations, wheel/sdist clean installs, and default dependency
 isolation without solver execution, frontend installation, upload, tag, or
 release actions.
+The CI/platform compatibility layer adds
+[`CI and platform compatibility matrix`](docs/ci_platform_compatibility_matrix.md),
+[`local-vs-CI verification coverage`](docs/local_vs_ci_verification_coverage.md),
+[`CI safety policy`](docs/ci_safety_policy.md), and
+`scripts/audit_ci_workflows.py` so future PyPI/v1.0 decisions can separate
+automatic GitHub Actions evidence from local-only checks. Current CI platform
+claims remain Linux/Python 3.11 automatic coverage plus local maintainer checks;
+CI must not upload, create tags/releases, or run optional solvers by default.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

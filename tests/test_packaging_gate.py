@@ -73,6 +73,11 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     assert "docs/license_and_attribution_audit.md" in packaging_gate
     assert "docs/runtime_compatibility_matrix.md" in packaging_gate
     assert "docs/clean_install_matrix.md" in packaging_gate
+    assert "docs/ci_platform_compatibility_matrix.md" in packaging_gate
+    assert "docs/local_vs_ci_verification_coverage.md" in packaging_gate
+    assert "docs/ci_safety_policy.md" in packaging_gate
+    assert "python scripts/audit_ci_workflows.py" in packaging_gate
+    assert "Automatic CI must not upload TestPyPI/PyPI" in packaging_gate
     assert "does not upload, publish, create tags, or create" in packaging_gate
     assert "docs/v1_0_stability_gate.md" in packaging_gate
     assert "TestPyPI upload requires explicit maintainer approval" in packaging_gate

@@ -118,3 +118,18 @@ The v1.0 planning package now includes the rc9 packaging audit inputs:
 These strengthen future PyPI/v1.0 decisions while keeping PyPI deferred, upload
 commands unauthorized, external solvers optional, frontend dependencies
 separate, and production-grade validation claims out of scope.
+
+## CI/platform compatibility inputs
+
+The v1.0 planning package also includes CI/platform readiness inputs:
+
+- CI/platform compatibility matrix: `docs/ci_platform_compatibility_matrix.md`
+- Local-vs-CI verification coverage:
+  `docs/local_vs_ci_verification_coverage.md`
+- CI safety policy: `docs/ci_safety_policy.md`
+- CI workflow audit: `python scripts/audit_ci_workflows.py`
+
+Automatic CI coverage is currently Linux/Python 3.11. macOS evidence is local
+maintainer evidence, and Windows coverage is deferred / not currently covered.
+No v1.0.0 or PyPI decision should overclaim platform coverage beyond this
+recorded evidence.

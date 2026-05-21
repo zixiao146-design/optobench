@@ -114,6 +114,12 @@ def test_pypi_publication_decision_requires_explicit_approval():
 def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     required_docs = [
         "packaging_gate.md",
+        "ci_platform_compatibility_matrix.md",
+        "ci_platform_compatibility_matrix.zh-CN.md",
+        "local_vs_ci_verification_coverage.md",
+        "local_vs_ci_verification_coverage.zh-CN.md",
+        "ci_safety_policy.md",
+        "ci_safety_policy.zh-CN.md",
         "validation_gate.md",
         "external_solver_policy.md",
         "external_llm_policy.md",

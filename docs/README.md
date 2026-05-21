@@ -229,6 +229,12 @@ manual-only and must not publish or create tags/releases from default CI.
 
 - [Quality gates](quality_gates.md)
 - [CI and quality gate parity](ci_quality_gate_parity.md)
+- [CI and platform compatibility matrix](ci_platform_compatibility_matrix.md)
+- [CI and platform compatibility matrix zh-CN](ci_platform_compatibility_matrix.zh-CN.md)
+- [Local vs CI verification coverage](local_vs_ci_verification_coverage.md)
+- [Local vs CI verification coverage zh-CN](local_vs_ci_verification_coverage.zh-CN.md)
+- [CI safety policy](ci_safety_policy.md)
+- [CI safety policy zh-CN](ci_safety_policy.zh-CN.md)
 - [Release dry-run operations](release_dry_run_operations.md)
 - [Optional solver validation micro-benchmarks](solver_validation_micro_benchmarks.md)
 - [Optional solver evidence summary](optional_solver_evidence_summary.md)

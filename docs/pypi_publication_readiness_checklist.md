@@ -92,3 +92,17 @@ and clean install expectations are documented in `docs/clean_install_matrix.md`.
 Package contents audit must run after a local build. clean install matrix audit must run after a local build.
 These checks do not upload, publish, create tags/releases, run solvers, install
 frontend dependencies by default, or authorize any upload command.
+
+## CI and platform coverage before PyPI
+
+Before any PyPI decision, also review:
+
+- `docs/ci_platform_compatibility_matrix.md`
+- `docs/local_vs_ci_verification_coverage.md`
+- `docs/ci_safety_policy.md`
+- `python scripts/audit_ci_workflows.py`
+
+Current automatic GitHub Actions coverage is Linux/Python 3.11. Windows coverage
+is not currently covered, and macOS coverage is maintainer local evidence. CI
+must not upload, publish, create tags/releases, or run optional solvers by
+default.

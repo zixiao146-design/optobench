@@ -82,3 +82,17 @@ LLM providers, or frontend packages.
 
 The default dependencies do not include external solvers. PyPI remains deferred
 and no upload command is authorized.
+
+## CI/platform evidence
+
+Before any PyPI reconsideration, review:
+
+- `docs/ci_platform_compatibility_matrix.md`
+- `docs/local_vs_ci_verification_coverage.md`
+- `docs/ci_safety_policy.md`
+- `python scripts/audit_ci_workflows.py`
+
+Current automatic CI coverage is Linux/Python 3.11. macOS coverage is local
+maintainer evidence, and Windows coverage is not currently covered. CI passing
+does not authorize upload, tag creation, release creation, or optional solver
+execution.

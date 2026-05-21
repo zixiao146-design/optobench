@@ -163,3 +163,17 @@ review:
 The current recommendation remains: keep PyPI deferred. No upload command is
 authorized, and these audits do not create tags/releases, install frontend
 dependencies by default, or run solvers.
+
+## CI/platform decision evidence
+
+The PyPI decision must also consider CI/platform evidence:
+
+- CI/platform compatibility matrix: `docs/ci_platform_compatibility_matrix.md`
+- Local-vs-CI verification coverage:
+  `docs/local_vs_ci_verification_coverage.md`
+- CI safety policy: `docs/ci_safety_policy.md`
+- CI workflow audit: `python scripts/audit_ci_workflows.py`
+
+Current automatic CI coverage is Linux/Python 3.11. Platform claims must not
+exceed actual coverage. PyPI remains deferred, and CI passing does not authorize
+TestPyPI/PyPI upload, tag creation, or GitHub release creation.

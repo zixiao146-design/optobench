@@ -111,3 +111,14 @@ readiness engineering.
   auto-expand the v1.0 frozen contract.
 - Preview APIs are useful readiness evidence, but they are not full v1.0 public
   contract unless explicitly promoted.
+
+## CI/platform compatibility gaps
+
+- `docs/ci_platform_compatibility_matrix.md` records automatic Linux/Python 3.11
+  CI coverage and keeps Windows coverage deferred / not currently covered.
+- `docs/local_vs_ci_verification_coverage.md` records which checks are
+  automatic CI versus manual local verification.
+- `docs/ci_safety_policy.md` records that automatic CI must not upload
+  TestPyPI/PyPI, create tags/releases, or execute optional solvers by default.
+- `python scripts/audit_ci_workflows.py` should pass before future rc9/v1.0
+  decision work.

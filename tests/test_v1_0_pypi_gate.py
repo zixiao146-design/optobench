@@ -48,5 +48,10 @@ def test_v1_0_pypi_gate_keeps_publication_deferred_and_boundaries_clear():
         "does not imply solver availability",
         "docs/runtime_compatibility_matrix.md",
         "docs/clean_install_matrix.md",
+        "docs/ci_platform_compatibility_matrix.md",
+        "docs/local_vs_ci_verification_coverage.md",
+        "docs/ci_safety_policy.md",
+        "python scripts/audit_ci_workflows.py",
+        "Automatic CI coverage is Linux/Python 3.11",
     ]:
         assert phrase in text
