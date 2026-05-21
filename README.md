@@ -285,6 +285,15 @@ The v1.0.0 planning package is documented in
 [`docs/v1_0_post_release_verification_plan.md`](docs/v1_0_post_release_verification_plan.md),
 and
 [`docs/agent_studio_frontend_roadmap.md`](docs/agent_studio_frontend_roadmap.md).
+The final v1.0 planning and decision-gate package is tracked in
+[`docs/v1_0_planning_package.md`](docs/v1_0_planning_package.md),
+[`docs/v1_0_final_blocker_register.md`](docs/v1_0_final_blocker_register.md),
+[`docs/v1_0_pypi_gate.md`](docs/v1_0_pypi_gate.md),
+[`docs/rc9_to_v1_0_release_sequence.md`](docs/rc9_to_v1_0_release_sequence.md),
+and
+[`docs/v1_0_maintainer_approval_checklist.md`](docs/v1_0_maintainer_approval_checklist.md).
+These docs do not authorize `v1.0.0`, PyPI, TestPyPI, tag creation, or GitHub
+release creation.
 The Agent Studio roadmap is local MVP work plus future/Phase 2 planning and is
 not a v1.0.0 release blocker.
 Local Agent API readiness is now tracked in

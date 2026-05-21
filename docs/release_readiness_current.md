@@ -59,6 +59,16 @@ This document describes the current `main` branch. It is not a release tag.
   `docs/rc9_go_no_go_matrix.md`
 - rc9 release strategy:
   `docs/rc9_release_strategy.md`
+- v1.0 planning package:
+  `docs/v1_0_planning_package.md`
+- v1.0 final blocker register:
+  `docs/v1_0_final_blocker_register.md`
+- v1.0 PyPI gate:
+  `docs/v1_0_pypi_gate.md`
+- rc9 to v1.0 release sequence:
+  `docs/rc9_to_v1_0_release_sequence.md`
+- v1.0 maintainer approval checklist:
+  `docs/v1_0_maintainer_approval_checklist.md`
 - v1.0.0 release plan:
   `docs/v1_0_release_plan.md`
 - RC to v1.0.0 transition path:

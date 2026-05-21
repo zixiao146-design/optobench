@@ -65,3 +65,10 @@ decision. Current recommendation: keep PyPI deferred.
 - TestPyPI upload for `0.9.0rc9.dev0`: not performed
 - Current public prerelease: `v0.9.0rc8`
 - Current main development version: `0.9.0rc9.dev0`
+
+## v1.0 PyPI gate
+
+Before any v1.0 publication decision, review `docs/v1_0_pypi_gate.md`,
+`docs/v1_0_planning_package.md`, and
+`docs/v1_0_maintainer_approval_checklist.md`. PyPI and TestPyPI remain
+separate explicit decisions, and no upload command is authorized here.

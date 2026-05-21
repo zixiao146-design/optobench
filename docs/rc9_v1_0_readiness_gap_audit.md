@@ -62,3 +62,17 @@ readiness evidence from release, PyPI, and production-validation decisions.
 Continue rc9.dev0 readiness/backend engineering. Do not prepare v1.0.0 without
 separate approval, and review the PyPI decision as its own gate before any
 upload command is authorized.
+
+## v1.0 planning package link
+
+The final v1.0 planning package and decision gates are:
+
+- `docs/v1_0_planning_package.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_pypi_gate.md`
+- `docs/rc9_to_v1_0_release_sequence.md`
+- `docs/v1_0_maintainer_approval_checklist.md`
+
+These documents keep the current public prerelease at `v0.9.0rc8`, keep main
+at `0.9.0rc9.dev0`, keep PyPI unpublished, keep `v1.0.0` not approved, and
+keep no production-grade validation claim and no formal convergence proof claim.

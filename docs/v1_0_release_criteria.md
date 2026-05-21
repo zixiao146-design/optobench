@@ -135,3 +135,12 @@ Current public prerelease is `v0.9.0rc8`; current main development version is
 `0.9.0rc9.dev0`. PyPI is not published, PyPI publication approval is not
 granted, `v1.0.0` is not approved, and no production-grade validation or formal
 convergence proof is claimed.
+
+## v1.0 final gate docs
+
+Before satisfying these release criteria, review
+`docs/v1_0_planning_package.md`, `docs/v1_0_final_blocker_register.md`,
+`docs/v1_0_pypi_gate.md`, `docs/rc9_to_v1_0_release_sequence.md`, and
+`docs/v1_0_maintainer_approval_checklist.md`. These docs require explicit
+approval for the `1.0.0` version switch, release notes, tag creation, GitHub
+release creation, final verification, and publication path.

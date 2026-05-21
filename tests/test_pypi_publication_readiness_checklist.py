@@ -33,6 +33,9 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "docs/rc9_pypi_publication_decision_review.md" in text
     assert "Current recommendation: keep PyPI deferred" in text
     assert "Upload command authorized for PyPI: no" in text
+    assert "docs/v1_0_pypi_gate.md" in text
+    assert "PyPI and TestPyPI remain" in text
+    assert "no upload command is authorized here" in text
 
 
 def test_pypi_publication_readiness_checklist_records_risks_and_limits():

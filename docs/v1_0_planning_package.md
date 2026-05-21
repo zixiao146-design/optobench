@@ -1,0 +1,60 @@
+# v1.0 Planning Package
+
+This package collects the final maintainer-facing decisions needed before any
+`v1.0.0` release approval. It does not prepare a release draft, create a tag,
+create a GitHub release, upload TestPyPI, or publish PyPI.
+
+## Current state
+
+- Current public prerelease: v0.9.0rc8
+- Current main development version: 0.9.0rc9.dev0
+- PyPI: not published
+- TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
+- v0.9.0rc9 tag: not created
+- v1.0.0 tag: not created
+- v1.0 public contract freeze: approved
+
+## v1.0-ready evidence
+
+- Public contract freeze is approved for the documented surface.
+- CLI/API contract surfaces are guarded by docs, tests, examples, and fixture
+  checks.
+- Backend evidence pack and backend capability report are available.
+- Backend validation maturity matrix is available.
+- Preview boundary policy is available.
+- Application domain benchmarks: 19 pass / 0 warn / 0 fail.
+- Optional solver evidence is closed and reviewed for Gmsh, Optiland, Meep,
+  and MPB.
+- Elmer deferred status is documented and Elmer is not Level 3.
+- PyPI remains separately gated.
+- No production-grade validation claim is made.
+- No formal convergence proof claim is made.
+- No optical correctness claim is made.
+
+## Final decision gates
+
+- v1.0.0 release approval must be explicitly granted.
+- PyPI publication decision must be explicitly granted or deferred.
+- Version must be switched from `0.9.0rc9.dev0` to `1.0.0` only after approval.
+- Final v1.0.0 release notes must be prepared and reviewed.
+- Final release verification must be run for the exact release commit.
+- Tag creation and GitHub release creation must be approved for `v1.0.0`.
+- Post-release status doc must be prepared after release verification.
+
+## Open questions
+
+- Should PyPI remain deferred until after `v1.0.0`?
+- Is rc9 intended as another release candidate or only an active development
+  branch?
+- Should frontend polish remain Phase 2?
+- Is Elmer deferred status acceptable for v1.0?
+- Should the existing no production-grade validation claim and no formal
+  convergence proof claim remain explicit non-goals?
+
+## Recommendation
+
+Do not prepare `v1.0.0` yet. Keep PyPI deferred until an explicit maintainer
+decision. Continue `0.9.0rc9.dev0` readiness/backend stabilization. Prepare
+`v1.0.0` only after maintainer approval for the release goal, version switch,
+release notes, final verification, tag creation, GitHub release creation, and
+publication path.

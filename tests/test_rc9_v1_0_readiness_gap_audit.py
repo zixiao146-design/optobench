@@ -33,5 +33,10 @@ def test_rc9_v1_0_readiness_gap_audit_keeps_deferred_items_bounded():
         "No formal convergence proof is claimed",
         "No optical correctness claim is made",
         "PyPI publication remains separately gated",
+        "docs/v1_0_planning_package.md",
+        "docs/v1_0_final_blocker_register.md",
+        "docs/v1_0_pypi_gate.md",
+        "docs/rc9_to_v1_0_release_sequence.md",
+        "docs/v1_0_maintainer_approval_checklist.md",
     ]:
         assert phrase in text

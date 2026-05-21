@@ -107,3 +107,16 @@ The rc9 matrix recommendation is to continue backend hardening, keep PyPI
 deferred, and avoid creating `v1.0.0`. No production-grade validation claim is
 made. No formal convergence proof claim is made. No optical correctness claim
 is made.
+
+## v1.0 final decision inputs
+
+- `docs/v1_0_planning_package.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_pypi_gate.md`
+- `docs/rc9_to_v1_0_release_sequence.md`
+- `docs/v1_0_maintainer_approval_checklist.md`
+
+These inputs keep PyPI/TestPyPI decisions separate from `v1.0.0` release
+approval and keep frontend polish and Elmer Level 3 outside the default release
+path. No production-grade validation claim is made. No formal convergence proof
+claim is made.

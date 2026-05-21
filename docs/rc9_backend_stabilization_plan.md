@@ -43,3 +43,13 @@ GitHub release, TestPyPI upload, or PyPI publication.
   defined.
 - Expand real solver benchmark evidence only with explicit opt-in approval for
   each run.
+
+## v1.0 decision gates
+
+Use `docs/v1_0_planning_package.md`,
+`docs/v1_0_final_blocker_register.md`, `docs/v1_0_pypi_gate.md`,
+`docs/rc9_to_v1_0_release_sequence.md`, and
+`docs/v1_0_maintainer_approval_checklist.md` before any `v1.0.0` planning or
+release approval. Backend stabilization evidence does not authorize PyPI,
+TestPyPI, tag creation, GitHub release creation, or production-grade validation
+claims.

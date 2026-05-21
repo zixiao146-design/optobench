@@ -126,3 +126,12 @@ It keeps PyPI deferred for the active `0.9.0rc9.dev0` development state.
 - Upload command authorized for PyPI: no
 - Current public prerelease: `v0.9.0rc8`
 - Current main development version: `0.9.0rc9.dev0`
+
+## v1.0 PyPI gate
+
+Use `docs/v1_0_pypi_gate.md` before any v1.0 PyPI decision. The required
+explicit approval phrase is:
+
+`I approve PyPI publication for optical-spec-agent version <version>.`
+
+Current recommendation remains: keep PyPI deferred.

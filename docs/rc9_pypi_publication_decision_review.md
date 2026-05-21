@@ -49,3 +49,14 @@ development. It is not an upload approval record.
 
 Keep PyPI deferred. No upload command is authorized. Revisit this decision only
 after a separate rc9/v1.0 decision review.
+
+## v1.0 PyPI gate
+
+The v1.0-specific PyPI gate is `docs/v1_0_pypi_gate.md`. It keeps PyPI
+publication separate from `v1.0.0` release approval and records the required
+approval phrase:
+
+`I approve PyPI publication for optical-spec-agent version <version>.`
+
+Current recommendation remains: keep PyPI deferred and authorize no upload
+command.

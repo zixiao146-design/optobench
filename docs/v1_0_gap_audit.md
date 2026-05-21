@@ -120,3 +120,11 @@ Current public prerelease is `v0.9.0rc8`; current main development version is
 deferred and not Level 3, and the project does not claim production-grade
 physical validation, production-grade solver validation, formal convergence
 proof, or optical correctness.
+
+## v1.0 planning package references
+
+Use `docs/v1_0_planning_package.md`,
+`docs/v1_0_final_blocker_register.md`, `docs/v1_0_pypi_gate.md`,
+`docs/rc9_to_v1_0_release_sequence.md`, and
+`docs/v1_0_maintainer_approval_checklist.md` for the final blocker register,
+PyPI gate, release sequencing, and maintainer approval checklist.

@@ -354,3 +354,17 @@ deferred and not Level 3, and keeps validation wording conservative: no
 production-grade physical validation claim, no production-grade solver
 validation claim, no formal convergence proof claim, and no optical correctness
 claim.
+
+## v1.0 final planning package
+
+The final planning package is tracked in:
+
+- `docs/v1_0_planning_package.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_pypi_gate.md`
+- `docs/rc9_to_v1_0_release_sequence.md`
+- `docs/v1_0_maintainer_approval_checklist.md`
+
+Use these docs to confirm final blockers, PyPI strategy, release sequencing,
+and maintainer approvals before any `v1.0.0` version switch, tag, GitHub
+release, TestPyPI upload, or PyPI publication.

@@ -129,3 +129,10 @@ The current rc9 publication decision is reviewed in
 - Upload command authorized for PyPI: no
 - Current public prerelease: `v0.9.0rc8`
 - Current main development version: `0.9.0rc9.dev0`
+
+## v1.0 publication gate
+
+Use `docs/v1_0_pypi_gate.md` and
+`docs/v1_0_maintainer_approval_checklist.md` before any v1.0 PyPI/TestPyPI
+decision. Publication approval remains not granted, and PyPI publication does
+not imply production-grade validation.

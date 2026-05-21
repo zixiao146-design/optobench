@@ -8,7 +8,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Prepare v0.9.0rc9 release draft | Not yet | Maintainer release-draft approval | Need a substantive rc9 change or explicit decision | rc8 evidence closed; rc9 audit package in progress | Premature RC churn | Continue backend hardening |
 | Publish TestPyPI | No | Explicit TestPyPI approval for selected version | Upload command not authorized | TestPyPI only 0.9.0rc6.dev0 verified | Confusing version channel | Keep no-upload preflight only |
 | Publish PyPI | No | Explicit PyPI publication approval | PyPI decision not granted | PyPI checklist exists; package unpublished | Permanent public package claim | Keep PyPI deferred |
-| Prepare v1.0.0 planning package | Possible later, not this task | Maintainer planning approval | v1.0.0 approval not granted | Public contract freeze approved | Over-committing before decision | Revisit after rc9 audit review |
+| Prepare v1.0.0 planning package | Prepared as docs only | Maintainer release approval still required | v1.0.0 approval not granted | Planning package, blocker register, PyPI gate, release sequence, and checklist available | Mistaking planning for release approval | Review planning package before any release action |
 | Create v1.0.0 release | No | Explicit v1.0.0 release approval | Final version, notes, verification missing | v1.0 readiness docs exist | Premature stable release | Do not create tag/release |
 | Resume frontend polish | Optional future | Maintainer frontend-scope approval | Not a backend blocker | Local MVP and demo package exist | Distracting from backend readiness | Keep as future work |
 | Continue backend hardening | Yes | Current maintainer direction is sufficient | None for docs/tests audit | Benchmarks, evidence, and gates exist | Low | Continue conservative backend work |
@@ -20,3 +20,11 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 - No formal convergence proof is claimed.
 - No optical correctness claim is made.
 - Elmer remains deferred and not Level 3.
+
+## v1.0 planning package
+
+The planning package consists of `docs/v1_0_planning_package.md`,
+`docs/v1_0_final_blocker_register.md`, `docs/v1_0_pypi_gate.md`,
+`docs/rc9_to_v1_0_release_sequence.md`, and
+`docs/v1_0_maintainer_approval_checklist.md`. It does not approve `v1.0.0`,
+PyPI, TestPyPI, tag creation, or GitHub release creation.

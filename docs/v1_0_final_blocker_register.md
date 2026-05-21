@@ -1,0 +1,42 @@
+# v1.0 Final Blocker Register
+
+This register separates final v1.0 blockers from soft decisions, deferred
+items, and evidence already stable enough for maintainer review.
+
+## Hard Blockers
+
+- Explicit `v1.0.0` approval is not granted.
+- PyPI decision is not granted.
+- Final version is not set to `1.0.0`.
+- Final v1.0.0 release notes are not prepared.
+- Final release verification has not been run.
+- `v1.0.0` tag is absent.
+
+## Soft Blockers
+
+- TestPyPI latest-version decision remains open.
+- Frontend/demo polish decision remains optional.
+- Post-rc8 observation period may continue through rc9.
+- PyPI publication timing remains open.
+- Final maintainer review remains required.
+
+## Deferred / Non-blockers
+
+- Elmer Level 3 remains deferred and is not a v1.0 blocker if documented.
+- No production-grade physical validation claim is made.
+- No production-grade solver validation claim is made.
+- No formal convergence proof claim is made.
+- Proprietary solver workflows remain non-default/export-only.
+- External LLM remains non-default.
+- Production material database remains a non-goal; material records remain
+  user-must-verify preview/design-assist data.
+
+## Done / Stable Enough
+
+- Public contract freeze is approved.
+- Backend evidence pack and backend capability report are available.
+- Optional solver evidence is closed and reviewed for Gmsh, Optiland, Meep,
+  and MPB.
+- Application domain benchmarks: 19 pass / 0 warn / 0 fail.
+- Validation claim audit is available and passing.
+- No-default-solver gates are available and passing.

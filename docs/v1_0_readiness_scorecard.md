@@ -251,3 +251,14 @@
 - `v1.0.0` remains not approved and not released.
 - No production-grade physical validation, production-grade solver validation,
   formal convergence proof, or optical correctness claim is made.
+
+## v1.0 planning package
+
+- v1.0 planning package: `docs/v1_0_planning_package.md`
+- v1.0 final blocker register: `docs/v1_0_final_blocker_register.md`
+- v1.0 PyPI gate: `docs/v1_0_pypi_gate.md`
+- rc9 to v1.0 release sequence: `docs/rc9_to_v1_0_release_sequence.md`
+- v1.0 maintainer approval checklist:
+  `docs/v1_0_maintainer_approval_checklist.md`
+- The planning package does not approve `v1.0.0`, PyPI, TestPyPI, tag
+  creation, or GitHub release creation.

@@ -1,0 +1,37 @@
+# v1.0 PyPI Gate
+
+This gate records the PyPI decision needed before `v1.0.0`. It does not approve
+any upload command.
+
+## Current PyPI Status
+
+- PyPI published: no
+- PyPI publication approval: not granted
+- TestPyPI status: only 0.9.0rc6.dev0 verified
+- Current public prerelease: v0.9.0rc8
+- Current main development version: 0.9.0rc9.dev0
+
+## PyPI Release Options
+
+1. Continue GitHub-only distribution.
+2. Publish latest release candidate to TestPyPI only.
+3. Publish a pre-release to PyPI.
+4. Publish PyPI only after `v1.0.0` approval.
+
+## Risks
+
+- PyPI package versions are permanent public artifacts.
+- Metadata mistakes require a new version.
+- PyPI can imply greater maturity to users.
+- PyPI publication does not imply production-grade validation.
+- PyPI publication does not imply formal convergence proof or optical
+  correctness.
+
+## Required Explicit Approval Phrase
+
+`I approve PyPI publication for optical-spec-agent version <version>.`
+
+## Current Recommendation
+
+Keep PyPI deferred. No TestPyPI upload and no PyPI upload are authorized by this
+gate.

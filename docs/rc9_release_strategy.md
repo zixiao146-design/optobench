@@ -40,3 +40,17 @@ prerelease. It is not a public release.
 - No production-grade physical validation is claimed.
 - No formal convergence proof is claimed.
 - No external solver or external LLM is required by default.
+
+## v1.0 planning package
+
+Before any transition from rc9 development to `v1.0.0`, review:
+
+- `docs/v1_0_planning_package.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_pypi_gate.md`
+- `docs/rc9_to_v1_0_release_sequence.md`
+- `docs/v1_0_maintainer_approval_checklist.md`
+
+There is no automatic transition from rc9 to `v1.0.0`, no automatic PyPI
+publication, no automatic TestPyPI upload, and no production-grade validation
+claim.
