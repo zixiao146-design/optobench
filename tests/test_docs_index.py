@@ -42,6 +42,8 @@ def test_docs_index_exists_and_links_major_docs():
         "v1_0_pypi_gate.md",
         "rc9_to_v1_0_release_sequence.md",
         "v1_0_maintainer_approval_checklist.md",
+        "v1_0_planning_review_decision.md",
+        "rc9_next_track_decision.md",
         "v1_0_release_criteria.md",
         "v1_0_release_plan.md",
         "rc_to_v1_0_transition_path.md",

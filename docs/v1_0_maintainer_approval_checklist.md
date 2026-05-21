@@ -36,3 +36,18 @@ publication, and versioning decision remains explicit.
 - [ ] Confirm CLI/API/schema examples remain aligned with the frozen surface.
 - [ ] Confirm default paths do not execute external solvers.
 - [ ] Confirm default paths do not call external LLMs.
+
+## Current Review Decision
+
+- [x] v1.0 planning package reviewed as review-ready.
+- [ ] `v1.0.0` release approval granted.
+- [ ] PyPI publication approval granted.
+- [ ] TestPyPI upload approval granted.
+- [ ] v0.9.0rc9 release draft approval granted.
+- [x] Current next track selected: continue `0.9.0rc9.dev0` backend readiness
+      engineering.
+
+Decision records:
+
+- `docs/v1_0_planning_review_decision.md`
+- `docs/rc9_next_track_decision.md`

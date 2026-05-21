@@ -30,12 +30,15 @@ def test_rc9_go_no_go_matrix_records_current_recommendations():
 
     for phrase in [
         "| Publish PyPI | No |",
-        "| Prepare v1.0.0 planning package | Prepared as docs only |",
+        "| Prepare v1.0.0 planning package | Review-ready |",
         "| Create v1.0.0 release | No |",
         "| Continue backend hardening | Yes |",
         "Do not create tag/release",
         "Elmer remains deferred and not Level 3",
         "docs/v1_0_planning_package.md",
         "does not approve `v1.0.0`",
+        "docs/v1_0_planning_review_decision.md",
+        "docs/rc9_next_track_decision.md",
+        "tag/release, and version change are not selected",
     ]:
         assert phrase in text

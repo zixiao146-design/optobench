@@ -130,6 +130,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "v1_0_pypi_gate.md",
         "rc9_to_v1_0_release_sequence.md",
         "v1_0_maintainer_approval_checklist.md",
+        "v1_0_planning_review_decision.md",
+        "rc9_next_track_decision.md",
         "validation_boundary.md",
         "release_engineering_playbook.md",
         "adapter_support_matrix.md",

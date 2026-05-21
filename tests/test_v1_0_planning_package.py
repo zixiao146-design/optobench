@@ -40,5 +40,9 @@ def test_v1_0_planning_package_lists_gates_questions_and_conservative_recommenda
         "Should the existing no production-grade validation claim and no formal",
         "Do not prepare `v1.0.0` yet",
         "Keep PyPI deferred until an explicit maintainer",
+        "docs/v1_0_planning_review_decision.md",
+        "The package is review-ready",
+        "docs/rc9_next_track_decision.md",
+        "The selected path is to continue backend readiness engineering",
     ]:
         assert phrase in text

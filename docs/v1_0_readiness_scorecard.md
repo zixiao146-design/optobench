@@ -262,3 +262,8 @@
   `docs/v1_0_maintainer_approval_checklist.md`
 - The planning package does not approve `v1.0.0`, PyPI, TestPyPI, tag
   creation, or GitHub release creation.
+- v1.0 planning review decision:
+  `docs/v1_0_planning_review_decision.md`
+- rc9 next-track decision: `docs/rc9_next_track_decision.md`
+- Planning package status: review-ready.
+- Current next track: continue `0.9.0rc9.dev0` backend readiness engineering.

@@ -76,3 +76,15 @@ The final v1.0 planning package and decision gates are:
 These documents keep the current public prerelease at `v0.9.0rc8`, keep main
 at `0.9.0rc9.dev0`, keep PyPI unpublished, keep `v1.0.0` not approved, and
 keep no production-grade validation claim and no formal convergence proof claim.
+
+## Planning Review Decision
+
+The v1.0 planning package review decision is recorded in
+`docs/v1_0_planning_review_decision.md`: the package is review-ready, but
+`v1.0.0` release approval, PyPI publication approval, TestPyPI upload approval,
+and v0.9.0rc9 release draft approval are not granted.
+
+The selected rc9 next track is recorded in `docs/rc9_next_track_decision.md`:
+continue `0.9.0rc9.dev0` backend readiness engineering. rc9 release draft,
+PyPI, TestPyPI, `v1.0.0` release draft, tag/release, and version change are not
+selected.

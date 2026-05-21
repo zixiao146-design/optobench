@@ -136,3 +136,12 @@ Use `docs/v1_0_pypi_gate.md` and
 `docs/v1_0_maintainer_approval_checklist.md` before any v1.0 PyPI/TestPyPI
 decision. Publication approval remains not granted, and PyPI publication does
 not imply production-grade validation.
+
+## v1.0 Planning Review Decision
+
+The v1.0 planning package review decision is
+`docs/v1_0_planning_review_decision.md`. It records that the planning package is
+review-ready, while `v1.0.0` release approval, PyPI publication approval,
+TestPyPI upload approval, and v0.9.0rc9 release draft approval remain not
+granted. The selected rc9 next track is `docs/rc9_next_track_decision.md`:
+continue backend readiness engineering.

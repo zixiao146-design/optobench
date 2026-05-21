@@ -1,0 +1,47 @@
+"""v1.0 planning review decision checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_v1_0_planning_review_decision_exists_and_records_review_ready_status():
+    path = ROOT / "docs" / "v1_0_planning_review_decision.md"
+    assert path.exists()
+    text = path.read_text(encoding="utf-8")
+
+    for phrase in [
+        "Current public prerelease: v0.9.0rc8",
+        "Current main development version: 0.9.0rc9.dev0",
+        "v1.0 planning package status: review-ready",
+        "v1.0.0 release approval: not granted",
+        "PyPI publication approval: not granted",
+        "TestPyPI upload approval: not granted",
+        "v0.9.0rc9 release draft approval: not granted",
+        "current next track: continue rc9.dev0 v1.0 readiness/backend engineering",
+    ]:
+        assert phrase in text
+
+
+def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
+    text = (ROOT / "docs" / "v1_0_planning_review_decision.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "Application benchmarks pass 19 / 0 / 0",
+        "Optional solver evidence is closed for Gmsh / Optiland / Meep / MPB",
+        "Elmer remains deferred and is not Level 3",
+        "no tag creation",
+        "no GitHub release",
+        "no TestPyPI upload",
+        "no PyPI publication",
+        "no v1.0.0",
+        "No production-grade validation claim is made",
+        "No formal convergence proof claim is made",
+        "Continue rc9.dev0 v1.0 readiness/backend engineering",
+    ]:
+        assert phrase in text

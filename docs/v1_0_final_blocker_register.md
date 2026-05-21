@@ -40,3 +40,13 @@ items, and evidence already stable enough for maintainer review.
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
 - Validation claim audit is available and passing.
 - No-default-solver gates are available and passing.
+
+## Review Decision Link
+
+- v1.0 planning package review decision:
+  `docs/v1_0_planning_review_decision.md`
+- rc9 next-track decision: `docs/rc9_next_track_decision.md`
+- Review status: planning package review-ready.
+- `v1.0.0` release approval remains not granted.
+- PyPI publication approval remains not granted.
+- Current next track: continue `0.9.0rc9.dev0` backend readiness engineering.

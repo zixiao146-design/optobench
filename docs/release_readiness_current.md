@@ -69,6 +69,10 @@ This document describes the current `main` branch. It is not a release tag.
   `docs/rc9_to_v1_0_release_sequence.md`
 - v1.0 maintainer approval checklist:
   `docs/v1_0_maintainer_approval_checklist.md`
+- v1.0 planning review decision:
+  `docs/v1_0_planning_review_decision.md`
+- rc9 next-track decision:
+  `docs/rc9_next_track_decision.md`
 - v1.0.0 release plan:
   `docs/v1_0_release_plan.md`
 - RC to v1.0.0 transition path:
@@ -492,6 +496,11 @@ Current v1.0 evidence artifacts:
   `0.9.0rc9.dev0` development state.
 - v1.0 hard blockers remain: explicit PyPI publication decision and final
   `v1.0.0` release criteria.
+- The v1.0 planning package is review-ready, but `v1.0.0` release approval,
+  PyPI publication approval, TestPyPI upload approval, and v0.9.0rc9 release
+  draft approval are not granted.
+- The current selected next track is continued `0.9.0rc9.dev0` backend
+  readiness engineering.
 - The public contract freeze is approved for the documented surface.
 - Do not move `v0.9.0rc1`, `v0.9.0rc2`, `v0.9.0rc3`, `v0.9.0rc4`,
   `v0.9.0rc5`, `v0.9.0rc6`, `v0.9.0rc7`, or `v0.9.0rc8`.

@@ -34,5 +34,9 @@ def test_v1_0_pypi_gate_keeps_publication_deferred_and_boundaries_clear():
         "No TestPyPI upload and no PyPI upload are authorized",
         "PyPI publication does not imply production-grade validation",
         "PyPI publication does not imply formal convergence proof or optical",
+        "docs/v1_0_planning_review_decision.md",
+        "PyPI publication approval\nis not granted",
+        "docs/rc9_next_track_decision.md",
+        "PyPI and TestPyPI not\nselected",
     ]:
         assert phrase in text

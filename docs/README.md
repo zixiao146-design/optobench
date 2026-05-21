@@ -17,6 +17,8 @@ Current main development version: `0.9.0rc9.dev0`.
 - [v1.0 PyPI gate](v1_0_pypi_gate.md)
 - [rc9 to v1.0 release sequence](rc9_to_v1_0_release_sequence.md)
 - [v1.0 maintainer approval checklist](v1_0_maintainer_approval_checklist.md)
+- [v1.0 planning review decision](v1_0_planning_review_decision.md)
+- [rc9 next-track decision](rc9_next_track_decision.md)
 - [TestPyPI upload approval for v0.9.0rc9.dev0](testpypi_upload_approval_v0.9.0rc9.dev0.md)
 - [v0.9.0rc8 post-release status](post_release_status_v0.9.0rc8.md)
 - [v0.9.0rc8 release draft readiness](release_readiness_v0.9.0rc8.md)

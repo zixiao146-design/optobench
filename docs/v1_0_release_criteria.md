@@ -144,3 +144,12 @@ Before satisfying these release criteria, review
 `docs/v1_0_maintainer_approval_checklist.md`. These docs require explicit
 approval for the `1.0.0` version switch, release notes, tag creation, GitHub
 release creation, final verification, and publication path.
+
+## Planning Review Decision
+
+The v1.0 planning package is review-ready, as recorded in
+`docs/v1_0_planning_review_decision.md`, but `v1.0.0` release approval is not
+granted. The selected next track in `docs/rc9_next_track_decision.md` is to
+continue `0.9.0rc9.dev0` backend readiness engineering rather than preparing an
+rc9 release draft, TestPyPI upload, PyPI publication, `v1.0.0` release draft,
+tag/release, or version change.

@@ -54,3 +54,14 @@ Before any transition from rc9 development to `v1.0.0`, review:
 There is no automatic transition from rc9 to `v1.0.0`, no automatic PyPI
 publication, no automatic TestPyPI upload, and no production-grade validation
 claim.
+
+## Planning review and next track
+
+The v1.0 planning package review decision is recorded in
+`docs/v1_0_planning_review_decision.md`. The planning package is review-ready,
+but `v1.0.0` remains not approved, PyPI remains deferred, TestPyPI upload is
+not approved, and v0.9.0rc9 release draft preparation is not approved.
+
+The current rc9 next track is recorded in `docs/rc9_next_track_decision.md`:
+continue `0.9.0rc9.dev0` backend readiness engineering. Do not change version,
+create a tag/release, upload TestPyPI, or publish PyPI from this decision.

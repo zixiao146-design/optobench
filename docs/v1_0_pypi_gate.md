@@ -35,3 +35,10 @@ any upload command.
 
 Keep PyPI deferred. No TestPyPI upload and no PyPI upload are authorized by this
 gate.
+
+## Planning Review Decision
+
+`docs/v1_0_planning_review_decision.md` confirms that PyPI publication approval
+is not granted and TestPyPI upload approval is not granted. The rc9 next-track
+decision in `docs/rc9_next_track_decision.md` also leaves PyPI and TestPyPI not
+selected while `0.9.0rc9.dev0` backend readiness engineering continues.

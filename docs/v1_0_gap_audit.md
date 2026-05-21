@@ -128,3 +128,13 @@ Use `docs/v1_0_planning_package.md`,
 `docs/rc9_to_v1_0_release_sequence.md`, and
 `docs/v1_0_maintainer_approval_checklist.md` for the final blocker register,
 PyPI gate, release sequencing, and maintainer approval checklist.
+
+## Planning Review Decision
+
+The v1.0 planning package review decision is recorded in
+`docs/v1_0_planning_review_decision.md`. The package is review-ready, but
+`v1.0.0` release approval, PyPI publication approval, TestPyPI upload approval,
+and v0.9.0rc9 release draft approval are not granted.
+
+The selected next track is `docs/rc9_next_track_decision.md`: continue
+`0.9.0rc9.dev0` backend readiness engineering.

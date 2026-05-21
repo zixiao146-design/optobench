@@ -38,5 +38,9 @@ def test_rc9_v1_0_readiness_gap_audit_keeps_deferred_items_bounded():
         "docs/v1_0_pypi_gate.md",
         "docs/rc9_to_v1_0_release_sequence.md",
         "docs/v1_0_maintainer_approval_checklist.md",
+        "docs/v1_0_planning_review_decision.md",
+        "the package is review-ready",
+        "docs/rc9_next_track_decision.md",
+        "continue `0.9.0rc9.dev0` backend readiness engineering",
     ]:
         assert phrase in text

@@ -89,5 +89,9 @@ def test_v1_0_readiness_scorecard_exists_and_tracks_current_status():
     assert "docs/v1_0_pypi_gate.md" in text
     assert "docs/rc9_to_v1_0_release_sequence.md" in text
     assert "docs/v1_0_maintainer_approval_checklist.md" in text
+    assert "docs/v1_0_planning_review_decision.md" in text
+    assert "docs/rc9_next_track_decision.md" in text
+    assert "Planning package status: review-ready" in text
+    assert "Current next track: continue `0.9.0rc9.dev0` backend readiness engineering" in text
     assert "PyPI remains unpublished" in text
     assert "`v1.0.0` remains not approved and not released" in text

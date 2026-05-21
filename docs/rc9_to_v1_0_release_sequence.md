@@ -26,3 +26,12 @@ GitHub release, TestPyPI upload, or PyPI publication.
 - No optical correctness claim is made.
 - Elmer remains deferred unless a maintainable install and validation route is
   approved later.
+
+## Current review decision
+
+The v1.0 planning package is review-ready according to
+`docs/v1_0_planning_review_decision.md`, but `v1.0.0` release approval is not
+granted. The selected rc9 next track is `docs/rc9_next_track_decision.md`:
+continue backend readiness engineering, with no rc9 release draft, no TestPyPI,
+no PyPI, no `v1.0.0` release draft, no tag/release, and no version change
+selected.

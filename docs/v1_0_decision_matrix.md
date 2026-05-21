@@ -120,3 +120,13 @@ These inputs keep PyPI/TestPyPI decisions separate from `v1.0.0` release
 approval and keep frontend polish and Elmer Level 3 outside the default release
 path. No production-grade validation claim is made. No formal convergence proof
 claim is made.
+
+## Planning Review Decision
+
+- Review decision: `docs/v1_0_planning_review_decision.md`
+- rc9 next-track decision: `docs/rc9_next_track_decision.md`
+- v1.0 planning package status: review-ready.
+- `v1.0.0` release approval: not granted.
+- PyPI publication approval: not granted.
+- TestPyPI upload approval: not granted.
+- Current next track: continue `0.9.0rc9.dev0` backend readiness engineering.

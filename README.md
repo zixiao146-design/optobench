@@ -292,8 +292,14 @@ The final v1.0 planning and decision-gate package is tracked in
 [`docs/rc9_to_v1_0_release_sequence.md`](docs/rc9_to_v1_0_release_sequence.md),
 and
 [`docs/v1_0_maintainer_approval_checklist.md`](docs/v1_0_maintainer_approval_checklist.md).
-These docs do not authorize `v1.0.0`, PyPI, TestPyPI, tag creation, or GitHub
-release creation.
+The review decision is recorded in
+[`docs/v1_0_planning_review_decision.md`](docs/v1_0_planning_review_decision.md),
+and the selected rc9 next track is recorded in
+[`docs/rc9_next_track_decision.md`](docs/rc9_next_track_decision.md). The
+package is review-ready, but these docs do not authorize `v1.0.0`, PyPI,
+TestPyPI, tag creation, GitHub release creation, an rc9 release draft, or a
+version change. The current next track remains `0.9.0rc9.dev0` backend
+readiness engineering.
 The Agent Studio roadmap is local MVP work plus future/Phase 2 planning and is
 not a v1.0.0 release blocker.
 Local Agent API readiness is now tracked in

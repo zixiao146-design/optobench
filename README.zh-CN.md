@@ -273,8 +273,12 @@ v1.0.0 planning package 见 `docs/v1_0_release_criteria.md`、
 之外，final v1.0 planning and decision-gate package 见
 `docs/v1_0_planning_package.md`、`docs/v1_0_final_blocker_register.md`、
 `docs/v1_0_pypi_gate.md`、`docs/rc9_to_v1_0_release_sequence.md` 和
-`docs/v1_0_maintainer_approval_checklist.md`。这些文档不授权 `v1.0.0`、
-PyPI、TestPyPI、tag 创建或 GitHub release 创建。
+`docs/v1_0_maintainer_approval_checklist.md`。review decision 记录在
+`docs/v1_0_planning_review_decision.md`，当前 rc9 next-track decision 记录在
+`docs/rc9_next_track_decision.md`。该 package 已达到 review-ready，但这些文档不授权
+`v1.0.0`、PyPI、TestPyPI、tag 创建、GitHub release 创建、rc9 release draft
+或 version change；当前 next track 仍是 `0.9.0rc9.dev0` backend readiness
+engineering。
 Agent Studio frontend/API roadmap
 包含当前本地 MVP 与后续 Phase 2 规划，不是 v1.0.0 release blocker。
 Local Agent API readiness 见 `docs/api_agent_contract.md` 和

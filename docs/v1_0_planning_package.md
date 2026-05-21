@@ -58,3 +58,16 @@ decision. Continue `0.9.0rc9.dev0` readiness/backend stabilization. Prepare
 `v1.0.0` only after maintainer approval for the release goal, version switch,
 release notes, final verification, tag creation, GitHub release creation, and
 publication path.
+
+## Review decision
+
+The planning package review decision is recorded in
+`docs/v1_0_planning_review_decision.md`. The package is review-ready, but
+`v1.0.0` release approval is not granted, PyPI publication remains deferred,
+TestPyPI upload is not approved, and the current next track is
+`0.9.0rc9.dev0` backend readiness engineering.
+
+The selected rc9 next track is recorded in `docs/rc9_next_track_decision.md`.
+The selected path is to continue backend readiness engineering; rc9 release
+draft preparation, TestPyPI upload, PyPI publication, `v1.0.0` release draft
+preparation, tag/release creation, and version change are not selected.

@@ -1,0 +1,62 @@
+# v1.0 Planning Review Decision
+
+This decision records the maintainer review outcome for the v1.0 planning
+package. It does not approve a version change, release draft, tag, GitHub
+release, TestPyPI upload, or PyPI publication.
+
+## Current state
+
+- Current public prerelease: v0.9.0rc8
+- Current main development version: 0.9.0rc9.dev0
+- PyPI: not published
+- TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
+- v0.9.0rc9 tag: not created
+- v1.0.0 tag: not created
+- v1.0 public contract freeze: approved
+
+## Reviewed artifacts
+
+- `docs/v1_0_planning_package.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_pypi_gate.md`
+- `docs/rc9_to_v1_0_release_sequence.md`
+- `docs/v1_0_maintainer_approval_checklist.md`
+- `docs/rc9_v1_0_readiness_gap_audit.md`
+- `docs/rc9_go_no_go_matrix.md`
+- `docs/rc9_release_strategy.md`
+
+## Review conclusion
+
+- v1.0 planning package status: review-ready
+- v1.0.0 release approval: not granted
+- PyPI publication approval: not granted
+- TestPyPI upload approval: not granted
+- v0.9.0rc9 release draft approval: not granted
+- current next track: continue rc9.dev0 v1.0 readiness/backend engineering
+
+## Decision rationale
+
+- Backend evidence is strong and reviewable.
+- Application benchmarks pass 19 / 0 / 0.
+- Optional solver evidence is closed for Gmsh / Optiland / Meep / MPB.
+- Elmer remains deferred and is not Level 3.
+- PyPI publication requires a separate explicit decision.
+- v1.0.0 requires final release approval and a version switch.
+- Preview/design-assist boundaries remain active.
+
+## Explicit non-approvals
+
+- no tag creation
+- no GitHub release
+- no TestPyPI upload
+- no PyPI publication
+- no v1.0.0
+- No production-grade validation claim is made.
+- No formal convergence proof claim is made.
+- No optical correctness claim is made.
+
+## Recommended next step
+
+- Continue rc9.dev0 v1.0 readiness/backend engineering.
+- Revisit PyPI decision separately.
+- Prepare v1.0.0 only after explicit maintainer approval.

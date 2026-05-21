@@ -135,3 +135,11 @@ explicit approval phrase is:
 `I approve PyPI publication for optical-spec-agent version <version>.`
 
 Current recommendation remains: keep PyPI deferred.
+
+## v1.0 Planning Review Decision
+
+`docs/v1_0_planning_review_decision.md` keeps PyPI publication approval not
+granted and TestPyPI upload approval not granted after the v1.0 planning
+package review. `docs/rc9_next_track_decision.md` keeps the selected next track
+on `0.9.0rc9.dev0` backend readiness engineering rather than PyPI, TestPyPI,
+tag/release, release draft, or version-change work.

@@ -37,5 +37,9 @@ def test_v1_0_final_blocker_register_classifies_key_items():
         "Public contract freeze is approved",
         "Optional solver evidence is closed and reviewed for Gmsh, Optiland, Meep",
         "No-default-solver gates are available and passing",
+        "docs/v1_0_planning_review_decision.md",
+        "docs/rc9_next_track_decision.md",
+        "planning package review-ready",
+        "Current next track: continue `0.9.0rc9.dev0` backend readiness engineering",
     ]:
         assert phrase in text
