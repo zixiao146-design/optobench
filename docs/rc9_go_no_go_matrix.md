@@ -44,3 +44,10 @@ It checks release/PyPI state, optional solver evidence invariants, Elmer
 deferral, preview boundary non-claims, application benchmark counts, and API
 fixture manifest safety flags without running solvers or performing upload,
 tag, or release actions.
+
+## Contract Drift Note
+
+API surface classification is now a required rc9 guard before any future rc9
+release draft or v1.0 planning step. New `/api/*` endpoints must be classified
+in `docs/public_contract_manifest.json`; preview endpoints are not automatically
+frozen.

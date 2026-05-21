@@ -34,7 +34,11 @@ def test_backend_capability_report_script_generates_json_and_markdown(tmp_path: 
     assert "NO SOLVER EXECUTION PERFORMED" in result.stdout
     assert "NO EXTERNAL LLM CALLED" in result.stdout
     assert (ROOT / "scripts" / "check_backend_evidence_invariants.py").exists()
+    assert (ROOT / "scripts" / "check_api_surface_classification.py").exists()
     assert (ROOT / "docs" / "backend_evidence_invariants.md").exists()
+    assert (ROOT / "docs" / "api_surface_classification.md").exists()
+    assert (ROOT / "docs" / "rc9_public_contract_drift_audit.md").exists()
+    assert (ROOT / "docs" / "preview_api_policy.md").exists()
     assert (ROOT / "docs" / "api_fixture_drift_policy.md").exists()
     assert (ROOT / "docs" / "solver_evidence_immutability_policy.md").exists()
     assert json_out.exists()

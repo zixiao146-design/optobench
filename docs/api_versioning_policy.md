@@ -19,6 +19,11 @@ The package version tracks Python package releases. The
 The Local Agent API is not yet a separately frozen v1.0 API contract unless a
 maintainer explicitly approves freezing it.
 
+rc9 adds explicit surface classification in `docs/api_surface_classification.md`.
+Post-freeze `/api/*` endpoints are not automatically v1.0 frozen. Preview APIs
+may evolve under `api_contract_version: "0.1"` with docs, fixtures, and tests;
+promotion requires a separate maintainer decision.
+
 ## Versioning rules
 
 - Backward-compatible additions may occur in `api_contract_version` 0.1.

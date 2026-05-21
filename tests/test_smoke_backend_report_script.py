@@ -16,6 +16,7 @@ def test_smoke_backend_report_script_exists_and_has_safety_markers():
     assert "generate_backend_capability_report.py" in text
     assert "check_adapter_native_golden.py" in text
     assert "audit_validation_claims.py" in text
+    assert "check_api_surface_classification.py" in text
     assert "/api/backend-capability-report" in text
     assert "/api/backend-validation-maturity" in text
     assert "/api/design-case-cross-checks" in text
@@ -37,6 +38,7 @@ def test_smoke_backend_report_script_exists_and_has_safety_markers():
     assert "ADAPTER GOLDEN COVERAGE REPORT PASSED" in text
     assert "VALIDATION MATURITY CHECKS PASSED" in text
     assert "VALIDATION CLAIM AUDIT PASSED" in text
+    assert "API SURFACE CLASSIFICATION PASSED" in text
     assert "NO SOLVER EXECUTION PERFORMED" in text
     assert "NO EXTERNAL LLM CALLED" in text
     assert "NO UPLOAD PERFORMED" in text
@@ -66,3 +68,4 @@ def test_smoke_backend_report_script_runs_successfully():
     assert "ADAPTER GOLDEN COVERAGE REPORT PASSED" in result.stdout
     assert "VALIDATION MATURITY CHECKS PASSED" in result.stdout
     assert "VALIDATION CLAIM AUDIT PASSED" in result.stdout
+    assert "API SURFACE CLASSIFICATION PASSED" in result.stdout

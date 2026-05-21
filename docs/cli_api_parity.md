@@ -99,3 +99,10 @@ or claim production-grade physical validation.
 application-domain benchmark endpoints provide scenario-level evidence for
 positive, ambiguous, underconstrained, unsupported, and unsafe/blocked requests
 without changing the no-solver/no-LLM boundary.
+
+## rc9 Classification Note
+
+CLI/schema/adapter/workflow surfaces remain the narrower frozen contract.
+Post-freeze `/api/*` endpoints are classified as candidate-stable, preview, or
+maintainer-governance in `docs/api_surface_classification.md`; fixture parity
+does not automatically promote preview APIs into the v1.0 frozen surface.

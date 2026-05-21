@@ -77,3 +77,10 @@ NO TAG CREATED
 NO RELEASE CREATED
 ```
 
+## API Surface Drift
+
+Backend evidence invariants now pair with
+`scripts/check_api_surface_classification.py`, which ensures every `/api/*`
+endpoint is classified as frozen, candidate-stable, preview, maintainer
+governance, or non-contract. The checker does not execute solvers, upload,
+create tags, or create releases.

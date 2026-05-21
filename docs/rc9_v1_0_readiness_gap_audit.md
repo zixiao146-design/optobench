@@ -102,3 +102,12 @@ These guards keep the current public prerelease, main development version,
 optional solver evidence, Elmer deferral, PyPI/TestPyPI state, no-default-solver
 behavior, and preview boundary claims synchronized during continued backend
 readiness engineering.
+
+## Public Contract Drift Guard
+
+- `docs/api_surface_classification.md` records frozen, candidate-stable,
+  preview, maintainer-governance, and non-contract surfaces.
+- `docs/rc9_public_contract_drift_audit.md` records the decision not to
+  auto-expand the v1.0 frozen contract.
+- Preview APIs are useful readiness evidence, but they are not full v1.0 public
+  contract unless explicitly promoted.

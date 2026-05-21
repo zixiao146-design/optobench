@@ -48,6 +48,7 @@ def test_backend_evidence_invariants_docs_record_no_side_effect_boundaries():
         "NO UPLOAD PERFORMED",
         "NO TAG CREATED",
         "NO RELEASE CREATED",
+        "scripts/check_api_surface_classification.py",
+        "every `/api/*`",
     ]:
         assert phrase in text
-

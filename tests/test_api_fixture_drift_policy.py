@@ -22,12 +22,13 @@ def test_api_fixture_drift_policy_documents_fixture_rules():
         "examples/api/frontend_fixture_manifest.json",
         "python scripts/check_api_fixtures.py",
         "python scripts/check_backend_evidence_invariants.py",
+        "python scripts/check_api_surface_classification.py",
         "Fixture updates must not hide PyPI publication",
         "Fixture updates must not hide TestPyPI upload authorization",
         "Fixture updates must not hide tag or GitHub release authorization",
         "Fixture updates must not hide solver execution state changes",
         "No frontend UI change is required",
+        "candidate-stable to preview",
         "does not require network access",
     ]:
         assert phrase in text
-

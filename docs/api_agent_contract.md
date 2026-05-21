@@ -44,6 +44,17 @@ solvers, external LLMs, or proprietary tools by default.
 The Local Agent API is not yet a separately frozen v1.0 API contract unless a
 maintainer explicitly approves freezing it.
 
+## rc9 Surface Classification
+
+- Core Local Agent API endpoints are candidate-stable under
+  `api_contract_version: "0.1"`.
+- Application-domain, calculator, material diagnostics, optical-language,
+  optional-solver readiness, and validation-maturity endpoints are preview
+  surfaces unless explicitly promoted.
+- Backend capability and evidence endpoints are maintainer-governance surfaces.
+- See `docs/api_surface_classification.md` and
+  `docs/preview_api_policy.md`.
+
 ## Default guarantees
 
 - No external solver execution by default.

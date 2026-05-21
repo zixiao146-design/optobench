@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 from fastapi.testclient import TestClient
+import json
+from pathlib import Path
 
 from optical_spec_agent.api.app import app
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_agent_api_openapi_includes_agent_endpoints():
@@ -193,3 +198,26 @@ def test_agent_api_openapi_uses_response_models_and_excludes_publish_or_run_api(
         "/api/pypi-upload",
     }
     assert forbidden_api_paths.isdisjoint(paths)
+
+
+def test_agent_api_openapi_paths_are_classified_in_public_manifest():
+    client = TestClient(app)
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    api_paths = {
+        path for path in response.json()["paths"] if path.startswith("/api")
+    }
+    manifest = json.loads(
+        (ROOT / "docs" / "public_contract_manifest.json").read_text(encoding="utf-8")
+    )
+    classified = set()
+    for key in [
+        "frozen_surface",
+        "candidate_stable_surface",
+        "preview_surface",
+        "maintainer_governance_surface",
+        "non_contract_surface",
+    ]:
+        classified.update(manifest[key]["api_endpoints"])
+    assert classified == api_paths
+    assert manifest["frozen_surface"]["api_endpoints"] == []

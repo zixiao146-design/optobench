@@ -48,3 +48,10 @@ for the curl examples in `docs/api_curl_examples.md`. The live consistency
 script `scripts/check_api_fixtures.py` verifies that request files exist,
 response files exist, and live API responses keep the same top-level shape and
 safety flags as the fixture responses.
+
+## rc9 Classification Note
+
+Request validation behavior for candidate-stable and preview endpoints is
+documented and fixture-backed, but preview endpoints are not automatically
+frozen into the v1.0 public contract. See
+`docs/api_surface_classification.md` and `docs/preview_api_policy.md`.

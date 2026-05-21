@@ -31,6 +31,12 @@ python scripts/check_api_fixtures.py
 python scripts/check_backend_evidence_invariants.py
 ```
 
+6. Run API surface classification:
+
+```bash
+python scripts/check_api_surface_classification.py
+```
+
 ## Drift Rules
 
 - Fixture updates must not hide PyPI publication becoming approved or published.
@@ -42,7 +48,13 @@ python scripts/check_backend_evidence_invariants.py
 - Fixture updates must not claim optical correctness.
 - The fixture manifest must stay current with each response file.
 - No frontend UI change is required just to update or check fixtures.
+- Fixture updates must not hide a change from candidate-stable to preview or
+  from preview to frozen.
 
 ## Safety Boundary
 
 `python scripts/check_api_fixtures.py` uses local TestClient calls. It does not require network access, execute external solvers, call external LLMs, upload packages, create tags, or create releases.
+
+`python scripts/check_api_surface_classification.py` is also local-only and
+guards that every `/api/*` endpoint remains classified in
+`docs/public_contract_manifest.json`.

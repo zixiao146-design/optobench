@@ -80,3 +80,13 @@ preparation, tag/release creation, and version change are not selected.
 `docs/solver_evidence_immutability_policy.md` preserve the review-ready v1.0
 planning state while rc9 backend engineering continues. They do not approve a
 release, upload, tag, solver rerun, or production-grade validation claim.
+
+## Public Contract Drift Guard
+
+- `docs/api_surface_classification.md` separates frozen CLI/schema/adapter/workflow
+  surfaces from candidate-stable, preview, maintainer-governance, and
+  non-contract surfaces.
+- Post-freeze backend APIs are review evidence and frontend-readiness support,
+  not automatically full v1.0 frozen API.
+- `scripts/check_api_surface_classification.py` must pass before future release
+  drafting.

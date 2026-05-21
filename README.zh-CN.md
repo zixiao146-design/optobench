@@ -847,3 +847,12 @@ monitor 结果。
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## rc9 Public-contract Drift Guard
+
+`scripts/check_api_surface_classification.py` 用于守护 public-contract drift：
+每个本地 `/api/*` endpoint 都必须在 `docs/public_contract_manifest.json`
+中完成分类。分类说明见 `docs/api_surface_classification.md`：freeze 之后的
+backend APIs 默认属于 candidate-stable、preview 或 maintainer-governance，
+除非 maintainer 明确批准 promotion，否则不会自动进入 frozen v1.0 contract。
+该检查是 local-only，不会运行 solver、上传 package、创建 tag 或创建 release。

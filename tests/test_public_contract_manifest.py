@@ -6,6 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from optical_spec_agent.api.app import app
 from optical_spec_agent.adapters.registry import list_adapters
 
 
@@ -49,6 +50,10 @@ def test_public_contract_manifest_baseline_and_package_metadata():
     )
     assert manifest["package"]["name"] == "optical-spec-agent"
     assert manifest["package"]["console_script"] == "optical-spec"
+    api_contract = manifest["api_contract_version"]
+    assert api_contract["current"] == "0.1"
+    assert "candidate" in api_contract["status"]
+    assert "not full v1.0 frozen API" in api_contract["status"]
 
 
 def test_public_contract_manifest_examples_are_local_and_existing():
@@ -90,3 +95,30 @@ def test_public_contract_manifest_non_goals_keep_claims_conservative():
     assert "default external solver execution" in non_goals
     assert "default external LLM requirement" in non_goals
     assert "default proprietary solver dependency" in non_goals
+
+
+def test_public_contract_manifest_classifies_every_local_api_endpoint():
+    manifest = _load_manifest()
+    routes = {
+        route.path
+        for route in app.routes
+        if getattr(route, "path", "").startswith("/api")
+    }
+    classified: dict[str, str] = {}
+    for key in [
+        "frozen_surface",
+        "candidate_stable_surface",
+        "preview_surface",
+        "maintainer_governance_surface",
+        "non_contract_surface",
+    ]:
+        assert key in manifest
+        for endpoint in manifest[key]["api_endpoints"]:
+            assert endpoint not in classified, endpoint
+            classified[endpoint] = key
+
+    assert set(classified) == routes
+    assert manifest["frozen_surface"]["api_endpoints"] == []
+    assert "/api/backend-validation-maturity" in manifest["preview_surface"]["api_endpoints"]
+    assert "/api/backend-evidence-summary" in manifest["maintainer_governance_surface"]["api_endpoints"]
+    assert "/api/health" in manifest["candidate_stable_surface"]["api_endpoints"]

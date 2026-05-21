@@ -46,3 +46,15 @@
   `docs/v1_0_release_criteria.md`.
 - API/frontend Agent Studio planning is future/Phase 2 work and is not part of
   the approved frozen surface.
+
+## rc9 API Surface Classification Addendum
+
+- Post-freeze backend APIs are classified in
+  `docs/api_surface_classification.md`.
+- Preview APIs are not automatically part of the frozen v1.0 public contract.
+- Maintainer evidence and governance APIs are maintainer-facing unless
+  explicitly promoted.
+- The frozen contract remains the narrower CLI/schema/adapter/workflow surface
+  listed above.
+- `api_contract_version: "0.1"` remains candidate / frontend-readiness, not a
+  full v1.0 frozen API contract.

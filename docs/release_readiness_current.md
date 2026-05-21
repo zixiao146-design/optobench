@@ -589,3 +589,13 @@ Current readiness now includes a conservative validation maturity layer:
   `scripts/run_optional_solver_micro_benchmarks.sh` is default no-execute and
   requires explicit `OSA_RUN_OPTIONAL_*_VALIDATION=1` before any solver-backed
   run.
+
+## Public Contract Drift Guard
+
+- API surface classification is recorded in
+  [`api_surface_classification.md`](api_surface_classification.md).
+- rc9 public contract drift audit is recorded in
+  [`rc9_public_contract_drift_audit.md`](rc9_public_contract_drift_audit.md).
+- Preview APIs are not automatically frozen into the v1.0 public contract.
+- `scripts/check_api_surface_classification.py` guards against unclassified
+  `/api/*` endpoints.

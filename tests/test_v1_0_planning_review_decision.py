@@ -45,5 +45,9 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "No formal convergence proof claim is made",
         "Continue rc9.dev0 v1.0 readiness/backend engineering",
         "scripts/check_backend_evidence_invariants.py",
+        "docs/api_surface_classification.md",
+        "docs/rc9_public_contract_drift_audit.md",
+        "post-freeze APIs are",
+        "unless explicitly promoted",
     ]:
         assert phrase in text

@@ -25,3 +25,11 @@ freeze.
 The approved freeze does not include generated adapter internals, workflow
 implementation internals, optional solver validation internals, production-grade
 physical validation, formal convergence proof, or Elmer Level 3 validation.
+
+## rc9 API Classification Boundary
+
+Post-freeze `/api/*` endpoints are classified in
+`docs/api_surface_classification.md` and guarded by
+`scripts/check_api_surface_classification.py`. They are candidate-stable,
+preview, or maintainer-governance surfaces unless a separate maintainer decision
+promotes them. The frozen contract remains narrower and explicit.

@@ -34,6 +34,133 @@
     "console_script": "optical-spec",
     "version_behavior": "project.version and optical_spec_agent.__version__ match"
   },
+  "api_contract_version": {
+    "current": "0.1",
+    "status": "candidate / frontend-readiness, not full v1.0 frozen API unless explicitly approved",
+    "not_full_v1_0_frozen_api": true,
+    "policy_doc": "docs/api_versioning_policy.md",
+    "classification_doc": "docs/api_surface_classification.md",
+    "drift_audit_doc": "docs/rc9_public_contract_drift_audit.md"
+  },
+  "frozen_surface": {
+    "status": "explicit_v1_0_freeze",
+    "description": "Narrow maintainer-approved v1.0 public contract surface. Post-freeze /api endpoints are not automatically included.",
+    "items": [
+      "optical-spec console script",
+      "documented CLI command names",
+      "core schema public fields",
+      "adapter registry names",
+      "adapter-list --json top-level shape",
+      "workflow-plan --json top-level shape",
+      "examples manifest no-network/no-default-solver guarantees",
+      "no-default solver/LLM/proprietary guarantees"
+    ],
+    "api_endpoints": []
+  },
+  "candidate_stable_surface": {
+    "status": "candidate-stable",
+    "description": "Local Agent API base endpoints with api_contract_version 0.1. They are frontend-readiness candidates, not full v1.0 frozen API.",
+    "api_endpoints": [
+      "/api/health",
+      "/api/version",
+      "/api/adapters",
+      "/api/schema",
+      "/api/parse",
+      "/api/validate",
+      "/api/workflow-plan",
+      "/api/adapter-preview",
+      "/api/examples",
+      "/api/examples/{example_id}",
+      "/api/examples/{example_id}/agent-trace",
+      "/api/agent-trace",
+      "/api/agent-session"
+    ]
+  },
+  "preview_surface": {
+    "status": "preview / rc9 evolving",
+    "description": "Documented and fixture-covered backend endpoints that may evolve before v1.0 unless explicitly promoted.",
+    "api_endpoints": [
+      "/api/validation-evidence",
+      "/api/readiness",
+      "/api/backend-validation-maturity",
+      "/api/design-case-cross-checks",
+      "/api/application-domain-benchmarks",
+      "/api/application-domain-benchmark-results",
+      "/api/application-domain-benchmarks/{scenario_id}/evaluate",
+      "/api/application-domain-benchmarks/{scenario_id}",
+      "/api/application-domains",
+      "/api/application-domains/match",
+      "/api/application-domain-cross-checks",
+      "/api/application-domains/{domain_id}/cross-check",
+      "/api/application-domains/{domain_id}",
+      "/api/adapter-native-golden-coverage",
+      "/api/optics/thin-film",
+      "/api/optics/thin-film-spectrum",
+      "/api/optics/quarter-wave-ar",
+      "/api/optics/paraxial-lens",
+      "/api/optics/paraxial-system",
+      "/api/optics/two-lens-relay",
+      "/api/optics/gaussian-beam",
+      "/api/optics/gaussian-beam-series",
+      "/api/optics/gaussian-beam-focus",
+      "/api/optics/fiber-coupling",
+      "/api/optics/polarization-jones",
+      "/api/optics/waveguide-estimate",
+      "/api/optics/waveguide-sweep",
+      "/api/optics/waveguide-single-mode-range",
+      "/api/materials",
+      "/api/materials/suggest",
+      "/api/materials/diagnose",
+      "/api/materials/{material_id}",
+      "/api/design-requirements",
+      "/api/design-requirements/match",
+      "/api/design-requirements/{template_id}",
+      "/api/optical-language/infer",
+      "/api/optical-language/diagnose",
+      "/api/optical-language/observables/diagnose",
+      "/api/optical-language/adapter-mapping"
+    ]
+  },
+  "maintainer_governance_surface": {
+    "status": "maintainer-evidence / governance",
+    "description": "Maintainer-facing evidence, capability, and governance endpoints and records.",
+    "api_endpoints": [
+      "/api/tool-capabilities",
+      "/api/backend-capability-report",
+      "/api/backend-evidence-summary"
+    ],
+    "docs_and_records": [
+      "docs/backend_evidence_invariants.md",
+      "docs/backend_capability_report.md",
+      "docs/backend_evidence_review_pack.md",
+      "docs/optional_solver_evidence_summary.md",
+      "docs/backend_validation_maturity_matrix.md",
+      "validation/solver_validation_micro_benchmarks.json"
+    ]
+  },
+  "non_contract_surface": {
+    "status": "explicitly not public contract",
+    "description": "Implementation details and generated artifacts that are outside the frozen/candidate/preview API contract.",
+    "api_endpoints": [],
+    "items": [
+      "generated adapter internals",
+      "raw solver artifacts",
+      "optional solver execution outputs",
+      "frontend layout",
+      "internal agent trace implementation details",
+      "proprietary/future integrations"
+    ],
+    "forbidden_api_endpoints": [
+      "/api/workflow-run",
+      "/api/solver-run",
+      "/api/tag",
+      "/api/release",
+      "/api/upload",
+      "/api/publish",
+      "/api/testpypi-upload",
+      "/api/pypi-upload"
+    ]
+  },
   "cli": {
     "commands": [
       {

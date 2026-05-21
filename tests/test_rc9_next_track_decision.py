@@ -43,5 +43,8 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "No formal convergence proof claim is made",
         "No TestPyPI upload is approved",
         "No PyPI publication is approved",
+        "docs/api_surface_classification.md",
+        "docs/rc9_public_contract_drift_audit.md",
+        "Preview APIs are not selected for automatic promotion",
     ]:
         assert phrase in text

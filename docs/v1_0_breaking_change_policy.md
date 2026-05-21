@@ -26,3 +26,13 @@ This policy records that the public contract freeze is approved, but it does
 not authorize PyPI publication, tag creation, GitHub release creation,
 `v1.0.0` release, production-grade physical validation claims, or formal
 convergence proof claims.
+
+## rc9 API Classification
+
+- Frozen changes are governed by the existing v1.0 breaking-change policy.
+- Candidate-stable and preview `/api/*` endpoints are classified in
+  `docs/api_surface_classification.md`.
+- Preview API changes still require docs, fixtures, and tests, but they are not
+  automatically v1.0 breaking changes unless the surface has been promoted.
+- `api_contract_version` must not be changed without an explicit contract
+  update decision.

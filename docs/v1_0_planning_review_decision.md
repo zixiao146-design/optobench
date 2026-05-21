@@ -65,3 +65,11 @@ release, TestPyPI upload, or PyPI publication.
 - Prepare v1.0.0 only after explicit maintainer approval.
 - Keep `scripts/check_backend_evidence_invariants.py` in the backend smoke path
   so future evidence drift is caught before release planning.
+
+## rc9 Public Contract Drift Decision
+
+- Public-contract drift audit is required before expanding the frozen surface.
+- `docs/api_surface_classification.md` and
+  `docs/rc9_public_contract_drift_audit.md` record that post-freeze APIs are
+  candidate-stable, preview, or maintainer-governance unless explicitly promoted.
+- `v1.0.0` remains not approved, and PyPI remains deferred.

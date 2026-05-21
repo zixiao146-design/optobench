@@ -89,3 +89,8 @@ boundaries remain aligned with release readiness docs, optional solver evidence
 records, API fixture manifests, and publication state. The checker is
 local-only and does not execute solvers, upload packages, create tags, or create
 releases.
+
+`scripts/check_api_surface_classification.py` adds an API contract drift guard:
+preview `/api/*` endpoints must be classified in
+`docs/public_contract_manifest.json`, and classification does not promote them
+into the frozen v1.0 public contract.

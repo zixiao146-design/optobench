@@ -1385,3 +1385,13 @@ and exposed by `GET /api/adapter-native-golden-coverage`.
 ## License
 
 [MIT](LICENSE)
+
+## rc9 Public-contract Drift Guard
+
+`scripts/check_api_surface_classification.py` guards public-contract drift by
+requiring every local `/api/*` endpoint to be classified in
+`docs/public_contract_manifest.json`. The classification is documented in
+`docs/api_surface_classification.md`: post-freeze backend APIs are
+candidate-stable, preview, or maintainer-governance unless explicitly promoted
+into the frozen v1.0 contract. The checker is local-only and does not run
+solvers, upload packages, create tags, or create releases.

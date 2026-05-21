@@ -43,3 +43,12 @@ release, TestPyPI upload, or PyPI publication.
 - No production-grade validation claim is made.
 - No formal convergence proof claim is made.
 - No optical correctness claim is made.
+
+## Public-contract Drift Guard
+
+- `docs/api_surface_classification.md` and
+  `docs/rc9_public_contract_drift_audit.md` must remain current.
+- `/api/*` endpoints added during rc9 must be classified before they count as
+  release-ready backend evidence.
+- Preview APIs are not selected for automatic promotion into the frozen v1.0
+  contract.
