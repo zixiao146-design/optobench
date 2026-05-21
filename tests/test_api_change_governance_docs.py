@@ -42,5 +42,8 @@ def test_api_change_governance_requires_endpoint_review_and_no_auto_promotion():
         "whether it affects the v1.0 frozen contract",
         "Maintainer approval",
         "No automatic promotion to frozen",
+        "api_contract_promotion_review.md",
+        "candidate_api_decision_matrix.md",
+        "api_promotion_readiness_checklist.md",
     ]:
         assert phrase.lower() in normalized

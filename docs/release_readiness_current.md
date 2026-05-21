@@ -615,3 +615,15 @@ Current readiness now includes a conservative validation maturity layer:
   future v1.0.0 release.
 - Preview APIs and maintainer-governance endpoints remain non-frozen unless
   separately promoted.
+
+## Contract Promotion Review
+
+- [`api_contract_promotion_review.md`](api_contract_promotion_review.md)
+  records the rc9 promotion review.
+- [`candidate_api_decision_matrix.md`](candidate_api_decision_matrix.md)
+  records endpoint-by-endpoint decisions for frozen, candidate-stable, preview,
+  governance, and non-contract surfaces.
+- [`api_promotion_readiness_checklist.md`](api_promotion_readiness_checklist.md)
+  records the checks required before future promotion.
+- Promotion review result: no new frozen promotions.
+- Future promotion requires an explicit decision record and maintainer approval.

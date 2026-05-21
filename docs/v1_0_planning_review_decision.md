@@ -86,3 +86,14 @@ non-frozen unless explicitly promoted.
   `docs/api_contract_promotion_workflow.md` define how future additions and
   promotions are reviewed.
 - `v1.0.0` remains not approved, and PyPI remains deferred.
+
+## Contract Promotion Review Decision
+
+- `docs/api_contract_promotion_review.md` records the rc9 promotion review.
+- `docs/candidate_api_decision_matrix.md` records endpoint-by-endpoint decisions.
+- The review result is no new frozen promotions.
+- Candidate-stable APIs remain candidate-stable.
+- Preview APIs remain preview.
+- Maintainer-governance endpoints remain maintainer-facing.
+- Future promotion requires explicit maintainer approval and a promotion
+  decision record.

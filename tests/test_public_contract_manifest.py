@@ -60,12 +60,18 @@ def test_public_contract_manifest_baseline_and_package_metadata():
         "classification_policy_doc",
         "change_governance_policy_doc",
         "promotion_workflow_doc",
+        "promotion_review_doc",
+        "candidate_api_decision_matrix_doc",
+        "promotion_readiness_checklist_doc",
+        "promotion_decision_template_doc",
         "deprecation_policy_doc",
         "endpoint_addition_checklist_doc",
         "change_request_template_doc",
         "v1_0_frozen_surface_compatibility_doc",
     ]:
         assert (ROOT / manifest[key]).exists(), key
+    assert manifest["last_promotion_review"] == "2026-05-21"
+    assert manifest["promotion_review_result"] == "no_new_frozen_promotions"
     assert (
         manifest["frozen_surface_compatibility_script"]
         == "scripts/check_v1_0_frozen_surface_compatibility.py"
@@ -149,3 +155,8 @@ def test_public_contract_manifest_classifies_every_local_api_endpoint():
     assert "/api/backend-validation-maturity" in manifest["preview_surface"]["api_endpoints"]
     assert "/api/backend-evidence-summary" in manifest["maintainer_governance_surface"]["api_endpoints"]
     assert "/api/health" in manifest["candidate_stable_surface"]["api_endpoints"]
+    assert manifest["promotion_review_result"] == "no_new_frozen_promotions"
+    for endpoint in manifest["preview_surface"]["api_endpoints"]:
+        assert endpoint not in manifest["frozen_surface"]["api_endpoints"]
+    for endpoint in manifest["maintainer_governance_surface"]["api_endpoints"]:
+        assert endpoint not in manifest["frozen_surface"]["api_endpoints"]

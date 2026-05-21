@@ -49,6 +49,10 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "docs/api_contract_promotion_workflow.md",
         "scripts/check_v1_0_frozen_surface_compatibility.py",
         "examples/public_contract/",
+        "docs/api_contract_promotion_review.md",
+        "docs/candidate_api_decision_matrix.md",
+        "No endpoint is promoted to frozen",
+        "future promotion requires an explicit decision",
         "Preview APIs are not selected for automatic promotion",
     ]:
         assert phrase in text

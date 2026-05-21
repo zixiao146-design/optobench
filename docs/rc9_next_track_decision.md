@@ -63,3 +63,16 @@ The selected backend readiness track includes
 `examples/public_contract/`. This guard protects the frozen
 CLI/schema/adapter/workflow surface while keeping preview APIs and
 maintainer-governance endpoints outside the frozen contract unless promoted.
+
+## Promotion Review Track
+
+The selected backend readiness track now includes the contract promotion review
+package:
+
+- `docs/api_contract_promotion_review.md`
+- `docs/candidate_api_decision_matrix.md`
+- `docs/api_promotion_readiness_checklist.md`
+- `docs/api_change_requests/api_contract_promotion_decision_template.md`
+
+No endpoint is promoted to frozen in this track. Candidate-stable and preview
+surfaces remain classified, and future promotion requires an explicit decision.

@@ -1407,3 +1407,12 @@ CLI/schema/adapter/workflow surface with public-contract fixtures under
 `examples/public_contract/`. A future v1.0.0 release must pass this guard.
 Preview APIs and maintainer-governance endpoints remain non-frozen unless
 explicitly promoted, and PyPI publication does not freeze preview APIs.
+
+The rc9 promotion review is recorded in
+`docs/api_contract_promotion_review.md` and
+`docs/candidate_api_decision_matrix.md`, with readiness criteria in
+`docs/api_promotion_readiness_checklist.md` and the future decision template in
+`docs/api_change_requests/api_contract_promotion_decision_template.md`.
+The review result is no new frozen promotions: candidate-stable APIs remain
+candidate-stable, preview APIs remain preview, governance/evidence APIs remain
+maintainer-facing, and future promotion requires explicit maintainer approval.

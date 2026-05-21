@@ -87,7 +87,8 @@ python scripts/check_api_surface_classification.py
 The checker loads `docs/public_contract_manifest.json`, introspects the local
 FastAPI app, and fails if any `/api/*` endpoint is unclassified.
 It also verifies governance metadata and prints
-`API CHANGE GOVERNANCE CHECKS PASSED`.
+`API CHANGE GOVERNANCE CHECKS PASSED` and
+`API CONTRACT PROMOTION REVIEW PASSED`.
 
 No solver execution, upload, tag creation, or release creation is performed.
 
@@ -108,3 +109,16 @@ CLI/schema/adapter/workflow surface with fixtures under
 `examples/public_contract/`. Preview APIs and maintainer-governance endpoints
 remain outside the frozen surface unless the promotion workflow explicitly
 moves them.
+
+## rc9 Promotion Review
+
+The rc9 promotion review is recorded in
+`docs/api_contract_promotion_review.md` and
+`docs/candidate_api_decision_matrix.md`.
+
+- Promotion review completed: yes.
+- Promotion review result: no new frozen promotions.
+- Candidate-stable APIs remain candidate-stable.
+- Preview APIs remain preview.
+- Maintainer-governance endpoints remain maintainer-facing.
+- Future promotion requires an explicit decision record and maintainer approval.

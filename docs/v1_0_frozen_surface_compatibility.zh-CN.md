@@ -47,3 +47,11 @@ python scripts/check_v1_0_frozen_surface_compatibility.py
 ```
 
 该 guard 检查 `examples/public_contract/` 下的 public-contract fixtures、当前 public contract manifest，以及本地 CLI/schema/adapter/workflow shape。它不会执行 solver，不会调用 external LLM，不会上传，也不会创建 tag 或 release。
+
+## Promotion Review
+
+rc9 promotion review 记录在 `docs/api_contract_promotion_review.md` 和
+`docs/candidate_api_decision_matrix.md`。审阅结果是 no new frozen
+promotions。Preview APIs 和 maintainer-governance endpoints 保持 non-frozen，
+除非未来 promotion decision 明确更新 manifest、fixtures、docs 和
+compatibility guard。

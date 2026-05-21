@@ -83,7 +83,8 @@ python scripts/check_api_surface_classification.py
 该 checker 会读取 `docs/public_contract_manifest.json`，从本地 FastAPI app
 收集 `/api/*` endpoint，并在任何 endpoint 未分类时失败。
 它也会验证 governance metadata，并输出
-`API CHANGE GOVERNANCE CHECKS PASSED`。
+`API CHANGE GOVERNANCE CHECKS PASSED` 和
+`API CONTRACT PROMOTION REVIEW PASSED`。
 
 不会执行 solver、不会上传、不会创建 tag、不会创建 release。
 
@@ -95,3 +96,15 @@ endpoint 必须使用 `docs/api_endpoint_addition_checklist.md`，promotion 必�
 `docs/api_deprecation_policy.md`，classification changes 应使用
 `docs/api_change_requests/api_surface_classification_change_template.md`。
 Promotion 永远不会自动发生。
+
+## rc9 Promotion Review
+
+rc9 promotion review 记录在 `docs/api_contract_promotion_review.md` 和
+`docs/candidate_api_decision_matrix.md`。
+
+- Promotion review completed: yes.
+- Promotion review result: no new frozen promotions.
+- Candidate-stable APIs remain candidate-stable.
+- Preview APIs remain preview.
+- Maintainer-governance endpoints remain maintainer-facing.
+- Future promotion requires an explicit decision record and maintainer approval.

@@ -59,3 +59,12 @@ The rc9 frozen surface guard records the intended frozen CLI/schema/adapter and
 workflow JSON shapes in `examples/public_contract/` and checks them with
 `scripts/check_v1_0_frozen_surface_compatibility.py`. The guard also confirms
 that preview APIs and maintainer-governance endpoints are not listed as frozen.
+
+## Promotion Review Result
+
+`docs/api_contract_promotion_review.md` and
+`docs/candidate_api_decision_matrix.md` complete the rc9 promotion review.
+The result is no new frozen promotions: candidate-stable APIs remain
+candidate-stable, preview APIs remain preview, and governance/evidence APIs
+remain maintainer-facing. Future promotion requires an explicit promotion
+decision record and maintainer approval.

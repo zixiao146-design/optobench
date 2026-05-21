@@ -66,3 +66,13 @@ Changes to the frozen CLI/schema/adapter/workflow surface must update
 `scripts/check_v1_0_frozen_surface_compatibility.py`. Preview API additions or
 governance endpoint changes should stay out of the frozen fixtures unless a
 maintainer approves promotion.
+
+## rc9 Promotion Review
+
+The current promotion review is recorded in
+`docs/api_contract_promotion_review.md`; the endpoint-by-endpoint decision
+matrix is `docs/candidate_api_decision_matrix.md`; promotion readiness is
+tracked by `docs/api_promotion_readiness_checklist.md`; and future promotion
+decisions should use
+`docs/api_change_requests/api_contract_promotion_decision_template.md`.
+The rc9 review records no new frozen promotions.

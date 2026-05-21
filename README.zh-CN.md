@@ -868,3 +868,11 @@ Promotion 到 frozen contract status 永远不会自动发生。
 CLI/schema/adapter/workflow surface。未来 v1.0.0 release 必须通过该 guard。
 Preview APIs 和 maintainer-governance endpoints 仍保持 non-frozen，除非经过
 显式 promotion；PyPI publication 不会自动冻结 preview APIs。
+
+rc9 promotion review 记录在 `docs/api_contract_promotion_review.md` 和
+`docs/candidate_api_decision_matrix.md`，readiness criteria 见
+`docs/api_promotion_readiness_checklist.md`，未来 decision template 见
+`docs/api_change_requests/api_contract_promotion_decision_template.md`。
+审阅结果是 no new frozen promotions：candidate-stable APIs 保持
+candidate-stable，preview APIs 保持 preview，governance/evidence APIs 保持
+maintainer-facing，未来 promotion 需要 explicit maintainer approval。

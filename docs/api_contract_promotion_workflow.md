@@ -52,3 +52,14 @@ Promotion into the frozen v1.0 surface also requires
 `scripts/check_v1_0_frozen_surface_compatibility.py` to pass after the public
 contract fixtures and manifest are updated. Preview APIs remain non-frozen
 until that explicit promotion is approved.
+
+## rc9 Promotion Review Inputs
+
+Before a future promotion request, review:
+
+- `docs/api_contract_promotion_review.md`.
+- `docs/candidate_api_decision_matrix.md`.
+- `docs/api_promotion_readiness_checklist.md`.
+- `docs/api_change_requests/api_contract_promotion_decision_template.md`.
+
+The current rc9 promotion review result is no new frozen promotions.

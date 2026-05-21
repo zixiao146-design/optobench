@@ -43,3 +43,20 @@ candidate-stable endpoint 进入 frozen v1.0 public contract 前需要：
 - API fixture stability alone is not sufficient for promotion。
 - PyPI publication does not imply promotion。
 - Promotion 不隐含生产级验证、形式化收敛证明或光学正确性。
+
+## Frozen Surface Guard
+
+Promotion 到 frozen v1.0 surface 还要求在更新 public contract fixtures 和
+manifest 后通过 `scripts/check_v1_0_frozen_surface_compatibility.py`。
+Preview APIs 会保持 non-frozen，直到显式 promotion 获批。
+
+## rc9 Promotion Review Inputs
+
+未来 promotion request 前应审阅：
+
+- `docs/api_contract_promotion_review.md`.
+- `docs/candidate_api_decision_matrix.md`.
+- `docs/api_promotion_readiness_checklist.md`.
+- `docs/api_change_requests/api_contract_promotion_decision_template.md`.
+
+当前 rc9 promotion review result 是 no new frozen promotions。

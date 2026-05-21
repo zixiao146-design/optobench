@@ -40,5 +40,9 @@ def test_api_contract_promotion_workflow_requires_frozen_review():
         "Backwards compatibility review",
         "Release notes update",
         "API fixture stability alone is not sufficient",
+        "docs/api_contract_promotion_review.md",
+        "docs/candidate_api_decision_matrix.md",
+        "docs/api_promotion_readiness_checklist.md",
+        "no new frozen promotions",
     ]:
         assert phrase in text

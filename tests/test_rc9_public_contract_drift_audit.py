@@ -37,5 +37,9 @@ def test_rc9_public_contract_drift_audit_does_not_auto_expand_contract():
         "Fixture stability does not equal v1.0 public contract",
         "docs/api_change_governance.md",
         "docs/api_contract_promotion_workflow.md",
+        "docs/api_contract_promotion_review.md",
+        "docs/candidate_api_decision_matrix.md",
+        "no new frozen promotions",
+        "Future promotion requires an explicit promotion",
     ]:
         assert phrase in text

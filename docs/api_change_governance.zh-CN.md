@@ -56,3 +56,12 @@ maintainer decision 明确说明。
 - 不隐含形式化收敛证明。
 - 不隐含光学正确性。
 - 不引入默认 external solver、external LLM、upload、tag 或 release 行为。
+
+## rc9 Promotion Review
+
+当前 promotion review 记录在 `docs/api_contract_promotion_review.md`；
+endpoint-by-endpoint decision matrix 为
+`docs/candidate_api_decision_matrix.md`；promotion readiness 使用
+`docs/api_promotion_readiness_checklist.md`；未来 promotion decisions 应使用
+`docs/api_change_requests/api_contract_promotion_decision_template.md`。
+本次 rc9 review 记录 no new frozen promotions。

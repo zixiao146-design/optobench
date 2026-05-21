@@ -28,6 +28,14 @@ GOVERNANCE_METADATA = {
     "classification_policy_doc": "docs/api_surface_classification.md",
     "change_governance_policy_doc": "docs/api_change_governance.md",
     "promotion_workflow_doc": "docs/api_contract_promotion_workflow.md",
+    "promotion_review_doc": "docs/api_contract_promotion_review.md",
+    "candidate_api_decision_matrix_doc": "docs/candidate_api_decision_matrix.md",
+    "promotion_readiness_checklist_doc": "docs/api_promotion_readiness_checklist.md",
+    "promotion_decision_template_doc": (
+        "docs/api_change_requests/api_contract_promotion_decision_template.md"
+    ),
+    "last_promotion_review": "2026-05-21",
+    "promotion_review_result": "no_new_frozen_promotions",
     "deprecation_policy_doc": "docs/api_deprecation_policy.md",
     "endpoint_addition_checklist_doc": "docs/api_endpoint_addition_checklist.md",
     "change_request_template_doc": (
@@ -150,6 +158,30 @@ def _validate_frozen_does_not_capture_preview(manifest: dict[str, Any]) -> None:
         )
 
 
+def _validate_promotion_review(manifest: dict[str, Any]) -> None:
+    if manifest.get("promotion_review_result") != "no_new_frozen_promotions":
+        raise AssertionError(
+            "promotion_review_result must record no_new_frozen_promotions"
+        )
+    frozen_api = set(manifest["frozen_surface"].get("api_endpoints", []))
+    preview_api = set(manifest["preview_surface"].get("api_endpoints", []))
+    governance_api = set(
+        manifest["maintainer_governance_surface"].get("api_endpoints", [])
+    )
+    leaked = sorted(frozen_api.intersection(preview_api | governance_api))
+    if leaked:
+        raise AssertionError(
+            "Preview/governance endpoints cannot also be frozen: "
+            + ", ".join(leaked)
+        )
+    for key in ("preview_surface", "maintainer_governance_surface"):
+        section = manifest[key]
+        if not section.get("rationale") or not section.get(
+            "classification_policy_doc"
+        ):
+            raise AssertionError(f"{key} must keep rationale and docs references")
+
+
 def main() -> int:
     manifest = _load_manifest()
     _validate_contract_version(manifest)
@@ -173,9 +205,11 @@ def main() -> int:
         return 1
 
     _validate_frozen_does_not_capture_preview(manifest)
+    _validate_promotion_review(manifest)
 
     print("API SURFACE CLASSIFICATION PASSED")
     print("API CHANGE GOVERNANCE CHECKS PASSED")
+    print("API CONTRACT PROMOTION REVIEW PASSED")
     print(f"Classified {len(routes)} /api endpoints")
     print("NO SOLVER EXECUTION PERFORMED")
     print("NO UPLOAD PERFORMED")

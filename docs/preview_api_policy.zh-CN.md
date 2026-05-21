@@ -36,3 +36,11 @@ Preview endpoints 必须保持不默认执行 external solver、不默认调用 
 `scripts/check_v1_0_frozen_surface_compatibility.py` 用于守护 frozen
 CLI/schema/adapter/workflow surface。Preview APIs 在显式 promotion 之前保持
 non-frozen；PyPI publication 不意味着 preview API freeze。
+
+## rc9 Promotion Review
+
+rc9 promotion review 保持 preview APIs 为 preview。审阅记录见
+`docs/api_contract_promotion_review.md`，endpoint decisions 见
+`docs/candidate_api_decision_matrix.md`。未来 promotion 需要 promotion
+workflow 和 maintainer decision；不会由 PyPI publication 或 fixture stability
+自动触发。

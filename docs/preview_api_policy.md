@@ -38,3 +38,11 @@ external LLM, no upload, no tag creation, and no release creation boundaries.
 `scripts/check_v1_0_frozen_surface_compatibility.py` guard the frozen
 CLI/schema/adapter/workflow surface. Preview APIs remain non-frozen unless they
 are explicitly promoted; PyPI publication does not imply preview API freeze.
+
+## rc9 Promotion Review
+
+The rc9 promotion review keeps preview APIs preview. The review is documented
+in `docs/api_contract_promotion_review.md` and the endpoint decisions are in
+`docs/candidate_api_decision_matrix.md`. Future promotion requires the
+promotion workflow and a maintainer decision; it is not triggered by PyPI
+publication or fixture stability alone.

@@ -21,6 +21,7 @@ def test_smoke_backend_evidence_pack_script_exists_and_has_safety_markers():
     assert "VALIDATION MATURITY CHECKS PASSED" in text
     assert "VALIDATION CLAIM AUDIT PASSED" in text
     assert "API SURFACE CLASSIFICATION PASSED" in text
+    assert "API CONTRACT PROMOTION REVIEW PASSED" in text
     assert "V1 FROZEN SURFACE COMPATIBILITY PASSED" in text
     assert "NO SOLVER EXECUTION PERFORMED" in text
     assert "NO EXTERNAL LLM CALLED" in text
@@ -47,6 +48,7 @@ def test_smoke_backend_evidence_pack_script_runs_successfully():
     assert "VALIDATION MATURITY CHECKS PASSED" in result.stdout
     assert "VALIDATION CLAIM AUDIT PASSED" in result.stdout
     assert "API SURFACE CLASSIFICATION PASSED" in result.stdout
+    assert "API CONTRACT PROMOTION REVIEW PASSED" in result.stdout
     assert "V1 FROZEN SURFACE COMPATIBILITY PASSED" in result.stdout
     assert "NO SOLVER EXECUTION PERFORMED" in result.stdout
     assert "NO EXTERNAL LLM CALLED" in result.stdout
