@@ -1395,3 +1395,9 @@ requiring every local `/api/*` endpoint to be classified in
 candidate-stable, preview, or maintainer-governance unless explicitly promoted
 into the frozen v1.0 contract. The checker is local-only and does not run
 solvers, upload packages, create tags, or create releases.
+
+API changes now use an explicit governance workflow:
+`docs/api_change_governance.md`, `docs/api_endpoint_addition_checklist.md`,
+`docs/api_contract_promotion_workflow.md`, `docs/api_deprecation_policy.md`,
+and `docs/api_change_requests/api_surface_classification_change_template.md`.
+Promotion into frozen contract status is never automatic.

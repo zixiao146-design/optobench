@@ -55,3 +55,10 @@ Request validation behavior for candidate-stable and preview endpoints is
 documented and fixture-backed, but preview endpoints are not automatically
 frozen into the v1.0 public contract. See
 `docs/api_surface_classification.md` and `docs/preview_api_policy.md`.
+
+## Governance
+
+Request or response model changes for `/api/*` endpoints must follow
+`docs/api_change_governance.md`. Changes that promote an endpoint to
+candidate-stable or frozen require explicit maintainer approval and
+`docs/api_contract_promotion_workflow.md`.

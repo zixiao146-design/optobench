@@ -36,3 +36,7 @@ convergence proof claims.
   automatically v1.0 breaking changes unless the surface has been promoted.
 - `api_contract_version` must not be changed without an explicit contract
   update decision.
+- Deprecations follow `docs/api_deprecation_policy.md`.
+- Frozen endpoint removals, renames, incompatible request/response changes, or
+  semantic changes require this breaking-change policy and explicit maintainer
+  approval.

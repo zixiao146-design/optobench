@@ -45,6 +45,10 @@ freeze, rc7/rc8/rc9 backend readiness added or expanded:
 
 - Maintain API surface classification docs.
 - Add and run tests to ensure new endpoints are classified.
+- Use `docs/api_change_governance.md` for additions, removals, model changes,
+  deprecations, renames, and classification changes.
+- Use `docs/api_contract_promotion_workflow.md` before any preview or
+  candidate-stable surface is promoted.
 - Keep PyPI and v1.0 decisions separately gated.
 - Continue rc9.dev0 backend readiness engineering without tag, release, upload,
   or version changes.

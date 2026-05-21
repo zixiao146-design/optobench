@@ -54,6 +54,10 @@ maintainer explicitly approves freezing it.
 - Backend capability and evidence endpoints are maintainer-governance surfaces.
 - See `docs/api_surface_classification.md` and
   `docs/preview_api_policy.md`.
+- API additions, removals, classification changes, promotions, deprecations,
+  and renames follow `docs/api_change_governance.md`.
+- Preview-to-candidate and candidate-to-frozen promotion follow
+  `docs/api_contract_promotion_workflow.md`; promotion is never automatic.
 
 ## Default guarantees
 

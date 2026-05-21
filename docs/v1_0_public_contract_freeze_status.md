@@ -58,3 +58,8 @@
   listed above.
 - `api_contract_version: "0.1"` remains candidate / frontend-readiness, not a
   full v1.0 frozen API contract.
+- API promotion and classification changes require
+  `docs/api_change_governance.md`, `docs/api_contract_promotion_workflow.md`,
+  and the classification change template.
+- Fixture stability, PyPI publication, and backend evidence docs do not expand
+  the frozen contract by themselves.

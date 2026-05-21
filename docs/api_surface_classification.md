@@ -86,5 +86,16 @@ python scripts/check_api_surface_classification.py
 
 The checker loads `docs/public_contract_manifest.json`, introspects the local
 FastAPI app, and fails if any `/api/*` endpoint is unclassified.
+It also verifies governance metadata and prints
+`API CHANGE GOVERNANCE CHECKS PASSED`.
 
 No solver execution, upload, tag creation, or release creation is performed.
+
+## Change Governance
+
+API classification changes follow `docs/api_change_governance.md`. New
+endpoints must use `docs/api_endpoint_addition_checklist.md`, promotion must
+follow `docs/api_contract_promotion_workflow.md`, deprecation must follow
+`docs/api_deprecation_policy.md`, and classification changes should use
+`docs/api_change_requests/api_surface_classification_change_template.md`.
+Promotion is never automatic.

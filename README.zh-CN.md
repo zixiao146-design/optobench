@@ -856,3 +856,9 @@ MIT. See [LICENSE](LICENSE).
 backend APIs 默认属于 candidate-stable、preview 或 maintainer-governance，
 除非 maintainer 明确批准 promotion，否则不会自动进入 frozen v1.0 contract。
 该检查是 local-only，不会运行 solver、上传 package、创建 tag 或创建 release。
+
+API changes 现在使用显式治理流程：
+`docs/api_change_governance.md`、`docs/api_endpoint_addition_checklist.md`、
+`docs/api_contract_promotion_workflow.md`、`docs/api_deprecation_policy.md`
+以及 `docs/api_change_requests/api_surface_classification_change_template.md`。
+Promotion 到 frozen contract status 永远不会自动发生。

@@ -82,5 +82,16 @@ python scripts/check_api_surface_classification.py
 
 该 checker 会读取 `docs/public_contract_manifest.json`，从本地 FastAPI app
 收集 `/api/*` endpoint，并在任何 endpoint 未分类时失败。
+它也会验证 governance metadata，并输出
+`API CHANGE GOVERNANCE CHECKS PASSED`。
 
 不会执行 solver、不会上传、不会创建 tag、不会创建 release。
+
+## 变更治理
+
+API classification changes 遵循 `docs/api_change_governance.md`。新增
+endpoint 必须使用 `docs/api_endpoint_addition_checklist.md`，promotion 必须遵循
+`docs/api_contract_promotion_workflow.md`，deprecation 必须遵循
+`docs/api_deprecation_policy.md`，classification changes 应使用
+`docs/api_change_requests/api_surface_classification_change_template.md`。
+Promotion 永远不会自动发生。

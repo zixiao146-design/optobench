@@ -23,6 +23,9 @@ rc9 adds explicit surface classification in `docs/api_surface_classification.md`
 Post-freeze `/api/*` endpoints are not automatically v1.0 frozen. Preview APIs
 may evolve under `api_contract_version: "0.1"` with docs, fixtures, and tests;
 promotion requires a separate maintainer decision.
+Endpoint additions use `docs/api_endpoint_addition_checklist.md`, and
+classification changes use
+`docs/api_change_requests/api_surface_classification_change_template.md`.
 
 ## Versioning rules
 

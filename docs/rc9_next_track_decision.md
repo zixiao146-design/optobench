@@ -52,3 +52,6 @@ release, TestPyPI upload, or PyPI publication.
   release-ready backend evidence.
 - Preview APIs are not selected for automatic promotion into the frozen v1.0
   contract.
+- Any future endpoint addition or promotion must follow
+  `docs/api_change_governance.md` and
+  `docs/api_contract_promotion_workflow.md`.

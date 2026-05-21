@@ -33,3 +33,6 @@ Post-freeze `/api/*` endpoints are classified in
 `scripts/check_api_surface_classification.py`. They are candidate-stable,
 preview, or maintainer-governance surfaces unless a separate maintainer decision
 promotes them. The frozen contract remains narrower and explicit.
+Promotion into this frozen surface must follow
+`docs/api_contract_promotion_workflow.md` and requires explicit maintainer
+approval, API version review, backwards-compatibility review, and release notes.

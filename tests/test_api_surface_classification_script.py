@@ -24,6 +24,7 @@ def test_api_surface_classification_script_runs_successfully():
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "API SURFACE CLASSIFICATION PASSED" in result.stdout
+    assert "API CHANGE GOVERNANCE CHECKS PASSED" in result.stdout
     assert "NO SOLVER EXECUTION PERFORMED" in result.stdout
     assert "NO UPLOAD PERFORMED" in result.stdout
     assert "NO TAG CREATED" in result.stdout

@@ -72,4 +72,8 @@ release, TestPyPI upload, or PyPI publication.
 - `docs/api_surface_classification.md` and
   `docs/rc9_public_contract_drift_audit.md` record that post-freeze APIs are
   candidate-stable, preview, or maintainer-governance unless explicitly promoted.
+- `docs/api_change_governance.md`,
+  `docs/api_endpoint_addition_checklist.md`, and
+  `docs/api_contract_promotion_workflow.md` define how future additions and
+  promotions are reviewed.
 - `v1.0.0` remains not approved, and PyPI remains deferred.

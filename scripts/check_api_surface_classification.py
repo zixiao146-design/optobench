@@ -22,7 +22,32 @@ CLASSIFICATION_KEYS = (
     "non_contract_surface",
 )
 
+GOVERNANCE_METADATA = {
+    "manifest_version": "public_contract_manifest.v0.2",
+    "last_classification_audit": None,
+    "classification_policy_doc": "docs/api_surface_classification.md",
+    "change_governance_policy_doc": "docs/api_change_governance.md",
+    "promotion_workflow_doc": "docs/api_contract_promotion_workflow.md",
+    "deprecation_policy_doc": "docs/api_deprecation_policy.md",
+    "endpoint_addition_checklist_doc": "docs/api_endpoint_addition_checklist.md",
+    "change_request_template_doc": (
+        "docs/api_change_requests/api_surface_classification_change_template.md"
+    ),
+}
+
 HTTP_METHODS = {"GET", "POST", "PUT", "PATCH", "DELETE"}
+PREVIEW_OR_GOVERNANCE_PREFIXES = (
+    "/api/application-",
+    "/api/adapter-native-",
+    "/api/backend-",
+    "/api/design-",
+    "/api/materials",
+    "/api/optical-language",
+    "/api/optics/",
+    "/api/readiness",
+    "/api/tool-capabilities",
+    "/api/validation-evidence",
+)
 
 
 def _load_manifest() -> dict[str, Any]:
@@ -76,9 +101,60 @@ def _validate_contract_version(manifest: dict[str, Any]) -> None:
         )
 
 
+def _validate_governance_metadata(manifest: dict[str, Any]) -> None:
+    for key, expected in GOVERNANCE_METADATA.items():
+        value = manifest.get(key)
+        if not value:
+            raise AssertionError(f"Missing governance metadata field: {key}")
+        if expected is not None and value != expected:
+            raise AssertionError(f"{key} must be {expected}")
+        if key.endswith("_doc") or key.endswith("_template_doc"):
+            doc_path = ROOT / str(value)
+            if not doc_path.exists():
+                raise AssertionError(f"Governance document does not exist: {value}")
+
+
+def _validate_classification_sections(manifest: dict[str, Any]) -> None:
+    for key in CLASSIFICATION_KEYS:
+        section = manifest.get(key)
+        if not isinstance(section, dict):
+            raise AssertionError(f"Missing classification section: {key}")
+        if not section.get("description"):
+            raise AssertionError(f"{key} must include a description")
+        if not section.get("rationale"):
+            raise AssertionError(f"{key} must include a rationale")
+        policy_doc = section.get("classification_policy_doc")
+        if policy_doc != "docs/api_surface_classification.md":
+            raise AssertionError(
+                f"{key}.classification_policy_doc must reference "
+                "docs/api_surface_classification.md"
+            )
+
+
+def _validate_frozen_does_not_capture_preview(manifest: dict[str, Any]) -> None:
+    frozen_api = manifest["frozen_surface"].get("api_endpoints", [])
+    if frozen_api:
+        raise AssertionError(
+            "Post-freeze /api endpoints must not be placed in frozen_surface "
+            "without an explicit contract update"
+        )
+    forbidden = [
+        endpoint
+        for endpoint in frozen_api
+        if endpoint.startswith(PREVIEW_OR_GOVERNANCE_PREFIXES)
+    ]
+    if forbidden:
+        raise AssertionError(
+            "Known preview/governance paths cannot be frozen automatically: "
+            + ", ".join(sorted(forbidden))
+        )
+
+
 def main() -> int:
     manifest = _load_manifest()
     _validate_contract_version(manifest)
+    _validate_governance_metadata(manifest)
+    _validate_classification_sections(manifest)
 
     routes = _api_routes()
     classified = _classified_endpoints(manifest)
@@ -96,14 +172,10 @@ def main() -> int:
                 print(f"- {endpoint}", file=sys.stderr)
         return 1
 
-    frozen_api = manifest["frozen_surface"].get("api_endpoints", [])
-    if frozen_api:
-        raise AssertionError(
-            "Post-freeze /api endpoints must not be placed in frozen_surface "
-            "without an explicit contract update"
-        )
+    _validate_frozen_does_not_capture_preview(manifest)
 
     print("API SURFACE CLASSIFICATION PASSED")
+    print("API CHANGE GOVERNANCE CHECKS PASSED")
     print(f"Classified {len(routes)} /api endpoints")
     print("NO SOLVER EXECUTION PERFORMED")
     print("NO UPLOAD PERFORMED")

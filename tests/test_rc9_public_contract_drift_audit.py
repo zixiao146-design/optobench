@@ -35,6 +35,7 @@ def test_rc9_public_contract_drift_audit_does_not_auto_expand_contract():
         "Keep `api_contract_version` unchanged",
         "Keep PyPI and v1.0 decisions separately gated",
         "Fixture stability does not equal v1.0 public contract",
+        "docs/api_change_governance.md",
+        "docs/api_contract_promotion_workflow.md",
     ]:
         assert phrase in text
-

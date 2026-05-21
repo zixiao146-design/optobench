@@ -54,6 +54,17 @@ def test_public_contract_manifest_baseline_and_package_metadata():
     assert api_contract["current"] == "0.1"
     assert "candidate" in api_contract["status"]
     assert "not full v1.0 frozen API" in api_contract["status"]
+    assert manifest["manifest_version"] == "public_contract_manifest.v0.2"
+    assert manifest["last_classification_audit"] == "2026-05-21"
+    for key in [
+        "classification_policy_doc",
+        "change_governance_policy_doc",
+        "promotion_workflow_doc",
+        "deprecation_policy_doc",
+        "endpoint_addition_checklist_doc",
+        "change_request_template_doc",
+    ]:
+        assert (ROOT / manifest[key]).exists(), key
 
 
 def test_public_contract_manifest_examples_are_local_and_existing():
@@ -113,6 +124,10 @@ def test_public_contract_manifest_classifies_every_local_api_endpoint():
         "non_contract_surface",
     ]:
         assert key in manifest
+        assert manifest[key]["rationale"]
+        assert manifest[key]["classification_policy_doc"] == (
+            "docs/api_surface_classification.md"
+        )
         for endpoint in manifest[key]["api_endpoints"]:
             assert endpoint not in classified, endpoint
             classified[endpoint] = key

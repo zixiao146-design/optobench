@@ -1,4 +1,12 @@
 {
+  "manifest_version": "public_contract_manifest.v0.2",
+  "last_classification_audit": "2026-05-21",
+  "classification_policy_doc": "docs/api_surface_classification.md",
+  "change_governance_policy_doc": "docs/api_change_governance.md",
+  "promotion_workflow_doc": "docs/api_contract_promotion_workflow.md",
+  "deprecation_policy_doc": "docs/api_deprecation_policy.md",
+  "endpoint_addition_checklist_doc": "docs/api_endpoint_addition_checklist.md",
+  "change_request_template_doc": "docs/api_change_requests/api_surface_classification_change_template.md",
   "version_scope": "0.9.0rc9.dev0",
   "current_public_prerelease": "v0.9.0rc8",
   "public_contract_freeze": {
@@ -45,6 +53,8 @@
   "frozen_surface": {
     "status": "explicit_v1_0_freeze",
     "description": "Narrow maintainer-approved v1.0 public contract surface. Post-freeze /api endpoints are not automatically included.",
+    "rationale": "The approved v1.0 freeze is CLI/schema/adapter/workflow oriented and does not automatically absorb later backend API additions.",
+    "classification_policy_doc": "docs/api_surface_classification.md",
     "items": [
       "optical-spec console script",
       "documented CLI command names",
@@ -60,6 +70,8 @@
   "candidate_stable_surface": {
     "status": "candidate-stable",
     "description": "Local Agent API base endpoints with api_contract_version 0.1. They are frontend-readiness candidates, not full v1.0 frozen API.",
+    "rationale": "These endpoints have stable local fixtures and frontend-readiness semantics, but they still require promotion before frozen v1.0 treatment.",
+    "classification_policy_doc": "docs/api_surface_classification.md",
     "api_endpoints": [
       "/api/health",
       "/api/version",
@@ -79,6 +91,8 @@
   "preview_surface": {
     "status": "preview / rc9 evolving",
     "description": "Documented and fixture-covered backend endpoints that may evolve before v1.0 unless explicitly promoted.",
+    "rationale": "These rc8/rc9 backend endpoints provide local evidence, diagnostics, calculators, and readiness views that may evolve before v1.0.",
+    "classification_policy_doc": "docs/api_surface_classification.md",
     "api_endpoints": [
       "/api/validation-evidence",
       "/api/readiness",
@@ -124,6 +138,8 @@
   "maintainer_governance_surface": {
     "status": "maintainer-evidence / governance",
     "description": "Maintainer-facing evidence, capability, and governance endpoints and records.",
+    "rationale": "These endpoints support release governance and maintainer evidence review rather than the narrow user-facing frozen contract.",
+    "classification_policy_doc": "docs/api_surface_classification.md",
     "api_endpoints": [
       "/api/tool-capabilities",
       "/api/backend-capability-report",
@@ -141,6 +157,8 @@
   "non_contract_surface": {
     "status": "explicitly not public contract",
     "description": "Implementation details and generated artifacts that are outside the frozen/candidate/preview API contract.",
+    "rationale": "These surfaces are implementation details, generated artifacts, or future integrations and must not be treated as public contract.",
+    "classification_policy_doc": "docs/api_surface_classification.md",
     "api_endpoints": [],
     "items": [
       "generated adapter internals",

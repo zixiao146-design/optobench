@@ -23,6 +23,9 @@ frozen v1.0 public contract.
 Promotion from preview to candidate-stable or frozen requires an explicit
 maintainer decision, manifest update, tests, migration notes if needed, and
 release governance review.
+Use `docs/api_contract_promotion_workflow.md` and
+`docs/api_change_requests/api_surface_classification_change_template.md` for
+promotion requests. API fixture stability alone is not sufficient.
 
 ## Safety
 

@@ -47,6 +47,9 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "scripts/check_backend_evidence_invariants.py",
         "docs/api_surface_classification.md",
         "docs/rc9_public_contract_drift_audit.md",
+        "docs/api_change_governance.md",
+        "docs/api_endpoint_addition_checklist.md",
+        "docs/api_contract_promotion_workflow.md",
         "post-freeze APIs are",
         "unless explicitly promoted",
     ]:

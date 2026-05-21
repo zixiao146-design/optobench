@@ -599,3 +599,8 @@ Current readiness now includes a conservative validation maturity layer:
 - Preview APIs are not automatically frozen into the v1.0 public contract.
 - `scripts/check_api_surface_classification.py` guards against unclassified
   `/api/*` endpoints.
+- API change governance now requires `docs/api_change_governance.md`,
+  `docs/api_endpoint_addition_checklist.md`,
+  `docs/api_contract_promotion_workflow.md`, `docs/api_deprecation_policy.md`,
+  and the classification change request template before future `/api/*`
+  additions, removals, promotions, deprecations, or classification changes.

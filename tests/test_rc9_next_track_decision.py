@@ -45,6 +45,8 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "No PyPI publication is approved",
         "docs/api_surface_classification.md",
         "docs/rc9_public_contract_drift_audit.md",
+        "docs/api_change_governance.md",
+        "docs/api_contract_promotion_workflow.md",
         "Preview APIs are not selected for automatic promotion",
     ]:
         assert phrase in text
