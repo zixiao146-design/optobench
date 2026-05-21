@@ -54,3 +54,9 @@ Use this matrix for future PyPI and v1.0 decision review. Do not publish PyPI ye
 Do not treat runtime compatibility evidence as production-grade physical
 validation, production-grade solver validation, formal convergence proof, or
 optical correctness.
+
+For Python and platform support claims, also review
+`docs/python_version_support_policy.md`, `docs/platform_support_policy.md`, and
+`docs/ci_coverage_decision_matrix.md`. Current automatic CI coverage remains
+ubuntu-latest / Python 3.11; broader Python, macOS CI, and Windows CI expansion
+require explicit maintainer approval.

@@ -103,6 +103,14 @@ CI/platform compatibility 层新增
 与 local-only checks。当前 CI platform claim 限于 Linux/Python 3.11 automatic
 coverage 和 maintainer local checks；CI 默认不得 upload、创建 tag/release 或执行
 optional solvers。
+rc9 CI coverage decision package 新增
+`docs/ci_coverage_decision_matrix.zh-CN.md`、
+`docs/python_version_support_policy.zh-CN.md`、
+`docs/platform_support_policy.zh-CN.md`、`docs/ci_matrix_expansion_plan.zh-CN.md`、
+`validation/ci_coverage_status.json` 和 `scripts/check_ci_coverage_status.py`；
+它记录 broader Python/macOS CI 属于 future/approval-gated，Windows remains
+deferred，optional solver CI 未启用，TestPyPI/PyPI workflows 仍是 manual 且需
+separate approval。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

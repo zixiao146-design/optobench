@@ -38,4 +38,7 @@ def test_local_vs_ci_verification_coverage_docs_exist_and_cover_key_checks():
         assert "historical/manual opt-in only" in text
         assert "Default CI does not execute solvers" in text or "默认 CI 不执行 solver" in text
         assert "manual and separately approved" in text
-
+        assert "validation/ci_coverage_status.json" in text
+        assert "python scripts/check_ci_coverage_status.py" in text
+        assert "ubuntu-latest" in text
+        assert "Python 3.11" in text

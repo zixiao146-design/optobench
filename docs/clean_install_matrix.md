@@ -30,3 +30,8 @@ PASSED`.
 Clean Python install should not run solvers. Wheel/sdist smoke should not run
 solvers. The frontend is separate. PyPI publication remains deferred, and the
 latest TestPyPI upload is not approved.
+
+Clean install evidence is currently local/manual. The CI coverage decision
+matrix (`docs/ci_coverage_decision_matrix.md`) treats adding the clean install
+matrix to automatic CI as a future candidate only, not an approved workflow
+expansion.

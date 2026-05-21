@@ -137,6 +137,15 @@ The CI/platform compatibility layer adds
 automatic GitHub Actions evidence from local-only checks. Current CI platform
 claims remain Linux/Python 3.11 automatic coverage plus local maintainer checks;
 CI must not upload, create tags/releases, or run optional solvers by default.
+The rc9 CI coverage decision package adds
+[`CI coverage decision matrix`](docs/ci_coverage_decision_matrix.md),
+[`Python version support policy`](docs/python_version_support_policy.md),
+[`platform support policy`](docs/platform_support_policy.md),
+[`CI matrix expansion plan`](docs/ci_matrix_expansion_plan.md),
+`validation/ci_coverage_status.json`, and
+`scripts/check_ci_coverage_status.py`; it records that broader Python/macOS CI
+is future/approval-gated, Windows remains deferred, optional solver CI is not
+enabled, and TestPyPI/PyPI workflows remain manual and separately approved.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

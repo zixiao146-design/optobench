@@ -71,3 +71,19 @@ items, and evidence already stable enough for maintainer review.
 - Clean install matrix: `docs/clean_install_matrix.md`.
 - PyPI remains deferred.
 - No upload command is authorized.
+
+## CI / Platform Decision Inputs
+
+- CI coverage decision matrix: `docs/ci_coverage_decision_matrix.md`.
+- Python version support policy: `docs/python_version_support_policy.md`.
+- Platform support policy: `docs/platform_support_policy.md`.
+- CI matrix expansion plan: `docs/ci_matrix_expansion_plan.md`.
+- CI coverage status manifest/checker:
+  `validation/ci_coverage_status.json` and
+  `python scripts/check_ci_coverage_status.py`.
+- Current automatic CI coverage is ubuntu-latest / Python 3.11.
+- macOS is local maintainer evidence.
+- Windows remains deferred / not currently covered.
+- Optional solver CI remains disabled.
+- Broader CI matrix expansion is not a hard blocker unless maintainers make it
+  a release requirement.

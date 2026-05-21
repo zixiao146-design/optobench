@@ -33,13 +33,17 @@ longer report-generation paths.
 CI/platform coverage and safety are documented in
 [`ci_platform_compatibility_matrix.md`](ci_platform_compatibility_matrix.md),
 [`local_vs_ci_verification_coverage.md`](local_vs_ci_verification_coverage.md),
-and [`ci_safety_policy.md`](ci_safety_policy.md).
+and [`ci_safety_policy.md`](ci_safety_policy.md). The gate also uses
+`python scripts/check_ci_coverage_status.py` to verify that the rc9 coverage
+status manifest keeps automatic CI at ubuntu-latest / Python 3.11, keeps
+Windows deferred, and keeps optional solver CI disabled.
 
 ## Gate Components
 
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`.
 - Runtime environment audit: `python scripts/audit_runtime_environment.py`.
 - CI workflow audit: `python scripts/audit_ci_workflows.py`.
+- CI coverage status check: `python scripts/check_ci_coverage_status.py`.
 - TestPyPI no-upload preflight.
 - Open-source solver validation preflight, availability detection only.
 - Gmsh optional validation pilot default preflight, no Gmsh execution.

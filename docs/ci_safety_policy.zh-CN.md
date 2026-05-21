@@ -32,3 +32,12 @@ GitHub Actions failures should be handled by fixing CI, tests, docs, or scripts�
 不要通过削弱 no-upload、no-solver、no-tag 或 no-release 边界来绕过 gates。
 
 未来 PyPI 或 v1.0 决策前应运行 `python scripts/audit_ci_workflows.py`。
+
+运行 `python scripts/check_ci_coverage_status.py` 可验证当前 coverage status
+manifest 仍符合 rc9 decision：automatic CI 保持 ubuntu-latest / Python 3.11，
+Windows remains deferred，optional solver CI is not enabled，upload/tag/release
+action 不属于 default。
+
+CI coverage decision matrix、Python version support policy、platform support
+policy 和 CI matrix expansion plan 只是 documentation gates；它们不扩展实际
+GitHub Actions matrix。

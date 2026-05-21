@@ -100,9 +100,16 @@ Before any PyPI decision, also review:
 - `docs/ci_platform_compatibility_matrix.md`
 - `docs/local_vs_ci_verification_coverage.md`
 - `docs/ci_safety_policy.md`
+- `docs/ci_coverage_decision_matrix.md`
+- `docs/python_version_support_policy.md`
+- `docs/platform_support_policy.md`
+- `docs/ci_matrix_expansion_plan.md`
+- `validation/ci_coverage_status.json`
 - `python scripts/audit_ci_workflows.py`
+- `python scripts/check_ci_coverage_status.py`
 
 Current automatic GitHub Actions coverage is Linux/Python 3.11. Windows coverage
 is not currently covered, and macOS coverage is maintainer local evidence. CI
 must not upload, publish, create tags/releases, or run optional solvers by
-default.
+default. Current recommendation: do not expand the CI matrix before a separate
+maintainer approval; do not infer platform support beyond recorded evidence.

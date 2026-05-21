@@ -47,6 +47,7 @@ def test_ci_workflow_audit_script_runs_and_writes_json(tmp_path: Path):
     assert report["workflow_count"] >= 1
     assert "ubuntu-latest" in report["platform_coverage"]
     assert "3.11" in report["python_versions"]
+    assert report["automatic_ci_runs_optional_solvers_by_default"] is False
 
 
 def test_ci_workflow_audit_script_rejects_automatic_upload_fixture(tmp_path: Path):

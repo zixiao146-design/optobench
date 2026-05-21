@@ -32,6 +32,7 @@ CLI_STATUS="pending"
 PACKAGING_METADATA_STATUS="pending"
 RUNTIME_ENVIRONMENT_STATUS="pending"
 CI_WORKFLOW_AUDIT_STATUS="pending"
+CI_COVERAGE_STATUS="pending"
 
 run_step() {
   local title="$1"
@@ -87,6 +88,9 @@ RUNTIME_ENVIRONMENT_STATUS="passed"
 
 run_step "CI workflow audit" python scripts/audit_ci_workflows.py
 CI_WORKFLOW_AUDIT_STATUS="passed"
+
+run_step "CI coverage status check" python scripts/check_ci_coverage_status.py
+CI_COVERAGE_STATUS="passed"
 
 if [[ "${OSA_SKIP_PREFLIGHT}" != "1" ]]; then
   run_step "TestPyPI no-upload preflight" env \
@@ -186,6 +190,7 @@ echo "Quality gate summary:"
 echo "- packaging metadata audit: ${PACKAGING_METADATA_STATUS}"
 echo "- runtime environment audit: ${RUNTIME_ENVIRONMENT_STATUS}"
 echo "- CI workflow audit: ${CI_WORKFLOW_AUDIT_STATUS}"
+echo "- CI coverage status check: ${CI_COVERAGE_STATUS}"
 echo "- TestPyPI no-upload preflight: ${PREFLIGHT_STATUS}"
 echo "- open-source solver preflight: ${SOLVER_PREFLIGHT_STATUS}"
 echo "- Gmsh optional validation default preflight: ${GMSH_PREFLIGHT_STATUS}"
@@ -211,6 +216,7 @@ echo "- NO RELEASE CREATED"
 echo "- PACKAGING METADATA AUDIT PASSED"
 echo "- RUNTIME ENVIRONMENT AUDIT PASSED"
 echo "- CI WORKFLOW AUDIT PASSED"
+echo "- CI COVERAGE STATUS CHECK PASSED"
 echo "NO UPLOAD PERFORMED"
 echo "NO GMSH EXECUTION PERFORMED"
 echo "NO MEEP EXECUTION PERFORMED"

@@ -62,3 +62,19 @@ CI 和本地 evidence 记录实际跑过的版本。
 
 运行 `python scripts/audit_ci_workflows.py` 可在本地验证这些 workflow safety
 boundaries。
+
+## CI coverage decision package
+
+rc9 CI coverage decision package 记录：没有 explicit approval 时，不扩展实际
+GitHub Actions matrix：
+
+- CI coverage decision matrix: `docs/ci_coverage_decision_matrix.zh-CN.md`
+- Python version support policy: `docs/python_version_support_policy.zh-CN.md`
+- Platform support policy: `docs/platform_support_policy.zh-CN.md`
+- CI matrix expansion plan: `docs/ci_matrix_expansion_plan.zh-CN.md`
+- CI coverage status manifest: `validation/ci_coverage_status.json`
+- CI coverage status checker: `python scripts/check_ci_coverage_status.py`
+
+Current recommendation: automatic CI 继续保持 Linux/Python 3.11，macOS 保持
+local maintainer evidence，Windows deferred / not currently covered，不新增
+optional solver CI，也不把 TestPyPI/PyPI publishing 行为加入 automatic CI。

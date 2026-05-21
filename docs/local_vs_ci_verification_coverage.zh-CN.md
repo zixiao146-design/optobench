@@ -40,3 +40,12 @@ TestPyPI and PyPI publication are manual and separately approved.
 CI 声明应限定在实际 workflow 覆盖范围内。clean install、package contents、完整
 quality gates 和可选 frontend checks 继续作为 local verification，直到明确批准扩展
 CI。
+
+## Coverage status manifest
+
+`validation/ci_coverage_status.json` 记录当前 automatic CI lane、local evidence 和
+deferred areas。运行 `python scripts/check_ci_coverage_status.py` 可确认
+ubuntu-latest / Python 3.11 仍是 automatic CI baseline，Windows 仍 deferred，
+optional solver CI 仍 disabled，upload/tag/release actions 不属于 default behavior。
+
+CI coverage decision matrix 是 `docs/ci_coverage_decision_matrix.zh-CN.md`。

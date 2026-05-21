@@ -49,7 +49,14 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "docs/local_vs_ci_verification_coverage.md" in text
     assert "docs/ci_safety_policy.md" in text
     assert "python scripts/audit_ci_workflows.py" in text
+    assert "docs/ci_coverage_decision_matrix.md" in text
+    assert "docs/python_version_support_policy.md" in text
+    assert "docs/platform_support_policy.md" in text
+    assert "docs/ci_matrix_expansion_plan.md" in text
+    assert "validation/ci_coverage_status.json" in text
+    assert "python scripts/check_ci_coverage_status.py" in text
     assert "Current automatic GitHub Actions coverage is Linux/Python 3.11" in text
+    assert "do not expand the CI matrix before a separate" in text
     assert "Package contents audit must run after a local build" in text
     assert "clean install matrix audit must run after a local" in text
 

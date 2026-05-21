@@ -34,3 +34,12 @@ Do not bypass gates by weakening no-upload, no-solver, no-tag, or no-release
 boundaries.
 
 Run `python scripts/audit_ci_workflows.py` before future PyPI or v1.0 decisions.
+
+Run `python scripts/check_ci_coverage_status.py` to verify that the current
+coverage status manifest still matches the intended rc9 decision: automatic
+CI remains ubuntu-latest / Python 3.11, Windows remains deferred, optional
+solver CI is not enabled, and no upload/tag/release action is default.
+
+The CI coverage decision matrix, Python version support policy, platform
+support policy, and CI matrix expansion plan are documentation gates only; they
+do not expand the actual GitHub Actions matrix.

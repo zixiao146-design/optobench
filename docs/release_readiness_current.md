@@ -659,3 +659,19 @@ Current readiness now includes a conservative validation maturity layer:
   not upload TestPyPI/PyPI, create tags/releases, or run optional solvers.
 - `python scripts/audit_ci_workflows.py` must pass before future PyPI/v1.0
   decisions and is included in `scripts/run_quality_gates.sh`.
+- [`ci_coverage_decision_matrix.md`](ci_coverage_decision_matrix.md) records
+  current CI expansion decisions: keep Linux/Python 3.11 CI, treat broader
+  Python/macOS/clean-install CI as future candidates, keep Windows deferred,
+  keep optional solver CI disabled, and keep TestPyPI/PyPI workflows manual and
+  separately approved.
+- [`python_version_support_policy.md`](python_version_support_policy.md)
+  distinguishes metadata-allowed, CI-tested, locally tested, and untested
+  Python versions.
+- [`platform_support_policy.md`](platform_support_policy.md) limits platform
+  claims to actual evidence.
+- [`ci_matrix_expansion_plan.md`](ci_matrix_expansion_plan.md) records phased
+  future CI expansion options without changing workflows.
+- [`validation/ci_coverage_status.json`](../validation/ci_coverage_status.json)
+  and `python scripts/check_ci_coverage_status.py` machine-check the current
+  ubuntu-latest / Python 3.11 automatic coverage, Windows deferred state, and
+  no-default solver/upload/tag/release boundaries.

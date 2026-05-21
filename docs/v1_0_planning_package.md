@@ -133,3 +133,19 @@ Automatic CI coverage is currently Linux/Python 3.11. macOS evidence is local
 maintainer evidence, and Windows coverage is deferred / not currently covered.
 No v1.0.0 or PyPI decision should overclaim platform coverage beyond this
 recorded evidence.
+
+## CI coverage decision inputs
+
+The planning package now includes the rc9 CI coverage decision package:
+
+- CI coverage decision matrix: `docs/ci_coverage_decision_matrix.md`
+- Python version support policy: `docs/python_version_support_policy.md`
+- Platform support policy: `docs/platform_support_policy.md`
+- CI matrix expansion plan: `docs/ci_matrix_expansion_plan.md`
+- CI coverage status manifest: `validation/ci_coverage_status.json`
+- CI coverage status checker: `python scripts/check_ci_coverage_status.py`
+
+Current recommendation remains conservative: do not expand the actual CI matrix
+yet, do not add Windows/macOS CI jobs yet, keep optional solver CI disabled, and
+review platform/Python support explicitly before any future PyPI or `v1.0.0`
+decision.

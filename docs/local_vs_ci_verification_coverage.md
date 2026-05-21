@@ -36,3 +36,14 @@ Optional solver execution evidence is local/manual opt-in only. Default CI does 
 Keep CI claims scoped to the workflows that actually run. Use local verification
 for clean install, package contents, full quality gates, and optional frontend
 checks until explicit CI expansion is approved.
+
+## Coverage Status Manifest
+
+`validation/ci_coverage_status.json` records the current automatic CI lane,
+local evidence, and deferred areas. Run
+`python scripts/check_ci_coverage_status.py` to verify that ubuntu-latest /
+Python 3.11 remains the automatic CI baseline, Windows remains deferred,
+optional solver CI remains disabled, and upload/tag/release actions are not
+default behavior.
+
+The CI coverage decision matrix is `docs/ci_coverage_decision_matrix.md`.

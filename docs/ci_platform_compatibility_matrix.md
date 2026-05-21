@@ -63,3 +63,20 @@ floor; CI and local evidence record the versions actually exercised.
 
 Run `python scripts/audit_ci_workflows.py` to verify these workflow safety
 boundaries locally.
+
+## CI Coverage Decision Package
+
+The rc9 CI coverage decision package records that the project should not expand
+the actual GitHub Actions matrix without explicit approval:
+
+- CI coverage decision matrix: `docs/ci_coverage_decision_matrix.md`
+- Python version support policy: `docs/python_version_support_policy.md`
+- Platform support policy: `docs/platform_support_policy.md`
+- CI matrix expansion plan: `docs/ci_matrix_expansion_plan.md`
+- CI coverage status manifest: `validation/ci_coverage_status.json`
+- CI coverage status checker: `python scripts/check_ci_coverage_status.py`
+
+Current recommendation: keep automatic CI at Linux/Python 3.11, keep macOS as
+local maintainer evidence, keep Windows deferred / not currently covered, do
+not add optional solver CI, and do not add TestPyPI/PyPI publishing behavior to
+automatic CI.

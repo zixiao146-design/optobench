@@ -142,9 +142,18 @@ verified public `v0.9.0rc8` prerelease.
 - Local-vs-CI coverage matrix: `docs/local_vs_ci_verification_coverage.md`
 - CI safety policy: `docs/ci_safety_policy.md`
 - CI workflow audit: `python scripts/audit_ci_workflows.py`
+- CI coverage decision matrix: `docs/ci_coverage_decision_matrix.md`
+- Python version support policy: `docs/python_version_support_policy.md`
+- Platform support policy: `docs/platform_support_policy.md`
+- CI matrix expansion plan: `docs/ci_matrix_expansion_plan.md`
+- CI coverage status manifest: `validation/ci_coverage_status.json`
+- CI coverage status check: `python scripts/check_ci_coverage_status.py`
 - `scripts/run_quality_gates.sh` includes the CI workflow audit.
+- `scripts/run_quality_gates.sh` includes the CI coverage status check.
 - Platform claims are limited to actual coverage: automatic GitHub Actions
   currently cover Linux on Python 3.11; macOS is local maintainer evidence;
   Windows coverage is deferred / not currently covered.
 - Automatic CI must not upload TestPyPI/PyPI, create tags/releases, set
   `OSA_RUN_OPTIONAL_*_VALIDATION=1`, or execute optional solvers by default.
+- Current recommendation: do not expand the CI matrix without explicit
+  maintainer approval.

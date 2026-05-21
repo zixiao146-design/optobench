@@ -21,4 +21,6 @@ def test_ci_safety_policy_docs_exist_and_block_default_side_effects():
         assert "OSA_RUN_OPTIONAL_*_VALIDATION=1" in text
         assert "Trusted Publishing workflows remain manual-only" in text
         assert "GitHub Actions failures should be handled by fixing CI" in text
-
+        assert "python scripts/check_ci_coverage_status.py" in text
+        assert "ubuntu-latest / Python 3.11" in text
+        assert "do not expand the actual GitHub Actions matrix" in text or "不扩展实际\nGitHub Actions matrix" in text

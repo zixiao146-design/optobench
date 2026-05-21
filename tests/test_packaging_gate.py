@@ -77,6 +77,11 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     assert "docs/local_vs_ci_verification_coverage.md" in packaging_gate
     assert "docs/ci_safety_policy.md" in packaging_gate
     assert "python scripts/audit_ci_workflows.py" in packaging_gate
+    assert "docs/ci_coverage_decision_matrix.md" in packaging_gate
+    assert "docs/python_version_support_policy.md" in packaging_gate
+    assert "docs/platform_support_policy.md" in packaging_gate
+    assert "docs/ci_matrix_expansion_plan.md" in packaging_gate
+    assert "python scripts/check_ci_coverage_status.py" in packaging_gate
     assert "Automatic CI must not upload TestPyPI/PyPI" in packaging_gate
     assert "does not upload, publish, create tags, or create" in packaging_gate
     assert "docs/v1_0_stability_gate.md" in packaging_gate

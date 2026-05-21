@@ -83,3 +83,17 @@ include:
 Current recommendation: expand CI only by explicit decision. Automatic CI
 claims remain Linux/Python 3.11, with macOS local evidence and Windows deferred
 / not currently covered.
+
+## CI coverage decision package
+
+The rc9 CI coverage decision package adds
+`docs/ci_coverage_decision_matrix.md`,
+`docs/python_version_support_policy.md`, `docs/platform_support_policy.md`,
+`docs/ci_matrix_expansion_plan.md`, `validation/ci_coverage_status.json`, and
+`python scripts/check_ci_coverage_status.py`.
+
+Current recommendations: keep current Linux/Python 3.11 CI yes; broader Python
+matrix candidate for future decision; macOS CI candidate / optional; Windows CI
+deferred; clean install CI candidate only if it becomes a release blocker;
+optional solver CI no; TestPyPI/PyPI workflows manual only and separately
+approved.

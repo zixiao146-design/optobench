@@ -31,4 +31,6 @@ def test_ci_platform_compatibility_matrix_docs_exist_and_bound_claims():
         assert "Do not overclaim untested Python versions" in text
         assert "must not execute optional solvers by default" in text
         assert "must not upload TestPyPI or PyPI by default" in text
-
+        assert "CI coverage decision matrix" in text
+        assert "python scripts/check_ci_coverage_status.py" in text
+        assert "optional solver CI" in text
