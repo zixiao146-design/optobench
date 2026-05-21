@@ -112,6 +112,15 @@ The backend evidence invariant checker
 optional solver evidence status, API fixture manifest safety flags, Elmer
 deferral, application benchmark counts, and preview-boundary non-claims without
 running solvers or performing upload/tag/release actions.
+The rc9 packaging audit layer adds
+[`dependency boundary policy`](docs/dependency_boundary_policy.md),
+[`PyPI metadata readiness audit`](docs/pypi_metadata_readiness_audit.md),
+[`license and attribution audit`](docs/license_and_attribution_audit.md),
+`scripts/audit_packaging_metadata.py`, and
+`scripts/audit_package_contents.py` so future PyPI/v1.0 decisions can review
+metadata, default dependency boundaries, license scope, and wheel/sdist contents
+without uploading, publishing, tagging, releasing, running solvers, or requiring
+frontend dependencies by default.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

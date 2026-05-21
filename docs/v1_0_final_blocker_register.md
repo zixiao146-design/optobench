@@ -53,3 +53,15 @@ items, and evidence already stable enough for maintainer review.
 - `v1.0.0` release approval remains not granted.
 - PyPI publication approval remains not granted.
 - Current next track: continue `0.9.0rc9.dev0` backend readiness engineering.
+
+## Packaging / Dependency / License Guardrails
+
+- Packaging metadata audit: available through
+  `python scripts/audit_packaging_metadata.py`.
+- Package contents audit: available after local build through
+  `python scripts/audit_package_contents.py`.
+- Dependency boundary policy: `docs/dependency_boundary_policy.md`.
+- PyPI metadata readiness audit: `docs/pypi_metadata_readiness_audit.md`.
+- License and attribution audit: `docs/license_and_attribution_audit.md`.
+- PyPI remains deferred.
+- No upload command is authorized.

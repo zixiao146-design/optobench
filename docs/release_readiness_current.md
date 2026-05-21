@@ -45,6 +45,16 @@ This document describes the current `main` branch. It is not a release tag.
 - PyPI publication approval: not granted
 - PyPI publication readiness checklist:
   `docs/pypi_publication_readiness_checklist.md`
+- Dependency boundary policy:
+  `docs/dependency_boundary_policy.md`
+- PyPI metadata readiness audit:
+  `docs/pypi_metadata_readiness_audit.md`
+- License and attribution audit:
+  `docs/license_and_attribution_audit.md`
+- Packaging metadata audit script:
+  `scripts/audit_packaging_metadata.py`
+- Package contents audit script:
+  `scripts/audit_package_contents.py` (run after local build)
 - PyPI post-publication verification plan:
   `docs/pypi_post_publication_verification_plan.md`
 - v1.0.0 release criteria:

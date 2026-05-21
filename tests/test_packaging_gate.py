@@ -31,6 +31,27 @@ def test_test_extra_declares_pytest_and_httpx():
     assert any(dep.startswith("httpx") for dep in test_deps)
 
 
+def test_default_dependencies_exclude_solvers_frontend_and_proprietary_packages():
+    deps = "\n".join(_pyproject()["project"]["dependencies"]).lower()
+    forbidden = [
+        "meep",
+        "gmsh",
+        "mpb",
+        "optiland",
+        "elmer",
+        "comsol",
+        "zemax",
+        "lumerical",
+        "react",
+        "vite",
+        "node",
+        "typescript",
+        "playwright",
+    ]
+    for phrase in forbidden:
+        assert phrase not in deps
+
+
 def test_packaging_gate_docs_and_pypi_decision_are_present():
     packaging_gate = (ROOT / "docs" / "packaging_gate.md").read_text(encoding="utf-8")
     pypi_decision = (ROOT / "docs" / "pypi_publication_decision.md").read_text(encoding="utf-8")
@@ -43,6 +64,11 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     assert "docs/testpypi_dry_run_gate.md" in packaging_gate
     assert "scripts/testpypi_preflight.sh" in packaging_gate
     assert "python -m twine check dist/*" in packaging_gate
+    assert "python scripts/audit_packaging_metadata.py" in packaging_gate
+    assert "python scripts/audit_package_contents.py" in packaging_gate
+    assert "docs/dependency_boundary_policy.md" in packaging_gate
+    assert "docs/pypi_metadata_readiness_audit.md" in packaging_gate
+    assert "docs/license_and_attribution_audit.md" in packaging_gate
     assert "does not upload, publish, create tags, or create" in packaging_gate
     assert "docs/v1_0_stability_gate.md" in packaging_gate
     assert "TestPyPI upload requires explicit maintainer approval" in packaging_gate
@@ -59,6 +85,9 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     assert "TestPyPI Trusted Publishing workflow status: passed for 0.9.0rc6.dev0" in pypi_decision
     assert "TestPyPI clean install verification: passed" in pypi_decision
     assert "PyPI publication approval: not granted" in pypi_decision
+    assert "Packaging metadata audit" in pypi_decision
+    assert "Package contents audit" in pypi_decision
+    assert "docs/dependency_boundary_policy.md" in pypi_decision
 
 
 def test_smoke_release_script_never_uploads_or_creates_releases():

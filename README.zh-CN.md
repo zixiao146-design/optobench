@@ -83,6 +83,13 @@ design-assist 预览，不运行外部求解器、不调用外部 LLM，也不�
 release/PyPI 状态、可选 solver 证据状态、API fixture manifest safety flags、Elmer
 deferred、应用域 benchmark 计数以及 preview-boundary non-claims；它不运行 solver，
 也不执行 upload/tag/release。
+rc9 packaging audit 层新增 `docs/dependency_boundary_policy.zh-CN.md`、
+`docs/pypi_metadata_readiness_audit.zh-CN.md`、
+`docs/license_and_attribution_audit.zh-CN.md`、
+`scripts/audit_packaging_metadata.py` 和 `scripts/audit_package_contents.py`，
+用于在未来 PyPI/v1.0 决策前检查 metadata、默认依赖边界、license scope 以及
+wheel/sdist contents；这些检查不上传、不发布、不创建 tag/release、不运行 solver，
+也不会把前端依赖变成默认 Python package dependency。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

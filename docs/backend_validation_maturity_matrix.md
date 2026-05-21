@@ -124,3 +124,18 @@ drifting away from release/PyPI state, optional solver evidence records,
 application benchmark results, API fixture manifests, and preview boundary
 non-claims. It is local-only and performs no solver, upload, tag, or release
 actions.
+
+## Packaging / Dependency Maturity Guard
+
+Packaging readiness is release-engineering evidence, not physical validation
+evidence. The rc9 guard set now includes:
+
+- `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_package_contents.py` after `python -m build`
+- `docs/dependency_boundary_policy.md`
+- `docs/pypi_metadata_readiness_audit.md`
+- `docs/license_and_attribution_audit.md`
+
+These checks keep default dependencies free of external solvers, proprietary
+solvers, external LLM providers, and frontend packages. They do not authorize
+PyPI publication or claim production-grade solver validation.

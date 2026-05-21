@@ -145,3 +145,15 @@ review-ready, while `v1.0.0` release approval, PyPI publication approval,
 TestPyPI upload approval, and v0.9.0rc9 release draft approval remain not
 granted. The selected rc9 next track is `docs/rc9_next_track_decision.md`:
 continue backend readiness engineering.
+
+## rc9 packaging audit addendum
+
+Publication governance now includes `docs/dependency_boundary_policy.md`,
+`docs/pypi_metadata_readiness_audit.md`, and
+`docs/license_and_attribution_audit.md`. The local checks are
+`python scripts/audit_packaging_metadata.py` and, after `python -m build`,
+`python scripts/audit_package_contents.py`.
+
+These audits strengthen the future PyPI/v1.0 decision package, but they do not
+authorize PyPI upload, TestPyPI upload, tag creation, GitHub release creation,
+solver execution, or production-grade validation claims.

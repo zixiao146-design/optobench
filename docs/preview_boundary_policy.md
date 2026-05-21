@@ -94,3 +94,18 @@ releases.
 preview `/api/*` endpoints must be classified in
 `docs/public_contract_manifest.json`, and classification does not promote them
 into the frozen v1.0 public contract.
+
+## Packaging and Dependency Boundary
+
+The preview boundary also applies to package metadata and dependencies:
+
+- `docs/dependency_boundary_policy.md` keeps external solvers, external LLMs,
+  proprietary solvers, and frontend packages outside default Python
+  dependencies.
+- `docs/pypi_metadata_readiness_audit.md` keeps PyPI readiness separate from
+  PyPI publication approval.
+- `docs/license_and_attribution_audit.md` records license/attribution scope
+  without bundling optional solver packages.
+- `python scripts/audit_packaging_metadata.py` and
+  `python scripts/audit_package_contents.py` are local-only audits and do not
+  upload, tag, release, run solvers, or assert production-grade validation.

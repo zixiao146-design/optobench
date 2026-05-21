@@ -29,6 +29,7 @@ PYTEST_STATUS="skipped"
 BUILD_STATUS="skipped"
 MAKE_CHECK_STATUS="skipped"
 CLI_STATUS="pending"
+PACKAGING_METADATA_STATUS="pending"
 
 run_step() {
   local title="$1"
@@ -75,6 +76,9 @@ PY
 echo "Quality gates for optical-spec-agent ${PROJECT_VERSION}"
 echo "Quality prefix: ${OSA_QUALITY_PREFIX}"
 echo "Default path: no upload, no tag creation, no release creation."
+
+run_step "Packaging metadata audit" python scripts/audit_packaging_metadata.py
+PACKAGING_METADATA_STATUS="passed"
 
 if [[ "${OSA_SKIP_PREFLIGHT}" != "1" ]]; then
   run_step "TestPyPI no-upload preflight" env \
@@ -171,6 +175,7 @@ CLI_STATUS="passed"
 
 echo
 echo "Quality gate summary:"
+echo "- packaging metadata audit: ${PACKAGING_METADATA_STATUS}"
 echo "- TestPyPI no-upload preflight: ${PREFLIGHT_STATUS}"
 echo "- open-source solver preflight: ${SOLVER_PREFLIGHT_STATUS}"
 echo "- Gmsh optional validation default preflight: ${GMSH_PREFLIGHT_STATUS}"
@@ -193,6 +198,7 @@ echo "- NO ELMER EXECUTION PERFORMED"
 echo "- NO SOLVER EXECUTION PERFORMED"
 echo "- NO TAG CREATED"
 echo "- NO RELEASE CREATED"
+echo "- PACKAGING METADATA AUDIT PASSED"
 echo "NO UPLOAD PERFORMED"
 echo "NO GMSH EXECUTION PERFORMED"
 echo "NO MEEP EXECUTION PERFORMED"
@@ -202,3 +208,4 @@ echo "NO ELMER EXECUTION PERFORMED"
 echo "NO SOLVER EXECUTION PERFORMED"
 echo "NO TAG CREATED"
 echo "NO RELEASE CREATED"
+echo "PACKAGING METADATA AUDIT PASSED"

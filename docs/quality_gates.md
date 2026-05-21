@@ -33,6 +33,7 @@ longer report-generation paths.
 
 ## Gate Components
 
+- Packaging metadata audit: `python scripts/audit_packaging_metadata.py`.
 - TestPyPI no-upload preflight.
 - Open-source solver validation preflight, availability detection only.
 - Gmsh optional validation pilot default preflight, no Gmsh execution.
@@ -49,6 +50,10 @@ longer report-generation paths.
 - `make check`.
 - Documented CLI examples.
 - E2E workflow example.
+
+Package contents audit is intentionally documented as an after-build packaging
+check: run `python scripts/audit_package_contents.py` after `python -m build`
+when evaluating PyPI/TestPyPI readiness.
 
 ## Safety Guarantees
 

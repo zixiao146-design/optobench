@@ -60,3 +60,21 @@ approval phrase:
 
 Current recommendation remains: keep PyPI deferred and authorize no upload
 command.
+
+## Packaging metadata / contents review
+
+The rc9 publication decision review now requires the packaging metadata audit
+and package contents audit before any future upload discussion:
+
+- `python scripts/audit_packaging_metadata.py`
+- `python -m build`
+- `python scripts/audit_package_contents.py`
+
+The supporting docs are `docs/dependency_boundary_policy.md`,
+`docs/pypi_metadata_readiness_audit.md`, and
+`docs/license_and_attribution_audit.md`. These checks confirm that default
+dependencies do not include external solvers, proprietary solvers, external
+LLM providers, or frontend packages.
+
+The default dependencies do not include external solvers. PyPI remains deferred
+and no upload command is authorized.

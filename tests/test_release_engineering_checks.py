@@ -150,6 +150,12 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "api_change_requests/api_contract_promotion_decision_template.md",
         "v1_0_frozen_surface_compatibility.md",
         "v1_0_frozen_surface_compatibility.zh-CN.md",
+        "dependency_boundary_policy.md",
+        "dependency_boundary_policy.zh-CN.md",
+        "pypi_metadata_readiness_audit.md",
+        "pypi_metadata_readiness_audit.zh-CN.md",
+        "license_and_attribution_audit.md",
+        "license_and_attribution_audit.zh-CN.md",
         "api_fixture_drift_policy.md",
         "api_fixture_drift_policy.zh-CN.md",
         "solver_evidence_immutability_policy.md",
@@ -423,6 +429,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "smoke_agent_api.sh").exists()
     assert (ROOT / "scripts" / "check_api_fixtures.py").exists()
     assert (ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py").exists()
+    assert (ROOT / "scripts" / "audit_packaging_metadata.py").exists()
+    assert (ROOT / "scripts" / "audit_package_contents.py").exists()
     assert (ROOT / "examples" / "public_contract" / "adapter_list_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "workflow_plan_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "schema_public_fields.json").exists()
@@ -579,6 +587,11 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert "PyPI Post-publication Verification Plan" in combined
     assert "Do not publish PyPI yet" in combined
     assert "PyPI publication does not imply production-grade physical validation" in combined
+    assert "Dependency Boundary Policy" in combined
+    assert "PyPI Metadata Readiness Audit" in combined
+    assert "License and Attribution Audit" in combined
+    assert "Packaging metadata audit" in combined
+    assert "Package contents audit" in combined
     assert "Maintainer Decision Log" in combined
     assert "no proprietary" in combined.lower()
     assert "Never paste tokens into chat" in combined
@@ -651,6 +664,8 @@ def test_release_and_preflight_scripts_do_not_publish():
         ROOT / "scripts" / "check_optional_solver_readiness.py",
         ROOT / "scripts" / "check_api_surface_classification.py",
         ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py",
+        ROOT / "scripts" / "audit_packaging_metadata.py",
+        ROOT / "scripts" / "audit_package_contents.py",
         ROOT / "scripts" / "smoke_agent_api.sh",
         ROOT / "scripts" / "smoke_backend_report.sh",
         ROOT / "scripts" / "generate_backend_capability_report.py",

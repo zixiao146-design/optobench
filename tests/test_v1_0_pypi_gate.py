@@ -38,5 +38,11 @@ def test_v1_0_pypi_gate_keeps_publication_deferred_and_boundaries_clear():
         "PyPI publication approval\nis not granted",
         "docs/rc9_next_track_decision.md",
         "PyPI and TestPyPI not\nselected",
+        "docs/dependency_boundary_policy.md",
+        "docs/pypi_metadata_readiness_audit.md",
+        "docs/license_and_attribution_audit.md",
+        "python scripts/audit_packaging_metadata.py",
+        "python scripts/audit_package_contents.py",
+        "does not imply solver availability",
     ]:
         assert phrase in text

@@ -99,3 +99,17 @@ The v1.0 planning package now includes a frozen surface compatibility guard:
 `scripts/check_v1_0_frozen_surface_compatibility.py`. Any future v1.0.0 release
 must pass this guard, while preview APIs remain non-frozen unless separately
 promoted.
+
+## Packaging / dependency / license audit inputs
+
+The v1.0 planning package now includes the rc9 packaging audit inputs:
+
+- Dependency boundary policy: `docs/dependency_boundary_policy.md`
+- PyPI metadata readiness audit: `docs/pypi_metadata_readiness_audit.md`
+- License and attribution audit: `docs/license_and_attribution_audit.md`
+- Packaging metadata audit: `python scripts/audit_packaging_metadata.py`
+- Package contents audit after build: `python scripts/audit_package_contents.py`
+
+These strengthen future PyPI/v1.0 decisions while keeping PyPI deferred, upload
+commands unauthorized, external solvers optional, frontend dependencies
+separate, and production-grade validation claims out of scope.

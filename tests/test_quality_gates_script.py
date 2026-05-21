@@ -22,6 +22,8 @@ def test_quality_gates_script_exists_and_runs_expected_local_gates():
     assert "NO TAG CREATED" in text
     assert "NO RELEASE CREATED" in text
     assert "testpypi_preflight.sh" in text
+    assert "audit_packaging_metadata.py" in text
+    assert "PACKAGING METADATA AUDIT PASSED" in text
     assert "open_solver_validation_preflight.sh" in text
     assert "run_optional_gmsh_validation.sh" in text
     assert "run_optional_meep_validation.sh" in text

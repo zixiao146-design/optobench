@@ -36,6 +36,12 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "docs/v1_0_pypi_gate.md" in text
     assert "PyPI and TestPyPI remain" in text
     assert "no upload command is authorized here" in text
+    assert "python scripts/audit_packaging_metadata.py" in text
+    assert "python scripts/audit_package_contents.py" in text
+    assert "docs/dependency_boundary_policy.md" in text
+    assert "docs/pypi_metadata_readiness_audit.md" in text
+    assert "docs/license_and_attribution_audit.md" in text
+    assert "Package contents audit must run after a local build" in text
 
 
 def test_pypi_publication_readiness_checklist_records_risks_and_limits():

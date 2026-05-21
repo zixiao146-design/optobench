@@ -42,3 +42,19 @@ gate.
 is not granted and TestPyPI upload approval is not granted. The rc9 next-track
 decision in `docs/rc9_next_track_decision.md` also leaves PyPI and TestPyPI not
 selected while `0.9.0rc9.dev0` backend readiness engineering continues.
+
+## Packaging metadata readiness
+
+The v1.0 PyPI gate must include the rc9 packaging audit package before any
+publication decision:
+
+- `docs/dependency_boundary_policy.md`
+- `docs/pypi_metadata_readiness_audit.md`
+- `docs/license_and_attribution_audit.md`
+- `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_package_contents.py` after `python -m build`
+
+Keep PyPI deferred. No upload command is authorized, and PyPI publication does
+not imply production-grade validation.
+
+PyPI publication does not imply solver availability.

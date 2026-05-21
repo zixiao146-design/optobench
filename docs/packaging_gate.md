@@ -45,6 +45,8 @@ verified public `v0.9.0rc8` prerelease.
 ## Packaging checks required before publication
 
 - `python -m build` passes.
+- `python scripts/audit_packaging_metadata.py` passes.
+- `python scripts/audit_package_contents.py` passes after local build.
 - `scripts/testpypi_preflight.sh` passes for no-upload local publication readiness.
 - `scripts/run_quality_gates.sh` passes before future release-candidate work.
 - Wheel and sdist filenames match the package version.
@@ -74,6 +76,11 @@ verified public `v0.9.0rc8` prerelease.
   - project URLs and classifiers, if maintainers decide to publish on PyPI
 - Release notes exist for the candidate.
 - Post-release status doc is created only after release creation and verification.
+- Dependency boundary policy, PyPI metadata readiness audit, and license /
+  attribution audit are reviewed:
+  - `docs/dependency_boundary_policy.md`
+  - `docs/pypi_metadata_readiness_audit.md`
+  - `docs/license_and_attribution_audit.md`
 
 ## TestPyPI gate
 

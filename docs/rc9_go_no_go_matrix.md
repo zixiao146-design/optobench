@@ -51,3 +51,17 @@ API surface classification is now a required rc9 guard before any future rc9
 release draft or v1.0 planning step. New `/api/*` endpoints must be classified
 in `docs/public_contract_manifest.json`; preview endpoints are not automatically
 frozen.
+
+## Packaging / PyPI Metadata Gates
+
+Any future TestPyPI, PyPI, rc9 release draft, or v1.0.0 decision must include:
+
+- `python scripts/audit_packaging_metadata.py`
+- `python -m build`
+- `python scripts/audit_package_contents.py`
+- `docs/dependency_boundary_policy.md`
+- `docs/pypi_metadata_readiness_audit.md`
+- `docs/license_and_attribution_audit.md`
+
+Current recommendation remains: PyPI no, TestPyPI no, tag/release no, and
+continue backend hardening yes.
