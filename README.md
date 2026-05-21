@@ -121,6 +121,14 @@ The rc9 packaging audit layer adds
 metadata, default dependency boundaries, license scope, and wheel/sdist contents
 without uploading, publishing, tagging, releasing, running solvers, or requiring
 frontend dependencies by default.
+The runtime compatibility and clean install layer adds
+[`runtime compatibility matrix`](docs/runtime_compatibility_matrix.md),
+[`clean install matrix`](docs/clean_install_matrix.md),
+`scripts/audit_runtime_environment.py`, and
+`scripts/audit_clean_install_matrix.sh` so future PyPI/v1.0 decisions can review
+Python version expectations, wheel/sdist clean installs, and default dependency
+isolation without solver execution, frontend installation, upload, tag, or
+release actions.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

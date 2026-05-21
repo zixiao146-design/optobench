@@ -55,6 +55,14 @@ This document describes the current `main` branch. It is not a release tag.
   `scripts/audit_packaging_metadata.py`
 - Package contents audit script:
   `scripts/audit_package_contents.py` (run after local build)
+- Runtime compatibility matrix:
+  `docs/runtime_compatibility_matrix.md`
+- Clean install matrix:
+  `docs/clean_install_matrix.md`
+- Runtime environment audit script:
+  `scripts/audit_runtime_environment.py`
+- Clean install matrix audit script:
+  `scripts/audit_clean_install_matrix.sh` (run after local build)
 - PyPI post-publication verification plan:
   `docs/pypi_post_publication_verification_plan.md`
 - v1.0.0 release criteria:

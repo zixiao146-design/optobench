@@ -132,9 +132,13 @@ evidence. The rc9 guard set now includes:
 
 - `python scripts/audit_packaging_metadata.py`
 - `python scripts/audit_package_contents.py` after `python -m build`
+- `python scripts/audit_runtime_environment.py`
+- `scripts/audit_clean_install_matrix.sh` after `python -m build`
 - `docs/dependency_boundary_policy.md`
 - `docs/pypi_metadata_readiness_audit.md`
 - `docs/license_and_attribution_audit.md`
+- `docs/runtime_compatibility_matrix.md`
+- `docs/clean_install_matrix.md`
 
 These checks keep default dependencies free of external solvers, proprietary
 solvers, external LLM providers, and frontend packages. They do not authorize

@@ -23,6 +23,10 @@
   proprietary solvers, external LLM providers, or frontend packages.
 - Package contents: wheel/sdist should include the Python package and CLI/API
   modules, and should not include generated frontend or cache artifacts.
+- Runtime compatibility: `docs/runtime_compatibility_matrix.md` records Python
+  version expectations from `pyproject.toml` and keeps support claims limited.
+- Clean install: `docs/clean_install_matrix.md` records source, wheel, and sdist
+  install smoke expectations without solver or frontend execution.
 
 ## Metadata risks
 
@@ -37,5 +41,6 @@
 
 Keep PyPI deferred. No upload command is authorized. Use
 `python scripts/audit_packaging_metadata.py` before publication discussions and
-`python scripts/audit_package_contents.py` after a local build.
-
+`python scripts/audit_runtime_environment.py` in the active environment. After a
+local build, run `python scripts/audit_package_contents.py` and
+`OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`.

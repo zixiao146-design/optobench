@@ -90,6 +90,12 @@ rc9 packaging audit 层新增 `docs/dependency_boundary_policy.zh-CN.md`、
 用于在未来 PyPI/v1.0 决策前检查 metadata、默认依赖边界、license scope 以及
 wheel/sdist contents；这些检查不上传、不发布、不创建 tag/release、不运行 solver，
 也不会把前端依赖变成默认 Python package dependency。
+runtime compatibility 和 clean install 层新增
+`docs/runtime_compatibility_matrix.zh-CN.md`、`docs/clean_install_matrix.zh-CN.md`、
+`scripts/audit_runtime_environment.py` 和 `scripts/audit_clean_install_matrix.sh`，
+用于在未来 PyPI/v1.0 决策前检查 Python version expectations、wheel/sdist clean
+install 以及默认依赖隔离；这些检查不执行 solver、不安装 frontend、不上传、不创建
+tag/release。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

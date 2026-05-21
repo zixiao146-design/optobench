@@ -65,10 +65,14 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     assert "scripts/testpypi_preflight.sh" in packaging_gate
     assert "python -m twine check dist/*" in packaging_gate
     assert "python scripts/audit_packaging_metadata.py" in packaging_gate
+    assert "python scripts/audit_runtime_environment.py" in packaging_gate
     assert "python scripts/audit_package_contents.py" in packaging_gate
+    assert "scripts/audit_clean_install_matrix.sh" in packaging_gate
     assert "docs/dependency_boundary_policy.md" in packaging_gate
     assert "docs/pypi_metadata_readiness_audit.md" in packaging_gate
     assert "docs/license_and_attribution_audit.md" in packaging_gate
+    assert "docs/runtime_compatibility_matrix.md" in packaging_gate
+    assert "docs/clean_install_matrix.md" in packaging_gate
     assert "does not upload, publish, create tags, or create" in packaging_gate
     assert "docs/v1_0_stability_gate.md" in packaging_gate
     assert "TestPyPI upload requires explicit maintainer approval" in packaging_gate

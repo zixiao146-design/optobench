@@ -37,10 +37,14 @@ def test_rc9_pypi_publication_decision_review_lists_decision_paths():
         "PyPI stable only after v1.0.0 approval",
         "PyPI publication must not imply production-grade validation",
         "python scripts/audit_packaging_metadata.py",
+        "python scripts/audit_runtime_environment.py",
         "python scripts/audit_package_contents.py",
+        "scripts/audit_clean_install_matrix.sh",
         "docs/dependency_boundary_policy.md",
         "docs/pypi_metadata_readiness_audit.md",
         "docs/license_and_attribution_audit.md",
+        "docs/runtime_compatibility_matrix.md",
+        "docs/clean_install_matrix.md",
         "default dependencies do not include external solvers",
     ]:
         assert phrase in text

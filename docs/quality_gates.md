@@ -34,6 +34,7 @@ longer report-generation paths.
 ## Gate Components
 
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`.
+- Runtime environment audit: `python scripts/audit_runtime_environment.py`.
 - TestPyPI no-upload preflight.
 - Open-source solver validation preflight, availability detection only.
 - Gmsh optional validation pilot default preflight, no Gmsh execution.
@@ -51,9 +52,11 @@ longer report-generation paths.
 - Documented CLI examples.
 - E2E workflow example.
 
-Package contents audit is intentionally documented as an after-build packaging
-check: run `python scripts/audit_package_contents.py` after `python -m build`
-when evaluating PyPI/TestPyPI readiness.
+Package contents audit and clean install matrix audit are intentionally
+documented as after-build packaging checks: run
+`python scripts/audit_package_contents.py` and
+`OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
+after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 
 ## Safety Guarantees
 

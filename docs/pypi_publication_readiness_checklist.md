@@ -79,11 +79,16 @@ Before any future PyPI or TestPyPI decision, run the local-only packaging
 metadata audit:
 
 - `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_runtime_environment.py`
 - `python -m build`
 - `python scripts/audit_package_contents.py`
+- `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 
 The dependency boundary policy is `docs/dependency_boundary_policy.md`, the
 PyPI metadata readiness audit is `docs/pypi_metadata_readiness_audit.md`, and
 the license/attribution audit is `docs/license_and_attribution_audit.md`.
-Package contents audit must run after a local build. These checks do not upload,
-publish, create tags/releases, run solvers, or authorize any upload command.
+Runtime compatibility is documented in `docs/runtime_compatibility_matrix.md`,
+and clean install expectations are documented in `docs/clean_install_matrix.md`.
+Package contents audit must run after a local build. clean install matrix audit must run after a local build.
+These checks do not upload, publish, create tags/releases, run solvers, install
+frontend dependencies by default, or authorize any upload command.

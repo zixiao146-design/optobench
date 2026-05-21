@@ -109,6 +109,11 @@ The v1.0 planning package now includes the rc9 packaging audit inputs:
 - License and attribution audit: `docs/license_and_attribution_audit.md`
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`
 - Package contents audit after build: `python scripts/audit_package_contents.py`
+- Runtime compatibility matrix: `docs/runtime_compatibility_matrix.md`
+- Clean install matrix: `docs/clean_install_matrix.md`
+- Runtime environment audit: `python scripts/audit_runtime_environment.py`
+- Clean install matrix audit after build:
+  `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 
 These strengthen future PyPI/v1.0 decisions while keeping PyPI deferred, upload
 commands unauthorized, external solvers optional, frontend dependencies

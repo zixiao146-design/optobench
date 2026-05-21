@@ -23,7 +23,9 @@ def test_quality_gates_script_exists_and_runs_expected_local_gates():
     assert "NO RELEASE CREATED" in text
     assert "testpypi_preflight.sh" in text
     assert "audit_packaging_metadata.py" in text
+    assert "audit_runtime_environment.py" in text
     assert "PACKAGING METADATA AUDIT PASSED" in text
+    assert "RUNTIME ENVIRONMENT AUDIT PASSED" in text
     assert "open_solver_validation_preflight.sh" in text
     assert "run_optional_gmsh_validation.sh" in text
     assert "run_optional_meep_validation.sh" in text
@@ -35,6 +37,7 @@ def test_quality_gates_script_exists_and_runs_expected_local_gates():
     assert "OSA_RUN_OPTIONAL_MPB_VALIDATION=1" not in text
     assert "OSA_RUN_OPTIONAL_OPTILAND_VALIDATION=1" not in text
     assert "OSA_RUN_OPTIONAL_ELMER_VALIDATION=1" not in text
+    assert "audit_clean_install_matrix.sh" not in text
     assert "smoke_release.sh" in text
     assert "-m pytest" in text
     assert "-m build" in text

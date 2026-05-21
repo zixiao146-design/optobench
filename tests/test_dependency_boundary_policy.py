@@ -21,4 +21,7 @@ def test_dependency_boundary_policy_docs_exist_and_keep_defaults_clean():
         assert "PyPI" in text
         assert "does not upload" in text or "不会 upload" in text
         assert "does not imply solver availability" in text or "不代表 solver 可用" in text
-
+        assert "runtime_compatibility_matrix.md" in text
+        assert "clean_install_matrix.md" in text
+        assert "audit_runtime_environment.py" in text
+        assert "audit_clean_install_matrix.sh" in text

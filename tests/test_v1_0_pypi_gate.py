@@ -42,7 +42,11 @@ def test_v1_0_pypi_gate_keeps_publication_deferred_and_boundaries_clear():
         "docs/pypi_metadata_readiness_audit.md",
         "docs/license_and_attribution_audit.md",
         "python scripts/audit_packaging_metadata.py",
+        "python scripts/audit_runtime_environment.py",
         "python scripts/audit_package_contents.py",
+        "scripts/audit_clean_install_matrix.sh",
         "does not imply solver availability",
+        "docs/runtime_compatibility_matrix.md",
+        "docs/clean_install_matrix.md",
     ]:
         assert phrase in text

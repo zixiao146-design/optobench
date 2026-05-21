@@ -151,9 +151,15 @@ review:
 
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`
 - Package contents audit after build: `python scripts/audit_package_contents.py`
+- Runtime environment audit: `python scripts/audit_runtime_environment.py`
+- Clean install matrix audit after build:
+  `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 - Dependency boundary policy: `docs/dependency_boundary_policy.md`
 - PyPI metadata readiness audit: `docs/pypi_metadata_readiness_audit.md`
 - License and attribution audit: `docs/license_and_attribution_audit.md`
+- Runtime compatibility matrix: `docs/runtime_compatibility_matrix.md`
+- Clean install matrix: `docs/clean_install_matrix.md`
 
 The current recommendation remains: keep PyPI deferred. No upload command is
-authorized, and these audits do not create tags/releases or run solvers.
+authorized, and these audits do not create tags/releases, install frontend
+dependencies by default, or run solvers.

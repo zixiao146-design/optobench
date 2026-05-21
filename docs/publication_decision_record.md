@@ -151,8 +151,13 @@ continue backend readiness engineering.
 Publication governance now includes `docs/dependency_boundary_policy.md`,
 `docs/pypi_metadata_readiness_audit.md`, and
 `docs/license_and_attribution_audit.md`. The local checks are
-`python scripts/audit_packaging_metadata.py` and, after `python -m build`,
-`python scripts/audit_package_contents.py`.
+`python scripts/audit_packaging_metadata.py`,
+`python scripts/audit_runtime_environment.py`, and, after `python -m build`,
+`python scripts/audit_package_contents.py` plus
+`OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`.
+
+Runtime compatibility and clean install expectations are documented in
+`docs/runtime_compatibility_matrix.md` and `docs/clean_install_matrix.md`.
 
 These audits strengthen the future PyPI/v1.0 decision package, but they do not
 authorize PyPI upload, TestPyPI upload, tag creation, GitHub release creation,

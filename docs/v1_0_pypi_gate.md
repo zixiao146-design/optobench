@@ -51,8 +51,13 @@ publication decision:
 - `docs/dependency_boundary_policy.md`
 - `docs/pypi_metadata_readiness_audit.md`
 - `docs/license_and_attribution_audit.md`
+- `docs/runtime_compatibility_matrix.md`
+- `docs/clean_install_matrix.md`
 - `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_runtime_environment.py`
 - `python scripts/audit_package_contents.py` after `python -m build`
+- `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
+  after `python -m build`
 
 Keep PyPI deferred. No upload command is authorized, and PyPI publication does
 not imply production-grade validation.

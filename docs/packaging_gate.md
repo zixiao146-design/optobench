@@ -33,6 +33,11 @@ verified public `v0.9.0rc8` prerelease.
 - Upload command authorized for 0.9.0rc9.dev0: no
 - TestPyPI clean install verification: passed
 - PyPI publication approval: not granted
+- Runtime compatibility matrix: `docs/runtime_compatibility_matrix.md`
+- Clean install matrix: `docs/clean_install_matrix.md`
+- Runtime environment audit script: `scripts/audit_runtime_environment.py`
+- Clean install matrix audit script:
+  `scripts/audit_clean_install_matrix.sh` (run after local build)
 - v1.0 stability gate doc: `docs/v1_0_stability_gate.md`
 - Open-source solver strategy doc: `docs/open_source_solver_strategy.md`
 - Proprietary solver policy doc: `docs/proprietary_solver_policy.md`
@@ -46,7 +51,10 @@ verified public `v0.9.0rc8` prerelease.
 
 - `python -m build` passes.
 - `python scripts/audit_packaging_metadata.py` passes.
+- `python scripts/audit_runtime_environment.py` passes.
 - `python scripts/audit_package_contents.py` passes after local build.
+- `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
+  passes before any future PyPI/v1.0 decision.
 - `scripts/testpypi_preflight.sh` passes for no-upload local publication readiness.
 - `scripts/run_quality_gates.sh` passes before future release-candidate work.
 - Wheel and sdist filenames match the package version.
@@ -81,6 +89,9 @@ verified public `v0.9.0rc8` prerelease.
   - `docs/dependency_boundary_policy.md`
   - `docs/pypi_metadata_readiness_audit.md`
   - `docs/license_and_attribution_audit.md`
+- Runtime compatibility and clean install matrices are reviewed:
+  - `docs/runtime_compatibility_matrix.md`
+  - `docs/clean_install_matrix.md`
 
 ## TestPyPI gate
 

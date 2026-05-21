@@ -57,11 +57,15 @@ frozen.
 Any future TestPyPI, PyPI, rc9 release draft, or v1.0.0 decision must include:
 
 - `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_runtime_environment.py`
 - `python -m build`
 - `python scripts/audit_package_contents.py`
+- `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 - `docs/dependency_boundary_policy.md`
 - `docs/pypi_metadata_readiness_audit.md`
 - `docs/license_and_attribution_audit.md`
+- `docs/runtime_compatibility_matrix.md`
+- `docs/clean_install_matrix.md`
 
 Current recommendation remains: PyPI no, TestPyPI no, tag/release no, and
 continue backend hardening yes.

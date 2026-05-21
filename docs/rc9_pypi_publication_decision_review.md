@@ -67,12 +67,16 @@ The rc9 publication decision review now requires the packaging metadata audit
 and package contents audit before any future upload discussion:
 
 - `python scripts/audit_packaging_metadata.py`
+- `python scripts/audit_runtime_environment.py`
 - `python -m build`
 - `python scripts/audit_package_contents.py`
+- `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 
 The supporting docs are `docs/dependency_boundary_policy.md`,
-`docs/pypi_metadata_readiness_audit.md`, and
-`docs/license_and_attribution_audit.md`. These checks confirm that default
+`docs/pypi_metadata_readiness_audit.md`,
+`docs/license_and_attribution_audit.md`,
+`docs/runtime_compatibility_matrix.md`, and `docs/clean_install_matrix.md`.
+These checks confirm that default
 dependencies do not include external solvers, proprietary solvers, external
 LLM providers, or frontend packages.
 

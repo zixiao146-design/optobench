@@ -109,3 +109,9 @@ The preview boundary also applies to package metadata and dependencies:
 - `python scripts/audit_packaging_metadata.py` and
   `python scripts/audit_package_contents.py` are local-only audits and do not
   upload, tag, release, run solvers, or assert production-grade validation.
+- `docs/runtime_compatibility_matrix.md`,
+  `docs/clean_install_matrix.md`, `python scripts/audit_runtime_environment.py`,
+  and `scripts/audit_clean_install_matrix.sh` add runtime and clean-install
+  readiness evidence without upload, tag/release creation, solver execution,
+  frontend installation by default, production-grade validation, formal
+  convergence proof, or optical correctness claims.

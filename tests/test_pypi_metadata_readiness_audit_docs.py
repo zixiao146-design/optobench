@@ -23,4 +23,7 @@ def test_pypi_metadata_readiness_audit_docs_exist_and_defer_uploads():
         assert "License" in text or "License" in text
         assert "Console script" in text or "Console script" in text
         assert "dependency" in text.lower() or "依赖" in text
-
+        assert "runtime_compatibility_matrix.md" in text
+        assert "clean_install_matrix.md" in text
+        assert "audit_runtime_environment.py" in text
+        assert "audit_clean_install_matrix.sh" in text

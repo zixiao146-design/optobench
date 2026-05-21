@@ -22,6 +22,10 @@
   provider 或前端 packages。
 - Package contents：wheel/sdist 应包含 Python package 和 CLI/API modules，不应包含
   generated frontend 或 cache artifacts。
+- Runtime compatibility：`docs/runtime_compatibility_matrix.md` 根据
+  `pyproject.toml` 记录 Python version expectations，并限制 support claims。
+- Clean install：`docs/clean_install_matrix.md` 记录 source、wheel 和 sdist
+  install smoke expectations，且不执行 solver 或 frontend。
 
 ## 元数据风险
 
@@ -34,6 +38,7 @@
 ## 当前建议
 
 保持 PyPI deferred。没有 upload command 被授权。发布讨论前运行
-`python scripts/audit_packaging_metadata.py`；本地 build 后运行
-`python scripts/audit_package_contents.py`。
-
+`python scripts/audit_packaging_metadata.py` 和
+`python scripts/audit_runtime_environment.py`；本地 build 后运行
+`python scripts/audit_package_contents.py` 和
+`OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`。

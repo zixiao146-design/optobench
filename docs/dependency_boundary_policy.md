@@ -36,6 +36,13 @@ Optiland, Elmer, COMSOL, Zemax, Lumerical, or frontend packages by default.
 - Packaging metadata audit: `python scripts/audit_packaging_metadata.py`
 - Package contents audit after local build:
   `python -m build && python scripts/audit_package_contents.py`
+- Runtime environment audit: `python scripts/audit_runtime_environment.py`
+- Clean install matrix audit after local build:
+  `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 
 Both audits are local-only. Each audit does not upload, publish, create
 tags/releases, run solvers, or call external LLMs.
+
+The runtime compatibility matrix is `docs/runtime_compatibility_matrix.md`.
+The clean install matrix is `docs/clean_install_matrix.md`. Clean wheel/sdist
+install smoke must not install frontend dependencies and must not run solvers.

@@ -33,6 +33,12 @@ Meep、MPB、Gmsh、Optiland、Elmer、COMSOL、Zemax、Lumerical 或前端 pack
 - Packaging metadata audit：`python scripts/audit_packaging_metadata.py`
 - 本地 build 之后的 package contents audit：
   `python -m build && python scripts/audit_package_contents.py`
+- Runtime environment audit：`python scripts/audit_runtime_environment.py`
+- 本地 build 之后的 clean install matrix audit：
+  `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh`
 
 这两个审计都是 local-only；不会 upload、publish、创建 tag/release、运行 solver 或调用外部 LLM。
 
+Runtime compatibility matrix 位于 `docs/runtime_compatibility_matrix.md`。
+Clean install matrix 位于 `docs/clean_install_matrix.md`。Clean wheel/sdist
+install smoke 不应安装 frontend dependencies，也不应运行 solvers。
