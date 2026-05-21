@@ -13,6 +13,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Resume frontend polish | Optional future | Maintainer frontend-scope approval | Not a backend blocker | Local MVP and demo package exist | Distracting from backend readiness | Keep as future work |
 | Continue backend hardening | Yes | Current maintainer direction is sufficient | None for docs/tests audit | Benchmarks, evidence, and gates exist | Low | Continue conservative backend work |
 | Add backend evidence drift guards | Done | Current maintainer direction is sufficient | None | Invariant checker, fixture drift policy, and solver evidence immutability policy added | Low | Keep checker in smoke scripts |
+| Run unified rc9/v1 readiness suite | Available | None for local evidence collection; maintainer approval for any decision that follows | Full run can be time-consuming | `scripts/run_rc9_v1_readiness_suite.sh`, evidence index, and go/no-go template available | Low | Use before future rc9/PyPI/v1.0 decision review |
 
 ## Boundary
 
@@ -97,3 +98,16 @@ matrix candidate for future decision; macOS CI candidate / optional; Windows CI
 deferred; clean install CI candidate only if it becomes a release blocker;
 optional solver CI no; TestPyPI/PyPI workflows manual only and separately
 approved.
+
+## Unified rc9/v1 readiness suite
+
+`scripts/run_rc9_v1_readiness_suite.sh` runs or references the rc9/v1 readiness
+checks in a stable order and can write a JSON report with
+`OSA_READINESS_SUITE_REPORT`. The supporting docs are
+`docs/rc9_v1_readiness_suite.md`,
+`docs/rc9_v1_readiness_evidence_index.md`, and
+`docs/rc9_v1_go_no_go_review_template.md`.
+
+The suite is evidence collection only. It does not authorize rc9 release draft
+preparation, TestPyPI upload, PyPI publication, tag/release creation, version
+change, solver execution, or `v1.0.0`.

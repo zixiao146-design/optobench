@@ -113,3 +113,14 @@ is not currently covered, and macOS coverage is maintainer local evidence. CI
 must not upload, publish, create tags/releases, or run optional solvers by
 default. Current recommendation: do not expand the CI matrix before a separate
 maintainer approval; do not infer platform support beyond recorded evidence.
+
+## Unified readiness suite before publication decisions
+
+Before any future TestPyPI or PyPI publication decision, review:
+
+- `scripts/run_rc9_v1_readiness_suite.sh`
+- `docs/rc9_v1_readiness_suite.md`
+- `docs/rc9_v1_readiness_evidence_index.md`
+- `docs/rc9_v1_go_no_go_review_template.md`
+
+The suite can provide a single readiness summary, but no upload command is authorized by the suite, by the evidence index, or by the go/no-go template.

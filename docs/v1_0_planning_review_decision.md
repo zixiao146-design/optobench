@@ -97,3 +97,17 @@ non-frozen unless explicitly promoted.
 - Maintainer-governance endpoints remain maintainer-facing.
 - Future promotion requires explicit maintainer approval and a promotion
   decision record.
+
+## Unified readiness review input
+
+Future maintainer reviews should use the unified rc9/v1 readiness suite as an
+input:
+
+- `scripts/run_rc9_v1_readiness_suite.sh`
+- `docs/rc9_v1_readiness_suite.md`
+- `docs/rc9_v1_readiness_evidence_index.md`
+- `docs/rc9_v1_go_no_go_review_template.md`
+
+The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions,
+but it does not grant any of those approvals. `v1.0.0` remains not approved and
+PyPI remains deferred.

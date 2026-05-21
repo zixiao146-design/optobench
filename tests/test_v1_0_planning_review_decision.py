@@ -58,5 +58,10 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "Preview APIs remain",
         "post-freeze APIs are",
         "unless explicitly promoted",
+        "scripts/run_rc9_v1_readiness_suite.sh",
+        "docs/rc9_v1_readiness_suite.md",
+        "docs/rc9_v1_readiness_evidence_index.md",
+        "docs/rc9_v1_go_no_go_review_template.md",
+        "The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions",
     ]:
         assert phrase in text

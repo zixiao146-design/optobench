@@ -96,3 +96,12 @@ Current automatic CI coverage is Linux/Python 3.11. macOS coverage is local
 maintainer evidence, and Windows coverage is not currently covered. CI passing
 does not authorize upload, tag creation, release creation, or optional solver
 execution.
+
+## Unified readiness review input
+
+Use `scripts/run_rc9_v1_readiness_suite.sh` and
+`docs/rc9_v1_readiness_evidence_index.md` before any future PyPI decision. The
+go/no-go review template is `docs/rc9_v1_go_no_go_review_template.md`.
+
+The unified suite does not authorize TestPyPI upload, PyPI publication,
+tag/release creation, solver execution, or `v1.0.0`.

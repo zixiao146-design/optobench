@@ -1,0 +1,57 @@
+# rc9 / v1.0 Readiness Evidence Index
+
+This index groups the current rc9 and v1.0 readiness evidence so maintainers
+can review the same evidence before any future rc9 release draft, PyPI
+decision, or v1.0 planning decision. It is an index only; it does not authorize
+release, upload, tag creation, or publication.
+
+## Current State
+
+- Current public prerelease: v0.9.0rc8
+- Current main development version: 0.9.0rc9.dev0
+- PyPI: not published
+- TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
+- v0.9.0rc9 tag: not created
+- v1.0.0 tag: not created
+- v1.0 planning package: review-ready
+- v1.0.0 release approval: not granted
+
+## Evidence Categories
+
+| Category | Primary evidence | Command |
+|---|---|---|
+| Packaging and metadata | `docs/pypi_metadata_readiness_audit.md`, `docs/dependency_boundary_policy.md`, `docs/license_and_attribution_audit.md` | `python scripts/audit_packaging_metadata.py` |
+| Runtime and clean install | `docs/runtime_compatibility_matrix.md`, `docs/clean_install_matrix.md` | `python scripts/audit_runtime_environment.py`; `OSA_CLEAN_INSTALL_BASE=/tmp/osa-clean-install-matrix ./scripts/audit_clean_install_matrix.sh` |
+| CI/platform coverage | `docs/ci_platform_compatibility_matrix.md`, `docs/ci_coverage_decision_matrix.md`, `validation/ci_coverage_status.json` | `python scripts/check_ci_coverage_status.py`; `python scripts/audit_ci_workflows.py` |
+| API governance | `docs/api_surface_classification.md`, `docs/api_change_governance.md`, `docs/api_contract_promotion_review.md` | `python scripts/check_api_surface_classification.py` |
+| Frozen surface compatibility | `docs/v1_0_frozen_surface_compatibility.md`, `examples/public_contract/` | `python scripts/check_v1_0_frozen_surface_compatibility.py` |
+| Backend evidence invariants | `docs/backend_evidence_invariants.md`, `docs/backend_evidence_review_pack.md` | `python scripts/check_backend_evidence_invariants.py` |
+| Validation claim audit | `docs/preview_boundary_policy.md`, `docs/backend_validation_maturity_matrix.md` | `python scripts/audit_validation_claims.py` |
+| Application domain benchmarks | `docs/application_domain_benchmarks.md` | `python scripts/evaluate_application_domain_benchmarks.py` |
+| Optional solver evidence | `docs/optional_solver_evidence_summary.md`, `validation/solver_validation_micro_benchmarks.json` | `./scripts/run_optional_solver_micro_benchmarks.sh` |
+| API fixtures and smoke | `examples/api/frontend_fixture_manifest.json` | `python scripts/check_api_fixtures.py`; `./scripts/smoke_agent_api.sh` |
+| Backend smoke | `docs/backend_capability_report.md`, `docs/backend_evidence_review_pack.md` | `./scripts/smoke_backend_capabilities.sh`; `./scripts/smoke_backend_report.sh`; `./scripts/smoke_backend_evidence_pack.sh` |
+| Quality gates | `docs/quality_gates.md`, `docs/packaging_gate.md` | `python -m pytest`; `python -m build`; `python scripts/audit_package_contents.py`; `make check`; `./scripts/run_quality_gates.sh` |
+| v1.0 planning | `docs/v1_0_planning_package.md`, `docs/v1_0_planning_review_decision.md` | Review docs and `scripts/run_rc9_v1_readiness_suite.sh` report |
+| PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
+
+## Release Relevance
+
+- rc9 release draft relevance: the suite establishes whether current main is
+  internally consistent before a future maintainer-approved release draft.
+- PyPI relevance: the suite checks package metadata, dependency boundaries,
+  runtime state, CI safety, and package contents without publishing.
+- v1.0 relevance: the suite checks frozen-surface compatibility, API
+  classification, evidence boundaries, and v1.0 planning records.
+
+## Boundaries
+
+- No production-grade validation is claimed.
+- No formal convergence proof is claimed.
+- No optical correctness claim is made.
+- No default solver execution is approved.
+- No TestPyPI or PyPI upload is approved.
+- No tag creation is approved.
+- No GitHub release creation is approved.
+- The unified readiness suite is evidence collection, not release
+  authorization.

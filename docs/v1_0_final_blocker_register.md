@@ -87,3 +87,11 @@ items, and evidence already stable enough for maintainer review.
 - Optional solver CI remains disabled.
 - Broader CI matrix expansion is not a hard blocker unless maintainers make it
   a release requirement.
+
+## Unified Readiness Evidence
+
+- Unified readiness suite: `scripts/run_rc9_v1_readiness_suite.sh`.
+- Evidence index: `docs/rc9_v1_readiness_evidence_index.md`.
+- Go/no-go review template: `docs/rc9_v1_go_no_go_review_template.md`.
+- The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
+  decisions, but it does not remove any hard blocker by itself.

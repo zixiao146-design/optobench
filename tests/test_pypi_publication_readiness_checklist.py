@@ -59,6 +59,11 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "do not expand the CI matrix before a separate" in text
     assert "Package contents audit must run after a local build" in text
     assert "clean install matrix audit must run after a local" in text
+    assert "scripts/run_rc9_v1_readiness_suite.sh" in text
+    assert "docs/rc9_v1_readiness_suite.md" in text
+    assert "docs/rc9_v1_readiness_evidence_index.md" in text
+    assert "docs/rc9_v1_go_no_go_review_template.md" in text
+    assert "no upload command is authorized by the suite" in text
 
 
 def test_pypi_publication_readiness_checklist_records_risks_and_limits():

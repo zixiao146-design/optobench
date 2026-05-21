@@ -1,0 +1,57 @@
+# rc9 / v1.0 Readiness Suite
+
+`scripts/run_rc9_v1_readiness_suite.sh` 是当前 rc9 与 v1.0 readiness guard
+集合的统一本地 runner。各个独立检查仍然是 source of truth；该脚本只负责按稳定
+顺序调用，并为维护者生成摘要。
+
+## Purpose
+
+- 用一个命令运行当前 rc9/v1.0 readiness evidence set。
+- 在 release、PyPI 和 v1.0 review 中保持 command ordering 稳定。
+- 设置 `OSA_READINESS_SUITE_REPORT` 时生成简洁 JSON report。
+- 不做 release、upload、tag、solver、frontend 或 v1.0 approval 决策。
+
+## What The Script Runs
+
+套件会运行 CI coverage/status checks、CI workflow audit、runtime 和
+packaging audits、API classification、frozen-surface compatibility、backend
+evidence invariants、validation claim audit、application domain benchmarks、
+sub-agent audit、optional solver wrapper default no-execute、backend smoke
+scripts、API fixture checks、API smoke、pytest、build、package contents audit、
+`make check` 和 `scripts/run_quality_gates.sh`。
+
+## When To Use It
+
+- 未来考虑 v0.9.0rc9 release draft 前。
+- PyPI 或 TestPyPI decision review 前。
+- v1.0 planning 或 release-readiness discussion 前。
+- backend evidence、API governance、packaging、runtime 或 CI policy 变更后。
+
+## Options
+
+- `OSA_READINESS_SUITE_SKIP_BUILD=1` skips `python -m build` and package
+  contents audit.
+- `OSA_READINESS_SUITE_SKIP_PYTEST=1` skips direct `python -m pytest`.
+- `OSA_READINESS_SUITE_REPORT=/tmp/osa-rc9-v1-readiness-suite.json` writes a
+  JSON report with `checks`, `passed`, `failed`, `skipped`,
+  `current_public_prerelease`, `main_development_version`, and safety flags.
+
+## What It Does Not Do
+
+- 不上传 TestPyPI 或 PyPI。
+- 不创建 tags。
+- 不创建或修改 GitHub releases。
+- 默认不执行 optional solvers。
+- 不设置任何 optional solver execution approval environment variable。
+- 默认不运行 frontend visual smoke。
+- 不是 release authorization。
+- 不是 PyPI authorization。
+- 不是 v1.0 approval。
+
+## Expected Success Markers
+
+- `RC9 V1 READINESS SUITE PASSED`
+- `NO SOLVER EXECUTION PERFORMED`
+- `NO UPLOAD PERFORMED`
+- `NO TAG CREATED`
+- `NO RELEASE CREATED`

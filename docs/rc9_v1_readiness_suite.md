@@ -1,0 +1,58 @@
+# rc9 / v1.0 Readiness Suite
+
+`scripts/run_rc9_v1_readiness_suite.sh` is the unified local runner for the
+current rc9 and v1.0 readiness guard set. It keeps the individual checks as
+the source of truth and runs them in a stable order for maintainer review.
+
+## Purpose
+
+- Provide one command for the current rc9/v1.0 readiness evidence set.
+- Keep command ordering stable across release, PyPI, and v1.0 reviews.
+- Produce a concise JSON report when `OSA_READINESS_SUITE_REPORT` is set.
+- Make no release, upload, tag, solver, frontend, or v1.0 approval decision.
+
+## What The Script Runs
+
+The suite runs CI coverage/status checks, CI workflow audit, runtime and
+packaging audits, API classification, frozen-surface compatibility, backend
+evidence invariants, validation claim audit, application domain benchmarks,
+sub-agent audit, optional solver wrapper default no-execute, backend smoke
+scripts, API fixture checks, API smoke, pytest, build, package contents audit,
+`make check`, and `scripts/run_quality_gates.sh`.
+
+## When To Use It
+
+- Before considering a future v0.9.0rc9 release draft.
+- Before a PyPI or TestPyPI decision review.
+- Before a v1.0 planning or release-readiness discussion.
+- After backend evidence, API governance, packaging, runtime, or CI policy
+  changes.
+
+## Options
+
+- `OSA_READINESS_SUITE_SKIP_BUILD=1` skips `python -m build` and the package
+  contents audit.
+- `OSA_READINESS_SUITE_SKIP_PYTEST=1` skips the direct `python -m pytest` step.
+- `OSA_READINESS_SUITE_REPORT=/tmp/osa-rc9-v1-readiness-suite.json` writes a
+  JSON report with `checks`, `passed`, `failed`, `skipped`,
+  `current_public_prerelease`, `main_development_version`, and safety flags.
+
+## What It Does Not Do
+
+- It does not upload TestPyPI or PyPI.
+- It does not create tags.
+- It does not create or modify GitHub releases.
+- It does not execute optional solvers by default.
+- It does not set any optional solver execution approval environment variable.
+- It does not run frontend visual smoke by default.
+- It is not a release authorization.
+- It is not a PyPI authorization.
+- It is not v1.0 approval.
+
+## Expected Success Markers
+
+- `RC9 V1 READINESS SUITE PASSED`
+- `NO SOLVER EXECUTION PERFORMED`
+- `NO UPLOAD PERFORMED`
+- `NO TAG CREATED`
+- `NO RELEASE CREATED`

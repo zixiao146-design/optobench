@@ -139,6 +139,12 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_pypi_publication_decision_review.md",
         "rc9_go_no_go_matrix.md",
         "rc9_release_strategy.md",
+        "rc9_v1_readiness_suite.md",
+        "rc9_v1_readiness_suite.zh-CN.md",
+        "rc9_v1_readiness_evidence_index.md",
+        "rc9_v1_readiness_evidence_index.zh-CN.md",
+        "rc9_v1_go_no_go_review_template.md",
+        "rc9_v1_go_no_go_review_template.zh-CN.md",
         "backend_evidence_invariants.md",
         "backend_evidence_invariants.zh-CN.md",
         "api_surface_classification.md",
@@ -449,6 +455,7 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py").exists()
     assert (ROOT / "scripts" / "audit_packaging_metadata.py").exists()
     assert (ROOT / "scripts" / "audit_package_contents.py").exists()
+    assert (ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh").exists()
     assert (ROOT / "examples" / "public_contract" / "adapter_list_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "workflow_plan_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "schema_public_fields.json").exists()
@@ -496,6 +503,9 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert "Open-source Solver Validation Harness" in combined
     assert "Optional Solver-backed Validation Micro-benchmarks" in combined
     assert "Optional Solver Evidence Summary" in combined
+    assert "rc9 / v1.0 Readiness Suite" in combined
+    assert "rc9 / v1.0 Readiness Evidence Index" in combined
+    assert "rc9 / v1.0 Go / No-go Review Template" in combined
     assert "rc8 Backend Readiness Review" in combined
     assert "Solver Evidence Validation Maturity Mapping" in combined
     assert "explicit opt-in" in combined
@@ -684,6 +694,7 @@ def test_release_and_preflight_scripts_do_not_publish():
         ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py",
         ROOT / "scripts" / "audit_packaging_metadata.py",
         ROOT / "scripts" / "audit_package_contents.py",
+        ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh",
         ROOT / "scripts" / "smoke_agent_api.sh",
         ROOT / "scripts" / "smoke_backend_report.sh",
         ROOT / "scripts" / "generate_backend_capability_report.py",

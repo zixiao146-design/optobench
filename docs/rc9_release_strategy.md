@@ -65,3 +65,17 @@ not approved, and v0.9.0rc9 release draft preparation is not approved.
 The current rc9 next track is recorded in `docs/rc9_next_track_decision.md`:
 continue `0.9.0rc9.dev0` backend readiness engineering. Do not change version,
 create a tag/release, upload TestPyPI, or publish PyPI from this decision.
+
+## Unified readiness suite
+
+Future rc9 release-draft discussions should start from the unified readiness
+suite:
+
+- `scripts/run_rc9_v1_readiness_suite.sh`
+- `docs/rc9_v1_readiness_suite.md`
+- `docs/rc9_v1_readiness_evidence_index.md`
+- `docs/rc9_v1_go_no_go_review_template.md`
+
+The suite provides ordered evidence and a concise report, but it is not release
+authorization and does not approve TestPyPI, PyPI, tag creation, GitHub release
+creation, solver execution, version change, or `v1.0.0`.

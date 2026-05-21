@@ -111,6 +111,13 @@ rc9 CI coverage decision package 新增
 它记录 broader Python/macOS CI 属于 future/approval-gated，Windows remains
 deferred，optional solver CI 未启用，TestPyPI/PyPI workflows 仍是 manual 且需
 separate approval。
+统一 rc9/v1 readiness 层新增
+`docs/rc9_v1_readiness_suite.zh-CN.md`、
+`docs/rc9_v1_readiness_evidence_index.zh-CN.md`、
+`docs/rc9_v1_go_no_go_review_template.zh-CN.md` 和
+`scripts/run_rc9_v1_readiness_suite.sh`；它按稳定顺序运行或引用当前
+readiness checks，但不授权 release、PyPI、TestPyPI、tag 创建、GitHub
+release 创建、solver 执行或 `v1.0.0`。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

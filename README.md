@@ -146,6 +146,13 @@ The rc9 CI coverage decision package adds
 `scripts/check_ci_coverage_status.py`; it records that broader Python/macOS CI
 is future/approval-gated, Windows remains deferred, optional solver CI is not
 enabled, and TestPyPI/PyPI workflows remain manual and separately approved.
+The unified rc9/v1 readiness layer adds
+[`rc9 / v1.0 readiness suite`](docs/rc9_v1_readiness_suite.md),
+[`rc9 / v1.0 readiness evidence index`](docs/rc9_v1_readiness_evidence_index.md),
+[`rc9 / v1.0 go/no-go review template`](docs/rc9_v1_go_no_go_review_template.md),
+and `scripts/run_rc9_v1_readiness_suite.sh`; it runs or references the current
+readiness checks in a stable order and does not authorize release, PyPI,
+TestPyPI, tag creation, GitHub release creation, solver execution, or v1.0.0.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

@@ -53,3 +53,13 @@ Decision records:
 
 - `docs/v1_0_planning_review_decision.md`
 - `docs/rc9_next_track_decision.md`
+
+## Unified Readiness Review
+
+- [ ] Run or review `scripts/run_rc9_v1_readiness_suite.sh`.
+- [ ] Attach or reference the `OSA_READINESS_SUITE_REPORT` JSON report.
+- [ ] Review `docs/rc9_v1_readiness_evidence_index.md`.
+- [ ] Complete `docs/rc9_v1_go_no_go_review_template.md` for any future rc9,
+      PyPI, TestPyPI, or v1.0 decision.
+- [ ] Confirm the suite did not authorize release, upload, tag creation,
+      GitHub release creation, solver execution, or `v1.0.0` by itself.

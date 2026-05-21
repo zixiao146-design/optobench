@@ -1,0 +1,46 @@
+"""rc9/v1 readiness suite documentation checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_rc9_v1_readiness_suite_docs_exist_and_describe_script():
+    for name in ["rc9_v1_readiness_suite.md", "rc9_v1_readiness_suite.zh-CN.md"]:
+        path = ROOT / "docs" / name
+        assert path.exists()
+        text = path.read_text(encoding="utf-8")
+        for phrase in [
+            "scripts/run_rc9_v1_readiness_suite.sh",
+            "Purpose",
+            "What The Script Runs",
+            "When To Use It",
+            "Options",
+            "OSA_READINESS_SUITE_SKIP_BUILD=1",
+            "OSA_READINESS_SUITE_SKIP_PYTEST=1",
+            "OSA_READINESS_SUITE_REPORT",
+            "RC9 V1 READINESS SUITE PASSED",
+            "NO SOLVER EXECUTION PERFORMED",
+            "NO UPLOAD PERFORMED",
+            "NO TAG CREATED",
+            "NO RELEASE CREATED",
+        ]:
+            assert phrase in text
+
+
+def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
+    text = (ROOT / "docs" / "rc9_v1_readiness_suite.md").read_text(encoding="utf-8")
+    for phrase in [
+        "It does not upload TestPyPI or PyPI",
+        "It does not create tags",
+        "It does not create or modify GitHub releases",
+        "It does not execute optional solvers by default",
+        "It does not set any optional solver execution approval environment variable",
+        "It is not a release authorization",
+        "It is not a PyPI authorization",
+        "It is not v1.0 approval",
+    ]:
+        assert phrase in text

@@ -675,3 +675,19 @@ Current readiness now includes a conservative validation maturity layer:
   and `python scripts/check_ci_coverage_status.py` machine-check the current
   ubuntu-latest / Python 3.11 automatic coverage, Windows deferred state, and
   no-default solver/upload/tag/release boundaries.
+
+## Unified rc9 / v1.0 Readiness Suite
+
+- [`rc9_v1_readiness_suite.md`](rc9_v1_readiness_suite.md) documents
+  `scripts/run_rc9_v1_readiness_suite.sh`, the unified local runner for rc9 and
+  v1.0 readiness checks.
+- [`rc9_v1_readiness_evidence_index.md`](rc9_v1_readiness_evidence_index.md)
+  maps packaging, runtime, CI, API governance, frozen-surface compatibility,
+  backend evidence, validation, benchmarks, API fixtures, quality gates, v1.0
+  planning, and PyPI gates to their commands.
+- [`rc9_v1_go_no_go_review_template.md`](rc9_v1_go_no_go_review_template.md)
+  gives maintainers a consistent review record for future rc9 release draft,
+  PyPI, and v1.0 decisions.
+- The unified suite does not authorize `v0.9.0rc9` release drafting, TestPyPI
+  upload, PyPI publication, tag creation, GitHub release creation, solver
+  execution, version change, or `v1.0.0`.

@@ -149,3 +149,18 @@ Current recommendation remains conservative: do not expand the actual CI matrix
 yet, do not add Windows/macOS CI jobs yet, keep optional solver CI disabled, and
 review platform/Python support explicitly before any future PyPI or `v1.0.0`
 decision.
+
+## Unified rc9 / v1.0 readiness suite
+
+The v1.0 planning package now references the unified readiness suite:
+
+- `scripts/run_rc9_v1_readiness_suite.sh`
+- `docs/rc9_v1_readiness_suite.md`
+- `docs/rc9_v1_readiness_evidence_index.md`
+- `docs/rc9_v1_go_no_go_review_template.md`
+
+The suite runs or references the readiness checks in a stable order so a future
+maintainer review can compare rc9 release draft, PyPI, and v1.0 readiness from
+one report. It is not a release authorization, PyPI authorization, TestPyPI
+authorization, tag/release authorization, solver execution approval, or
+`v1.0.0` approval.

@@ -1,0 +1,69 @@
+"""rc9/v1 readiness evidence index checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
+    for name in [
+        "rc9_v1_readiness_evidence_index.md",
+        "rc9_v1_readiness_evidence_index.zh-CN.md",
+    ]:
+        path = ROOT / "docs" / name
+        assert path.exists()
+        text = path.read_text(encoding="utf-8")
+        for phrase in [
+            "Current public prerelease: v0.9.0rc8",
+            "Current main development version: 0.9.0rc9.dev0",
+            "Packaging and metadata",
+            "Runtime and clean install",
+            "CI/platform coverage",
+            "API governance",
+            "Frozen surface compatibility",
+            "Backend evidence invariants",
+            "Validation claim audit",
+            "Application domain benchmarks",
+            "Optional solver evidence",
+            "API fixtures and smoke",
+            "Quality gates",
+            "v1.0 planning",
+            "PyPI gate",
+        ]:
+            assert phrase in text
+
+
+def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundaries():
+    text = (ROOT / "docs" / "rc9_v1_readiness_evidence_index.md").read_text(
+        encoding="utf-8"
+    )
+    for phrase in [
+        "python scripts/audit_packaging_metadata.py",
+        "python scripts/audit_runtime_environment.py",
+        "python scripts/check_ci_coverage_status.py",
+        "python scripts/check_api_surface_classification.py",
+        "python scripts/check_v1_0_frozen_surface_compatibility.py",
+        "python scripts/check_backend_evidence_invariants.py",
+        "python scripts/audit_validation_claims.py",
+        "python scripts/evaluate_application_domain_benchmarks.py",
+        "./scripts/run_optional_solver_micro_benchmarks.sh",
+        "python scripts/check_api_fixtures.py",
+        "./scripts/smoke_agent_api.sh",
+        "python -m pytest",
+        "python -m build",
+        "make check",
+        "rc9 release draft relevance",
+        "PyPI relevance",
+        "v1.0 relevance",
+        "No production-grade validation is claimed",
+        "No formal convergence proof is claimed",
+        "No optical correctness claim is made",
+        "No default solver execution is approved",
+        "No TestPyPI or PyPI upload is approved",
+        "No tag creation is approved",
+        "No GitHub release creation is approved",
+    ]:
+        assert phrase in text

@@ -40,5 +40,11 @@ def test_rc9_go_no_go_matrix_records_current_recommendations():
         "docs/v1_0_planning_review_decision.md",
         "docs/rc9_next_track_decision.md",
         "tag/release, and version change are not selected",
+        "Run unified rc9/v1 readiness suite",
+        "scripts/run_rc9_v1_readiness_suite.sh",
+        "docs/rc9_v1_readiness_suite.md",
+        "docs/rc9_v1_readiness_evidence_index.md",
+        "docs/rc9_v1_go_no_go_review_template.md",
+        "The suite is evidence collection only",
     ]:
         assert phrase in text
