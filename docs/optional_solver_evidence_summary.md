@@ -50,3 +50,11 @@ tag, release, or publication action.
 Use this evidence as carried-forward optional solver evidence for post-rc8
 v0.9.0rc9.dev0 backend readiness work. Keep Elmer deferred. Keep PyPI,
 TestPyPI, tag/release, and `v1.0.0` decisions separately gated.
+
+## Evidence immutability guard
+
+`docs/solver_evidence_immutability_policy.md` treats solver evidence records as
+historical facts. `scripts/check_backend_evidence_invariants.py` checks that
+Gmsh, Optiland, Meep, and MPB remain executed/passed/reviewed/accepted, that
+future execution remains unauthorized, that Elmer remains deferred and not
+Level 3, and that default gates do not execute solvers.

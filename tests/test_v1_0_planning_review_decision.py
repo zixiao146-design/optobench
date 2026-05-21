@@ -35,6 +35,7 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "Application benchmarks pass 19 / 0 / 0",
         "Optional solver evidence is closed for Gmsh / Optiland / Meep / MPB",
         "Elmer remains deferred and is not Level 3",
+        "Backend evidence invariants now guard release/PyPI state",
         "no tag creation",
         "no GitHub release",
         "no TestPyPI upload",
@@ -43,5 +44,6 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "No production-grade validation claim is made",
         "No formal convergence proof claim is made",
         "Continue rc9.dev0 v1.0 readiness/backend engineering",
+        "scripts/check_backend_evidence_invariants.py",
     ]:
         assert phrase in text

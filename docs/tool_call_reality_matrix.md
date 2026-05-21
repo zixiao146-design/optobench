@@ -119,3 +119,10 @@ The following are not exposed as backend Agent Studio actions:
 report path. It does not run a solver; it classifies existing evidence levels
 and preview boundaries. `scripts/audit_validation_claims.py` is the paired
 claim-audit tool and is included in backend smoke scripts.
+
+## Backend evidence invariant checker
+
+`scripts/check_backend_evidence_invariants.py` is now part of the local backend
+guardrail system. It reads local manifests, docs, API fixture manifests, and
+application benchmark results to detect evidence drift without invoking solver,
+upload, tag, release, or external LLM actions.

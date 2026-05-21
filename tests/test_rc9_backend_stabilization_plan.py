@@ -34,6 +34,9 @@ def test_rc9_backend_stabilization_plan_records_backend_evidence():
         "Preview boundary policy is available",
         "Material provenance",
         "Backend evidence pack",
+        "scripts/check_backend_evidence_invariants.py",
+        "docs/api_fixture_drift_policy.md",
+        "docs/solver_evidence_immutability_policy.md",
         "Elmer Level 3",
         "No production-grade physical validation is claimed",
     ]:

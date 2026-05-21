@@ -256,3 +256,14 @@ Use `GET /api/backend-validation-maturity` or
 
 PyPI remains unpublished, `v1.0.0` is not approved, default solver execution is
 disabled, and validation claims remain conservative.
+
+## rc9 evidence drift guards
+
+`scripts/check_backend_evidence_invariants.py` is the concentrated guard for
+backend capability evidence drift. It checks package/release state, optional
+solver evidence status, Elmer deferral, application benchmark counts, API
+fixture manifest safety flags, PyPI/TestPyPI non-approval, and preview boundary
+non-claims without executing solvers or performing upload/tag/release actions.
+See `docs/backend_evidence_invariants.md`,
+`docs/api_fixture_drift_policy.md`, and
+`docs/solver_evidence_immutability_policy.md`.

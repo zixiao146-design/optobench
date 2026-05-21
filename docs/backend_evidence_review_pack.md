@@ -171,3 +171,12 @@ The rc9 maintainer audit package is:
 This audit changes no package version, runs no optional solver benchmark,
 uploads no package, creates no tag or release, and adds no production-grade
 validation claim.
+
+## rc9 evidence drift guards
+
+The backend evidence pack is now paired with
+`scripts/check_backend_evidence_invariants.py`,
+`docs/backend_evidence_invariants.md`, `docs/api_fixture_drift_policy.md`, and
+`docs/solver_evidence_immutability_policy.md`. These guards keep solver
+evidence history, API fixture state, PyPI/TestPyPI boundaries, and preview
+non-claims synchronized while rc9 backend readiness engineering continues.

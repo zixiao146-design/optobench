@@ -88,3 +88,17 @@ The selected rc9 next track is recorded in `docs/rc9_next_track_decision.md`:
 continue `0.9.0rc9.dev0` backend readiness engineering. rc9 release draft,
 PyPI, TestPyPI, `v1.0.0` release draft, tag/release, and version change are not
 selected.
+
+## Evidence Drift Guards
+
+The rc9 backend drift guard package is:
+
+- `scripts/check_backend_evidence_invariants.py`
+- `docs/backend_evidence_invariants.md`
+- `docs/api_fixture_drift_policy.md`
+- `docs/solver_evidence_immutability_policy.md`
+
+These guards keep the current public prerelease, main development version,
+optional solver evidence, Elmer deferral, PyPI/TestPyPI state, no-default-solver
+behavior, and preview boundary claims synchronized during continued backend
+readiness engineering.

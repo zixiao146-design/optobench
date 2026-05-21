@@ -15,6 +15,7 @@ python scripts/generate_backend_evidence_pack.py \
 
 python scripts/evaluate_application_domain_benchmarks.py
 python scripts/audit_validation_claims.py
+python scripts/check_backend_evidence_invariants.py
 python scripts/check_optional_solver_readiness.py
 env -u OSA_RUN_OPTIONAL_GMSH_VALIDATION \
     -u OSA_RUN_OPTIONAL_MEEP_VALIDATION \
@@ -191,6 +192,7 @@ echo "FIBER COUPLING REFERENCE SANITY PASSED"
 echo "POLARIZATION REFERENCE SANITY PASSED"
 echo "VALIDATION MATURITY CHECKS PASSED"
 echo "VALIDATION CLAIM AUDIT PASSED"
+echo "BACKEND EVIDENCE INVARIANTS PASSED"
 echo "OPTIONAL SOLVER MICRO-BENCHMARK PLAN PASSED"
 echo "OPTIONAL SOLVER READINESS CHECK PASSED"
 echo "OPTIONAL SOLVER MICRO-BENCHMARK DEFAULT NO-EXECUTE PASSED"

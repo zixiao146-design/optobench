@@ -116,3 +116,11 @@ Optional manual smoke evidence is closed and reviewed for Gmsh, Optiland, Meep,
 and MPB. Elmer remains deferred and not Level 3. These records do not claim
 production-grade physical validation, production-grade solver validation,
 formal convergence proof, or optical correctness.
+
+## rc9 invariant guard
+
+`scripts/check_backend_evidence_invariants.py` protects this matrix from
+drifting away from release/PyPI state, optional solver evidence records,
+application benchmark results, API fixture manifests, and preview boundary
+non-claims. It is local-only and performs no solver, upload, tag, or release
+actions.

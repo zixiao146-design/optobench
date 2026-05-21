@@ -278,3 +278,11 @@ Current public prerelease is `v0.9.0rc8`; current main development version is
 `0.9.0rc9.dev0`. PyPI remains unpublished, `v1.0.0` is not approved, Elmer
 remains deferred, default gates do not execute solvers, and no production-grade
 validation or formal convergence proof is claimed.
+
+## rc9 evidence drift guards
+
+`scripts/check_backend_evidence_invariants.py` now checks the backend
+functionality evidence state across release/PyPI fields, optional solver
+records, Elmer deferral, application benchmarks, API fixture safety flags, and
+preview-boundary claims. The smoke scripts run it without executing solvers,
+calling external LLMs, uploading packages, creating tags, or creating releases.

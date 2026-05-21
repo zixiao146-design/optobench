@@ -24,6 +24,11 @@ GitHub release, TestPyPI upload, or PyPI publication.
 - API fixture drift must be caught by `scripts/check_api_fixtures.py`.
 - Solver evidence docs must preserve approval/execution/review separation.
 - PyPI decision boundaries must remain explicit in publication docs.
+- Backend evidence invariants must pass through
+  `scripts/check_backend_evidence_invariants.py`.
+- API fixture drift rules are documented in `docs/api_fixture_drift_policy.md`.
+- Solver evidence history is protected by
+  `docs/solver_evidence_immutability_policy.md`.
 
 ## Deferred
 
@@ -53,3 +58,10 @@ Use `docs/v1_0_planning_package.md`,
 release approval. Backend stabilization evidence does not authorize PyPI,
 TestPyPI, tag creation, GitHub release creation, or production-grade validation
 claims.
+
+## rc9 evidence drift guards
+
+Run `python scripts/check_backend_evidence_invariants.py` with the backend
+smoke scripts to protect version, release/PyPI state, optional solver evidence,
+preview boundary, application benchmark, and API fixture invariants. The checker
+does not execute solvers, upload packages, create tags, or create releases.

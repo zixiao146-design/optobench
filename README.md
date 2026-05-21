@@ -80,6 +80,9 @@ The backend now also records a
 [`backend functionality status`](docs/backend_functionality_status.md),
 generated [`backend capability report`](docs/backend_capability_report.md),
 maintainer [`backend evidence review pack`](docs/backend_evidence_review_pack.md),
+[`backend evidence invariants`](docs/backend_evidence_invariants.md),
+[`API fixture drift policy`](docs/api_fixture_drift_policy.md), and
+[`solver evidence immutability policy`](docs/solver_evidence_immutability_policy.md),
 [`backend validation maturity matrix`](docs/backend_validation_maturity_matrix.md),
 [`preview boundary policy`](docs/preview_boundary_policy.md),
 [`optional solver-backed micro-benchmark plan`](docs/solver_validation_micro_benchmarks.md),
@@ -104,6 +107,11 @@ solvers, call external LLMs, or claim production-grade validation.
 The capability report proves which sub-agents and internal tools execute in
 sample sessions, which calculators are sanity-checked previews, and which
 external solver/LLM/upload/tag/release actions remain blocked.
+The backend evidence invariant checker
+(`scripts/check_backend_evidence_invariants.py`) guards rc9 release/PyPI state,
+optional solver evidence status, API fixture manifest safety flags, Elmer
+deferral, application benchmark counts, and preview-boundary non-claims without
+running solvers or performing upload/tag/release actions.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

@@ -12,6 +12,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Create v1.0.0 release | No | Explicit v1.0.0 release approval | Final version, notes, verification missing | v1.0 readiness docs exist | Premature stable release | Do not create tag/release |
 | Resume frontend polish | Optional future | Maintainer frontend-scope approval | Not a backend blocker | Local MVP and demo package exist | Distracting from backend readiness | Keep as future work |
 | Continue backend hardening | Yes | Current maintainer direction is sufficient | None for docs/tests audit | Benchmarks, evidence, and gates exist | Low | Continue conservative backend work |
+| Add backend evidence drift guards | Done | Current maintainer direction is sufficient | None | Invariant checker, fixture drift policy, and solver evidence immutability policy added | Low | Keep checker in smoke scripts |
 
 ## Boundary
 
@@ -35,3 +36,11 @@ TestPyPI, tag creation, or GitHub release creation.
 `docs/rc9_next_track_decision.md` selects continued backend readiness
 engineering. rc9 release draft, TestPyPI, PyPI, `v1.0.0` release draft,
 tag/release, and version change are not selected.
+
+## Drift guard status
+
+`scripts/check_backend_evidence_invariants.py` is part of rc9 backend hardening.
+It checks release/PyPI state, optional solver evidence invariants, Elmer
+deferral, preview boundary non-claims, application benchmark counts, and API
+fixture manifest safety flags without running solvers or performing upload,
+tag, or release actions.

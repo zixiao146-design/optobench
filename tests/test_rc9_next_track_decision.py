@@ -41,5 +41,7 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "v1.0.0 tag has not been created",
         "No production-grade validation claim is made",
         "No formal convergence proof claim is made",
+        "No TestPyPI upload is approved",
+        "No PyPI publication is approved",
     ]:
         assert phrase in text

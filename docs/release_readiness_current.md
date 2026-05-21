@@ -575,6 +575,14 @@ Current readiness now includes a conservative validation maturity layer:
   local API.
 - `scripts/audit_validation_claims.py` scans repo text for unsafe validation
   overclaims before future release-draft work.
+- `scripts/check_backend_evidence_invariants.py` checks rc9 evidence drift
+  across release/PyPI state, optional solver evidence records, Elmer deferral,
+  application benchmark counts, API fixture safety flags, and preview boundary
+  non-claims without executing solvers.
+- [`backend_evidence_invariants.md`](backend_evidence_invariants.md),
+  [`api_fixture_drift_policy.md`](api_fixture_drift_policy.md), and
+  [`solver_evidence_immutability_policy.md`](solver_evidence_immutability_policy.md)
+  document the rc9 backend regression guard layer.
 - Optional solver-backed micro-benchmark planning is documented in
   [`solver_validation_micro_benchmarks.md`](solver_validation_micro_benchmarks.md)
   and `validation/solver_validation_micro_benchmarks.json`. The wrapper

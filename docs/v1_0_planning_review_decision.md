@@ -43,6 +43,9 @@ release, TestPyPI upload, or PyPI publication.
 - PyPI publication requires a separate explicit decision.
 - v1.0.0 requires final release approval and a version switch.
 - Preview/design-assist boundaries remain active.
+- Backend evidence invariants now guard release/PyPI state, optional solver
+  evidence status, API fixture drift, and preview boundary non-claims during
+  continued rc9 backend readiness engineering.
 
 ## Explicit non-approvals
 
@@ -60,3 +63,5 @@ release, TestPyPI upload, or PyPI publication.
 - Continue rc9.dev0 v1.0 readiness/backend engineering.
 - Revisit PyPI decision separately.
 - Prepare v1.0.0 only after explicit maintainer approval.
+- Keep `scripts/check_backend_evidence_invariants.py` in the backend smoke path
+  so future evidence drift is caught before release planning.

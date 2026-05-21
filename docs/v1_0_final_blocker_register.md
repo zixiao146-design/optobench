@@ -40,6 +40,9 @@ items, and evidence already stable enough for maintainer review.
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
 - Validation claim audit is available and passing.
 - No-default-solver gates are available and passing.
+- Backend evidence invariant checker is available.
+- API fixture drift policy is documented.
+- Solver evidence immutability policy is documented.
 
 ## Review Decision Link
 

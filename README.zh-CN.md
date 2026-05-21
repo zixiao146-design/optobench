@@ -58,6 +58,9 @@ Agent 命令中心会把自然语言光学设计目标转换成确定性的本�
 `docs/backend_functionality_status.md` 后端能力状态、
 `docs/backend_capability_report.zh-CN.md` 后端能力报告、
 `docs/backend_evidence_review_pack.zh-CN.md` 后端证据审查包、
+`docs/backend_evidence_invariants.zh-CN.md` 后端证据不变量、
+`docs/api_fixture_drift_policy.zh-CN.md` API fixture 漂移策略、
+`docs/solver_evidence_immutability_policy.zh-CN.md` solver 证据不可变策略、
 `docs/backend_validation_maturity_matrix.zh-CN.md` 后端验证成熟度矩阵、
 `docs/preview_boundary_policy.zh-CN.md` preview 边界策略、
 `docs/solver_validation_micro_benchmarks.zh-CN.md` 可选 solver-backed micro-benchmark 规划、
@@ -76,6 +79,10 @@ design-assist 预览，不运行外部求解器、不调用外部 LLM，也不�
 后端能力报告会说明哪些子智能体和内部工具在样例 session 中实际执行，
 哪些计算器只是 sanity-checked preview，以及哪些外部 solver/LLM/upload/tag/release
 动作仍被默认阻断。
+后端证据不变量检查器 `scripts/check_backend_evidence_invariants.py` 会守住 rc9
+release/PyPI 状态、可选 solver 证据状态、API fixture manifest safety flags、Elmer
+deferred、应用域 benchmark 计数以及 preview-boundary non-claims；它不运行 solver，
+也不执行 upload/tag/release。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

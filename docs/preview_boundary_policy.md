@@ -46,6 +46,7 @@ solver convergence, and material-data verification.
 
 - No production-grade physical validation is claimed.
 - No formal convergence proof is claimed.
+- No optical correctness claim is made.
 - No guaranteed accuracy is claimed.
 - No external solver execution is performed by default.
 - Optional solver-backed validation is manual and explicit opt-in only.
@@ -80,3 +81,11 @@ solver convergence, and material-data verification.
   current `PATH`.
 - No external LLM is called by default.
 - Elmer Level 3 remains deferred.
+
+## Drift Guard
+
+`scripts/check_backend_evidence_invariants.py` checks that these preview
+boundaries remain aligned with release readiness docs, optional solver evidence
+records, API fixture manifests, and publication state. The checker is
+local-only and does not execute solvers, upload packages, create tags, or create
+releases.

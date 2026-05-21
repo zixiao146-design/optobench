@@ -38,6 +38,8 @@ release, TestPyPI upload, or PyPI publication.
 - Current main development version remains 0.9.0rc9.dev0.
 - v0.9.0rc9 tag has not been created.
 - v1.0.0 tag has not been created.
+- No TestPyPI upload is approved.
+- No PyPI publication is approved.
 - No production-grade validation claim is made.
 - No formal convergence proof claim is made.
 - No optical correctness claim is made.

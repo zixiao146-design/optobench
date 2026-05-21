@@ -20,6 +20,7 @@ create a GitHub release, upload TestPyPI, or publish PyPI.
 - CLI/API contract surfaces are guarded by docs, tests, examples, and fixture
   checks.
 - Backend evidence pack and backend capability report are available.
+- Backend evidence invariant checker is available.
 - Backend validation maturity matrix is available.
 - Preview boundary policy is available.
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
@@ -71,3 +72,11 @@ The selected rc9 next track is recorded in `docs/rc9_next_track_decision.md`.
 The selected path is to continue backend readiness engineering; rc9 release
 draft preparation, TestPyPI upload, PyPI publication, `v1.0.0` release draft
 preparation, tag/release creation, and version change are not selected.
+
+## Regression and drift guards
+
+`scripts/check_backend_evidence_invariants.py`,
+`docs/backend_evidence_invariants.md`, `docs/api_fixture_drift_policy.md`, and
+`docs/solver_evidence_immutability_policy.md` preserve the review-ready v1.0
+planning state while rc9 backend engineering continues. They do not approve a
+release, upload, tag, solver rerun, or production-grade validation claim.
