@@ -75,6 +75,8 @@ Current main development version: `0.9.0rc9.dev0`.
 - [API deprecation policy](api_deprecation_policy.md)
 - [API deprecation policy zh-CN](api_deprecation_policy.zh-CN.md)
 - [API surface classification change template](api_change_requests/api_surface_classification_change_template.md)
+- [v1.0 frozen surface compatibility](v1_0_frozen_surface_compatibility.md)
+- [v1.0 frozen surface compatibility zh-CN](v1_0_frozen_surface_compatibility.zh-CN.md)
 - [API fixture drift policy](api_fixture_drift_policy.md)
 - [API fixture drift policy zh-CN](api_fixture_drift_policy.zh-CN.md)
 - [Solver evidence immutability policy](solver_evidence_immutability_policy.md)

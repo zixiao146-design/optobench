@@ -31,3 +31,10 @@ promotion requests. API fixture stability alone is not sufficient.
 
 Preview endpoints must preserve no-default external solver execution, no-default
 external LLM, no upload, no tag creation, and no release creation boundaries.
+
+## Frozen Surface Compatibility
+
+`docs/v1_0_frozen_surface_compatibility.md` and
+`scripts/check_v1_0_frozen_surface_compatibility.py` guard the frozen
+CLI/schema/adapter/workflow surface. Preview APIs remain non-frozen unless they
+are explicitly promoted; PyPI publication does not imply preview API freeze.

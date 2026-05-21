@@ -1,0 +1,22 @@
+{
+  "schema_version": "public_contract.cli_commands.v1",
+  "console_script": "optical-spec",
+  "documented_command_names": [
+    "parse",
+    "validate",
+    "schema",
+    "example",
+    "meep-generate",
+    "meep-check",
+    "meep-run",
+    "adapter-list",
+    "adapter-generate",
+    "diagnose",
+    "llm-eval",
+    "workflow-plan",
+    "workflow-run",
+    "workflow-replay",
+    "workflow-report"
+  ],
+  "preview_endpoints_included": false
+}

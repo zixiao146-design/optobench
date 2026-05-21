@@ -90,3 +90,12 @@ release, upload, tag, solver rerun, or production-grade validation claim.
   not automatically full v1.0 frozen API.
 - `scripts/check_api_surface_classification.py` must pass before future release
   drafting.
+
+## Added rc9 Compatibility Guard
+
+The v1.0 planning package now includes a frozen surface compatibility guard:
+`docs/v1_0_frozen_surface_compatibility.md`,
+`examples/public_contract/`, and
+`scripts/check_v1_0_frozen_surface_compatibility.py`. Any future v1.0.0 release
+must pass this guard, while preview APIs remain non-frozen unless separately
+promoted.

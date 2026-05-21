@@ -55,3 +55,11 @@ release, TestPyPI upload, or PyPI publication.
 - Any future endpoint addition or promotion must follow
   `docs/api_change_governance.md` and
   `docs/api_contract_promotion_workflow.md`.
+
+## Frozen Surface Guard
+
+The selected backend readiness track includes
+`scripts/check_v1_0_frozen_surface_compatibility.py` and fixtures in
+`examples/public_contract/`. This guard protects the frozen
+CLI/schema/adapter/workflow surface while keeping preview APIs and
+maintainer-governance endpoints outside the frozen contract unless promoted.

@@ -58,3 +58,11 @@ maintainer-governance unless a separate maintainer decision says otherwise.
 - No formal convergence proof implication.
 - No optical correctness implication.
 - No default external solver, external LLM, upload, tag, or release behavior.
+
+## Frozen Surface Compatibility
+
+Changes to the frozen CLI/schema/adapter/workflow surface must update
+`examples/public_contract/` and pass
+`scripts/check_v1_0_frozen_surface_compatibility.py`. Preview API additions or
+governance endpoint changes should stay out of the frozen fixtures unless a
+maintainer approves promotion.

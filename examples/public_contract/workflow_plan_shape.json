@@ -1,0 +1,19 @@
+{
+  "schema_version": "public_contract.workflow_plan_shape.v1",
+  "description": "Stable top-level shape for optical-spec workflow-plan --json.",
+  "example_path": "examples/workflows/local_preview_request.json",
+  "top_level_keys": [
+    "schema_version",
+    "input_text",
+    "planned_steps",
+    "parser_mode",
+    "selected_tool",
+    "execute_policy",
+    "expected_artifacts",
+    "risk_flags",
+    "limitations",
+    "warnings"
+  ],
+  "required_execute_policy": "no_execute_by_default",
+  "preview_endpoints_included": false
+}

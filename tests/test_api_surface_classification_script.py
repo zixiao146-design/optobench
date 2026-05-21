@@ -29,6 +29,11 @@ def test_api_surface_classification_script_runs_successfully():
     assert "NO UPLOAD PERFORMED" in result.stdout
     assert "NO TAG CREATED" in result.stdout
     assert "NO RELEASE CREATED" in result.stdout
+    manifest_text = (ROOT / "docs" / "public_contract_manifest.json").read_text(
+        encoding="utf-8"
+    )
+    assert "v1_0_frozen_surface_compatibility_doc" in manifest_text
+    assert "frozen_surface_compatibility_script" in manifest_text
 
 
 def test_api_surface_classification_script_has_no_release_or_solver_commands():

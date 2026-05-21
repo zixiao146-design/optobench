@@ -40,3 +40,11 @@ convergence proof claims.
 - Frozen endpoint removals, renames, incompatible request/response changes, or
   semantic changes require this breaking-change policy and explicit maintainer
   approval.
+
+## Frozen Surface Compatibility
+
+The frozen surface compatibility guard in
+`scripts/check_v1_0_frozen_surface_compatibility.py` is the machine check for
+the current CLI/schema/adapter/workflow contract. Frozen surface changes require
+maintainer approval; preview APIs do not auto-promote, and PyPI publication does
+not freeze preview APIs.

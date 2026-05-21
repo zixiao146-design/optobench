@@ -52,3 +52,10 @@ freeze, rc7/rc8/rc9 backend readiness added or expanded:
 - Keep PyPI and v1.0 decisions separately gated.
 - Continue rc9.dev0 backend readiness engineering without tag, release, upload,
   or version changes.
+
+## Compatibility Guard Added
+
+The rc9 frozen surface guard records the intended frozen CLI/schema/adapter and
+workflow JSON shapes in `examples/public_contract/` and checks them with
+`scripts/check_v1_0_frozen_surface_compatibility.py`. The guard also confirms
+that preview APIs and maintainer-governance endpoints are not listed as frozen.

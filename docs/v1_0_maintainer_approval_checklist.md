@@ -36,6 +36,8 @@ publication, and versioning decision remains explicit.
 - [ ] Confirm CLI/API/schema examples remain aligned with the frozen surface.
 - [ ] Confirm default paths do not execute external solvers.
 - [ ] Confirm default paths do not call external LLMs.
+- [ ] Confirm `scripts/check_v1_0_frozen_surface_compatibility.py` passed.
+- [ ] Confirm preview APIs remain non-frozen unless explicitly promoted.
 
 ## Current Review Decision
 

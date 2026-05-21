@@ -63,8 +63,17 @@ def test_public_contract_manifest_baseline_and_package_metadata():
         "deprecation_policy_doc",
         "endpoint_addition_checklist_doc",
         "change_request_template_doc",
+        "v1_0_frozen_surface_compatibility_doc",
     ]:
         assert (ROOT / manifest[key]).exists(), key
+    assert (
+        manifest["frozen_surface_compatibility_script"]
+        == "scripts/check_v1_0_frozen_surface_compatibility.py"
+    )
+    assert (ROOT / manifest["frozen_surface_compatibility_script"]).exists()
+    assert manifest["last_frozen_surface_compatibility_check"] == "2026-05-21"
+    for fixture in manifest["frozen_surface_compatibility_fixtures"].values():
+        assert (ROOT / fixture).exists(), fixture
 
 
 def test_public_contract_manifest_examples_are_local_and_existing():
@@ -134,6 +143,9 @@ def test_public_contract_manifest_classifies_every_local_api_endpoint():
 
     assert set(classified) == routes
     assert manifest["frozen_surface"]["api_endpoints"] == []
+    assert "optical-spec console script" in manifest["frozen_surface"]["items"]
+    assert "adapter-list --json top-level shape" in manifest["frozen_surface"]["items"]
+    assert "workflow-plan --json top-level shape" in manifest["frozen_surface"]["items"]
     assert "/api/backend-validation-maturity" in manifest["preview_surface"]["api_endpoints"]
     assert "/api/backend-evidence-summary" in manifest["maintainer_governance_surface"]["api_endpoints"]
     assert "/api/health" in manifest["candidate_stable_surface"]["api_endpoints"]

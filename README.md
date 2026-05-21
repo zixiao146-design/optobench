@@ -1401,3 +1401,9 @@ API changes now use an explicit governance workflow:
 `docs/api_contract_promotion_workflow.md`, `docs/api_deprecation_policy.md`,
 and `docs/api_change_requests/api_surface_classification_change_template.md`.
 Promotion into frozen contract status is never automatic.
+
+`scripts/check_v1_0_frozen_surface_compatibility.py` now guards the frozen
+CLI/schema/adapter/workflow surface with public-contract fixtures under
+`examples/public_contract/`. A future v1.0.0 release must pass this guard.
+Preview APIs and maintainer-governance endpoints remain non-frozen unless
+explicitly promoted, and PyPI publication does not freeze preview APIs.

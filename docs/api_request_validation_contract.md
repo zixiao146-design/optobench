@@ -62,3 +62,10 @@ Request or response model changes for `/api/*` endpoints must follow
 `docs/api_change_governance.md`. Changes that promote an endpoint to
 candidate-stable or frozen require explicit maintainer approval and
 `docs/api_contract_promotion_workflow.md`.
+
+## Frozen Surface Compatibility
+
+Changes that affect the frozen CLI/schema/adapter/workflow shape must also pass
+`scripts/check_v1_0_frozen_surface_compatibility.py` and update the fixtures in
+`examples/public_contract/`. Preview endpoint validation changes do not
+auto-promote into the frozen v1.0 public contract.

@@ -862,3 +862,9 @@ API changes 现在使用显式治理流程：
 `docs/api_contract_promotion_workflow.md`、`docs/api_deprecation_policy.md`
 以及 `docs/api_change_requests/api_surface_classification_change_template.md`。
 Promotion 到 frozen contract status 永远不会自动发生。
+
+`scripts/check_v1_0_frozen_surface_compatibility.py` 现在通过
+`examples/public_contract/` 下的 public-contract fixtures 守护 frozen
+CLI/schema/adapter/workflow surface。未来 v1.0.0 release 必须通过该 guard。
+Preview APIs 和 maintainer-governance endpoints 仍保持 non-frozen，除非经过
+显式 promotion；PyPI publication 不会自动冻结 preview APIs。

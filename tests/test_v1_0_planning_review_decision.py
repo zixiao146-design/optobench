@@ -50,6 +50,8 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "docs/api_change_governance.md",
         "docs/api_endpoint_addition_checklist.md",
         "docs/api_contract_promotion_workflow.md",
+        "scripts/check_v1_0_frozen_surface_compatibility.py",
+        "Preview APIs remain",
         "post-freeze APIs are",
         "unless explicitly promoted",
     ]:

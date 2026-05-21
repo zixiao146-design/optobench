@@ -45,3 +45,10 @@ changes, or semantic changes must follow `docs/v1_0_breaking_change_policy.md`.
 - PyPI publication does not imply promotion.
 - Promotion does not imply production-grade validation, formal convergence
   proof, or optical correctness.
+
+## Frozen Surface Guard
+
+Promotion into the frozen v1.0 surface also requires
+`scripts/check_v1_0_frozen_surface_compatibility.py` to pass after the public
+contract fixtures and manifest are updated. Preview APIs remain non-frozen
+until that explicit promotion is approved.

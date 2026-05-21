@@ -53,3 +53,10 @@ coverage is checked by `scripts/smoke_agent_api.sh`. These scripts preserve
 `api_contract_version: "0.1"` and the same conservative safety defaults.
 Frontend MVP smoke is checked by `scripts/smoke_frontend_mvp.sh`; demo fixture
 mode remains explicitly not live validation.
+
+## Frozen Surface Compatibility
+
+`scripts/check_v1_0_frozen_surface_compatibility.py` guards the currently
+frozen CLI/schema/adapter/workflow surface. Passing API fixtures or publishing
+to PyPI later does not promote preview APIs into the frozen v1.0 contract.
+Promotion requires a separate decision and manifest update.

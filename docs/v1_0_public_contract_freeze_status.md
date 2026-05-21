@@ -63,3 +63,16 @@
   and the classification change template.
 - Fixture stability, PyPI publication, and backend evidence docs do not expand
   the frozen contract by themselves.
+
+## Frozen Surface Compatibility Guard
+
+- `docs/v1_0_frozen_surface_compatibility.md` records the machine-checked
+  compatibility rule for the frozen surface.
+- `examples/public_contract/` stores stable shape fixtures for the console
+  script, CLI command names, schema public fields, adapter registry names,
+  `adapter-list --json`, `workflow-plan --json`, and no-default execution
+  guarantees.
+- `scripts/check_v1_0_frozen_surface_compatibility.py` must pass before any
+  future v1.0.0 release.
+- Preview APIs remain non-frozen unless separately promoted through the API
+  contract promotion workflow.

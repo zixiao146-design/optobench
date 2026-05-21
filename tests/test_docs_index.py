@@ -79,6 +79,8 @@ def test_docs_index_exists_and_links_major_docs():
         "api_deprecation_policy.md",
         "api_deprecation_policy.zh-CN.md",
         "api_change_requests/api_surface_classification_change_template.md",
+        "v1_0_frozen_surface_compatibility.md",
+        "v1_0_frozen_surface_compatibility.zh-CN.md",
         "api_fixture_drift_policy.md",
         "api_fixture_drift_policy.zh-CN.md",
         "solver_evidence_immutability_policy.md",

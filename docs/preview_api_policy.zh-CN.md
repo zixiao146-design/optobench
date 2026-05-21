@@ -29,3 +29,10 @@ API fixture stability alone is not sufficient.
 
 Preview endpoints 必须保持不默认执行 external solver、不默认调用 external LLM、
 不上传、不创建 tag、不创建 release 的边界；该流程不会运行 solver。
+
+## Frozen Surface Compatibility
+
+`docs/v1_0_frozen_surface_compatibility.md` 和
+`scripts/check_v1_0_frozen_surface_compatibility.py` 用于守护 frozen
+CLI/schema/adapter/workflow surface。Preview APIs 在显式 promotion 之前保持
+non-frozen；PyPI publication 不意味着 preview API freeze。

@@ -99,3 +99,12 @@ follow `docs/api_contract_promotion_workflow.md`, deprecation must follow
 `docs/api_deprecation_policy.md`, and classification changes should use
 `docs/api_change_requests/api_surface_classification_change_template.md`.
 Promotion is never automatic.
+
+## Frozen Compatibility Guard
+
+`docs/v1_0_frozen_surface_compatibility.md` and
+`scripts/check_v1_0_frozen_surface_compatibility.py` guard the frozen
+CLI/schema/adapter/workflow surface with fixtures under
+`examples/public_contract/`. Preview APIs and maintainer-governance endpoints
+remain outside the frozen surface unless the promotion workflow explicitly
+moves them.

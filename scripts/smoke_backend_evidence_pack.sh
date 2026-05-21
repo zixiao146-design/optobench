@@ -16,6 +16,7 @@ python scripts/generate_backend_evidence_pack.py \
 python scripts/evaluate_application_domain_benchmarks.py
 python scripts/audit_validation_claims.py
 python scripts/check_api_surface_classification.py
+python scripts/check_v1_0_frozen_surface_compatibility.py
 python scripts/check_backend_evidence_invariants.py
 python scripts/check_optional_solver_readiness.py
 env -u OSA_RUN_OPTIONAL_GMSH_VALIDATION \
@@ -194,6 +195,7 @@ echo "POLARIZATION REFERENCE SANITY PASSED"
 echo "VALIDATION MATURITY CHECKS PASSED"
 echo "VALIDATION CLAIM AUDIT PASSED"
 echo "API SURFACE CLASSIFICATION PASSED"
+echo "V1 FROZEN SURFACE COMPATIBILITY PASSED"
 echo "BACKEND EVIDENCE INVARIANTS PASSED"
 echo "OPTIONAL SOLVER MICRO-BENCHMARK PLAN PASSED"
 echo "OPTIONAL SOLVER READINESS CHECK PASSED"

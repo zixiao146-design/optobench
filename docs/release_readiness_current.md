@@ -604,3 +604,14 @@ Current readiness now includes a conservative validation maturity layer:
   `docs/api_contract_promotion_workflow.md`, `docs/api_deprecation_policy.md`,
   and the classification change request template before future `/api/*`
   additions, removals, promotions, deprecations, or classification changes.
+
+## Frozen Surface Compatibility
+
+- [`v1_0_frozen_surface_compatibility.md`](v1_0_frozen_surface_compatibility.md)
+  defines the frozen surface guard.
+- `examples/public_contract/` stores stable shape fixtures for the frozen
+  CLI/schema/adapter/workflow contract.
+- `scripts/check_v1_0_frozen_surface_compatibility.py` must pass before a
+  future v1.0.0 release.
+- Preview APIs and maintainer-governance endpoints remain non-frozen unless
+  separately promoted.

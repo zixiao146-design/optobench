@@ -36,3 +36,12 @@ promotes them. The frozen contract remains narrower and explicit.
 Promotion into this frozen surface must follow
 `docs/api_contract_promotion_workflow.md` and requires explicit maintainer
 approval, API version review, backwards-compatibility review, and release notes.
+
+## Frozen Surface Compatibility Guard
+
+The frozen surface is now machine-checked by
+`scripts/check_v1_0_frozen_surface_compatibility.py` using fixtures in
+`examples/public_contract/` and the public contract manifest. A future v1.0.0
+release must pass this guard. Preview APIs, maintainer-governance endpoints,
+raw solver artifacts, optional solver execution output details, and frontend
+layout are not part of the frozen surface unless explicitly promoted.

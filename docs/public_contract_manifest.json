@@ -7,6 +7,16 @@
   "deprecation_policy_doc": "docs/api_deprecation_policy.md",
   "endpoint_addition_checklist_doc": "docs/api_endpoint_addition_checklist.md",
   "change_request_template_doc": "docs/api_change_requests/api_surface_classification_change_template.md",
+  "v1_0_frozen_surface_compatibility_doc": "docs/v1_0_frozen_surface_compatibility.md",
+  "frozen_surface_compatibility_script": "scripts/check_v1_0_frozen_surface_compatibility.py",
+  "last_frozen_surface_compatibility_check": "2026-05-21",
+  "frozen_surface_compatibility_fixtures": {
+    "adapter_list_shape": "examples/public_contract/adapter_list_shape.json",
+    "workflow_plan_shape": "examples/public_contract/workflow_plan_shape.json",
+    "schema_public_fields": "examples/public_contract/schema_public_fields.json",
+    "cli_commands": "examples/public_contract/cli_commands.json",
+    "no_default_execution_guarantees": "examples/public_contract/no_default_execution_guarantees.json"
+  },
   "version_scope": "0.9.0rc9.dev0",
   "current_public_prerelease": "v0.9.0rc8",
   "public_contract_freeze": {

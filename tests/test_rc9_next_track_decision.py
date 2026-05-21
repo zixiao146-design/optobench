@@ -47,6 +47,8 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "docs/rc9_public_contract_drift_audit.md",
         "docs/api_change_governance.md",
         "docs/api_contract_promotion_workflow.md",
+        "scripts/check_v1_0_frozen_surface_compatibility.py",
+        "examples/public_contract/",
         "Preview APIs are not selected for automatic promotion",
     ]:
         assert phrase in text

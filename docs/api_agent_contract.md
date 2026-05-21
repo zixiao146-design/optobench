@@ -284,3 +284,14 @@ a summary, preview-boundary copy, and safety flags. It classifies calculators as
 `fixture_guarded_preview`, and the material library as user-must-verify preview
 data. It does not execute solvers, call external LLMs, or change the no
 production-grade validation boundary.
+
+## Frozen Surface Compatibility
+
+The Local Agent API remains classified rather than automatically frozen. The
+v1.0 frozen public surface is guarded separately by
+`scripts/check_v1_0_frozen_surface_compatibility.py`, which checks the console
+script, documented CLI commands, core schema public fields, adapter registry
+names, `adapter-list --json`, `workflow-plan --json`, package version
+semantics, and no-default solver/LLM/proprietary guarantees. Preview and
+maintainer-governance endpoints remain outside the frozen contract unless
+explicitly promoted.

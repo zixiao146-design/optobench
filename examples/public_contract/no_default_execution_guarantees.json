@@ -1,0 +1,18 @@
+{
+  "schema_version": "public_contract.no_default_execution_guarantees.v1",
+  "guarantees": {
+    "external_solver_executed_by_default": false,
+    "external_llm_called_by_default": false,
+    "proprietary_solver_required_by_default": false,
+    "upload_performed_by_default": false,
+    "tag_created_by_default": false,
+    "release_created_by_default": false
+  },
+  "docs": [
+    "docs/external_solver_policy.md",
+    "docs/external_llm_policy.md",
+    "docs/proprietary_solver_policy.md",
+    "docs/validation_boundary.md"
+  ],
+  "preview_endpoints_included": false
+}

@@ -63,6 +63,15 @@ release, TestPyPI upload, or PyPI publication.
 - Continue rc9.dev0 v1.0 readiness/backend engineering.
 - Revisit PyPI decision separately.
 - Prepare v1.0.0 only after explicit maintainer approval.
+
+## Follow-up Guardrail
+
+The selected rc9 backend readiness track now includes the v1.0 frozen surface
+compatibility guard. `scripts/check_v1_0_frozen_surface_compatibility.py` checks
+the console script, documented CLI commands, schema public fields, adapter
+registry names, `adapter-list --json`, `workflow-plan --json`, package version
+semantics, and no-default solver/LLM/proprietary guarantees. Preview APIs remain
+non-frozen unless explicitly promoted.
 - Keep `scripts/check_backend_evidence_invariants.py` in the backend smoke path
   so future evidence drift is caught before release planning.
 

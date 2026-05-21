@@ -141,6 +141,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "api_deprecation_policy.md",
         "api_deprecation_policy.zh-CN.md",
         "api_change_requests/api_surface_classification_change_template.md",
+        "v1_0_frozen_surface_compatibility.md",
+        "v1_0_frozen_surface_compatibility.zh-CN.md",
         "api_fixture_drift_policy.md",
         "api_fixture_drift_policy.zh-CN.md",
         "solver_evidence_immutability_policy.md",
@@ -413,6 +415,14 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "examples" / "optical_design" / "lens_raytrace_preview" / "spec.json").exists()
     assert (ROOT / "scripts" / "smoke_agent_api.sh").exists()
     assert (ROOT / "scripts" / "check_api_fixtures.py").exists()
+    assert (ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py").exists()
+    assert (ROOT / "examples" / "public_contract" / "adapter_list_shape.json").exists()
+    assert (ROOT / "examples" / "public_contract" / "workflow_plan_shape.json").exists()
+    assert (ROOT / "examples" / "public_contract" / "schema_public_fields.json").exists()
+    assert (ROOT / "examples" / "public_contract" / "cli_commands.json").exists()
+    assert (
+        ROOT / "examples" / "public_contract" / "no_default_execution_guarantees.json"
+    ).exists()
     assert (ROOT / "scripts" / "smoke_frontend_mvp.sh").exists()
     assert (ROOT / "scripts" / "smoke_frontend_visual.sh").exists()
     assert (ROOT / "scripts" / "generate_backend_capability_report.py").exists()
@@ -633,6 +643,7 @@ def test_release_and_preflight_scripts_do_not_publish():
         ROOT / "scripts" / "run_optional_solver_micro_benchmarks.sh",
         ROOT / "scripts" / "check_optional_solver_readiness.py",
         ROOT / "scripts" / "check_api_surface_classification.py",
+        ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py",
         ROOT / "scripts" / "smoke_agent_api.sh",
         ROOT / "scripts" / "smoke_backend_report.sh",
         ROOT / "scripts" / "generate_backend_capability_report.py",
