@@ -19,7 +19,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "0.9.0rc9.dev0"
+EXPECTED_VERSION = "0.9.0rc9"
 RUNTIME_MODULES = ("pydantic", "fastapi", "typer", "rich", "uvicorn")
 SOLVER_MODULES = ("meep", "gmsh", "mpb", "optiland", "elmer")
 

@@ -14,7 +14,7 @@ def test_rc9_release_strategy_records_active_dev_and_no_release_action():
     text = path.read_text(encoding="utf-8")
 
     for phrase in [
-        "`0.9.0rc9.dev0` is active development",
+        "`0.9.0rc9` is the post-version-switch package version",
         "Do not create a GitHub release now",
         "Keep PyPI publication as a separate decision",
         "Keep v1.0.0 planning and release approval as separate decisions",

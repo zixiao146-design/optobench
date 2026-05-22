@@ -7,7 +7,8 @@ release, upload, tag, version, solver, or publication actions.
 ## Current State
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
+- Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
 - v0.9.0rc9 tag: not created
@@ -22,15 +23,15 @@ release, upload, tag, version, solver, or publication actions.
 | Publish PyPI | No / not approved | PyPI publication approval remains not granted. |
 | Create v0.9.0rc9 tag | No / not approved | No tag command is authorized. |
 | Create GitHub release | No / not approved | No GitHub release command is authorized. |
-| Switch version to 1.0.0 | No / not approved | `pyproject.toml` and `__version__` remain `0.9.0rc9.dev0`. |
+| Switch version to 1.0.0 | No / not approved | `pyproject.toml` and `__version__` are `0.9.0rc9`; no 1.0.0 switch is authorized. |
 | Create v1.0.0 release | No / not approved | v1.0.0 release approval is not granted. |
 | Run optional solvers | No / not approved | No optional solver execution is authorized. |
 | Continue backend readiness engineering | Yes | Current safe next action. |
 | Frontend/demo polish | Optional future / not current blocker | Requires separate scope decision if pursued. |
 | Use rc9 release draft packet | Evidence input only / not approved | Draft materials are available for future maintainer review. |
 | Review rc9 release-draft approval | Pending maintainer approval / not approved | No explicit approval phrase has been recorded. |
-| Use rc9 version-switch preflight checklist | Future checklist only / not approved | Version remains `0.9.0rc9.dev0`. |
-| Check rc9 release approval status manifest | Pending-state gate / not approved | Machine-checkable gate keeps all approvals pending or not approved. |
+| Use rc9 version-switch approval | Done / version switch only | Does not approve release draft, tag, GitHub release, upload, PyPI, solver execution, or v1.0.0. |
+| Check rc9 release approval status manifest | Post-switch gate / release still not approved | Machine-checkable gate records only the version switch as approved. |
 | Record approval-gated readiness suite evidence | Yes / evidence only | Current 22-check evidence is recorded without approving release/upload/tag/version actions. |
 
 ## Governance Notes
@@ -41,19 +42,23 @@ release, upload, tag, version, solver, or publication actions.
 - Each release/upload/tag/version action requires separate explicit maintainer approval.
 - The current safe next action is backend readiness engineering and evidence review.
 - The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
-  packet do not authorize version switch, tag creation, GitHub release creation,
-  TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+  packet do not authorize tag creation, GitHub release creation, TestPyPI
+  upload, PyPI publication, solver execution, or v1.0.0.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task only.
+- The version-switch approval is recorded and performed; the preflight
+  checklist remains evidence for that completed task.
+- The version-switch approval does not approve release draft, tag, GitHub release, upload, PyPI, solver execution, or v1.0.0.
 - The rc9 release approval status manifest and checker are included in the
   quality/readiness evidence chain and do not approve any release action.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence.
 - The historical archived 2026-05-22 run remains 21-check evidence.
-- This run does not authorize version switch, tag creation, GitHub release
-  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-- No version switch, tag creation, GitHub release creation, TestPyPI upload,
-  PyPI publication, solver execution, or v1.0.0 release is authorized.
+- The post-version-switch readiness suite run is available as 22-check
+  evidence.
+- These runs do not authorize tag creation, GitHub release creation, TestPyPI
+  upload, PyPI publication, solver execution, or v1.0.0.
+- No tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
+  solver execution, or v1.0.0 release is authorized.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.

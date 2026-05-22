@@ -2,14 +2,14 @@
 
 This is a maintainer approval review record, not release authorization. It
 records the current review entry point for deciding whether a future task may
-move from `0.9.0rc9.dev0` development state into rc9 release-draft,
-version-switch, tag/release, or upload workflows.
+move from the post-version-switch `0.9.0rc9` package state into rc9
+release-draft, tag/release, or upload workflows.
 
 ## Review Status
 
 - review status: pending maintainer approval
 - rc9 release draft approval: not granted
-- version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved
+- version switch approval: granted and performed
 - v0.9.0rc9 tag creation: not approved
 - GitHub release creation: not approved
 - TestPyPI upload: not approved
@@ -19,7 +19,8 @@ version-switch, tag/release, or upload workflows.
 ## Current State
 
 - current public prerelease: v0.9.0rc8
-- current main development version: 0.9.0rc9.dev0
+- current package version: 0.9.0rc9
+- version switch approval record: prepared
 - v0.9.0rc9 release notes draft: prepared
 - GitHub release draft text: prepared
 - rc9 release draft decision packet: prepared
@@ -33,6 +34,8 @@ version-switch, tag/release, or upload workflows.
 
 - `docs/release_notes_v0.9.0rc9.md`
 - `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_version_switch_approval_2026-05-22.md`
+- `docs/rc9_version_switch_verification_2026-05-22.md`
 - `docs/rc9_release_draft_decision_packet.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
@@ -77,7 +80,8 @@ version-switch, tag/release, or upload workflows.
 ## Explicit Non-approvals
 
 - No release draft approval is granted by this review.
-- No version switch is approved by this review.
+- Version switch approval is recorded separately in
+  `docs/rc9_version_switch_approval_2026-05-22.md`.
 - No tag creation is approved by this review.
 - No GitHub release creation is approved by this review.
 - No TestPyPI upload is approved by this review.
@@ -88,14 +92,14 @@ version-switch, tag/release, or upload workflows.
 ## Boundary
 
 - This review does not authorize release, upload, tag creation, GitHub release
-  creation, solver execution, publication, or version change.
+  creation, solver execution, publication, or any further version change.
 - A passing readiness suite is necessary review input, not sufficient release
   approval.
 - Draft release notes and GitHub draft text are future maintainer review input
   only.
-- The machine-checkable approval status manifest is a pending-state gate only;
-  it does not approve release, upload, tag creation, GitHub release creation,
-  solver execution, publication, or version change.
+- The machine-checkable approval status manifest records only the approved
+  version switch; it does not approve release draft preparation, upload, tag
+  creation, GitHub release creation, solver execution, publication, or v1.0.0.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.
@@ -104,5 +108,6 @@ version-switch, tag/release, or upload workflows.
 ## Next Safe Action
 
 - Continue maintainer review.
-- Wait for explicit maintainer approval phrase before version switch, release
-  draft approval, tag/release creation, TestPyPI upload, or PyPI publication.
+- Wait for explicit maintainer approval phrase before release draft approval,
+  tag/release creation, TestPyPI upload, PyPI publication, or any further
+  version change.

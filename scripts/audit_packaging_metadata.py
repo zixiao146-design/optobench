@@ -16,7 +16,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "0.9.0rc9.dev0"
+EXPECTED_VERSION = "0.9.0rc9"
 FORBIDDEN_SOLVER_DEPENDENCIES = {
     "meep",
     "gmsh",

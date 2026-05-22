@@ -14,7 +14,7 @@ def test_docs_index_exists_and_links_major_docs():
     text = index.read_text(encoding="utf-8")
     required = [
         "Current public prerelease: v0.9.0rc8",
-        "Current main development version: `0.9.0rc9.dev0`",
+        "Current package version: `0.9.0rc9`",
         "release_readiness_current.md",
         "release_readiness_v0.9.0rc9.md",
         "rc9_v1_0_readiness_gap_audit.md",
@@ -37,6 +37,8 @@ def test_docs_index_exists_and_links_major_docs():
         "rc9_release_draft_decision_packet.md",
         "rc9_release_draft_approval_review.md",
         "rc9_version_switch_preflight_checklist.md",
+        "rc9_version_switch_approval_2026-05-22.md",
+        "rc9_version_switch_verification_2026-05-22.md",
         "rc9_release_approval_status_manifest.md",
         "testpypi_upload_approval_v0.9.0rc9.dev0.md",
         "post_release_status_v0.9.0rc8.md",

@@ -15,13 +15,13 @@ def test_v1_0_planning_review_decision_exists_and_records_review_ready_status():
 
     for phrase in [
         "Current public prerelease: v0.9.0rc8",
-        "Current main development version: 0.9.0rc9.dev0",
+        "Current package version: 0.9.0rc9",
         "v1.0 planning package status: review-ready",
         "v1.0.0 release approval: not granted",
         "PyPI publication approval: not granted",
         "TestPyPI upload approval: not granted",
         "v0.9.0rc9 release draft approval: not granted",
-        "current next track: continue rc9.dev0 v1.0 readiness/backend engineering",
+        "current next track: continue rc9 readiness/backend engineering",
     ]:
         assert phrase in text
 
@@ -43,7 +43,7 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "no v1.0.0",
         "No production-grade validation claim is made",
         "No formal convergence proof claim is made",
-        "Continue rc9.dev0 v1.0 readiness/backend engineering",
+        "Continue rc9 v1.0 readiness/backend engineering",
         "scripts/check_backend_evidence_invariants.py",
         "docs/api_surface_classification.md",
         "docs/rc9_public_contract_drift_audit.md",
@@ -75,9 +75,9 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "not sufficient release approval",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "future maintainer review only",
-        "do not authorize version switch",
+        "does not authorize tag creation",
         "pending maintainer approval",
-        "future approved task only",
+        "completed approved task",
         "The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions",
     ]:
         assert phrase in text

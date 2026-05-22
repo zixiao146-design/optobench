@@ -36,7 +36,7 @@ pytest, build, package contents audit, `make check`, and
 - `OSA_READINESS_SUITE_SKIP_PYTEST=1` skips the direct `python -m pytest` step.
 - `OSA_READINESS_SUITE_REPORT=/tmp/osa-rc9-v1-readiness-suite.json` writes a
   JSON report with `checks`, `passed`, `failed`, `skipped`,
-  `current_public_prerelease`, `main_development_version`, and safety flags.
+  `current_public_prerelease`, package/version state, and safety flags.
 
 ## What It Does Not Do
 
@@ -58,6 +58,8 @@ pytest, build, package contents audit, `make check`, and
 - JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 - Approval-gated run evidence: `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
 - Approval-gated JSON report: `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
+- Post-version-switch verification: `docs/rc9_version_switch_verification_2026-05-22.md`
+- Post-version-switch JSON report: `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
@@ -65,7 +67,8 @@ The review decision accepts the suite as preflight evidence input only. A
 passing suite is necessary review input, not sufficient release approval. rc9
 release draft approval, TestPyPI upload approval, PyPI publication approval,
 tag creation approval, GitHub release approval, version switch to `1.0.0`, and
-`v1.0.0` release approval remain not granted.
+`v1.0.0` release approval remain not granted. The rc9 version switch to
+`0.9.0rc9` is approved and performed.
 
 The 2026-05-22 no-skip readiness suite run is available as evidence. This run
 does not authorize release, upload, tag/release creation, solver execution,
@@ -75,7 +78,8 @@ expected to report 22 checks passed when all current gates pass. The archived
 2026-05-22 run remains historical evidence with 21 checks passed.
 
 The approval-gated 2026-05-22 readiness suite run is available as current
-22-check evidence. This run does not authorize version switch, tag creation,
+22-check evidence. The post-version-switch readiness suite run is also
+available as 22-check evidence. These runs do not authorize tag creation,
 GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
 or v1.0.0.
 

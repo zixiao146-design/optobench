@@ -24,7 +24,7 @@ from optical_spec_agent.examples.domain_benchmarks import (  # noqa: E402
 )
 
 
-EXPECTED_VERSION = "0.9.0rc9.dev0"
+EXPECTED_VERSION = "0.9.0rc9"
 CURRENT_PUBLIC_PRERELEASE = "v0.9.0rc8"
 EXPECTED_TESTPYPI_VERSION = "0.9.0rc6.dev0"
 SOLVER_EXPECTATIONS = {
@@ -88,12 +88,12 @@ def _check_version_and_release_state(findings: list[str]) -> dict[str, Any]:
         "docs/release_readiness_current.md",
         [
             "Current public prerelease: `v0.9.0rc8`",
-            "Current main development version: `0.9.0rc9.dev0`",
+            "Current package version: `0.9.0rc9`",
             "`v0.9.0rc9` tag has not been created",
             "`v1.0.0` tag has not been created",
             "PyPI published: no",
             "TestPyPI uploaded: yes, for `0.9.0rc6.dev0`",
-            "TestPyPI upload for `0.9.0rc9.dev0`: not performed",
+            "TestPyPI upload for `0.9.0rc9`: not performed",
             "PyPI publication approval: not granted",
         ],
         findings,
@@ -102,7 +102,7 @@ def _check_version_and_release_state(findings: list[str]) -> dict[str, Any]:
         "docs/rc9_next_track_decision.md",
         [
             "Current public prerelease remains v0.9.0rc8",
-            "Current main development version remains 0.9.0rc9.dev0",
+            "Current package version is 0.9.0rc9 after the approved version switch",
             "v0.9.0rc9 tag has not been created",
             "v1.0.0 tag has not been created",
             "No TestPyPI upload is approved",

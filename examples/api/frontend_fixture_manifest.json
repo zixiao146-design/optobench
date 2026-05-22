@@ -1,6 +1,6 @@
 {
   "current_public_prerelease": "v0.9.0rc8",
-  "current_main_development_version": "0.9.0rc9.dev0",
+  "current_main_development_version": "0.9.0rc9",
   "api_contract_version": "0.1",
   "frontend_implementation": "mvp implemented under frontend/",
   "demo_mode": "available; demo fixtures are not live validation",

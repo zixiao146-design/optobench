@@ -8,7 +8,8 @@ release, upload, tag creation, or publication.
 ## Current State
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
+- Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
 - v0.9.0rc9 tag: not created
@@ -37,9 +38,15 @@ release, upload, tag creation, or publication.
 | Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
 | Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | Approval-gated suite run evidence | `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
+| Post-version-switch suite run evidence | `docs/rc9_version_switch_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | rc9 release draft materials | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, `docs/rc9_release_draft_decision_packet.md` | Review docs; draft materials are future maintainer review input only |
 | rc9 approval review | `docs/rc9_release_draft_approval_review.md`, `docs/rc9_version_switch_preflight_checklist.md` | Pending maintainer approval; version-switch checklist is future-only |
 | rc9 approval status gate | `validation/rc9_release_approval_status.json`, `docs/rc9_release_approval_status_manifest.md` | `python scripts/check_rc9_release_approval_status.py --json` |
+
+Version switch records:
+
+- docs/rc9_version_switch_approval_2026-05-22.md
+- docs/rc9_version_switch_verification_2026-05-22.md
 
 ## Release Relevance
 
@@ -69,22 +76,27 @@ release, upload, tag creation, or publication.
   execution not approved.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
-- Draft materials do not authorize version switch, tag creation, GitHub release
-  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-- Final dist artifact names remain pending until a separately approved version
-  switch.
+- Draft materials do not authorize tag creation, GitHub release creation,
+  TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- Version switch is approved and performed; local dist artifact names now
+  verify as `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
+  `optical_spec_agent-0.9.0rc9.tar.gz` after local build.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task
-  only.
-- The machine-checkable rc9 approval status gate keeps release draft, version
-  switch, tag, GitHub release, TestPyPI, PyPI, v1.0.0, and optional solver
-  execution approvals pending / not granted / not approved.
+- The version-switch approval and post-switch verification records are
+  available.
+- The machine-checkable rc9 approval status gate records only the version
+  switch as approved; release draft, tag, GitHub release, TestPyPI, PyPI,
+  v1.0.0, and optional solver execution remain not granted / not approved.
 - The current readiness suite is expected to run 22 checks.
 - The current readiness suite includes this approval gate and is expected to
   run 22 checks; the archived 2026-05-22 run remains a historical 21-check
   evidence record.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence.
-- The historical archived 2026-05-22 run remains 21-check evidence.
 - This run does not authorize version switch, tag creation, GitHub release
   creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- The post-version-switch readiness suite run is available as 22-check
+  evidence.
+- The historical archived 2026-05-22 run remains 21-check evidence.
+- These runs do not authorize tag creation, GitHub release creation, TestPyPI
+  upload, PyPI publication, solver execution, or v1.0.0.

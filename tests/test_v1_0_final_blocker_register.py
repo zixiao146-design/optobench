@@ -40,6 +40,6 @@ def test_v1_0_final_blocker_register_classifies_key_items():
         "docs/v1_0_planning_review_decision.md",
         "docs/rc9_next_track_decision.md",
         "planning package review-ready",
-        "Current next track: continue `0.9.0rc9.dev0` backend readiness engineering",
+        "Current package version: `0.9.0rc9`",
     ]:
         assert phrase in text

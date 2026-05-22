@@ -10,20 +10,21 @@ v1.0.0 release authorization.
 - v0.9.0rc8 release URL:
   https://github.com/zixiao146-design/optical-spec-agent/releases/tag/v0.9.0rc8
 - v0.9.0rc8 target commit: e9b219863026665dcf59c52a4dc29205eb1e15f4
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
+- Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - v0.9.0rc9 tag: not created
 - v1.0.0 tag: not created
 - PyPI: not published
 - TestPyPI uploaded and verified only for 0.9.0rc6.dev0
-- TestPyPI upload for 0.9.0rc9.dev0: not performed
+- TestPyPI upload for 0.9.0rc9: not performed
 - PyPI publication approval: not granted
 
-## Why Main Moved To 0.9.0rc9.dev0
+## Why Main Moved To 0.9.0rc9
 
 v0.9.0rc8 is already a published GitHub prerelease. Post-release commits on
-`main` should not keep building as 0.9.0rc8. The 0.9.0rc9.dev0 version marks
-post-rc8 development toward the next candidate. 0.9.0rc9.dev0 is not itself a
-public release.
+`main` should not keep building as 0.9.0rc8. The approved switch to 0.9.0rc9
+marks the rc9 candidate package version. 0.9.0rc9 is not a public release until
+tag/release approval is granted and performed.
 
 ## v0.9.0rc9 Development Goals
 
@@ -42,7 +43,7 @@ public release.
 
 ## Required Checks Before A Future v0.9.0rc9 Release Draft
 
-- `project.version` must change from 0.9.0rc9.dev0 to 0.9.0rc9.
+- `project.version` is 0.9.0rc9.
 - `__version__` must match.
 - Validation claim audit passed.
 - Application domain benchmarks passed.
@@ -78,13 +79,15 @@ public release.
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
   creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-- Final dist artifact names remain pending until a separately approved version
-  switch.
+- Local dist artifact names are verified as
+  `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
+  `optical_spec_agent-0.9.0rc9.tar.gz` after local build; artifacts are not
+  committed or uploaded.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task
-  only.
-- The machine-checkable approval status manifest keeps all approvals pending or
-  not approved and does not authorize release/upload/tag/version actions.
+- The version-switch approval and post-switch verification records are
+  available.
+- The machine-checkable approval status manifest records only the version
+  switch as approved; it does not authorize release/upload/tag actions.
 
 ## Non-goals
 
@@ -118,13 +121,18 @@ public release.
 - Approval-gated run record: `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`.
 - Approval-gated JSON report: `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`.
 - Approval-gated result: 22 passed / 0 failed / 0 skipped.
+- Post-version-switch run record:
+  `docs/rc9_version_switch_verification_2026-05-22.md`.
+- Post-version-switch JSON report:
+  `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`.
+- Post-version-switch result: 22 passed / 0 failed / 0 skipped.
 - The 2026-05-22 no-skip readiness suite run is available as evidence.
 - Current readiness suite after adding the rc9 approval status gate is expected
   to run 22 checks; the archived 2026-05-22 run remains 21-check evidence.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence.
 - A passing run is necessary review input, not sufficient release approval.
-- This run does not authorize release, upload, tag/release creation, solver
-  execution, publication, or version change.
-- This run does not authorize version switch, tag creation, GitHub release
-  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- These runs do not authorize release, upload, tag/release creation, solver
+  execution, publication, or further version change.
+- These runs do not authorize tag creation, GitHub release creation, TestPyPI
+  upload, PyPI publication, solver execution, or v1.0.0.

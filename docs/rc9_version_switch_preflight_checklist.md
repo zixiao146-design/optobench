@@ -1,9 +1,12 @@
 # rc9 Version Switch Preflight Checklist
 
-This is a future checklist, not version switch approval. The current version
-remains 0.9.0rc9.dev0; current version remains 0.9.0rc9.dev0.
+This checklist was prepared before the version switch and now records the
+completed version-switch preflight trail. Version switch approval has now been
+recorded in `docs/rc9_version_switch_approval_2026-05-22.md`, and the current
+package version is 0.9.0rc9.
+The current package version is 0.9.0rc9.
 
-Only after explicit maintainer approval may a future task change:
+The approved version-switch task changed:
 
 - `pyproject.toml` project.version from 0.9.0rc9.dev0 to 0.9.0rc9
 - `src/optical_spec_agent/__init__.py` `__version__` from 0.9.0rc9.dev0 to
@@ -33,7 +36,8 @@ Only after explicit maintainer approval may a future task change:
 
 ## Non-approval Boundary
 
-- This checklist does not approve the version switch.
+- Version switch approval has now been recorded separately; this checklist did
+  not approve it on its own.
 - This checklist does not approve tag creation.
 - This checklist does not approve GitHub release creation.
 - This checklist does not approve TestPyPI upload.

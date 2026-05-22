@@ -1,12 +1,13 @@
 # Packaging Gate
 
-Version scope: current `main` development version `0.9.0rc9.dev0` after the
-verified public `v0.9.0rc8` prerelease.
+Version scope: current `main` package version `0.9.0rc9` after the approved
+version switch from `0.9.0rc9.dev0` and the verified public `v0.9.0rc8`
+prerelease.
 
 ## Current package baseline
 
 - Package name: `optical-spec-agent`
-- Current main development version: `0.9.0rc9.dev0`
+- Current package version: `0.9.0rc9`
 - Current public prerelease: `v0.9.0rc8`
 - Product positioning: open-source-solver-first
 - `v0.9.0rc1`, `v0.9.0rc2`, `v0.9.0rc3`, `v0.9.0rc4`, `v0.9.0rc5`,
@@ -17,7 +18,7 @@ verified public `v0.9.0rc8` prerelease.
 - `v0.9.0rc9` tag: not created
 - PyPI status: not published
 - TestPyPI status: uploaded for 0.9.0rc6.dev0
-- TestPyPI upload for 0.9.0rc9.dev0: not performed
+- TestPyPI upload for 0.9.0rc9: not performed
 - TestPyPI dry-run gate doc: `docs/testpypi_dry_run_gate.md`
 - TestPyPI no-upload preflight script: `scripts/testpypi_preflight.sh`
 - One-command quality gate script: `scripts/run_quality_gates.sh`
@@ -28,9 +29,9 @@ verified public `v0.9.0rc8` prerelease.
   `docs/testpypi_status_v0.9.0rc6.dev0.md`
 - TestPyPI upload approval record for rc9 development:
   `docs/testpypi_upload_approval_v0.9.0rc9.dev0.md`
-- TestPyPI upload approval status for 0.9.0rc9.dev0: pending
-- TestPyPI upload authorized for rc9.dev0: no
-- Upload command authorized for 0.9.0rc9.dev0: no
+- TestPyPI upload approval status for 0.9.0rc9: pending
+- TestPyPI upload authorized for rc9: no
+- Upload command authorized for 0.9.0rc9: no
 - TestPyPI clean install verification: passed
 - PyPI publication approval: not granted
 - Runtime compatibility matrix: `docs/runtime_compatibility_matrix.md`
@@ -44,8 +45,8 @@ verified public `v0.9.0rc8` prerelease.
 - Build backend: `hatchling`
 - Console script: `optical-spec`
 - Expected build artifacts for current main:
-  - `optical_spec_agent-0.9.0rc9.dev0-py3-none-any.whl`
-  - `optical_spec_agent-0.9.0rc9.dev0.tar.gz`
+  - `optical_spec_agent-0.9.0rc9-py3-none-any.whl`
+  - `optical_spec_agent-0.9.0rc9.tar.gz`
 
 ## Packaging checks required before publication
 

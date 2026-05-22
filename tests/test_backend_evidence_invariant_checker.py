@@ -53,7 +53,7 @@ def test_backend_evidence_invariant_checker_json_report(tmp_path):
     assert payload["upload_performed"] is False
     assert payload["tag_created"] is False
     assert payload["release_created"] is False
-    assert payload["version_release_state"]["pyproject_version"] == "0.9.0rc9.dev0"
+    assert payload["version_release_state"]["pyproject_version"] == "0.9.0rc9"
     assert payload["solver_evidence_state"]["closed_for"] == [
         "gmsh",
         "optiland",
@@ -84,4 +84,3 @@ def test_backend_evidence_invariant_checker_has_no_external_action_commands():
     ]
     for phrase in forbidden:
         assert phrase not in text
-

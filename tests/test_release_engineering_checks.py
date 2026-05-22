@@ -814,7 +814,7 @@ def test_public_contract_freeze_artifacts_are_tracked():
     assert "TestPyPI uploaded and verified for `0.9.0rc6.dev0`" in freeze
     assert "PyPI published: no" in freeze
     assert "Public contract freeze: approved" in freeze
-    assert manifest["version_scope"] == "0.9.0rc9.dev0"
+    assert manifest["version_scope"] == "0.9.0rc9"
     assert manifest["current_public_prerelease"] == "v0.9.0rc8"
     assert manifest["release_state"]["pypi_published"] is False
     assert manifest["release_state"]["testpypi_uploaded"] is True

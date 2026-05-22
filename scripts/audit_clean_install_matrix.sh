@@ -28,8 +28,8 @@ print(data["project"]["version"])
 PY
 )"
 
-if [[ "${PROJECT_VERSION}" != "0.9.0rc9.dev0" ]]; then
-  echo "ERROR: clean install matrix expected 0.9.0rc9.dev0, got ${PROJECT_VERSION}" >&2
+if [[ "${PROJECT_VERSION}" != "0.9.0rc9" ]]; then
+  echo "ERROR: clean install matrix expected 0.9.0rc9, got ${PROJECT_VERSION}" >&2
   exit 1
 fi
 

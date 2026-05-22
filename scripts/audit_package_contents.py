@@ -14,7 +14,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-EXPECTED_VERSION = "0.9.0rc9.dev0"
+EXPECTED_VERSION = "0.9.0rc9"
 WHEEL_GLOB = f"optical_spec_agent-{EXPECTED_VERSION}-*.whl"
 SDIST_NAME = f"optical_spec_agent-{EXPECTED_VERSION}.tar.gz"
 FORBIDDEN_PATH_PARTS = (

@@ -7,7 +7,8 @@ release, TestPyPI upload, or PyPI publication.
 ## Current state
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
+- Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
 - v0.9.0rc9 tag: not created
@@ -32,7 +33,8 @@ release, TestPyPI upload, or PyPI publication.
 - PyPI publication approval: not granted
 - TestPyPI upload approval: not granted
 - v0.9.0rc9 release draft approval: not granted
-- current next track: continue rc9.dev0 v1.0 readiness/backend engineering
+- current next track: continue rc9 readiness/backend engineering; tag/release
+  and v1.0.0 remain not approved
 
 ## Decision rationale
 
@@ -60,7 +62,7 @@ release, TestPyPI upload, or PyPI publication.
 
 ## Recommended next step
 
-- Continue rc9.dev0 v1.0 readiness/backend engineering.
+- Continue rc9 v1.0 readiness/backend engineering.
 - Revisit PyPI decision separately.
 - Prepare v1.0.0 only after explicit maintainer approval.
 
@@ -128,17 +130,22 @@ not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
 The approval-gated 2026-05-22 readiness suite run is available as current
 22-check evidence. The historical archived 2026-05-22 run remains 21-check
-evidence. This run does not authorize version switch, tag creation, GitHub
-release creation, TestPyPI upload, PyPI publication, solver execution, or
-v1.0.0.
+evidence. This run does not authorize tag creation, GitHub release creation,
+TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+The approved version switch from 0.9.0rc9.dev0 to 0.9.0rc9 is complete, and
+the post-version-switch readiness suite run is available as 22-check evidence:
+`docs/rc9_version_switch_verification_2026-05-22.md` and
+`validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`.
+This does not authorize tag creation, GitHub release creation, TestPyPI upload,
+PyPI publication, solver execution, or v1.0.0.
 The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
 packet are also available for future maintainer review only; they do not
-authorize version switch, tag creation, GitHub release creation, TestPyPI
-upload, PyPI publication, solver execution, or v1.0.0.
-Draft materials do not authorize version switch.
+authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
+publication, solver execution, or v1.0.0.
+Draft materials do not authorize tag creation, GitHub release creation,
+TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 The rc9 release-draft approval review remains pending maintainer approval in
 `docs/rc9_release_draft_approval_review.md`. The version-switch preflight
 checklist in `docs/rc9_version_switch_preflight_checklist.md` is prepared for a
-future approved task only. No version switch, tag creation, GitHub release
-creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0 release
-is authorized.
+completed approved task. No tag creation, GitHub release creation, TestPyPI
+upload, PyPI publication, solver execution, or v1.0.0 release is authorized.

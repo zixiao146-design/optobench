@@ -4,13 +4,16 @@ This document describes the current `main` branch. It is not a release tag.
 
 ## Current State
 
-- `pyproject.toml` package version on `main`: `0.9.0rc9.dev0`
+- `pyproject.toml` package version on `main`: `0.9.0rc9`
 - Current public prerelease: `v0.9.0rc8`
-- Current main development version: `0.9.0rc9.dev0`
-- Main branch state: post-v0.9.0rc8 development toward v0.9.0rc9
+- Current package version: `0.9.0rc9`
+- Version switch from `0.9.0rc9.dev0` to `0.9.0rc9`: approved and performed
+- Main branch state: post-version-switch rc9 candidate package state; v0.9.0rc9
+  remains untagged and unreleased
 - Product positioning: open-source-solver-first
 - `v0.9.0rc8` GitHub prerelease has been created and verified
-- `0.9.0rc9.dev0` is not a public release
+- `0.9.0rc9` is not a public release until tag/release approval is granted and
+  performed
 - GitHub release for `v0.9.0rc9`: not created
 - `v0.9.0rc9` tag has not been created
 - `v1.0.0` tag has not been created
@@ -20,7 +23,7 @@ This document describes the current `main` branch. It is not a release tag.
 - Latest release-status commit: `b11b103`
 - PyPI published: no
 - TestPyPI uploaded: yes, for `0.9.0rc6.dev0`
-- TestPyPI upload for `0.9.0rc9.dev0`: not performed
+- TestPyPI upload for `0.9.0rc9`: not performed
 - TestPyPI upload approval record:
   `docs/testpypi_upload_approval_v0.9.0rc6.dev0.md`
 - TestPyPI upload approval record for rc7:
@@ -36,9 +39,9 @@ This document describes the current `main` branch. It is not a release tag.
 - TestPyPI Trusted Publishing workflow:
   `.github/workflows/testpypi-trusted-publish.yml` (manual, passed for
   `0.9.0rc6.dev0`)
-- TestPyPI upload approval status for 0.9.0rc9.dev0: pending
-- TestPyPI upload authorized for rc9.dev0: no
-- Upload command authorized for 0.9.0rc9.dev0: no
+- TestPyPI upload approval status for 0.9.0rc9: pending / not approved
+- TestPyPI upload authorized for rc9: no
+- Upload command authorized for 0.9.0rc9: no
 - Latest TestPyPI upload attempt result: failed with HTTP 403 Forbidden
 - TestPyPI Trusted Publishing result: completed
 - TestPyPI clean install verification: passed

@@ -50,7 +50,7 @@ def test_package_contents_audit_script_runs_after_build(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["status"] == "passed"
-    assert report["expected_version"] == "0.9.0rc9.dev0"
+    assert report["expected_version"] == "0.9.0rc9"
     assert report["wheel"]["entry_points_include_optical_spec"] is True
     assert report["wheel"]["forbidden_members"] == []
     assert report["sdist"]["forbidden_members"] == []
@@ -68,4 +68,3 @@ def test_package_contents_audit_script_has_no_publish_or_release_commands():
     ]
     for phrase in forbidden:
         assert phrase not in text
-

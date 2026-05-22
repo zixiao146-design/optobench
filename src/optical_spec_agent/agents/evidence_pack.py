@@ -344,7 +344,7 @@ def generate_backend_evidence_pack(
             },
         ],
         maintainer_review_questions=[
-            "Is backend evidence sufficient for continued post-v0.9.0rc8 v0.9.0rc9.dev0 readiness work?",
+            "Is backend evidence sufficient for continued post-v0.9.0rc8 v0.9.0rc9 readiness work?",
             "Is the rc8 backend readiness review sufficient as a maintainer-facing summary of optional solver evidence?",
             "Is PyPI still deferred?",
             "Should the frontend display backend evidence next?",

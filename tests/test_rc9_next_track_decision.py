@@ -36,7 +36,7 @@ def test_rc9_next_track_decision_keeps_release_boundaries_clear():
         "PyPI is still deferred",
         "Frontend polish is optional future work",
         "Current public prerelease remains v0.9.0rc8",
-        "Current main development version remains 0.9.0rc9.dev0",
+        "Current package version is 0.9.0rc9",
         "v0.9.0rc9 tag has not been created",
         "v1.0.0 tag has not been created",
         "No production-grade validation claim is made",

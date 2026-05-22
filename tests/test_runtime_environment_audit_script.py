@@ -40,8 +40,8 @@ def test_runtime_environment_audit_script_runs_and_writes_json(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["status"] == "passed"
-    assert report["project_version"] == "0.9.0rc9.dev0"
-    assert report["package_version"] == "0.9.0rc9.dev0"
+    assert report["project_version"] == "0.9.0rc9"
+    assert report["package_version"] == "0.9.0rc9"
     assert report["solver_modules_required_for_import"] is False
     assert report["frontend_dependencies_required_for_python_import"] is False
     assert report["solver_execution_performed"] is False
@@ -59,4 +59,3 @@ def test_runtime_environment_audit_script_has_no_publish_release_or_solver_opt_i
     ]
     for phrase in forbidden:
         assert phrase not in text
-

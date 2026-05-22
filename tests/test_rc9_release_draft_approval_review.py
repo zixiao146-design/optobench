@@ -35,7 +35,7 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "rc9 Release Draft Approval Review",
         "review status: pending maintainer approval",
         "rc9 release draft approval: not granted",
-        "version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved",
+        "version switch approval: granted and performed",
         "v0.9.0rc9 tag creation: not approved",
         "GitHub release creation: not approved",
         "TestPyPI upload: not approved",
@@ -54,14 +54,14 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "I approve creating tag v0.9.0rc9 for optical-spec-agent",
         "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent",
         "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9",
-        "No version switch is approved by this review",
+        "Version switch approval is recorded separately",
         "No tag creation is approved by this review",
         "No GitHub release creation is approved by this review",
         "No TestPyPI upload is approved by this review",
         "No PyPI publication is approved by this review",
         "No v1.0.0 release is approved by this review",
         "machine-checkable approval status manifest",
-        "pending-state gate only",
+        "records only the approved",
     ]:
         assert phrase in text
 
@@ -73,11 +73,11 @@ def test_rc9_version_switch_preflight_checklist_is_future_only():
 
     for phrase in [
         "rc9 Version Switch Preflight Checklist",
-        "future checklist",
-        "current version remains 0.9.0rc9.dev0",
+        "prepared before the version switch",
+        "current package version is 0.9.0rc9",
         "pyproject.toml project.version from 0.9.0rc9.dev0 to 0.9.0rc9",
         "__version__ from 0.9.0rc9.dev0 to 0.9.0rc9",
-        "This checklist does not approve the version switch",
+        "Version switch approval has now been recorded separately",
         "This checklist does not approve tag creation",
         "This checklist does not approve GitHub release creation",
         "This checklist does not approve TestPyPI upload",

@@ -52,7 +52,8 @@ items, and evidence already stable enough for maintainer review.
 - Review status: planning package review-ready.
 - `v1.0.0` release approval remains not granted.
 - PyPI publication approval remains not granted.
-- Current next track: continue `0.9.0rc9.dev0` backend readiness engineering.
+- Current package version: `0.9.0rc9`; version switch is approved and
+  performed, while v1.0.0 remains not approved.
 
 ## Packaging / Dependency / License Guardrails
 
@@ -99,6 +100,9 @@ items, and evidence already stable enough for maintainer review.
 - JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`.
 - Approval-gated run record: `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`.
 - Approval-gated JSON run report: `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`.
+- Version-switch approval: `docs/rc9_version_switch_approval_2026-05-22.md`.
+- Post-version-switch verification: `docs/rc9_version_switch_verification_2026-05-22.md`.
+- Post-version-switch readiness JSON: `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`.
 - rc9 release notes draft: `docs/release_notes_v0.9.0rc9.md`.
 - rc9 GitHub release draft text: `docs/github_release_draft_v0.9.0rc9.md`.
 - rc9 release draft decision packet: `docs/rc9_release_draft_decision_packet.md`.
@@ -118,8 +122,8 @@ items, and evidence already stable enough for maintainer review.
   release creation, TestPyPI upload, PyPI publication, solver execution, or
   v1.0.0.
 - The rc9 draft materials are future maintainer review input only and do not
-  authorize version switch, tag creation, GitHub release creation, TestPyPI
-  upload, PyPI publication, solver execution, or v1.0.0.
+  authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
+  publication, solver execution, or v1.0.0.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task
-  only.
+- The version-switch approval and post-switch verification records are
+  available.

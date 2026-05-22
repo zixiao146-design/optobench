@@ -1,11 +1,11 @@
 # rc9 Release Strategy
 
-`0.9.0rc9.dev0` is active development after the verified `v0.9.0rc8` GitHub
-prerelease. It is not a public release.
+`0.9.0rc9` is the post-version-switch package version after the verified
+`v0.9.0rc8` GitHub prerelease. It is not tagged or released.
 
 ## Strategy
 
-- Keep main on `0.9.0rc9.dev0` while rc9 backend readiness work continues.
+- Keep main on `0.9.0rc9` while rc9 release-draft review continues.
 - Wait for a new substantive change or explicit maintainer decision before
   preparing a v0.9.0rc9 release draft.
 - Do not create a v0.9.0rc9 tag now.
@@ -28,8 +28,8 @@ prerelease. It is not a public release.
 - `python -m build` passed.
 - `make check` passed.
 - CLI examples passed.
-- Dist filenames contain `0.9.0rc9` only after the version is intentionally
-  changed from `0.9.0rc9.dev0` to `0.9.0rc9`.
+- Dist filenames now contain `0.9.0rc9` after the approved version switch; the
+  local artifacts remain verification-only and are not committed.
 - Review `docs/release_notes_v0.9.0rc9.md`,
   `docs/github_release_draft_v0.9.0rc9.md`, and
   `docs/rc9_release_draft_decision_packet.md`.
@@ -42,11 +42,11 @@ prerelease. It is not a public release.
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
   creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-- Final dist artifact names remain pending until a separately approved version
-  switch.
+- Final local dist artifact names are verified only after local build; no
+  upload is authorized.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task
-  only.
+- The version-switch approval and post-switch verification records are
+  available for maintainer review.
 
 ## Non-goals
 

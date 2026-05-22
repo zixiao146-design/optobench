@@ -15,7 +15,7 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
 
     assert "TestPyPI uploaded: yes" in text
     assert "TestPyPI version: 0.9.0rc6.dev0" in text
-    assert "TestPyPI upload for 0.9.0rc9.dev0: not performed" in text
+    assert "TestPyPI upload for 0.9.0rc9: not performed" in text
     assert "Clean install from TestPyPI: passed" in text
     assert "PyPI published: no" in text
     assert "PyPI publication approval: not granted" in text
@@ -84,6 +84,6 @@ def test_pypi_publication_readiness_checklist_records_risks_and_limits():
         "Dependency resolution differs from TestPyPI",
         "does not authorize PyPI publication",
         "formal convergence proof claims",
-        "TestPyPI upload for `0.9.0rc9.dev0`: not performed",
+        "TestPyPI upload for `0.9.0rc9`: not performed",
     ]:
         assert phrase in text

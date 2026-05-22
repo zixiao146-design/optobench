@@ -2,12 +2,14 @@
 
 This is a future maintainer review packet, not release approval. It collects
 draft materials and evidence so maintainers can decide later whether to move
-from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
+from the post-version-switch `0.9.0rc9` package state toward a v0.9.0rc9
+release draft.
 
 ## Current State
 
 - current public prerelease: v0.9.0rc8
-- current main development version: 0.9.0rc9.dev0
+- current package version: 0.9.0rc9
+- version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - v0.9.0rc9 tag: not created
 - GitHub release: not created
 - PyPI: not published
@@ -24,6 +26,9 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 - `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
+- `docs/rc9_version_switch_approval_2026-05-22.md`
+- `docs/rc9_version_switch_verification_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_go_no_go_matrix.md`
@@ -43,20 +48,21 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - `validation/rc9_release_approval_status.json`
 - `docs/rc9_release_approval_status_manifest.md`
 
-The approval review remains pending maintainer approval. The version-switch
-preflight checklist is prepared for a future approved task only.
-The approval status manifest is machine-checkable pending-state evidence only.
+The release-draft approval review remains pending maintainer approval. The
+version-switch approval is recorded separately and has been performed. The
+approval status manifest is machine-checkable post-version-switch evidence.
 
 ## Verification Evidence
 
 - Readiness suite: 21 passed / 0 failed / 0 skipped.
 - Approval-gated readiness suite: 22 passed / 0 failed / 0 skipped.
+- Post-version-switch readiness suite: 22 passed / 0 failed / 0 skipped.
 - Full pytest: 1005 passed / 4 warnings.
 - Build passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits passed.
 - `make check` passed after release notes exist.
-- rc9 release approval status gate passed with all approvals pending or not
-  approved.
+- rc9 release approval status gate passed with only the version switch approved
+  and all tag/release/upload/PyPI/v1.0.0 approvals not granted or not approved.
 - NO SOLVER EXECUTION PERFORMED
 - NO UPLOAD PERFORMED
 - NO TAG CREATED
@@ -65,7 +71,6 @@ The approval status manifest is machine-checkable pending-state evidence only.
 ## Open Decisions
 
 - Whether to approve rc9 release draft preparation.
-- Whether to approve version switch from 0.9.0rc9.dev0 to 0.9.0rc9.
 - Whether to approve tag creation.
 - Whether to approve GitHub release creation.
 - Whether to approve TestPyPI upload.
@@ -74,7 +79,8 @@ The approval status manifest is machine-checkable pending-state evidence only.
 ## Explicit Non-approvals
 
 - No release draft approval is granted by this packet.
-- No version switch is approved.
+- Version switch is approved and performed by
+  `docs/rc9_version_switch_approval_2026-05-22.md`.
 - No tag creation is approved.
 - No GitHub release creation is approved.
 - No TestPyPI upload is approved.
@@ -86,8 +92,6 @@ The approval status manifest is machine-checkable pending-state evidence only.
 
 - For a future rc9 release draft approval:
   "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
-- For future version switch:
-  "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
 - For future tag creation:
   "I approve creating tag v0.9.0rc9 for optical-spec-agent."
 - For future GitHub release creation:
@@ -98,8 +102,7 @@ The approval status manifest is machine-checkable pending-state evidence only.
 ## Next Safe Action
 
 - Continue backend readiness engineering and maintainer review.
-- Wait for explicit maintainer approval before version switch, tag/release,
-  upload, or publication.
-- No version switch, tag creation, GitHub release creation, TestPyPI upload,
-  PyPI publication, solver execution, or v1.0.0 release is authorized by this
-  packet.
+- Wait for explicit maintainer approval before tag/release, upload, or
+  publication.
+- No tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
+  solver execution, or v1.0.0 release is authorized by this packet.

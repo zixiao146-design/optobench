@@ -41,7 +41,7 @@ def test_packaging_metadata_audit_script_runs_successfully(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["status"] == "passed"
-    assert report["project_version"] == "0.9.0rc9.dev0"
+    assert report["project_version"] == "0.9.0rc9"
     assert report["forbidden_solver_default_dependencies_found"] == []
     assert report["forbidden_frontend_default_dependencies_found"] == []
     assert report["default_external_solver_required"] is False
@@ -60,4 +60,3 @@ def test_packaging_metadata_audit_script_has_no_publish_or_release_commands():
     ]
     for phrase in forbidden:
         assert phrase not in text
-

@@ -15,7 +15,7 @@ def test_clean_install_matrix_script_exists_and_documents_expected_markers():
     assert "set -euo pipefail" in text
     assert "OSA_CLEAN_INSTALL_BASE" in text
     assert "python3.11" in text
-    assert "0.9.0rc9.dev0" in text
+    assert "0.9.0rc9" in text
     assert "CLEAN INSTALL MATRIX PASSED" in text
     assert "WHEEL INSTALL SMOKE PASSED" in text
     assert "SDIST INSTALL SMOKE PASSED" in text

@@ -2,7 +2,7 @@
 
 This is a release notes draft for future maintainer review. It is preparation
 only and does not approve a release, upload, tag, GitHub release, publication,
-solver execution, or version change.
+solver execution, or any further version change.
 
 ## Current Status
 
@@ -11,7 +11,7 @@ solver execution, or version change.
 - GitHub release: not created
 - TestPyPI upload: not approved / not performed
 - PyPI publication: not approved / not published
-- version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved
+- version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - v1.0.0 release approval: not granted
 
 ## Summary
@@ -23,8 +23,8 @@ run evidence exists with a recorded result of 21 passed / 0 failed / 0 skipped.
 Backend evidence, API governance, packaging/runtime audits, CI safety,
 frozen-surface compatibility, validation claim audit, application benchmarks,
 and no-default solver/upload/tag boundaries are grouped for maintainer review.
-This draft does not change the current main development version
-`0.9.0rc9.dev0`.
+The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete,
+but `v0.9.0rc9` is not tagged or released.
 
 ## Highlights
 
@@ -39,14 +39,16 @@ This draft does not change the current main development version
 - Packaging, runtime, and CI safety audits.
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
 - Optional solver evidence remains documented but non-default.
-- PyPI, TestPyPI, tag, release, and version decisions remain separate.
+- PyPI, TestPyPI, tag, release, and v1.0.0 decisions remain separate.
 - The rc9 release-draft approval review remains pending maintainer approval.
-- The version-switch preflight checklist is prepared for a future approved task
-  only.
+- The version-switch approval and post-switch verification records are
+  available.
 
 ## Verification
 
 - Full readiness suite: 21 passed / 0 failed / 0 skipped.
+- Approval-gated post-version-switch readiness suite: 22 passed / 0 failed / 0
+  skipped.
 - Full pytest: 1005 passed, 4 warnings.
 - `python3.11 -m build`: passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits: passed.
@@ -58,8 +60,14 @@ This draft does not change the current main development version
 
 ## Dist Artifacts
 
-Final v0.9.0rc9 dist artifact names remain pending until the version switch
-from 0.9.0rc9.dev0 to 0.9.0rc9 is separately approved and performed.
+Local build verified these v0.9.0rc9 dist artifact names after the approved
+version switch:
+
+- `optical_spec_agent-0.9.0rc9-py3-none-any.whl`
+- `optical_spec_agent-0.9.0rc9.tar.gz`
+
+Dist artifacts are local verification artifacts only and are not committed or
+uploaded.
 
 ## Scope Limitations
 
@@ -88,5 +96,8 @@ from 0.9.0rc9.dev0 to 0.9.0rc9 is separately approved and performed.
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_release_draft_approval_review.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
+- `docs/rc9_version_switch_approval_2026-05-22.md`
+- `docs/rc9_version_switch_verification_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
 - `docs/v1_0_final_blocker_register.md`
 - `docs/rc9_pypi_publication_decision_review.md`

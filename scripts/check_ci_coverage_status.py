@@ -39,8 +39,8 @@ def build_report() -> dict[str, Any]:
         errors.append("unexpected ci coverage status schema_version")
     if status.get("current_public_prerelease") != "v0.9.0rc8":
         errors.append("current_public_prerelease must remain v0.9.0rc8")
-    if status.get("main_development_version") != "0.9.0rc9.dev0":
-        errors.append("main_development_version must remain 0.9.0rc9.dev0")
+    if status.get("package_version") != "0.9.0rc9":
+        errors.append("package_version must be 0.9.0rc9")
 
     automatic_ci = status.get("automatic_ci", {})
     automatic_os = set(automatic_ci.get("os", []))
@@ -84,7 +84,7 @@ def build_report() -> dict[str, Any]:
         "errors": errors,
         "status_path": str(STATUS_PATH),
         "current_public_prerelease": status.get("current_public_prerelease"),
-        "main_development_version": status.get("main_development_version"),
+        "package_version": status.get("package_version"),
         "automatic_ci": automatic_ci,
         "deferred": deferred,
         "workflow_audit_status": workflow_audit.get("status"),

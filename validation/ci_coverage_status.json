@@ -1,7 +1,7 @@
 {
   "schema_version": "ci_coverage_status.v0.1",
   "current_public_prerelease": "v0.9.0rc8",
-  "main_development_version": "0.9.0rc9.dev0",
+  "package_version": "0.9.0rc9",
   "automatic_ci": {
     "os": [
       "ubuntu-latest"

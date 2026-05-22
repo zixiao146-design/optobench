@@ -16,7 +16,7 @@ def _pyproject() -> dict:
 def test_pyproject_core_packaging_metadata_present():
     project = _pyproject()["project"]
     assert project["name"] == "optical-spec-agent"
-    assert project["version"] == "0.9.0rc9.dev0"
+    assert project["version"] == "0.9.0rc9"
     assert project["description"]
     assert project["readme"] == "README.md"
     assert project["requires-python"].startswith(">=3.11")
@@ -57,8 +57,8 @@ def test_packaging_gate_docs_and_pypi_decision_are_present():
     pypi_decision = (ROOT / "docs" / "pypi_publication_decision.md").read_text(encoding="utf-8")
     assert "PyPI status: not published" in packaging_gate
     assert "TestPyPI status: uploaded for 0.9.0rc6.dev0" in packaging_gate
-    assert "TestPyPI upload for 0.9.0rc9.dev0: not performed" in packaging_gate
-    assert "Current main development version: `0.9.0rc9.dev0`" in packaging_gate
+    assert "TestPyPI upload for 0.9.0rc9: not performed" in packaging_gate
+    assert "Current package version: `0.9.0rc9`" in packaging_gate
     assert "Current public prerelease: `v0.9.0rc8`" in packaging_gate
     assert "`v0.9.0rc9` tag: not created" in packaging_gate
     assert "docs/testpypi_dry_run_gate.md" in packaging_gate

@@ -59,8 +59,8 @@ def _require(condition: bool, message: str) -> None:
 
 
 def _check_manifest_governance(manifest: dict[str, Any], report: dict[str, Any]) -> None:
-    _require(manifest["version_scope"] == "0.9.0rc9.dev0", "Unexpected version_scope")
-    _require(__version__ == "0.9.0rc9.dev0", "Unexpected package __version__")
+    _require(manifest["version_scope"] == "0.9.0rc9", "Unexpected version_scope")
+    _require(__version__ == "0.9.0rc9", "Unexpected package __version__")
     _require(
         manifest["current_public_prerelease"] == "v0.9.0rc8",
         "Unexpected current public prerelease",

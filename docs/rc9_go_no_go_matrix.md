@@ -1,6 +1,6 @@
 # rc9 Go / No-go Matrix
 
-This matrix records maintainer-facing next decisions for `0.9.0rc9.dev0`.
+This matrix records maintainer-facing next decisions for `0.9.0rc9`.
 It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 
 | Decision | Current recommendation | Required approval | Blockers | Evidence status | Risk | Next action |
@@ -17,9 +17,10 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Record unified suite review decision | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_review_decision.md` and `docs/rc9_v1_go_no_go_current_status.md` available | Low | Continue backend readiness engineering |
 | Record no-skip suite run evidence | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_run_2026-05-22.md` and `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` available | Low | Use as evidence input only |
 | Record approval-gated suite run evidence | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md` and `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json` available | Low | Use as current 22-check evidence input only |
+| Record version switch approval and verification | Done | Exact version-switch phrase recorded | Release/upload/tag approvals still not granted | `docs/rc9_version_switch_approval_2026-05-22.md` and `docs/rc9_version_switch_verification_2026-05-22.md` available | Low | Keep tag/release/upload blocked |
 | Prepare rc9 draft packet materials | Draft materials available | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, and `docs/rc9_release_draft_decision_packet.md` available | Low | Use for future maintainer review only |
-| Review rc9 release-draft approval | Pending maintainer approval | Exact approval phrase required | No explicit approval phrase recorded | `docs/rc9_release_draft_approval_review.md` and `docs/rc9_version_switch_preflight_checklist.md` available | Medium | Continue maintainer review; do not switch version/tag/release/upload |
-| Check rc9 release approval status manifest | Pending-state gate available | No approval implied | All approvals remain not granted / not approved | `validation/rc9_release_approval_status.json`, `scripts/check_rc9_release_approval_status.py`, and `docs/rc9_release_approval_status_manifest.md` available | Low | Keep in quality/readiness gates |
+| Review rc9 release-draft approval | Pending maintainer approval | Exact release-draft approval phrase required | Release draft/tag/release/upload approval not granted | `docs/rc9_release_draft_approval_review.md` and `docs/rc9_version_switch_preflight_checklist.md` available | Medium | Continue maintainer review; do not tag/release/upload |
+| Check rc9 release approval status manifest | Version-switch gate available | No release approval implied | Tag/release/upload approvals remain not granted / not approved | `validation/rc9_release_approval_status.json`, `scripts/check_rc9_release_approval_status.py`, and `docs/rc9_release_approval_status_manifest.md` available | Low | Keep in quality/readiness gates |
 
 ## Boundary
 

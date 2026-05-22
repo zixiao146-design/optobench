@@ -14,13 +14,25 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "validation" / "rc9_release_approval_status.json"
-EXPECTED_SCHEMA = "rc9_release_approval_status.v1"
-EXPECTED_VERSION = "0.9.0rc9.dev0"
+EXPECTED_SCHEMA = "rc9_release_approval_status.v2"
+EXPECTED_VERSION = "0.9.0rc9"
+VERSION_SWITCH_APPROVAL = "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
+APPROVED_KEY = "version_switch_to_0_9_0rc9"
 ALLOWED_APPROVAL_STATUSES = {
+    "approved",
     "not_granted",
     "not_approved",
     "pending",
     "pending_maintainer_approval",
+}
+MUST_NOT_BE_APPROVED = {
+    "rc9_release_draft",
+    "tag_creation_v0_9_0rc9",
+    "github_release_v0_9_0rc9",
+    "testpypi_upload_0_9_0rc9",
+    "pypi_publication",
+    "v1_0_0_release",
+    "optional_solver_execution",
 }
 
 
@@ -53,6 +65,29 @@ def _package_version() -> str:
     if expected_line not in init_text:
         raise CheckError(f"package __version__ must remain {EXPECTED_VERSION}")
     return EXPECTED_VERSION
+
+
+def _assert_approval_record(manifest: dict[str, Any]) -> None:
+    records = manifest.get("approval_records")
+    if not isinstance(records, dict):
+        raise CheckError("approval_records must be an object")
+    relative = records.get(APPROVED_KEY)
+    if relative != "docs/rc9_version_switch_approval_2026-05-22.md":
+        raise CheckError(f"approval_records.{APPROVED_KEY} must point to the version switch approval record")
+    _require_text(
+        ROOT / relative,
+        [
+            VERSION_SWITCH_APPROVAL,
+            "version switch approval: granted",
+            "approved target version: 0.9.0rc9",
+            "rc9 release draft approval: not granted",
+            "v0.9.0rc9 tag creation: not approved",
+            "GitHub release creation: not approved",
+            "TestPyPI " "upload: not approved",
+            "PyPI publication: not approved",
+            "v1.0.0 release approval: not granted",
+        ],
+    )
 
 
 def _require_text(path: Path, phrases: list[str]) -> None:
@@ -92,22 +127,28 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
 
     if manifest.get("schema_version") != EXPECTED_SCHEMA:
         raise CheckError(f"schema_version must be {EXPECTED_SCHEMA}")
-    if manifest.get("main_development_version") != EXPECTED_VERSION:
-        raise CheckError(f"main_development_version must be {EXPECTED_VERSION}")
+    if manifest.get("package_version") != EXPECTED_VERSION:
+        raise CheckError(f"package_version must be {EXPECTED_VERSION}")
+    if manifest.get("review_status") != "version_switch_approved_and_performed":
+        raise CheckError("review_status must be version_switch_approved_and_performed")
 
     project_version = _project_version()
     if project_version != EXPECTED_VERSION:
-        raise CheckError(f"pyproject.toml version must remain {EXPECTED_VERSION}")
+        raise CheckError(f"pyproject.toml version must be {EXPECTED_VERSION}")
     package_version = _package_version()
 
     approvals = manifest.get("approvals")
     if not isinstance(approvals, dict) or not approvals:
         raise CheckError("approvals must be a non-empty object")
+    if approvals.get(APPROVED_KEY) != "approved":
+        raise CheckError(f"{APPROVED_KEY} must be approved")
     for key, value in approvals.items():
-        if value == "approved":
-            raise CheckError(f"approval {key} must not be approved")
         if value not in ALLOWED_APPROVAL_STATUSES:
             raise CheckError(f"approval {key} has unsupported status: {value}")
+        if key in MUST_NOT_BE_APPROVED and value == "approved":
+            raise CheckError(f"approval {key} must not be approved")
+        if key != APPROVED_KEY and value == "approved":
+            raise CheckError(f"only {APPROVED_KEY} may be approved")
 
     safety = manifest.get("safety_boundaries")
     if not isinstance(safety, dict) or not safety:
@@ -115,6 +156,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
     for key, value in safety.items():
         if value is not True:
             raise CheckError(f"safety boundary {key} must be true")
+    if safety.get("version_switch_performed") is not True:
+        raise CheckError("version_switch_performed must be true")
 
     evidence = manifest.get("evidence")
     if not isinstance(evidence, dict) or not evidence:
@@ -126,19 +169,20 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         if not path.exists():
             raise CheckError(f"evidence file missing for {key}: {relative_path}")
 
+    _assert_approval_record(manifest)
     _require_text(
         ROOT / "docs" / "rc9_release_draft_approval_review.md",
         [
             "review status: pending maintainer approval",
             "rc9 release draft approval: not granted",
-            "version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved",
+            "version switch approval: granted and performed",
         ],
     )
     _require_text(
         ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
         [
-            "This checklist does not approve the version switch",
-            "future approved version-switch task only",
+            "Version switch approval has now been recorded",
+            "This checklist does not approve tag creation",
         ],
     )
     _check_git_tag_absent(warnings)
@@ -147,12 +191,14 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         "schema_version": manifest["schema_version"],
         "status": "passed",
         "checked_manifest": str(manifest_path.relative_to(ROOT) if manifest_path.is_relative_to(ROOT) else manifest_path),
-        "main_development_version": manifest["main_development_version"],
+        "manifest_package_version": manifest["package_version"],
         "project_version": project_version,
         "package_version": package_version,
-        "approvals_pending": True,
-        "no_version_switch_performed": True,
+        "version_switch_approved": True,
+        "version_switch_performed": True,
         "no_tag_created": True,
+        "no_github_release_created": True,
+        "no_upload_performed": True,
         "warnings": warnings,
     }
 

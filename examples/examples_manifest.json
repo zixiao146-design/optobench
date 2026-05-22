@@ -1,5 +1,5 @@
 {
-  "version_scope": "0.9.0rc9.dev0",
+  "version_scope": "0.9.0rc9",
   "current_public_prerelease": "v0.9.0rc8",
   "open_source_solver_first": true,
   "examples": [

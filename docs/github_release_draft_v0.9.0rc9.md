@@ -33,11 +33,14 @@ evidence，并继续保持保守的验证边界。
 - Public contract and frozen surface compatibility.
 - PyPI and v1.0 remain separately gated.
 - rc9 release-draft approval review remains pending maintainer approval.
-- Version-switch preflight checklist is future-only and not an approval.
+- Version switch is approved and performed; tag/release/upload remain
+  separately gated.
 
 ## Verification
 
 - Full readiness suite: 21 passed / 0 failed / 0 skipped.
+- Approval-gated post-version-switch readiness suite: 22 passed / 0 failed / 0
+  skipped.
 - Full pytest: 1005 passed, 4 warnings.
 - `python3.11 -m build`: passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits: passed.
@@ -68,8 +71,8 @@ evidence，并继续保持保守的验证边界。
 - v0.9.0rc9 tag should be created only after separate maintainer approval.
 - This task does not create a tag, create a GitHub release, upload TestPyPI, or
   publish PyPI.
-- Version remains 0.9.0rc9.dev0 until a separate approved version switch.
+- Version is now 0.9.0rc9 after the separate approved version switch.
 - `docs/rc9_release_draft_approval_review.md` and
   `docs/rc9_version_switch_preflight_checklist.md` are review inputs only; they
-  do not authorize version switch, tag creation, GitHub release creation,
+  do not authorize tag creation, GitHub release creation,
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

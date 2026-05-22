@@ -18,15 +18,16 @@ def test_current_versions_remain_post_rc8_dev_state():
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     init_text = _read("src/optical_spec_agent/__init__.py")
     readiness = _read("docs/release_readiness_current.md")
-    assert pyproject["project"]["version"] == "0.9.0rc9.dev0"
-    assert '__version__ = "0.9.0rc9.dev0"' in init_text
+    assert pyproject["project"]["version"] == "0.9.0rc9"
+    assert '__version__ = "0.9.0rc9"' in init_text
     assert "Current public prerelease: `v0.9.0rc8`" in readiness
-    assert "Current main development version: `0.9.0rc9.dev0`" in readiness
-    assert "`0.9.0rc9.dev0` is not a public release" in readiness
+    assert "Current package version: `0.9.0rc9`" in readiness
+    assert "Version switch from `0.9.0rc9.dev0` to `0.9.0rc9`:" in readiness
+    assert "`v0.9.0rc9` tag has not been created" in readiness
     assert "`v0.9.0rc9` tag has not been created" in readiness
     assert "`v1.0.0` tag has not been created" in readiness
     assert "PyPI published: no" in readiness
-    assert "TestPyPI upload for `0.9.0rc9.dev0`: not performed" in readiness
+    assert "TestPyPI upload for `0.9.0rc9`: not performed" in readiness
 
 
 def test_git_tags_for_future_releases_are_absent_when_git_metadata_is_available():

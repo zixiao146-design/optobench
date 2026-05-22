@@ -35,7 +35,7 @@ release, TestPyPI upload, or PyPI publication.
 ## Boundary
 
 - Current public prerelease remains v0.9.0rc8.
-- Current main development version remains 0.9.0rc9.dev0.
+- Current package version is 0.9.0rc9 after the approved version switch.
 - v0.9.0rc9 tag has not been created.
 - v1.0.0 tag has not been created.
 - No TestPyPI upload is approved.

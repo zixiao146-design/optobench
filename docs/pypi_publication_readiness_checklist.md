@@ -4,7 +4,7 @@
 
 - TestPyPI uploaded: yes
 - TestPyPI version: 0.9.0rc6.dev0
-- TestPyPI upload for 0.9.0rc9.dev0: not performed
+- TestPyPI upload for 0.9.0rc9: not performed
 - Clean install from TestPyPI: passed
 - PyPI published: no
 - PyPI publication approval: not granted
@@ -62,9 +62,10 @@ Use `docs/rc9_pypi_publication_decision_review.md` before any post-rc8 PyPI
 decision. Current recommendation: keep PyPI deferred.
 
 - Upload command authorized for PyPI: no
-- TestPyPI upload for `0.9.0rc9.dev0`: not performed
+- TestPyPI upload for `0.9.0rc9`: not performed
 - Current public prerelease: `v0.9.0rc8`
-- Current main development version: `0.9.0rc9.dev0`
+- Current package version: `0.9.0rc9`
+- Version switch from `0.9.0rc9.dev0` to `0.9.0rc9`: approved and performed
 
 ## v1.0 PyPI gate
 
@@ -132,6 +133,6 @@ The suite can provide a single readiness summary, but no upload command is autho
 The suite review decision accepts the suite as preflight evidence input only;
 a passing suite is necessary review input, not sufficient PyPI, TestPyPI, release, tag, or version approval.
 The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
-future maintainer review only. Draft materials do not authorize version switch,
-tag creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
-execution, or v1.0.0.
+future maintainer review only. Draft materials do not authorize tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+or v1.0.0.

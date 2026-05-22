@@ -170,6 +170,16 @@ and
 The historical archived 2026-05-22 run remains 21-check evidence. This run
 does not authorize version switch, tag creation, GitHub release creation,
 TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete
+and recorded in
+[`docs/rc9_version_switch_approval_2026-05-22.md`](docs/rc9_version_switch_approval_2026-05-22.md)
+with post-switch verification in
+[`docs/rc9_version_switch_verification_2026-05-22.md`](docs/rc9_version_switch_verification_2026-05-22.md).
+The post-version-switch readiness suite report is
+`validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
+with 22 passed / 0 failed / 0 skipped. `v0.9.0rc9` is not tagged or released;
+tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
+solver execution, and `v1.0.0` remain not approved.
 The v0.9.0rc9 release notes draft
 ([`docs/release_notes_v0.9.0rc9.md`](docs/release_notes_v0.9.0rc9.md)),
 GitHub release draft text
@@ -177,22 +187,24 @@ GitHub release draft text
 and rc9 release draft decision packet
 ([`docs/rc9_release_draft_decision_packet.md`](docs/rc9_release_draft_decision_packet.md))
 are prepared for future maintainer review only. Draft materials do not
-authorize version switch, tag creation, GitHub release creation, TestPyPI
-upload, PyPI publication, solver execution, or v1.0.0. Final dist artifact
-names remain pending until a separately approved version switch.
+authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
+publication, solver execution, or v1.0.0. Local dist artifact names now verify
+as `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
+`optical_spec_agent-0.9.0rc9.tar.gz` after local build; artifacts are not
+committed or uploaded.
 The rc9 release-draft approval review
 ([`docs/rc9_release_draft_approval_review.md`](docs/rc9_release_draft_approval_review.md))
 remains pending maintainer approval, and the version-switch preflight checklist
 ([`docs/rc9_version_switch_preflight_checklist.md`](docs/rc9_version_switch_preflight_checklist.md))
-is prepared for a future approved task only. No version switch, tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
-or v1.0.0 release is authorized.
+records the completed version-switch trail. No tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0
+release is authorized.
 The machine-checkable rc9 approval gate
 ([`validation/rc9_release_approval_status.json`](validation/rc9_release_approval_status.json),
 [`scripts/check_rc9_release_approval_status.py`](scripts/check_rc9_release_approval_status.py),
 and [`docs/rc9_release_approval_status_manifest.md`](docs/rc9_release_approval_status_manifest.md))
-keeps that pending state in the quality/readiness evidence chain. It does not
-approve release draft preparation, version switch, tag creation, GitHub release
+keeps that post-version-switch state in the quality/readiness evidence chain.
+It does not approve release draft preparation, tag creation, GitHub release
 creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
 execution.
 The validation maturity matrix classifies calculators, materials, application

@@ -1,7 +1,7 @@
 # optical-spec-agent Docs
 
 Current public prerelease: v0.9.0rc8.
-Current main development version: `0.9.0rc9.dev0`.
+Current package version: `0.9.0rc9`.
 
 ## Release / Readiness
 
@@ -27,6 +27,8 @@ Current main development version: `0.9.0rc9.dev0`.
 - [rc9 release draft decision packet](rc9_release_draft_decision_packet.md)
 - [rc9 release draft approval review](rc9_release_draft_approval_review.md)
 - [rc9 version switch preflight checklist](rc9_version_switch_preflight_checklist.md)
+- [rc9 version switch approval - 2026-05-22](rc9_version_switch_approval_2026-05-22.md)
+- [rc9 version switch verification - 2026-05-22](rc9_version_switch_verification_2026-05-22.md)
 - [rc9 release approval status manifest](rc9_release_approval_status_manifest.md)
 - [v1.0 planning package](v1_0_planning_package.md)
 - [v1.0 final blocker register](v1_0_final_blocker_register.md)

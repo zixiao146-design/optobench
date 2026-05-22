@@ -16,13 +16,13 @@ def test_rc9_development_readiness_doc_records_post_rc8_state():
     text = _read("docs/release_readiness_v0.9.0rc9.md")
     required = [
         "Current public prerelease: v0.9.0rc8",
-        "Current main development version: 0.9.0rc9.dev0",
-        "0.9.0rc9.dev0 is not itself a\npublic release",
+        "Current package version: 0.9.0rc9",
+        "0.9.0rc9 is not a public release until",
         "v0.9.0rc9 tag: not created",
         "v1.0.0 tag: not created",
         "PyPI: not published",
         "TestPyPI uploaded and verified only for 0.9.0rc6.dev0",
-        "TestPyPI upload for 0.9.0rc9.dev0: not performed",
+        "TestPyPI upload for 0.9.0rc9: not performed",
         "PyPI publication approval: not granted",
         "Optional solver evidence closed for Gmsh, Optiland, Meep, and MPB",
         "Elmer remains deferred and not Level 3",
