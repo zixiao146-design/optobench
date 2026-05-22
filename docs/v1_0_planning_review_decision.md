@@ -111,6 +111,8 @@ input:
 - `docs/rc9_v1_go_no_go_current_status.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
 - `docs/release_notes_v0.9.0rc9.md`
 - `docs/github_release_draft_v0.9.0rc9.md`
 - `docs/rc9_release_draft_decision_packet.md`
@@ -124,6 +126,11 @@ input only. A passing suite is necessary review input, not sufficient release ap
 The 2026-05-22 no-skip readiness suite run is available as evidence and does
 not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
+The approval-gated 2026-05-22 readiness suite run is available as current
+22-check evidence. The historical archived 2026-05-22 run remains 21-check
+evidence. This run does not authorize version switch, tag creation, GitHub
+release creation, TestPyPI upload, PyPI publication, solver execution, or
+v1.0.0.
 The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
 packet are also available for future maintainer review only; they do not
 authorize version switch, tag creation, GitHub release creation, TestPyPI

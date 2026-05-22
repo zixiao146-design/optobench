@@ -72,3 +72,13 @@ def test_rc9_v1_readiness_suite_json_report_is_valid_and_safe():
         assert isinstance(checks, list)
         assert len(checks) == 21
         assert all(check.get("status") in {"passed", "skipped"} for check in checks)
+
+
+def test_archived_run_remains_historical_21_check_evidence():
+    data = json.loads(RUN_JSON.read_text(encoding="utf-8"))
+    assert data.get("passed") == 21
+    assert data.get("failed") == 0
+    assert data.get("skipped") == 0
+    checks = data.get("checks")
+    assert isinstance(checks, list)
+    assert len(checks) == 21

@@ -96,6 +96,8 @@ suite:
 - `docs/rc9_v1_go_no_go_current_status.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
 - `validation/rc9_release_approval_status.json`
 - `docs/rc9_release_approval_status_manifest.md`
 - `scripts/check_rc9_release_approval_status.py`
@@ -111,6 +113,12 @@ solver execution not approved.
 The 2026-05-22 no-skip readiness suite run is available as evidence; it does
 not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
+
+The approval-gated 2026-05-22 readiness suite run is available as current
+22-check evidence. The historical archived 2026-05-22 run remains 21-check
+evidence. This run does not authorize version switch, tag creation, GitHub
+release creation, TestPyPI upload, PyPI publication, solver execution, or
+v1.0.0.
 
 The rc9 release-draft approval review is tracked in
 `docs/rc9_release_draft_approval_review.md`, and the future version-switch

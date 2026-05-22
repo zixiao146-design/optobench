@@ -18,6 +18,7 @@ Only after explicit maintainer approval may a future task change:
 - [ ] GitHub release draft text reviewed
 - [ ] rc9 release draft decision packet reviewed
 - [ ] readiness suite JSON report reviewed
+- [ ] approval-gated readiness suite JSON report reviewed
 - [ ] approval status manifest reviewed
 - [ ] `python3.11 scripts/check_rc9_release_approval_status.py --json` passed
 - [ ] no-skip readiness suite rerun after version switch

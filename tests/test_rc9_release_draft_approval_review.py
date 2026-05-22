@@ -15,6 +15,13 @@ def test_rc9_release_draft_approval_review_files_exist():
         ROOT / "docs" / "rc9_release_approval_status_manifest.md",
         ROOT / "validation" / "rc9_release_approval_status.json",
         ROOT / "scripts" / "check_rc9_release_approval_status.py",
+        ROOT
+        / "docs"
+        / "rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        ROOT
+        / "validation"
+        / "readiness"
+        / "rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
     ]:
         assert path.exists()
 
@@ -35,6 +42,7 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "PyPI publication: not approved",
         "v1.0.0 release approval: not granted",
         "readiness suite: 21 passed / 0 failed / 0 skipped",
+        "approval-gated readiness suite: 22 passed / 0 failed / 0 skipped",
         "full pytest: 1009 passed / 4 warnings",
         "make check: passed, docs consistency ready",
         "NO SOLVER EXECUTION PERFORMED",
@@ -77,6 +85,7 @@ def test_rc9_version_switch_preflight_checklist_is_future_only():
         "This checklist does not approve v1.0.0",
         "This checklist does not approve optional solver execution",
         "check_rc9_release_approval_status.py --json",
+        "approval-gated readiness suite JSON report reviewed",
         "future approved version-switch task only",
     ]:
         assert phrase in text

@@ -20,6 +20,17 @@ Run:
 python3.11 scripts/check_rc9_release_approval_status.py --json
 ```
 
+The approval-gated 2026-05-22 readiness suite run is available as current
+22-check evidence:
+
+- `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
+
+The historical archived 2026-05-22 run remains 21-check evidence and is not
+modified by the approval-gated record.
+The approval-gated 2026-05-22 readiness suite run is available as current 22-check evidence.
+The historical archived 2026-05-22 run remains 21-check evidence.
+
 This manifest does not approve rc9 release draft preparation.
 This manifest does not approve version switch.
 This manifest does not approve tag creation.

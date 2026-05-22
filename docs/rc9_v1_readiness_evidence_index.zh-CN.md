@@ -35,6 +35,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 | PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
 | Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
 | Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
+| Approval-gated suite run evidence | `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | rc9 release draft materials | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, `docs/rc9_release_draft_decision_packet.md` | Review docs; draft materials are future maintainer review input only |
 | rc9 approval review | `docs/rc9_release_draft_approval_review.md`, `docs/rc9_version_switch_preflight_checklist.md` | Pending maintainer approval; version-switch checklist is future-only |
 | rc9 approval status gate | `validation/rc9_release_approval_status.json`, `docs/rc9_release_approval_status_manifest.md` | `python scripts/check_rc9_release_approval_status.py --json` |
@@ -78,3 +79,8 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
   execution approvals pending / not granted / not approved.
 - Current readiness suite includes this approval gate and is expected to run 22
   checks; archived 2026-05-22 run remains historical 21-check evidence.
+- The approval-gated 2026-05-22 readiness suite run is available as current
+  22-check evidence.
+- The historical archived 2026-05-22 run remains 21-check evidence.
+- This run does not authorize version switch, tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

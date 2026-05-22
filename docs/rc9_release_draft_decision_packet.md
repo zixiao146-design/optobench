@@ -22,6 +22,8 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - `docs/rc9_v1_go_no_go_current_status.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_go_no_go_matrix.md`
@@ -48,6 +50,7 @@ The approval status manifest is machine-checkable pending-state evidence only.
 ## Verification Evidence
 
 - Readiness suite: 21 passed / 0 failed / 0 skipped.
+- Approval-gated readiness suite: 22 passed / 0 failed / 0 skipped.
 - Full pytest: 1005 passed / 4 warnings.
 - Build passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits passed.

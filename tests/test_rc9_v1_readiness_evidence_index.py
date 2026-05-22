@@ -34,6 +34,7 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "PyPI gate",
             "Suite review decision",
             "Suite run evidence",
+            "Approval-gated suite run evidence",
             "rc9 release draft materials",
             "rc9 approval review",
             "rc9 approval status gate",
@@ -74,6 +75,8 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "docs/rc9_v1_go_no_go_current_status.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
         "docs/release_notes_v0.9.0rc9.md",
         "docs/github_release_draft_v0.9.0rc9.md",
         "docs/rc9_release_draft_decision_packet.md",
@@ -91,6 +94,9 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "future approved task",
         "expected to run 22 checks",
         "archived 2026-05-22 run remains a historical 21-check",
+        "approval-gated 2026-05-22 readiness suite run is available as current",
+        "historical archived 2026-05-22 run remains 21-check evidence",
+        "This run does not authorize version switch, tag creation, GitHub release",
         "optional solver",
     ]:
         assert phrase in text

@@ -56,6 +56,8 @@ pytest, build, package contents audit, `make check`, and
 - Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
 - No-skip run evidence: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- Approval-gated run evidence: `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`
+- Approval-gated JSON report: `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
@@ -71,6 +73,11 @@ publication, or version change.
 Current suite runs include the rc9 release approval status gate and are
 expected to report 22 checks passed when all current gates pass. The archived
 2026-05-22 run remains historical evidence with 21 checks passed.
+
+The approval-gated 2026-05-22 readiness suite run is available as current
+22-check evidence. This run does not authorize version switch, tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+or v1.0.0.
 
 ## Expected Success Markers
 

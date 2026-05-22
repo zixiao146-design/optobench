@@ -31,6 +31,7 @@ release, upload, tag, version, solver, or publication actions.
 | Review rc9 release-draft approval | Pending maintainer approval / not approved | No explicit approval phrase has been recorded. |
 | Use rc9 version-switch preflight checklist | Future checklist only / not approved | Version remains `0.9.0rc9.dev0`. |
 | Check rc9 release approval status manifest | Pending-state gate / not approved | Machine-checkable gate keeps all approvals pending or not approved. |
+| Record approval-gated readiness suite evidence | Yes / evidence only | Current 22-check evidence is recorded without approving release/upload/tag/version actions. |
 
 ## Governance Notes
 
@@ -46,6 +47,11 @@ release, upload, tag, version, solver, or publication actions.
 - The version-switch preflight checklist is prepared for a future approved task only.
 - The rc9 release approval status manifest and checker are included in the
   quality/readiness evidence chain and do not approve any release action.
+- The approval-gated 2026-05-22 readiness suite run is available as current
+  22-check evidence.
+- The historical archived 2026-05-22 run remains 21-check evidence.
+- This run does not authorize version switch, tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - No version switch, tag creation, GitHub release creation, TestPyPI upload,
   PyPI publication, solver execution, or v1.0.0 release is authorized.
 - No production-grade physical validation claim is made.

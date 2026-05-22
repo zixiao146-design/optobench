@@ -17,6 +17,13 @@ def test_rc9_release_draft_packet_files_exist():
         ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
         ROOT / "docs" / "rc9_release_approval_status_manifest.md",
         ROOT / "validation" / "rc9_release_approval_status.json",
+        ROOT
+        / "docs"
+        / "rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        ROOT
+        / "validation"
+        / "readiness"
+        / "rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
     ]:
         assert path.exists()
 
@@ -82,6 +89,9 @@ def test_rc9_release_draft_decision_packet_requires_future_approvals():
         "docs/rc9_version_switch_preflight_checklist.md",
         "validation/rc9_release_approval_status.json",
         "docs/rc9_release_approval_status_manifest.md",
+        "docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
+        "Approval-gated readiness suite: 22 passed / 0 failed / 0 skipped",
         "pending maintainer approval",
         "future approved task only",
         "machine-checkable pending-state evidence only",

@@ -162,6 +162,14 @@ The 2026-05-22 no-skip run is also recorded as
 `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`; that run is
 evidence only and does not authorize release, upload, tag/release creation,
 solver execution, publication, or version change.
+The approval-gated 2026-05-22 readiness suite run is available as current
+22-check evidence in
+[`docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`](docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md)
+and
+`validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`.
+The historical archived 2026-05-22 run remains 21-check evidence. This run
+does not authorize version switch, tag creation, GitHub release creation,
+TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 The v0.9.0rc9 release notes draft
 ([`docs/release_notes_v0.9.0rc9.md`](docs/release_notes_v0.9.0rc9.md)),
 GitHub release draft text

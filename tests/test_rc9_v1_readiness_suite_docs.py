@@ -46,6 +46,8 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "docs/rc9_v1_go_no_go_current_status.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
         "validation/rc9_release_approval_status.json",
         "scripts/check_rc9_release_approval_status.py",
         "preflight evidence input only",
@@ -53,5 +55,6 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "expected to report 22 checks passed",
         "historical evidence with 21 checks passed",
+        "approval-gated 2026-05-22 readiness suite run is available as current",
     ]:
         assert phrase in text

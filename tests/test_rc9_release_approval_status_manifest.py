@@ -71,5 +71,9 @@ def test_rc9_release_approval_status_doc_keeps_non_approval_boundaries():
         "This manifest does not approve v1.0.0",
         "future maintainers",
         "explicit approval phrase",
+        "docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json",
+        "current 22-check evidence",
+        "historical archived 2026-05-22 run remains 21-check evidence",
     ]:
         assert phrase in text

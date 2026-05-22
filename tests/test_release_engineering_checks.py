@@ -148,6 +148,7 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_v1_readiness_suite_review_decision.md",
         "rc9_v1_go_no_go_current_status.md",
         "rc9_v1_readiness_suite_run_2026-05-22.md",
+        "rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md",
         "release_notes_v0.9.0rc9.md",
         "github_release_draft_v0.9.0rc9.md",
         "rc9_release_draft_decision_packet.md",
@@ -467,6 +468,12 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh").exists()
     assert (ROOT / "scripts" / "check_rc9_release_approval_status.py").exists()
     assert (ROOT / "validation" / "rc9_release_approval_status.json").exists()
+    assert (
+        ROOT
+        / "validation"
+        / "readiness"
+        / "rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json"
+    ).exists()
     assert (ROOT / "examples" / "public_contract" / "adapter_list_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "workflow_plan_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "schema_public_fields.json").exists()

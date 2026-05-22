@@ -127,6 +127,12 @@ review input，不是充分的 release approval。
 `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`；该 run 只是
 evidence，不授权 release、upload、tag/release、solver execution、publication
 或 version change。
+approval-gated 2026-05-22 readiness suite run 已作为当前 22-check evidence
+记录在 `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md` 和
+`validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json`。
+历史 archived 2026-05-22 run 仍保持 21-check evidence。该 run 不授权 version
+switch、tag 创建、GitHub release 创建、TestPyPI upload、PyPI publication、
+solver execution 或 `v1.0.0`。
 v0.9.0rc9 release notes draft（`docs/release_notes_v0.9.0rc9.md`）、
 GitHub release draft text（`docs/github_release_draft_v0.9.0rc9.md`）和
 rc9 release draft decision packet（`docs/rc9_release_draft_decision_packet.md`）
