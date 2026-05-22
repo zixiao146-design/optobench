@@ -14,6 +14,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Continue backend hardening | Yes | Current maintainer direction is sufficient | None for docs/tests audit | Benchmarks, evidence, and gates exist | Low | Continue conservative backend work |
 | Add backend evidence drift guards | Done | Current maintainer direction is sufficient | None | Invariant checker, fixture drift policy, and solver evidence immutability policy added | Low | Keep checker in smoke scripts |
 | Run unified rc9/v1 readiness suite | Available | None for local evidence collection; maintainer approval for any decision that follows | Full run can be time-consuming | `scripts/run_rc9_v1_readiness_suite.sh`, evidence index, and go/no-go template available | Low | Use before future rc9/PyPI/v1.0 decision review |
+| Record unified suite review decision | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_review_decision.md` and `docs/rc9_v1_go_no_go_current_status.md` available | Low | Continue backend readiness engineering |
 
 ## Boundary
 
@@ -106,7 +107,9 @@ checks in a stable order and can write a JSON report with
 `OSA_READINESS_SUITE_REPORT`. The supporting docs are
 `docs/rc9_v1_readiness_suite.md`,
 `docs/rc9_v1_readiness_evidence_index.md`, and
-`docs/rc9_v1_go_no_go_review_template.md`.
+`docs/rc9_v1_go_no_go_review_template.md`. The current review decision and
+status are recorded in `docs/rc9_v1_readiness_suite_review_decision.md` and
+`docs/rc9_v1_go_no_go_current_status.md`.
 
 The suite is evidence collection only. It does not authorize rc9 release draft
 preparation, TestPyPI upload, PyPI publication, tag/release creation, version

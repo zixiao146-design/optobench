@@ -42,5 +42,9 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "It is not a release authorization",
         "It is not a PyPI authorization",
         "It is not v1.0 approval",
+        "docs/rc9_v1_readiness_suite_review_decision.md",
+        "docs/rc9_v1_go_no_go_current_status.md",
+        "preflight evidence input only",
+        "not sufficient release approval",
     ]:
         assert phrase in text

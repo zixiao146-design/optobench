@@ -32,6 +32,7 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "Quality gates",
             "v1.0 planning",
             "PyPI gate",
+            "Suite review decision",
         ]:
             assert phrase in text
 
@@ -65,5 +66,9 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "No TestPyPI or PyPI upload is approved",
         "No tag creation is approved",
         "No GitHub release creation is approved",
+        "docs/rc9_v1_readiness_suite_review_decision.md",
+        "docs/rc9_v1_go_no_go_current_status.md",
+        "preflight evidence input only",
+        "optional solver",
     ]:
         assert phrase in text

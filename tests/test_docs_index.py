@@ -28,6 +28,8 @@ def test_docs_index_exists_and_links_major_docs():
         "rc9_v1_readiness_evidence_index.zh-CN.md",
         "rc9_v1_go_no_go_review_template.md",
         "rc9_v1_go_no_go_review_template.zh-CN.md",
+        "rc9_v1_readiness_suite_review_decision.md",
+        "rc9_v1_go_no_go_current_status.md",
         "testpypi_upload_approval_v0.9.0rc9.dev0.md",
         "post_release_status_v0.9.0rc8.md",
         "release_readiness_v0.9.0rc8.md",

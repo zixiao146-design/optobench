@@ -107,7 +107,12 @@ input:
 - `docs/rc9_v1_readiness_suite.md`
 - `docs/rc9_v1_readiness_evidence_index.md`
 - `docs/rc9_v1_go_no_go_review_template.md`
+- `docs/rc9_v1_readiness_suite_review_decision.md`
+- `docs/rc9_v1_go_no_go_current_status.md`
 
 The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions,
 but it does not grant any of those approvals. `v1.0.0` remains not approved and
 PyPI remains deferred.
+
+The recorded suite review decision accepts the suite as preflight evidence
+input only. A passing suite is necessary review input, not sufficient release approval.

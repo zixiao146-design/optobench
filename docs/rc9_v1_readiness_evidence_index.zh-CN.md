@@ -33,6 +33,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 | Quality gates | `docs/quality_gates.md`, `docs/packaging_gate.md` | `python -m pytest`; `python -m build`; `python scripts/audit_package_contents.py`; `make check`; `./scripts/run_quality_gates.sh` |
 | v1.0 planning | `docs/v1_0_planning_package.md`, `docs/v1_0_planning_review_decision.md` | Review docs and `scripts/run_rc9_v1_readiness_suite.sh` report |
 | PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
+| Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
 
 ## Release Relevance
 
@@ -53,3 +54,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - No tag creation is approved.
 - No GitHub release creation is approved.
 - Unified readiness suite 只是 evidence collection，不是 release authorization。
+- Suite review decision 只接受 suite 作为 preflight evidence input。
+- Go/no-go current status 仍保持 rc9 release draft、TestPyPI、PyPI、tag、
+  GitHub release、`1.0.0` version switch、`v1.0.0` release 和 optional solver
+  execution not approved。

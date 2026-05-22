@@ -1,0 +1,39 @@
+# rc9 / v1.0 Go / No-go Current Status
+
+This document records the current go/no-go state after reviewing the unified
+rc9/v1 readiness suite. It is a conservative status record and does not approve
+release, upload, tag, version, solver, or publication actions.
+
+## Current State
+
+- Current public prerelease: v0.9.0rc8
+- Current main development version: 0.9.0rc9.dev0
+- PyPI: not published
+- TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
+- v0.9.0rc9 tag: not created
+- v1.0.0 tag: not created
+
+## Decision Status
+
+| Decision | Current status | Notes |
+|---|---|---|
+| Prepare v0.9.0rc9 release draft | No / not approved | Requires separate maintainer release-draft approval. |
+| Upload TestPyPI | No / not approved | No upload command is authorized. |
+| Publish PyPI | No / not approved | PyPI publication approval remains not granted. |
+| Create v0.9.0rc9 tag | No / not approved | No tag command is authorized. |
+| Create GitHub release | No / not approved | No GitHub release command is authorized. |
+| Switch version to 1.0.0 | No / not approved | `pyproject.toml` and `__version__` remain `0.9.0rc9.dev0`. |
+| Create v1.0.0 release | No / not approved | v1.0.0 release approval is not granted. |
+| Run optional solvers | No / not approved | No optional solver execution is authorized. |
+| Continue backend readiness engineering | Yes | Current safe next action. |
+| Frontend/demo polish | Optional future / not current blocker | Requires separate scope decision if pursued. |
+
+## Governance Notes
+
+- readiness suite pass does not equal release approval.
+- Each release/upload/tag/version action requires separate explicit maintainer approval.
+- The current safe next action is backend readiness engineering and evidence review.
+- No production-grade physical validation claim is made.
+- No production-grade solver validation claim is made.
+- No formal convergence proof claim is made.
+- No optical correctness claim is made.

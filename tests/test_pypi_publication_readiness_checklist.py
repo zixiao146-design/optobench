@@ -63,6 +63,10 @@ def test_pypi_publication_readiness_checklist_tracks_current_gate():
     assert "docs/rc9_v1_readiness_suite.md" in text
     assert "docs/rc9_v1_readiness_evidence_index.md" in text
     assert "docs/rc9_v1_go_no_go_review_template.md" in text
+    assert "docs/rc9_v1_readiness_suite_review_decision.md" in text
+    assert "docs/rc9_v1_go_no_go_current_status.md" in text
+    assert "preflight evidence input only" in text
+    assert "not sufficient PyPI, TestPyPI, release, tag, or version approval" in text
     assert "no upload command is authorized by the suite" in text
 
 

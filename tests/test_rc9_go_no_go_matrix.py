@@ -45,6 +45,9 @@ def test_rc9_go_no_go_matrix_records_current_recommendations():
         "docs/rc9_v1_readiness_suite.md",
         "docs/rc9_v1_readiness_evidence_index.md",
         "docs/rc9_v1_go_no_go_review_template.md",
+        "docs/rc9_v1_readiness_suite_review_decision.md",
+        "docs/rc9_v1_go_no_go_current_status.md",
+        "Record unified suite review decision",
         "The suite is evidence collection only",
     ]:
         assert phrase in text

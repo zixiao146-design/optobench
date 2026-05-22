@@ -77,6 +77,10 @@ This document describes the current `main` branch. It is not a release tag.
   `docs/rc9_go_no_go_matrix.md`
 - rc9 release strategy:
   `docs/rc9_release_strategy.md`
+- rc9 / v1.0 readiness suite review decision:
+  `docs/rc9_v1_readiness_suite_review_decision.md`
+- rc9 / v1.0 go/no-go current status:
+  `docs/rc9_v1_go_no_go_current_status.md`
 - v1.0 planning package:
   `docs/v1_0_planning_package.md`
 - v1.0 final blocker register:

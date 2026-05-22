@@ -1,0 +1,47 @@
+"""rc9/v1 current go/no-go status checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_rc9_v1_go_no_go_current_status_exists_and_lists_decisions():
+    path = ROOT / "docs" / "rc9_v1_go_no_go_current_status.md"
+    assert path.exists()
+    text = path.read_text(encoding="utf-8")
+
+    for phrase in [
+        "rc9 / v1.0 Go / No-go Current Status",
+        "Prepare v0.9.0rc9 release draft",
+        "Upload TestPyPI",
+        "Publish PyPI",
+        "Create v0.9.0rc9 tag",
+        "Create GitHub release",
+        "Switch version to 1.0.0",
+        "Create v1.0.0 release",
+        "Run optional solvers",
+        "Continue backend readiness engineering",
+        "readiness suite pass does not equal release approval",
+        "separate explicit maintainer approval",
+    ]:
+        assert phrase in text
+
+
+def test_rc9_v1_go_no_go_current_status_keeps_conservative_boundaries():
+    text = (ROOT / "docs" / "rc9_v1_go_no_go_current_status.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "No / not approved",
+        "Optional future / not current blocker",
+        "current safe next action is backend readiness engineering and evidence review",
+        "No production-grade physical validation claim is made",
+        "No production-grade solver validation claim is made",
+        "No formal convergence proof claim is made",
+        "No optical correctness claim is made",
+    ]:
+        assert phrase in text

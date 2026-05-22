@@ -3,6 +3,10 @@
 Use this template after reviewing a readiness suite report. This template does
 not authorize release, upload, tag creation, or publication by itself.
 
+The current recorded suite review decision is
+`docs/rc9_v1_readiness_suite_review_decision.md`, and the current status table
+is `docs/rc9_v1_go_no_go_current_status.md`.
+
 ## Review Date
 
 - Date:

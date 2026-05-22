@@ -75,7 +75,14 @@ suite:
 - `docs/rc9_v1_readiness_suite.md`
 - `docs/rc9_v1_readiness_evidence_index.md`
 - `docs/rc9_v1_go_no_go_review_template.md`
+- `docs/rc9_v1_readiness_suite_review_decision.md`
+- `docs/rc9_v1_go_no_go_current_status.md`
 
 The suite provides ordered evidence and a concise report, but it is not release
 authorization and does not approve TestPyPI, PyPI, tag creation, GitHub release
 creation, solver execution, version change, or `v1.0.0`.
+
+The recorded review decision accepts the suite as preflight evidence input only.
+The current go/no-go status keeps rc9 release draft preparation, upload,
+publication, tag/release creation, version switch to `1.0.0`, and optional
+solver execution not approved.

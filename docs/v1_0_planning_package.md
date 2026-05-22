@@ -158,9 +158,15 @@ The v1.0 planning package now references the unified readiness suite:
 - `docs/rc9_v1_readiness_suite.md`
 - `docs/rc9_v1_readiness_evidence_index.md`
 - `docs/rc9_v1_go_no_go_review_template.md`
+- `docs/rc9_v1_readiness_suite_review_decision.md`
+- `docs/rc9_v1_go_no_go_current_status.md`
 
 The suite runs or references the readiness checks in a stable order so a future
 maintainer review can compare rc9 release draft, PyPI, and v1.0 readiness from
 one report. It is not a release authorization, PyPI authorization, TestPyPI
 authorization, tag/release authorization, solver execution approval, or
 `v1.0.0` approval.
+
+The suite review decision accepts the suite as preflight evidence input only.
+It does not remove the final decision gates for `v1.0.0`, PyPI, TestPyPI,
+tag/release creation, or a version switch to `1.0.0`.

@@ -48,6 +48,17 @@ scripts、API fixture checks、API smoke、pytest、build、package contents aud
 - 不是 PyPI authorization。
 - 不是 v1.0 approval。
 
+## Review Decision And Current Status
+
+- Review decision: `docs/rc9_v1_readiness_suite_review_decision.md`
+- Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
+
+该 review decision 只接受 suite 作为 preflight evidence input。suite 通过是必要
+review input，不是充分的 release approval。rc9 release draft approval、
+TestPyPI upload approval、PyPI publication approval、tag creation approval、
+GitHub release approval、version switch to `1.0.0` 和 `v1.0.0` release
+approval 仍然 not granted。
+
 ## Expected Success Markers
 
 - `RC9 V1 READINESS SUITE PASSED`

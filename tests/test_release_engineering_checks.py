@@ -145,6 +145,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_v1_readiness_evidence_index.zh-CN.md",
         "rc9_v1_go_no_go_review_template.md",
         "rc9_v1_go_no_go_review_template.zh-CN.md",
+        "rc9_v1_readiness_suite_review_decision.md",
+        "rc9_v1_go_no_go_current_status.md",
         "backend_evidence_invariants.md",
         "backend_evidence_invariants.zh-CN.md",
         "api_surface_classification.md",

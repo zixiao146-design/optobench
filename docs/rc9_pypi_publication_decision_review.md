@@ -102,6 +102,9 @@ execution.
 Use `scripts/run_rc9_v1_readiness_suite.sh` and
 `docs/rc9_v1_readiness_evidence_index.md` before any future PyPI decision. The
 go/no-go review template is `docs/rc9_v1_go_no_go_review_template.md`.
+The current suite review decision is
+`docs/rc9_v1_readiness_suite_review_decision.md`, and the current go/no-go
+status is `docs/rc9_v1_go_no_go_current_status.md`.
 
 The unified suite does not authorize TestPyPI upload, PyPI publication,
 tag/release creation, solver execution, or `v1.0.0`.

@@ -27,6 +27,8 @@ def test_rc9_v1_go_no_go_review_templates_exist_and_include_decisions():
             "Explicit Non-approvals",
             "Maintainer Signature",
             "Maintainer name",
+            "docs/rc9_v1_readiness_suite_review_decision.md",
+            "docs/rc9_v1_go_no_go_current_status.md",
         ]:
             assert phrase in text
 

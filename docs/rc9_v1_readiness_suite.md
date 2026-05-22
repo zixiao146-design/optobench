@@ -49,6 +49,17 @@ scripts, API fixture checks, API smoke, pytest, build, package contents audit,
 - It is not a PyPI authorization.
 - It is not v1.0 approval.
 
+## Review Decision And Current Status
+
+- Review decision: `docs/rc9_v1_readiness_suite_review_decision.md`
+- Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
+
+The review decision accepts the suite as preflight evidence input only. A
+passing suite is necessary review input, not sufficient release approval. rc9
+release draft approval, TestPyPI upload approval, PyPI publication approval,
+tag creation approval, GitHub release approval, version switch to `1.0.0`, and
+`v1.0.0` release approval remain not granted.
+
 ## Expected Success Markers
 
 - `RC9 V1 READINESS SUITE PASSED`

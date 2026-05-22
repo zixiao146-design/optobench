@@ -62,6 +62,10 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "docs/rc9_v1_readiness_suite.md",
         "docs/rc9_v1_readiness_evidence_index.md",
         "docs/rc9_v1_go_no_go_review_template.md",
+        "docs/rc9_v1_readiness_suite_review_decision.md",
+        "docs/rc9_v1_go_no_go_current_status.md",
+        "preflight evidence",
+        "not sufficient release approval",
         "The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions",
     ]:
         assert phrase in text

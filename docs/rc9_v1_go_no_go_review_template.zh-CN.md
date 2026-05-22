@@ -3,6 +3,10 @@
 该模板用于 review readiness suite report 之后记录 maintainer decision。模板本身不
 授权 release、upload、tag creation 或 publication。
 
+当前 suite review decision 记录在
+`docs/rc9_v1_readiness_suite_review_decision.md`，当前 status table 记录在
+`docs/rc9_v1_go_no_go_current_status.md`。
+
 ## Review Date
 
 - Date:

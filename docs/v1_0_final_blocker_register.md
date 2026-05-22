@@ -93,5 +93,8 @@ items, and evidence already stable enough for maintainer review.
 - Unified readiness suite: `scripts/run_rc9_v1_readiness_suite.sh`.
 - Evidence index: `docs/rc9_v1_readiness_evidence_index.md`.
 - Go/no-go review template: `docs/rc9_v1_go_no_go_review_template.md`.
+- Suite review decision: `docs/rc9_v1_readiness_suite_review_decision.md`.
+- Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`.
 - The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
   decisions, but it does not remove any hard blocker by itself.
+- A passing suite is necessary review input, not sufficient release approval.

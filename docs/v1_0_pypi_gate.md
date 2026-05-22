@@ -77,3 +77,10 @@ Automatic CI coverage is Linux/Python 3.11. Platform claims must stay limited to
 actual CI/local evidence. Passing CI does not authorize TestPyPI upload, PyPI
 publication, tag creation, GitHub release creation, or optional solver
 execution.
+
+## Unified readiness suite decision
+
+`docs/rc9_v1_readiness_suite_review_decision.md` accepts the unified suite as
+preflight evidence input only. `docs/rc9_v1_go_no_go_current_status.md` keeps
+TestPyPI upload and PyPI publication not approved. A passing readiness suite
+does not authorize any upload command.
