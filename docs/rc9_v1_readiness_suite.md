@@ -13,12 +13,13 @@ the source of truth and runs them in a stable order for maintainer review.
 
 ## What The Script Runs
 
-The suite runs CI coverage/status checks, CI workflow audit, runtime and
-packaging audits, API classification, frozen-surface compatibility, backend
-evidence invariants, validation claim audit, application domain benchmarks,
-sub-agent audit, optional solver wrapper default no-execute, backend smoke
-scripts, API fixture checks, API smoke, pytest, build, package contents audit,
-`make check`, and `scripts/run_quality_gates.sh`.
+The suite runs CI coverage/status checks, the rc9 release approval status gate,
+CI workflow audit, runtime and packaging audits, API classification,
+frozen-surface compatibility, backend evidence invariants, validation claim
+audit, application domain benchmarks, sub-agent audit, optional solver wrapper
+default no-execute, backend smoke scripts, API fixture checks, API smoke,
+pytest, build, package contents audit, `make check`, and
+`scripts/run_quality_gates.sh`.
 
 ## When To Use It
 
@@ -55,6 +56,8 @@ scripts, API fixture checks, API smoke, pytest, build, package contents audit,
 - Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
 - No-skip run evidence: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- Approval status manifest: `validation/rc9_release_approval_status.json`
+- Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
 The review decision accepts the suite as preflight evidence input only. A
 passing suite is necessary review input, not sufficient release approval. rc9
@@ -65,6 +68,9 @@ tag creation approval, GitHub release approval, version switch to `1.0.0`, and
 The 2026-05-22 no-skip readiness suite run is available as evidence. This run
 does not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
+Current suite runs include the rc9 release approval status gate and are
+expected to report 22 checks passed when all current gates pass. The archived
+2026-05-22 run remains historical evidence with 21 checks passed.
 
 ## Expected Success Markers
 

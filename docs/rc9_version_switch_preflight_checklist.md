@@ -18,6 +18,8 @@ Only after explicit maintainer approval may a future task change:
 - [ ] GitHub release draft text reviewed
 - [ ] rc9 release draft decision packet reviewed
 - [ ] readiness suite JSON report reviewed
+- [ ] approval status manifest reviewed
+- [ ] `python3.11 scripts/check_rc9_release_approval_status.py --json` passed
 - [ ] no-skip readiness suite rerun after version switch
 - [ ] pytest rerun after version switch
 - [ ] build rerun after version switch
@@ -36,6 +38,7 @@ Only after explicit maintainer approval may a future task change:
 - This checklist does not approve TestPyPI upload.
 - This checklist does not approve PyPI publication.
 - This checklist does not approve v1.0.0.
+- This checklist does not approve optional solver execution.
 
 ## Required Command Preview
 
@@ -47,5 +50,6 @@ them without explicit maintainer approval:
 - `python3.11 -m pytest -q`
 - `python3.11 -m build`
 - `python3.11 scripts/audit_package_contents.py`
+- `python3.11 scripts/check_rc9_release_approval_status.py --json`
 - `PYTHON=python3.11 make check`
 - `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_post_version_switch_<date>.json ./scripts/run_rc9_v1_readiness_suite.sh`

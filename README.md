@@ -179,6 +179,14 @@ remains pending maintainer approval, and the version-switch preflight checklist
 is prepared for a future approved task only. No version switch, tag creation,
 GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
 or v1.0.0 release is authorized.
+The machine-checkable rc9 approval gate
+([`validation/rc9_release_approval_status.json`](validation/rc9_release_approval_status.json),
+[`scripts/check_rc9_release_approval_status.py`](scripts/check_rc9_release_approval_status.py),
+and [`docs/rc9_release_approval_status_manifest.md`](docs/rc9_release_approval_status_manifest.md))
+keeps that pending state in the quality/readiness evidence chain. It does not
+approve release draft preparation, version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
+execution.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

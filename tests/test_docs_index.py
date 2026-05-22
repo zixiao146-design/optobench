@@ -36,6 +36,7 @@ def test_docs_index_exists_and_links_major_docs():
         "rc9_release_draft_decision_packet.md",
         "rc9_release_draft_approval_review.md",
         "rc9_version_switch_preflight_checklist.md",
+        "rc9_release_approval_status_manifest.md",
         "testpypi_upload_approval_v0.9.0rc9.dev0.md",
         "post_release_status_v0.9.0rc8.md",
         "release_readiness_v0.9.0rc8.md",

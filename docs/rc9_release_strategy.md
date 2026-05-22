@@ -35,6 +35,9 @@ prerelease. It is not a public release.
   `docs/rc9_release_draft_decision_packet.md`.
 - Review `docs/rc9_release_draft_approval_review.md` and
   `docs/rc9_version_switch_preflight_checklist.md`.
+- Run `python scripts/check_rc9_release_approval_status.py --json` and keep
+  `validation/rc9_release_approval_status.json` in the pending state unless a
+  separate explicit approval record exists.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
@@ -93,6 +96,9 @@ suite:
 - `docs/rc9_v1_go_no_go_current_status.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `validation/rc9_release_approval_status.json`
+- `docs/rc9_release_approval_status_manifest.md`
+- `scripts/check_rc9_release_approval_status.py`
 
 The suite provides ordered evidence and a concise report, but it is not release
 authorization and does not approve TestPyPI, PyPI, tag creation, GitHub release
@@ -112,3 +118,5 @@ preflight checklist is tracked in `docs/rc9_version_switch_preflight_checklist.m
 Both are review inputs only; neither authorizes version switch, tag creation,
 GitHub release creation, TestPyPI upload, PyPI publication, solver execution, or
 v1.0.0.
+The approval status manifest is machine-checkable evidence for that same
+pending state and is included in quality/readiness gates.

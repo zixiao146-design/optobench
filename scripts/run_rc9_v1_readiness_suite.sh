@@ -141,6 +141,7 @@ echo "rc9 / v1 readiness suite for optical-spec-agent ${PROJECT_VERSION}"
 echo "Default path: no solver execution, no upload, no tag creation, no release creation."
 
 run_check "CI coverage status" python scripts/check_ci_coverage_status.py
+run_check "rc9 release approval status" python scripts/check_rc9_release_approval_status.py
 run_check "CI workflow audit" python scripts/audit_ci_workflows.py
 run_check "Runtime environment audit" python scripts/audit_runtime_environment.py
 run_check "Packaging metadata audit" python scripts/audit_packaging_metadata.py

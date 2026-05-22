@@ -37,6 +37,9 @@ and [`ci_safety_policy.md`](ci_safety_policy.md). The gate also uses
 `python scripts/check_ci_coverage_status.py` to verify that the rc9 coverage
 status manifest keeps automatic CI at ubuntu-latest / Python 3.11, keeps
 Windows deferred, and keeps optional solver CI disabled.
+The gate also runs `python scripts/check_rc9_release_approval_status.py` so
+the release-draft approval state remains pending / not granted / not approved
+unless a future explicit approval record exists.
 
 ## Gate Components
 
@@ -44,6 +47,8 @@ Windows deferred, and keeps optional solver CI disabled.
 - Runtime environment audit: `python scripts/audit_runtime_environment.py`.
 - CI workflow audit: `python scripts/audit_ci_workflows.py`.
 - CI coverage status check: `python scripts/check_ci_coverage_status.py`.
+- rc9 release approval status check:
+  `python scripts/check_rc9_release_approval_status.py`.
 - TestPyPI no-upload preflight.
 - Open-source solver validation preflight, availability detection only.
 - Gmsh optional validation pilot default preflight, no Gmsh execution.
@@ -96,6 +101,9 @@ after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 - No external LLM by default.
 - No proprietary solver by default.
 - No token is required for the default local quality gate.
+- The rc9 approval status check does not approve release draft preparation,
+  version switch, tag creation, GitHub release creation, TestPyPI upload, PyPI
+  publication, v1.0.0, or optional solver execution.
 
 ## When To Run
 

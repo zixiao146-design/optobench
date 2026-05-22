@@ -153,6 +153,7 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_release_draft_decision_packet.md",
         "rc9_release_draft_approval_review.md",
         "rc9_version_switch_preflight_checklist.md",
+        "rc9_release_approval_status_manifest.md",
         "backend_evidence_invariants.md",
         "backend_evidence_invariants.zh-CN.md",
         "api_surface_classification.md",
@@ -464,6 +465,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "audit_packaging_metadata.py").exists()
     assert (ROOT / "scripts" / "audit_package_contents.py").exists()
     assert (ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh").exists()
+    assert (ROOT / "scripts" / "check_rc9_release_approval_status.py").exists()
+    assert (ROOT / "validation" / "rc9_release_approval_status.json").exists()
     assert (ROOT / "examples" / "public_contract" / "adapter_list_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "workflow_plan_shape.json").exists()
     assert (ROOT / "examples" / "public_contract" / "schema_public_fields.json").exists()
@@ -706,6 +709,7 @@ def test_release_and_preflight_scripts_do_not_publish():
         ROOT / "scripts" / "check_v1_0_frozen_surface_compatibility.py",
         ROOT / "scripts" / "audit_packaging_metadata.py",
         ROOT / "scripts" / "audit_package_contents.py",
+        ROOT / "scripts" / "check_rc9_release_approval_status.py",
         ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh",
         ROOT / "scripts" / "smoke_agent_api.sh",
         ROOT / "scripts" / "smoke_backend_report.sh",

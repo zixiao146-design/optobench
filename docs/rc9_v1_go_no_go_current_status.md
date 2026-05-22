@@ -30,6 +30,7 @@ release, upload, tag, version, solver, or publication actions.
 | Use rc9 release draft packet | Evidence input only / not approved | Draft materials are available for future maintainer review. |
 | Review rc9 release-draft approval | Pending maintainer approval / not approved | No explicit approval phrase has been recorded. |
 | Use rc9 version-switch preflight checklist | Future checklist only / not approved | Version remains `0.9.0rc9.dev0`. |
+| Check rc9 release approval status manifest | Pending-state gate / not approved | Machine-checkable gate keeps all approvals pending or not approved. |
 
 ## Governance Notes
 
@@ -43,6 +44,8 @@ release, upload, tag, version, solver, or publication actions.
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - The rc9 release-draft approval review remains pending maintainer approval.
 - The version-switch preflight checklist is prepared for a future approved task only.
+- The rc9 release approval status manifest and checker are included in the
+  quality/readiness evidence chain and do not approve any release action.
 - No version switch, tag creation, GitHub release creation, TestPyPI upload,
   PyPI publication, solver execution, or v1.0.0 release is authorized.
 - No production-grade physical validation claim is made.

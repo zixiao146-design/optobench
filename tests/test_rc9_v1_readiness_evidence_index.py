@@ -36,6 +36,7 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "Suite run evidence",
             "rc9 release draft materials",
             "rc9 approval review",
+            "rc9 approval status gate",
         ]:
             assert phrase in text
 
@@ -78,6 +79,9 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "docs/rc9_release_draft_decision_packet.md",
         "docs/rc9_release_draft_approval_review.md",
         "docs/rc9_version_switch_preflight_checklist.md",
+        "validation/rc9_release_approval_status.json",
+        "docs/rc9_release_approval_status_manifest.md",
+        "python scripts/check_rc9_release_approval_status.py --json",
         "preflight evidence input only",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "A passing run is necessary review input, not sufficient release approval",
@@ -85,6 +89,8 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "Final dist artifact names remain pending",
         "pending maintainer approval",
         "future approved task",
+        "expected to run 22 checks",
+        "archived 2026-05-22 run remains a historical 21-check",
         "optional solver",
     ]:
         assert phrase in text

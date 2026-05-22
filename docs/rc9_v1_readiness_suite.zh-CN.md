@@ -13,12 +13,13 @@
 
 ## What The Script Runs
 
-套件会运行 CI coverage/status checks、CI workflow audit、runtime 和
-packaging audits、API classification、frozen-surface compatibility、backend
-evidence invariants、validation claim audit、application domain benchmarks、
-sub-agent audit、optional solver wrapper default no-execute、backend smoke
-scripts、API fixture checks、API smoke、pytest、build、package contents audit、
-`make check` 和 `scripts/run_quality_gates.sh`。
+套件会运行 CI coverage/status checks、rc9 release approval status gate、CI
+workflow audit、runtime 和 packaging audits、API classification、
+frozen-surface compatibility、backend evidence invariants、validation claim
+audit、application domain benchmarks、sub-agent audit、optional solver wrapper
+default no-execute、backend smoke scripts、API fixture checks、API smoke、
+pytest、build、package contents audit、`make check` 和
+`scripts/run_quality_gates.sh`。
 
 ## When To Use It
 
@@ -54,6 +55,8 @@ scripts、API fixture checks、API smoke、pytest、build、package contents aud
 - Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
 - No-skip run evidence: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- Approval status manifest: `validation/rc9_release_approval_status.json`
+- Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
 该 review decision 只接受 suite 作为 preflight evidence input。suite 通过是必要
 review input，不是充分的 release approval。rc9 release draft approval、
@@ -64,6 +67,8 @@ approval 仍然 not granted。
 2026-05-22 no-skip readiness suite run 已作为 evidence 记录。该 run 不授权
 release、upload、tag/release creation、solver execution、publication 或 version
 change。
+当前 suite run 包含 rc9 release approval status gate，全部通过时预期为 22
+checks passed；archived 2026-05-22 run 保持为 21-check 历史 evidence。
 
 ## Expected Success Markers
 

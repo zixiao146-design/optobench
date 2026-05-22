@@ -56,6 +56,7 @@ def test_rc9_v1_readiness_suite_script_order_references_required_checks():
     )
     checks = [
         "python scripts/check_ci_coverage_status.py",
+        "python scripts/check_rc9_release_approval_status.py",
         "python scripts/audit_ci_workflows.py",
         "python scripts/audit_runtime_environment.py",
         "python scripts/audit_packaging_metadata.py",

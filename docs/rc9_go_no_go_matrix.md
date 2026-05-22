@@ -18,6 +18,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Record no-skip suite run evidence | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_run_2026-05-22.md` and `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` available | Low | Use as evidence input only |
 | Prepare rc9 draft packet materials | Draft materials available | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, and `docs/rc9_release_draft_decision_packet.md` available | Low | Use for future maintainer review only |
 | Review rc9 release-draft approval | Pending maintainer approval | Exact approval phrase required | No explicit approval phrase recorded | `docs/rc9_release_draft_approval_review.md` and `docs/rc9_version_switch_preflight_checklist.md` available | Medium | Continue maintainer review; do not switch version/tag/release/upload |
+| Check rc9 release approval status manifest | Pending-state gate available | No approval implied | All approvals remain not granted / not approved | `validation/rc9_release_approval_status.json`, `scripts/check_rc9_release_approval_status.py`, and `docs/rc9_release_approval_status_manifest.md` available | Low | Keep in quality/readiness gates |
 
 ## Boundary
 
@@ -128,5 +129,7 @@ Draft materials do not authorize version switch.
 
 The rc9 release-draft approval review remains pending maintainer approval, and
 the version-switch preflight checklist is prepared for a future approved task only.
+The machine-checkable rc9 release approval status gate keeps the current
+approval state pending and is included in quality/readiness evidence.
 No version switch, tag creation, GitHub release creation, TestPyPI upload, PyPI
 publication, solver execution, or v1.0.0 release is authorized.

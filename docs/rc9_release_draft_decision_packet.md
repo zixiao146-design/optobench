@@ -28,6 +28,9 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - `docs/v1_0_final_blocker_register.md`
 - `docs/v1_0_planning_review_decision.md`
 - `docs/rc9_pypi_publication_decision_review.md`
+- `validation/rc9_release_approval_status.json`
+- `docs/rc9_release_approval_status_manifest.md`
+- `scripts/check_rc9_release_approval_status.py`
 
 ## Draft Materials Prepared
 
@@ -35,9 +38,12 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - `docs/github_release_draft_v0.9.0rc9.md`
 - `docs/rc9_release_draft_approval_review.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
+- `validation/rc9_release_approval_status.json`
+- `docs/rc9_release_approval_status_manifest.md`
 
 The approval review remains pending maintainer approval. The version-switch
 preflight checklist is prepared for a future approved task only.
+The approval status manifest is machine-checkable pending-state evidence only.
 
 ## Verification Evidence
 
@@ -46,6 +52,8 @@ preflight checklist is prepared for a future approved task only.
 - Build passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits passed.
 - `make check` passed after release notes exist.
+- rc9 release approval status gate passed with all approvals pending or not
+  approved.
 - NO SOLVER EXECUTION PERFORMED
 - NO UPLOAD PERFORMED
 - NO TAG CREATED

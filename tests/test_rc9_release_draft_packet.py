@@ -15,6 +15,8 @@ def test_rc9_release_draft_packet_files_exist():
         ROOT / "docs" / "rc9_release_draft_decision_packet.md",
         ROOT / "docs" / "rc9_release_draft_approval_review.md",
         ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
+        ROOT / "docs" / "rc9_release_approval_status_manifest.md",
+        ROOT / "validation" / "rc9_release_approval_status.json",
     ]:
         assert path.exists()
 
@@ -78,8 +80,11 @@ def test_rc9_release_draft_decision_packet_requires_future_approvals():
         "docs/github_release_draft_v0.9.0rc9.md",
         "docs/rc9_release_draft_approval_review.md",
         "docs/rc9_version_switch_preflight_checklist.md",
+        "validation/rc9_release_approval_status.json",
+        "docs/rc9_release_approval_status_manifest.md",
         "pending maintainer approval",
         "future approved task only",
+        "machine-checkable pending-state evidence only",
         "No release draft approval is granted by this packet",
         "No version switch is approved",
         "No tag creation is approved",

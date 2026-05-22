@@ -55,6 +55,7 @@ public release.
 - `pytest` passed.
 - `python -m build` passed.
 - `make check` passed.
+- rc9 release approval status gate passed.
 - CLI examples passed.
 - E2E examples passed.
 - Dist filenames must contain 0.9.0rc9.
@@ -70,6 +71,9 @@ public release.
 - Approval review: `docs/rc9_release_draft_approval_review.md`.
 - Version-switch preflight checklist:
   `docs/rc9_version_switch_preflight_checklist.md`.
+- Approval status manifest: `validation/rc9_release_approval_status.json`.
+- Approval status checker: `scripts/check_rc9_release_approval_status.py`.
+- Approval status doc: `docs/rc9_release_approval_status_manifest.md`.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
@@ -79,6 +83,8 @@ public release.
 - The rc9 release-draft approval review remains pending maintainer approval.
 - The version-switch preflight checklist is prepared for a future approved task
   only.
+- The machine-checkable approval status manifest keeps all approvals pending or
+  not approved and does not authorize release/upload/tag/version actions.
 
 ## Non-goals
 
@@ -110,6 +116,8 @@ public release.
 - JSON report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`.
 - Result: 21 passed / 0 failed / 0 skipped.
 - The 2026-05-22 no-skip readiness suite run is available as evidence.
+- Current readiness suite after adding the rc9 approval status gate is expected
+  to run 22 checks; the archived 2026-05-22 run remains 21-check evidence.
 - A passing run is necessary review input, not sufficient release approval.
 - This run does not authorize release, upload, tag/release creation, solver
   execution, publication, or version change.

@@ -12,6 +12,9 @@ def test_rc9_release_draft_approval_review_files_exist():
     for path in [
         ROOT / "docs" / "rc9_release_draft_approval_review.md",
         ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
+        ROOT / "docs" / "rc9_release_approval_status_manifest.md",
+        ROOT / "validation" / "rc9_release_approval_status.json",
+        ROOT / "scripts" / "check_rc9_release_approval_status.py",
     ]:
         assert path.exists()
 
@@ -49,6 +52,8 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "No TestPyPI upload is approved by this review",
         "No PyPI publication is approved by this review",
         "No v1.0.0 release is approved by this review",
+        "machine-checkable approval status manifest",
+        "pending-state gate only",
     ]:
         assert phrase in text
 
@@ -70,6 +75,8 @@ def test_rc9_version_switch_preflight_checklist_is_future_only():
         "This checklist does not approve TestPyPI upload",
         "This checklist does not approve PyPI publication",
         "This checklist does not approve v1.0.0",
+        "This checklist does not approve optional solver execution",
+        "check_rc9_release_approval_status.py --json",
         "future approved version-switch task only",
     ]:
         assert phrase in text

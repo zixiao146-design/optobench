@@ -138,6 +138,13 @@ rc9 release-draft approval review（`docs/rc9_release_draft_approval_review.md`�
 （`docs/rc9_version_switch_preflight_checklist.md`）只为未来已批准任务准备。
 当前不授权 version switch、tag 创建、GitHub release 创建、TestPyPI upload、
 PyPI publication、solver execution 或 `v1.0.0` release。
+machine-checkable rc9 approval gate
+（`validation/rc9_release_approval_status.json`、
+`scripts/check_rc9_release_approval_status.py` 和
+`docs/rc9_release_approval_status_manifest.md`）把这个 pending 状态接入
+quality/readiness evidence chain。它不批准 release draft preparation、version
+switch、tag 创建、GitHub release 创建、TestPyPI upload、PyPI publication、
+`v1.0.0` 或 optional solver execution。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

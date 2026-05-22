@@ -42,6 +42,9 @@ version-switch, tag/release, or upload workflows.
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_pypi_publication_decision_review.md`
 - `docs/v1_0_final_blocker_register.md`
+- `validation/rc9_release_approval_status.json`
+- `docs/rc9_release_approval_status_manifest.md`
+- `scripts/check_rc9_release_approval_status.py`
 
 ## Evidence Summary
 
@@ -87,6 +90,9 @@ version-switch, tag/release, or upload workflows.
   approval.
 - Draft release notes and GitHub draft text are future maintainer review input
   only.
+- The machine-checkable approval status manifest is a pending-state gate only;
+  it does not approve release, upload, tag creation, GitHub release creation,
+  solver execution, publication, or version change.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.

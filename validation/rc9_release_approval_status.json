@@ -1,0 +1,46 @@
+{
+  "schema_version": "rc9_release_approval_status.v1",
+  "current_public_prerelease": "v0.9.0rc8",
+  "main_development_version": "0.9.0rc9.dev0",
+  "target_release": "v0.9.0rc9",
+  "review_status": "pending_maintainer_approval",
+  "approvals": {
+    "rc9_release_draft": "not_granted",
+    "version_switch_to_0_9_0rc9": "not_approved",
+    "tag_creation_v0_9_0rc9": "not_approved",
+    "github_release_v0_9_0rc9": "not_approved",
+    "testpypi_upload_0_9_0rc9": "not_approved",
+    "pypi_publication": "not_approved",
+    "v1_0_0_release": "not_granted",
+    "optional_solver_execution": "not_approved"
+  },
+  "required_approval_phrases": {
+    "rc9_release_draft": "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent.",
+    "version_switch_to_0_9_0rc9": "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9.",
+    "tag_creation_v0_9_0rc9": "I approve creating tag v0.9.0rc9 for optical-spec-agent.",
+    "github_release_v0_9_0rc9": "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent.",
+    "testpypi_upload_0_9_0rc9": "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9.",
+    "pypi_publication": "I approve PyPI publication for optical-spec-agent version 0.9.0rc9."
+  },
+  "safety_boundaries": {
+    "no_version_switch_performed": true,
+    "no_tag_created": true,
+    "no_github_release_created": true,
+    "no_testpypi_upload_performed": true,
+    "no_pypi_publication_performed": true,
+    "no_optional_solver_execution_approved": true,
+    "no_production_grade_physical_validation_claim": true,
+    "no_production_grade_solver_validation_claim": true,
+    "no_formal_convergence_proof_claim": true,
+    "no_optical_correctness_claim": true
+  },
+  "evidence": {
+    "approval_review": "docs/rc9_release_draft_approval_review.md",
+    "version_switch_checklist": "docs/rc9_version_switch_preflight_checklist.md",
+    "release_draft_decision_packet": "docs/rc9_release_draft_decision_packet.md",
+    "release_notes_draft": "docs/release_notes_v0.9.0rc9.md",
+    "github_release_draft": "docs/github_release_draft_v0.9.0rc9.md",
+    "readiness_suite_run": "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
+    "readiness_suite_json": "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json"
+  }
+}
