@@ -165,9 +165,16 @@ machine-checkable rc9 approval gate
 `scripts/check_rc9_release_approval_status.py` 和
 `docs/rc9_release_approval_status_manifest.md`）把这个 pending 状态接入
 quality/readiness evidence chain。它记录已批准并完成的 version switch 与
-已批准的 rc9 release draft preparation；不批准 tag 创建、GitHub release
-创建、TestPyPI upload、PyPI publication、`v1.0.0` 或 optional solver
-execution。
+已批准的 rc9 release draft preparation；不批准自动化 tag 创建、GitHub
+release 创建、TestPyPI upload、PyPI publication、`v1.0.0` 或 optional
+solver execution。
+tag creation approval 现在只作为 manual maintainer action 记录在
+`docs/rc9_tag_creation_approval_2026-05-22.md`，手动命令包在
+`docs/rc9_manual_tag_creation_packet.md`，最终 pre-tag verification 记录在
+`docs/rc9_tag_creation_preflight_verification_2026-05-22.md`。根据 `docs/versioning_policy.md`，
+Codex / automation must not create the tag，也不得 push tag；GitHub release
+creation、TestPyPI upload、PyPI publication、optional solver execution 和
+`v1.0.0` 仍未批准。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

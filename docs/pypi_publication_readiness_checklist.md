@@ -130,6 +130,8 @@ Before any future TestPyPI or PyPI publication decision, review:
 - `docs/rc9_release_draft_decision_packet.md`
 - `docs/rc9_release_draft_approval_2026-05-22.md`
 - `docs/rc9_release_draft_approval_verification_2026-05-22.md`
+- `docs/rc9_tag_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_tag_creation_packet.md`
 - `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 
 The suite can provide a single readiness summary, but no upload command is authorized by the suite, by the evidence index, or by the go/no-go template.
@@ -137,5 +139,7 @@ The suite review decision accepts the suite as preflight evidence input only;
 a passing suite is necessary review input, not sufficient PyPI, TestPyPI, release, tag, or version approval.
 The v0.9.0rc9 release notes draft and GitHub release draft are prepared under
 the approved release draft preparation scope only. Draft materials and the
-release-draft approval record do not authorize tag creation, GitHub release
-creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+release-draft approval record do not authorize automation tag creation, GitHub
+release creation, TestPyPI upload, PyPI publication, solver execution, or
+v1.0.0. Tag creation approval is recorded for manual maintainer action only
+and does not authorize any upload.

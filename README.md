@@ -211,8 +211,19 @@ The machine-checkable rc9 approval gate
 and [`docs/rc9_release_approval_status_manifest.md`](docs/rc9_release_approval_status_manifest.md))
 keeps that post-version-switch state in the quality/readiness evidence chain.
 It records the approved version switch and approved rc9 release draft
-preparation; it does not approve tag creation, GitHub release creation,
-TestPyPI upload, PyPI publication, v1.0.0, or optional solver execution.
+preparation; it does not approve automation tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
+execution.
+The tag creation approval is now recorded for manual maintainer action only in
+[`docs/rc9_tag_creation_approval_2026-05-22.md`](docs/rc9_tag_creation_approval_2026-05-22.md),
+with a manual command packet in
+[`docs/rc9_manual_tag_creation_packet.md`](docs/rc9_manual_tag_creation_packet.md).
+Final pre-tag verification is recorded in
+[`docs/rc9_tag_creation_preflight_verification_2026-05-22.md`](docs/rc9_tag_creation_preflight_verification_2026-05-22.md).
+Codex / automation must not create or push the tag under
+[`docs/versioning_policy.md`](docs/versioning_policy.md); GitHub release
+creation, TestPyPI upload, PyPI publication, optional solver execution, and
+v1.0.0 remain not approved.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

@@ -20,7 +20,8 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Record version switch approval and verification | Done | Exact version-switch phrase recorded | Release/upload/tag approvals still not granted | `docs/rc9_version_switch_approval_2026-05-22.md` and `docs/rc9_version_switch_verification_2026-05-22.md` available | Low | Keep tag/release/upload blocked |
 | Prepare rc9 draft packet materials | Draft materials available | Release draft preparation approved only | Release/upload/tag/further-version approvals still not granted | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, and `docs/rc9_release_draft_decision_packet.md` available | Low | Use for release draft preparation only |
 | Review rc9 release-draft approval | Done for draft preparation | Exact release-draft approval phrase recorded | Tag/release/upload approval not granted | `docs/rc9_release_draft_approval_2026-05-22.md` and `docs/rc9_release_draft_approval_verification_2026-05-22.md` available | Medium | Do not tag/release/upload |
-| Check rc9 release approval status manifest | Release-draft approval gate available | No tag/release/upload approval implied | Tag/release/upload approvals remain not granted / not approved | `validation/rc9_release_approval_status.json`, `scripts/check_rc9_release_approval_status.py`, and `docs/rc9_release_approval_status_manifest.md` available | Low | Keep in quality/readiness gates |
+| Review rc9 tag creation approval | Approved for manual maintainer action only | Exact tag approval phrase recorded | Automation tag creation prohibited by `docs/versioning_policy.md` | `docs/rc9_tag_creation_approval_2026-05-22.md` and `docs/rc9_manual_tag_creation_packet.md` available | Medium | Maintainer may use manual packet; Codex must not create/push tag |
+| Check rc9 release approval status manifest | Manual tag approval gate available | No automation tag/release/upload approval implied | GitHub release/upload approvals remain not granted / not approved; local tag must remain absent | `validation/rc9_release_approval_status.json`, `scripts/check_rc9_release_approval_status.py`, and `docs/rc9_release_approval_status_manifest.md` available | Low | Keep in quality/readiness gates |
 
 ## Boundary
 
@@ -28,6 +29,9 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 - No production-grade solver validation is claimed.
 - No formal convergence proof is claimed.
 - No optical correctness claim is made.
+- tag creation is approved for manual maintainer action only.
+- manual tag approval.
+- No automation tag creation is authorized.
 - Elmer remains deferred and not Level 3.
 
 ## v1.0 planning package
@@ -42,9 +46,10 @@ TestPyPI, tag creation, or GitHub release creation.
 ## Selected next track
 
 `docs/rc9_next_track_decision.md` selects continued backend readiness
-engineering. rc9 release draft preparation is now approved, while TestPyPI,
-PyPI, `v1.0.0` release draft, tag/release, and further version change are not
-selected.
+engineering. rc9 release draft preparation is approved, and tag creation is
+approved for manual maintainer action only. TestPyPI, PyPI, `v1.0.0` release
+draft, GitHub release creation, automation tag creation, and further version
+change are not selected.
 
 ## Drift guard status
 
@@ -147,6 +152,6 @@ Review records are `docs/rc9_release_draft_approval_review.md`,
 `docs/rc9_release_draft_approval_verification_2026-05-22.md`.
 The version switch checklist is `docs/rc9_version_switch_preflight_checklist.md`.
 The machine-checkable rc9 release approval status gate records the approved
-version switch and approved rc9 release draft preparation. No tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
-or v1.0.0 release is authorized.
+version switch, approved rc9 release draft preparation, and manual tag
+approval. No automation tag creation, GitHub release creation, TestPyPI upload,
+PyPI publication, solver execution, or v1.0.0 release is authorized.

@@ -8,6 +8,8 @@ solver execution, or any further version change.
 
 - v0.9.0rc9 release draft approval: granted
 - v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag creation approval: granted for manual maintainer action only
+- automation tag creation: not allowed by project policy
 - GitHub release: not created
 - TestPyPI upload: not approved / not performed
 - PyPI publication: not approved / not published
@@ -29,6 +31,10 @@ rc9 release draft preparation is approved and recorded in
 `docs/rc9_release_draft_approval_2026-05-22.md`; this approval does not create
 a tag, create a GitHub release, upload TestPyPI, publish PyPI, execute solvers,
 or approve v1.0.0.
+Tag creation approval is recorded in
+`docs/rc9_tag_creation_approval_2026-05-22.md` for manual maintainer action
+only. The manual tag command packet is `docs/rc9_manual_tag_creation_packet.md`;
+Codex / automation must not create or push the tag.
 
 ## Highlights
 
@@ -49,6 +55,8 @@ or approve v1.0.0.
 - The rc9 release-draft approval record and verification record are available.
 - The version-switch approval and post-switch verification records are
   available.
+- Tag creation approval is manual-only; automation tag creation remains
+  prohibited.
 
 ## Verification
 
@@ -80,7 +88,7 @@ uploaded.
 
 - No PyPI publish.
 - No TestPyPI upload.
-- No tag creation.
+- No automation tag creation.
 - No GitHub release creation.
 - No production-grade physical validation.
 - No production-grade solver validation.
@@ -104,6 +112,8 @@ uploaded.
 - `docs/rc9_release_draft_approval_review.md`
 - `docs/rc9_release_draft_approval_2026-05-22.md`
 - `docs/rc9_release_draft_approval_verification_2026-05-22.md`
+- `docs/rc9_tag_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_tag_creation_packet.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
 - `docs/rc9_version_switch_approval_2026-05-22.md`
 - `docs/rc9_version_switch_verification_2026-05-22.md`

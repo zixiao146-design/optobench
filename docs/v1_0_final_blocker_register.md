@@ -112,6 +112,12 @@ items, and evidence already stable enough for maintainer review.
   `docs/rc9_release_draft_approval_2026-05-22.md`.
 - rc9 release draft approval verification:
   `docs/rc9_release_draft_approval_verification_2026-05-22.md`.
+- rc9 tag creation approval:
+  `docs/rc9_tag_creation_approval_2026-05-22.md`.
+- rc9 manual tag creation packet:
+  `docs/rc9_manual_tag_creation_packet.md`.
+- rc9 tag creation preflight verification:
+  `docs/rc9_tag_creation_preflight_verification_2026-05-22.md`.
 - rc9 version-switch preflight checklist:
   `docs/rc9_version_switch_preflight_checklist.md`.
 - The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
@@ -122,13 +128,13 @@ items, and evidence already stable enough for maintainer review.
   publication, or version change.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence. The historical archived 2026-05-22 run remains 21-check
-  evidence. This run does not authorize version switch, tag creation, GitHub
+  evidence. This run does not authorize version switch, automation tag creation, GitHub
   release creation, TestPyPI upload, PyPI publication, solver execution, or
   v1.0.0.
 - The rc9 release draft preparation is approved and recorded, and the draft
   materials are scoped to release draft preparation only. They do not authorize
-  tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
-  solver execution, or v1.0.0.
+  automation tag creation, GitHub release creation, TestPyPI upload, PyPI
+  publication, solver execution, or v1.0.0.
 - The release-draft approval readiness suite run is available as 22-check
   evidence:
   `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`.
@@ -136,3 +142,5 @@ items, and evidence already stable enough for maintainer review.
   draft preparation only.
 - The version-switch approval and post-switch verification records are
   available.
+- Tag creation approval is recorded for manual maintainer action only; Codex /
+  automation must not create or push the tag.

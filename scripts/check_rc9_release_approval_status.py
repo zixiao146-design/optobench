@@ -14,22 +14,26 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "validation" / "rc9_release_approval_status.json"
-EXPECTED_SCHEMA = "rc9_release_approval_status.v3"
+EXPECTED_SCHEMA = "rc9_release_approval_status.v4"
 EXPECTED_VERSION = "0.9.0rc9"
 VERSION_SWITCH_APPROVAL = "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
 RELEASE_DRAFT_APPROVAL = "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
+TAG_CREATION_APPROVAL = "I approve creating tag v0.9.0rc9 for optical-spec-agent."
 VERSION_SWITCH_KEY = "version_switch_to_0_9_0rc9"
 RELEASE_DRAFT_KEY = "rc9_release_draft"
+TAG_CREATION_KEY = "tag_creation_v0_9_0rc9"
 APPROVED_KEYS = {VERSION_SWITCH_KEY, RELEASE_DRAFT_KEY}
+MANUAL_TAG_STATUS = "approved_pending_manual_creation"
 ALLOWED_APPROVAL_STATUSES = {
     "approved",
+    "approved_pending_manual_creation",
+    "approved_for_manual_creation",
     "not_granted",
     "not_approved",
     "pending",
     "pending_maintainer_approval",
 }
 MUST_NOT_BE_APPROVED = {
-    "tag_creation_v0_9_0rc9",
     "github_release_v0_9_0rc9",
     "testpypi_upload_0_9_0rc9",
     "pypi_publication",
@@ -111,6 +115,29 @@ def _assert_approval_record(manifest: dict[str, Any]) -> None:
             "optional solver execution: not approved",
         ],
     )
+    tag_relative = records.get(TAG_CREATION_KEY)
+    if tag_relative != "docs/rc9_tag_creation_approval_2026-05-22.md":
+        raise CheckError(
+            f"approval_records.{TAG_CREATION_KEY} must point to the tag creation approval record"
+        )
+    _require_text(
+        ROOT / tag_relative,
+        [
+            TAG_CREATION_APPROVAL,
+            "tag creation approval: granted for manual maintainer action",
+            "automation tag creation: not allowed by project policy",
+            "package version: 0.9.0rc9",
+            "target tag: v0.9.0rc9",
+            "v0.9.0rc9 tag: not created by this task",
+            "This approval record does not create a tag",
+            "This approval record does not push a tag",
+            "GitHub release creation: not approved",
+            "TestPyPI " "upload: not approved",
+            "PyPI publication: not approved",
+            "v1.0.0 release approval: not granted",
+            "optional solver execution: not approved",
+        ],
+    )
 
 
 def _require_text(path: Path, phrases: list[str]) -> None:
@@ -152,8 +179,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         raise CheckError(f"schema_version must be {EXPECTED_SCHEMA}")
     if manifest.get("package_version") != EXPECTED_VERSION:
         raise CheckError(f"package_version must be {EXPECTED_VERSION}")
-    if manifest.get("review_status") != "release_draft_approved_post_version_switch":
-        raise CheckError("review_status must be release_draft_approved_post_version_switch")
+    if manifest.get("review_status") != "tag_creation_approved_pending_manual_creation":
+        raise CheckError("review_status must be tag_creation_approved_pending_manual_creation")
 
     project_version = _project_version()
     if project_version != EXPECTED_VERSION:
@@ -166,6 +193,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
     for approved_key in APPROVED_KEYS:
         if approvals.get(approved_key) != "approved":
             raise CheckError(f"{approved_key} must be approved")
+    if approvals.get(TAG_CREATION_KEY) != MANUAL_TAG_STATUS:
+        raise CheckError(f"{TAG_CREATION_KEY} must be {MANUAL_TAG_STATUS}")
     for key, value in approvals.items():
         if value not in ALLOWED_APPROVAL_STATUSES:
             raise CheckError(f"approval {key} has unsupported status: {value}")
@@ -173,6 +202,11 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
             raise CheckError(f"approval {key} must not be approved")
         if key not in APPROVED_KEYS and value == "approved":
             raise CheckError(f"only {sorted(APPROVED_KEYS)} may be approved")
+        if key != TAG_CREATION_KEY and value in {
+            "approved_pending_manual_creation",
+            "approved_for_manual_creation",
+        }:
+            raise CheckError(f"manual tag approval status is only valid for {TAG_CREATION_KEY}")
 
     safety = manifest.get("safety_boundaries")
     if not isinstance(safety, dict) or not safety:
@@ -184,6 +218,10 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         raise CheckError("version_switch_performed must be true")
     if safety.get("release_draft_preparation_approved") is not True:
         raise CheckError("release_draft_preparation_approved must be true")
+    if safety.get("tag_creation_approved_for_manual_maintainer_action") is not True:
+        raise CheckError("tag_creation_approved_for_manual_maintainer_action must be true")
+    if safety.get("no_automation_tag_creation") is not True:
+        raise CheckError("no_automation_tag_creation must be true")
 
     evidence = manifest.get("evidence")
     if not isinstance(evidence, dict) or not evidence:
@@ -211,6 +249,21 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
             "This checklist does not approve tag creation",
         ],
     )
+    _require_text(
+        ROOT / "docs" / "versioning_policy.md",
+        ["Do not create release tags or GitHub releases from automation in this repo."],
+    )
+    _require_text(
+        ROOT / "docs" / "rc9_manual_tag_creation_packet.md",
+        [
+            "Codex / automation must not create the tag",
+            "Manual maintainer commands, do not run from automation",
+            "git tag -a v0.9.0rc9",
+            "GitHub release creation: not approved",
+            "TestPyPI " "upload remains not approved",
+            "PyPI publication: not approved",
+        ],
+    )
     _check_git_tag_absent(warnings)
 
     return {
@@ -223,6 +276,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         "version_switch_approved": True,
         "version_switch_performed": True,
         "rc9_release_draft_approved": True,
+        "tag_creation_approved_pending_manual_creation": True,
+        "automation_tag_creation_allowed": False,
         "no_tag_created": True,
         "no_github_release_created": True,
         "no_upload_performed": True,

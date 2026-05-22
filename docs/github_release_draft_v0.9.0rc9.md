@@ -3,9 +3,10 @@
 This is GitHub release draft text only. The v0.9.0rc9 tag has not been created,
 the GitHub release has not been created, and no TestPyPI or PyPI upload has
 been performed.
-rc9 release draft preparation is approved and recorded, but tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, optional solver
-execution, and v1.0.0 remain not approved.
+rc9 release draft preparation is approved and recorded. Tag creation approval
+is recorded for manual maintainer action only; Codex / automation must not
+create or push the tag. GitHub release creation, TestPyPI upload, PyPI
+publication, optional solver execution, and v1.0.0 remain not approved.
 
 ## English Summary
 
@@ -38,6 +39,8 @@ evidence，并继续保持保守的验证边界。
 - rc9 release draft preparation is approved and recorded.
 - Version switch is approved and performed; tag/release/upload remain
   separately gated.
+- Tag creation approval is granted for manual maintainer action only.
+- Automation tag creation is not allowed by project policy.
 
 ## Verification
 
@@ -58,7 +61,7 @@ evidence，并继续保持保守的验证边界。
 
 - No PyPI publish.
 - No TestPyPI upload.
-- No tag creation.
+- No automation tag creation.
 - No GitHub release creation.
 - No production-grade physical validation.
 - No production-grade solver validation.
@@ -72,11 +75,12 @@ evidence，并继续保持保守的验证边界。
 ## Important Note
 
 - v0.9.0rc8 tag remains unchanged.
-- v0.9.0rc9 tag should be created only after separate maintainer approval.
-- This task does not create a tag, create a GitHub release, upload TestPyPI, or
-  publish PyPI.
+- v0.9.0rc9 tag creation approval is recorded for manual maintainer action
+  only.
+- This task does not create a tag, push a tag, create a GitHub release, upload
+  TestPyPI, or publish PyPI.
 - Version is now 0.9.0rc9 after the separate approved version switch.
 - `docs/rc9_release_draft_approval_review.md` and
   `docs/rc9_version_switch_preflight_checklist.md` are review inputs only; they
-  do not authorize tag creation, GitHub release creation,
+  do not authorize automation tag creation, GitHub release creation,
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

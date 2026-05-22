@@ -11,6 +11,8 @@ This review records why PyPI remains deferred for the post-version-switch
 - Current package version: 0.9.0rc9
 - Current public prerelease: v0.9.0rc8
 - v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag creation approval: granted for manual maintainer action only
+- automation tag creation: not allowed by project policy
 - v1.0.0 tag: not created
 - Upload command authorized for PyPI: no
 - Upload command authorized for TestPyPI: no
@@ -94,8 +96,8 @@ Before any PyPI reconsideration, review:
 
 Current automatic CI coverage is Linux/Python 3.11. macOS coverage is local
 maintainer evidence, and Windows coverage is not currently covered. CI passing
-does not authorize upload, tag creation, release creation, or optional solver
-execution.
+does not authorize upload, automation tag creation, release creation, or
+optional solver execution.
 
 ## Unified readiness review input
 
@@ -107,19 +109,21 @@ The current suite review decision is
 status is `docs/rc9_v1_go_no_go_current_status.md`.
 
 The unified suite does not authorize TestPyPI upload, PyPI publication,
-tag/release creation, solver execution, or `v1.0.0`.
+automation tag/release creation, solver execution, or `v1.0.0`.
 The 2026-05-22 no-skip readiness suite run is available as evidence, but it
-does not authorize TestPyPI upload, PyPI publication, tag/release creation,
+does not authorize TestPyPI upload, PyPI publication, automation tag/release creation,
 solver execution, publication, or version change.
 
 The v0.9.0rc9 release notes draft, GitHub release draft text, and
 `docs/rc9_release_draft_decision_packet.md` are available under the approved
 release draft preparation scope only. They do not authorize further version
-change, tag creation, GitHub release creation, TestPyPI upload, PyPI
+change, automation tag creation, GitHub release creation, TestPyPI upload, PyPI
 publication, solver execution, or v1.0.0.
 The rc9 release-draft approval review records approved release draft
 preparation in `docs/rc9_release_draft_approval_review.md`, and
 `docs/rc9_version_switch_preflight_checklist.md` records the completed
-approved version switch trail. Neither document authorizes tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
-or v1.0.0.
+approved version switch trail. Tag creation approval is recorded for manual
+maintainer action only in `docs/rc9_tag_creation_approval_2026-05-22.md`, with
+manual commands in `docs/rc9_manual_tag_creation_packet.md`; automation must
+not create or push the tag. None of these documents authorizes GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

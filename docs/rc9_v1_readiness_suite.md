@@ -62,15 +62,19 @@ pytest, build, package contents audit, `make check`, and
 - Post-version-switch JSON report: `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
 - Release-draft approval verification: `docs/rc9_release_draft_approval_verification_2026-05-22.md`
 - Release-draft approval JSON report: `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
+- Tag creation approval: `docs/rc9_tag_creation_approval_2026-05-22.md`
+- Manual tag creation packet: `docs/rc9_manual_tag_creation_packet.md`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
 The review decision accepts the suite as preflight evidence input only. A
 passing suite is necessary review input, not sufficient release approval. rc9
-release draft preparation is approved and recorded, but TestPyPI upload
-approval, PyPI publication approval, tag creation approval, GitHub release
-approval, version switch to `1.0.0`, and `v1.0.0` release approval remain not
-granted. The rc9 version switch to `0.9.0rc9` is approved and performed.
+release draft preparation is approved and recorded. Tag creation approval is
+recorded for manual maintainer action only, but automation tag creation,
+TestPyPI upload approval, PyPI publication approval, GitHub release approval,
+version switch to `1.0.0`, and `v1.0.0` release approval remain not granted.
+The rc9 version switch to `0.9.0rc9` is approved and performed.
+Tag creation approval is recorded for manual maintainer action only.
 
 The 2026-05-22 no-skip readiness suite run is available as evidence. This run
 does not authorize release, upload, tag/release creation, solver execution,
@@ -81,13 +85,13 @@ expected to report 22 checks passed when all current gates pass. The archived
 
 The approval-gated 2026-05-22 readiness suite run is available as current
 22-check evidence. The post-version-switch readiness suite run is also
-available as 22-check evidence. These runs do not authorize tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
-or v1.0.0.
+available as 22-check evidence. These runs do not authorize automation tag
+creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.
 The release-draft approval readiness suite run is available as 22-check
 evidence. It records the approved release draft preparation scope only and does
-not authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
-publication, solver execution, or v1.0.0.
+not authorize automation tag creation, GitHub release creation, TestPyPI
+upload, PyPI publication, solver execution, or v1.0.0.
 
 ## Expected Success Markers
 

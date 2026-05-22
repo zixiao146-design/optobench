@@ -13,6 +13,8 @@ v1.0.0 release authorization.
 - Current package version: 0.9.0rc9
 - Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag creation approval: granted for manual maintainer action only
+- automation tag creation: not allowed by project policy
 - v1.0.0 tag: not created
 - PyPI: not published
 - TestPyPI uploaded and verified only for 0.9.0rc6.dev0
@@ -58,6 +60,9 @@ tag/release approval is granted and performed.
 - `make check` passed.
 - rc9 release approval status gate passed.
 - rc9 release draft preparation is approved and recorded.
+- rc9 tag creation approval is recorded for manual maintainer action only.
+- `docs/rc9_manual_tag_creation_packet.md` is reviewed by the maintainer before
+  any manual tag command.
 - CLI examples passed.
 - E2E examples passed.
 - Dist filenames must contain 0.9.0rc9.
@@ -80,6 +85,9 @@ tag/release approval is granted and performed.
 - Approval status manifest: `validation/rc9_release_approval_status.json`.
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`.
 - Approval status doc: `docs/rc9_release_approval_status_manifest.md`.
+- Tag creation approval:
+  `docs/rc9_tag_creation_approval_2026-05-22.md`.
+- Manual tag creation packet: `docs/rc9_manual_tag_creation_packet.md`.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
@@ -92,15 +100,15 @@ tag/release approval is granted and performed.
   preparation only.
 - The version-switch approval and post-switch verification records are
   available.
-- The machine-checkable approval status manifest records the version switch and
-  rc9 release draft preparation as approved; it does not authorize
-  release/upload/tag actions.
+- The machine-checkable approval status manifest records the version switch,
+  rc9 release draft preparation, and manual tag approval; it does not authorize
+  automation tag creation, release creation, upload, or publication.
 
 ## Non-goals
 
 - Do not publish PyPI now.
 - Do not upload TestPyPI now.
-- Do not create the v0.9.0rc9 tag now.
+- Do not create the v0.9.0rc9 tag from automation.
 - Do not create the v1.0.0 tag now.
 - Do not claim production-grade physical validation.
 - Do not claim production-grade solver validation.

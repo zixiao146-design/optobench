@@ -8,7 +8,7 @@ future release-candidate preparation.
 ## Current Scope
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: `0.9.0rc9.dev0`
+- Current package version: `0.9.0rc9`
 - PyPI/TestPyPI: PyPI not published / TestPyPI uploaded for 0.9.0rc6.dev0
 - v0.9.0rc9 tag: not created
 
@@ -38,8 +38,9 @@ and [`ci_safety_policy.md`](ci_safety_policy.md). The gate also uses
 status manifest keeps automatic CI at ubuntu-latest / Python 3.11, keeps
 Windows deferred, and keeps optional solver CI disabled.
 The gate also runs `python scripts/check_rc9_release_approval_status.py` so
-the release-draft approval state remains pending / not granted / not approved
-unless a future explicit approval record exists.
+the release-draft, version-switch, and manual tag-approval state remains
+machine-checkable without permitting automation tag creation, upload, or
+release creation.
 
 ## Gate Components
 
@@ -75,7 +76,7 @@ after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 ## Safety Guarantees
 
 - No upload.
-- No tag creation.
+- No automation tag creation.
 - No GitHub release creation.
 - Automatic CI must not upload, publish, create tags/releases, or run optional
   solvers by default.
@@ -101,9 +102,11 @@ after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 - No external LLM by default.
 - No proprietary solver by default.
 - No token is required for the default local quality gate.
-- The rc9 approval status check does not approve release draft preparation,
-  version switch, tag creation, GitHub release creation, TestPyPI upload, PyPI
-  publication, v1.0.0, or optional solver execution.
+- The rc9 approval status check records approved release draft preparation,
+  approved version switch, and tag creation approval for manual maintainer
+  action only. It does not approve automation tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
+  execution.
 
 ## When To Run
 
