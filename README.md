@@ -162,6 +162,16 @@ The 2026-05-22 no-skip run is also recorded as
 `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`; that run is
 evidence only and does not authorize release, upload, tag/release creation,
 solver execution, publication, or version change.
+The v0.9.0rc9 release notes draft
+([`docs/release_notes_v0.9.0rc9.md`](docs/release_notes_v0.9.0rc9.md)),
+GitHub release draft text
+([`docs/github_release_draft_v0.9.0rc9.md`](docs/github_release_draft_v0.9.0rc9.md)),
+and rc9 release draft decision packet
+([`docs/rc9_release_draft_decision_packet.md`](docs/rc9_release_draft_decision_packet.md))
+are prepared for future maintainer review only. Draft materials do not
+authorize version switch, tag creation, GitHub release creation, TestPyPI
+upload, PyPI publication, solver execution, or v1.0.0. Final dist artifact
+names remain pending until a separately approved version switch.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

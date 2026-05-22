@@ -49,10 +49,15 @@ def test_rc9_go_no_go_matrix_records_current_recommendations():
         "docs/rc9_v1_go_no_go_current_status.md",
         "Record unified suite review decision",
         "Record no-skip suite run evidence",
+        "Prepare rc9 draft packet materials",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "docs/rc9_release_draft_decision_packet.md",
         "The suite is evidence collection only",
         "A passing",
         "not sufficient release approval",
+        "Draft materials do not authorize version switch",
     ]:
         assert phrase in text

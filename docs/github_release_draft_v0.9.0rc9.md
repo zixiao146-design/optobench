@@ -1,0 +1,69 @@
+# optical-spec-agent v0.9.0rc9 Release Draft
+
+This is GitHub release draft text only. The v0.9.0rc9 tag has not been created,
+the GitHub release has not been created, and no TestPyPI or PyPI upload has
+been performed.
+
+## English Summary
+
+v0.9.0rc9 is a draft candidate after v0.9.0rc8 focused on release-readiness
+governance and evidence consolidation. It records the unified rc9/v1 readiness
+suite, decision records, go/no-go status, and no-skip readiness suite evidence.
+It preserves conservative validation boundaries and does not claim
+production-grade physical validation, production-grade solver validation,
+formal convergence proof, or optical correctness.
+
+## 中文简介
+
+v0.9.0rc9 是 v0.9.0rc8 之后的候选草案，重点是 readiness governance、
+证据链和 suite run evidence，而不是生产级验证声明。该草案记录 unified rc9/v1
+readiness suite、decision records、go/no-go status 和 no-skip readiness suite
+evidence，并继续保持保守的验证边界。
+
+## Highlights
+
+- Unified readiness runner.
+- Readiness evidence index.
+- Suite review decision.
+- Go/no-go current status.
+- No-skip suite run evidence.
+- Full readiness suite: 21 passed / 0 failed / 0 skipped.
+- No solver, upload, tag, or release performed.
+- Package, runtime, CI, API, and backend evidence audits.
+- Public contract and frozen surface compatibility.
+- PyPI and v1.0 remain separately gated.
+
+## Verification
+
+- Full readiness suite: 21 passed / 0 failed / 0 skipped.
+- Full pytest: 1005 passed, 4 warnings.
+- `python3.11 -m build`: passed.
+- Package, metadata, runtime, CI, API, and backend evidence audits: passed.
+- `PYTHON=python3.11 make check`: passed after this draft note exists.
+- NO SOLVER EXECUTION PERFORMED
+- NO UPLOAD PERFORMED
+- NO TAG CREATED
+- NO RELEASE CREATED
+
+## Scope Limitations
+
+- No PyPI publish.
+- No TestPyPI upload.
+- No tag creation.
+- No GitHub release creation.
+- No production-grade physical validation.
+- No production-grade solver validation.
+- No formal convergence proof.
+- No optical correctness claim.
+- External solvers are not run by default.
+- External LLMs are not called by default.
+- Proprietary solvers are not default dependencies.
+- Optional solver evidence is smoke/preflight evidence only.
+
+## Important Note
+
+- v0.9.0rc8 tag remains unchanged.
+- v0.9.0rc9 tag should be created only after separate maintainer approval.
+- This task does not create a tag, create a GitHub release, upload TestPyPI, or
+  publish PyPI.
+- Version remains 0.9.0rc9.dev0 until a separate approved version switch.

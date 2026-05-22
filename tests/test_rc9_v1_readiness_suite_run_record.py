@@ -43,6 +43,10 @@ def test_rc9_v1_readiness_suite_run_record_exists_and_keeps_boundaries():
         "necessary review input, not sufficient release approval",
         "No production-grade physical validation claim is made",
         "No formal convergence proof claim is made",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "docs/rc9_release_draft_decision_packet.md",
+        "Draft materials do not authorize version switch",
     ]:
         assert phrase in text
 

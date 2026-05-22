@@ -1,0 +1,89 @@
+"""rc9 release draft packet checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_rc9_release_draft_packet_files_exist():
+    for path in [
+        ROOT / "docs" / "release_notes_v0.9.0rc9.md",
+        ROOT / "docs" / "github_release_draft_v0.9.0rc9.md",
+        ROOT / "docs" / "rc9_release_draft_decision_packet.md",
+    ]:
+        assert path.exists()
+
+
+def test_rc9_release_notes_draft_keeps_non_approval_boundaries():
+    text = (ROOT / "docs" / "release_notes_v0.9.0rc9.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "v0.9.0rc9 Release Notes Draft",
+        "release notes draft",
+        "v0.9.0rc9 release draft approval: not granted",
+        "v0.9.0rc9 tag: not created",
+        "GitHub release: not created",
+        "TestPyPI upload: not approved",
+        "PyPI publication: not approved",
+        "version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved",
+        "Full readiness suite: 21 passed / 0 failed / 0 skipped",
+        "NO SOLVER EXECUTION PERFORMED",
+        "NO UPLOAD PERFORMED",
+        "NO TAG CREATED",
+        "NO RELEASE CREATED",
+        "Final v0.9.0rc9 dist artifact names remain pending",
+        "No production-grade physical validation",
+        "No formal convergence proof",
+        "No optical correctness claim",
+    ]:
+        assert phrase in text
+
+
+def test_rc9_github_release_draft_is_draft_text_only():
+    text = (ROOT / "docs" / "github_release_draft_v0.9.0rc9.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "optical-spec-agent v0.9.0rc9 Release Draft",
+        "English Summary",
+        "中文简介",
+        "21 passed / 0 failed / 0 skipped",
+        "v0.9.0rc9 tag should be created only after separate maintainer approval",
+        "This task does not create a tag",
+        "Version remains 0.9.0rc9.dev0",
+    ]:
+        assert phrase in text
+
+
+def test_rc9_release_draft_decision_packet_requires_future_approvals():
+    text = (ROOT / "docs" / "rc9_release_draft_decision_packet.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "rc9 Release Draft Decision Packet",
+        "future maintainer review packet",
+        "current main development version: 0.9.0rc9.dev0",
+        "v0.9.0rc9 tag: not created",
+        "Draft Materials Prepared",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "No release draft approval is granted by this packet",
+        "No version switch is approved",
+        "No tag creation is approved",
+        "No GitHub release creation is approved",
+        "No TestPyPI upload is approved",
+        "No PyPI publication is approved",
+        "No v1.0.0 release is approved",
+        "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent",
+        "I approve creating tag v0.9.0rc9 for optical-spec-agent",
+        "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent",
+        "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9",
+    ]:
+        assert phrase in text

@@ -36,6 +36,7 @@ release, upload, tag creation, or publication.
 | PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
 | Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
 | Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
+| rc9 release draft materials | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, `docs/rc9_release_draft_decision_packet.md` | Review docs; draft materials are future maintainer review input only |
 
 ## Release Relevance
 
@@ -63,3 +64,9 @@ release, upload, tag creation, or publication.
 - The go/no-go current status keeps rc9 release draft, TestPyPI, PyPI, tag,
   GitHub release, `1.0.0` version switch, `v1.0.0` release, and optional solver
   execution not approved.
+- The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+  future maintainer review only.
+- Draft materials do not authorize version switch, tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- Final dist artifact names remain pending until a separately approved version
+  switch.

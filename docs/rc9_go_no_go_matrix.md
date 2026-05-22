@@ -16,6 +16,7 @@ It does not approve tags, releases, TestPyPI upload, or PyPI publication.
 | Run unified rc9/v1 readiness suite | Available | None for local evidence collection; maintainer approval for any decision that follows | Full run can be time-consuming | `scripts/run_rc9_v1_readiness_suite.sh`, evidence index, and go/no-go template available | Low | Use before future rc9/PyPI/v1.0 decision review |
 | Record unified suite review decision | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_review_decision.md` and `docs/rc9_v1_go_no_go_current_status.md` available | Low | Continue backend readiness engineering |
 | Record no-skip suite run evidence | Done | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/rc9_v1_readiness_suite_run_2026-05-22.md` and `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` available | Low | Use as evidence input only |
+| Prepare rc9 draft packet materials | Draft materials available | No release approval implied | Release/upload/tag/version approvals still not granted | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, and `docs/rc9_release_draft_decision_packet.md` available | Low | Use for future maintainer review only |
 
 ## Boundary
 
@@ -117,3 +118,9 @@ preparation, TestPyPI upload, PyPI publication, tag/release creation, version
 change, solver execution, or `v1.0.0`.
 The 2026-05-22 no-skip readiness suite run is available as evidence. A passing
 run is necessary review input, not sufficient release approval.
+
+The v0.9.0rc9 release notes draft, GitHub release draft text, and release draft
+decision packet are available for future maintainer review only. These draft
+materials do not authorize version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+Draft materials do not authorize version switch.

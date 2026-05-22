@@ -62,6 +62,18 @@ public release.
 - v0.9.0rc9 tag must be absent before creation.
 - PyPI/TestPyPI decision must be explicit.
 
+## Release Draft Materials
+
+- Release notes draft: `docs/release_notes_v0.9.0rc9.md`.
+- GitHub release draft text: `docs/github_release_draft_v0.9.0rc9.md`.
+- Decision packet: `docs/rc9_release_draft_decision_packet.md`.
+- The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+  future maintainer review only.
+- Draft materials do not authorize version switch, tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- Final dist artifact names remain pending until a separately approved version
+  switch.
+
 ## Non-goals
 
 - Do not publish PyPI now.

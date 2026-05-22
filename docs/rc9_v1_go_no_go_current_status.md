@@ -27,6 +27,7 @@ release, upload, tag, version, solver, or publication actions.
 | Run optional solvers | No / not approved | No optional solver execution is authorized. |
 | Continue backend readiness engineering | Yes | Current safe next action. |
 | Frontend/demo polish | Optional future / not current blocker | Requires separate scope decision if pursued. |
+| Use rc9 release draft packet | Evidence input only / not approved | Draft materials are available for future maintainer review. |
 
 ## Governance Notes
 
@@ -35,6 +36,9 @@ release, upload, tag, version, solver, or publication actions.
 - A passing run is necessary review input, not sufficient release approval.
 - Each release/upload/tag/version action requires separate explicit maintainer approval.
 - The current safe next action is backend readiness engineering and evidence review.
+- The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
+  packet do not authorize version switch, tag creation, GitHub release creation,
+  TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.

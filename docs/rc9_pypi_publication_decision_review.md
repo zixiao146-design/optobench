@@ -111,3 +111,8 @@ tag/release creation, solver execution, or `v1.0.0`.
 The 2026-05-22 no-skip readiness suite run is available as evidence, but it
 does not authorize TestPyPI upload, PyPI publication, tag/release creation,
 solver execution, publication, or version change.
+
+The v0.9.0rc9 release notes draft, GitHub release draft text, and
+`docs/rc9_release_draft_decision_packet.md` are future maintainer review input
+only. They do not authorize version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

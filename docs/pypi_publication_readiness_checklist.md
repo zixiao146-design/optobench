@@ -124,7 +124,14 @@ Before any future TestPyPI or PyPI publication decision, review:
 - `docs/rc9_v1_go_no_go_review_template.md`
 - `docs/rc9_v1_readiness_suite_review_decision.md`
 - `docs/rc9_v1_go_no_go_current_status.md`
+- `docs/release_notes_v0.9.0rc9.md`
+- `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_release_draft_decision_packet.md`
 
 The suite can provide a single readiness summary, but no upload command is authorized by the suite, by the evidence index, or by the go/no-go template.
 The suite review decision accepts the suite as preflight evidence input only;
 a passing suite is necessary review input, not sufficient PyPI, TestPyPI, release, tag, or version approval.
+The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+future maintainer review only. Draft materials do not authorize version switch,
+tag creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.

@@ -148,6 +148,9 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_v1_readiness_suite_review_decision.md",
         "rc9_v1_go_no_go_current_status.md",
         "rc9_v1_readiness_suite_run_2026-05-22.md",
+        "release_notes_v0.9.0rc9.md",
+        "github_release_draft_v0.9.0rc9.md",
+        "rc9_release_draft_decision_packet.md",
         "backend_evidence_invariants.md",
         "backend_evidence_invariants.zh-CN.md",
         "api_surface_classification.md",
@@ -509,6 +512,10 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert "rc9 / v1.0 Readiness Suite" in combined
     assert "rc9 / v1.0 Readiness Evidence Index" in combined
     assert "rc9 / v1.0 Go / No-go Review Template" in combined
+    assert "v0.9.0rc9 Release Notes Draft" in combined
+    assert "optical-spec-agent v0.9.0rc9 Release Draft" in combined
+    assert "rc9 Release Draft Decision Packet" in combined
+    assert "Draft materials do not authorize version switch" in combined
     assert "rc8 Backend Readiness Review" in combined
     assert "Solver Evidence Validation Maturity Mapping" in combined
     assert "explicit opt-in" in combined

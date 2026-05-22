@@ -20,6 +20,9 @@ suite. It is a release-governance decision record, not a release authorization.
 - `docs/rc9_v1_go_no_go_review_template.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `docs/release_notes_v0.9.0rc9.md`
+- `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_release_draft_decision_packet.md`
 - `docs/v1_0_final_blocker_register.md`
 - `docs/rc9_pypi_publication_decision_review.md`
 - `docs/v1_0_planning_review_decision.md`
@@ -57,6 +60,18 @@ The 2026-05-22 no-skip readiness suite run is available as evidence in
 with 21 checks passed, 0 failed, and 0 skipped. This run does not authorize
 release, upload, tag/release creation, solver execution, publication, or
 version change.
+
+## rc9 Draft Packet Materials
+
+The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+future maintainer review only:
+
+- `docs/release_notes_v0.9.0rc9.md`
+- `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_release_draft_decision_packet.md`
+
+Draft materials do not authorize version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 
 ## Rationale
 

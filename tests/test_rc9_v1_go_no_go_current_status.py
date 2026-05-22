@@ -24,6 +24,7 @@ def test_rc9_v1_go_no_go_current_status_exists_and_lists_decisions():
         "Create v1.0.0 release",
         "Run optional solvers",
         "Continue backend readiness engineering",
+        "Use rc9 release draft packet",
         "readiness suite pass does not equal release approval",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "A passing run is necessary review input, not sufficient release approval",
@@ -40,6 +41,8 @@ def test_rc9_v1_go_no_go_current_status_keeps_conservative_boundaries():
     for phrase in [
         "No / not approved",
         "Optional future / not current blocker",
+        "Draft materials are available for future maintainer review",
+        "do not authorize version switch",
         "current safe next action is backend readiness engineering and evidence review",
         "No production-grade physical validation claim is made",
         "No production-grade solver validation claim is made",

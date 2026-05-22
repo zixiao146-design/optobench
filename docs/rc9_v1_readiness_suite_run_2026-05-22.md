@@ -56,3 +56,13 @@ OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-2
 - `docs/rc9_release_strategy.md`
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/v1_0_final_blocker_register.md`
+- `docs/release_notes_v0.9.0rc9.md`
+- `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_release_draft_decision_packet.md`
+
+## Draft Packet Note
+
+The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+future maintainer review only. Draft materials do not authorize version switch,
+tag creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.

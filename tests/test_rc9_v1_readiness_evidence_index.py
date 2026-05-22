@@ -34,6 +34,7 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "PyPI gate",
             "Suite review decision",
             "Suite run evidence",
+            "rc9 release draft materials",
         ]:
             assert phrase in text
 
@@ -71,9 +72,14 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "docs/rc9_v1_go_no_go_current_status.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "docs/rc9_release_draft_decision_packet.md",
         "preflight evidence input only",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "A passing run is necessary review input, not sufficient release approval",
+        "Draft materials do not authorize version switch",
+        "Final dist artifact names remain pending",
         "optional solver",
     ]:
         assert phrase in text

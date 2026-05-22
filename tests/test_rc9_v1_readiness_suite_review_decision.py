@@ -44,6 +44,9 @@ def test_rc9_v1_readiness_suite_review_decision_links_existing_chain():
         "docs/rc9_v1_go_no_go_review_template.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "docs/rc9_release_draft_decision_packet.md",
         "docs/v1_0_final_blocker_register.md",
         "docs/rc9_pypi_publication_decision_review.md",
         "docs/v1_0_planning_review_decision.md",
@@ -53,5 +56,6 @@ def test_rc9_v1_readiness_suite_review_decision_links_existing_chain():
         "21 checks passed, 0 failed, and 0 skipped",
         "No production-grade solver validation claim is made",
         "No optical correctness claim is made",
+        "Draft materials do not authorize version switch",
     ]:
         assert phrase in text

@@ -1,0 +1,84 @@
+# rc9 Release Draft Decision Packet
+
+This is a future maintainer review packet, not release approval. It collects
+draft materials and evidence so maintainers can decide later whether to move
+from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
+
+## Current State
+
+- current public prerelease: v0.9.0rc8
+- current main development version: 0.9.0rc9.dev0
+- v0.9.0rc9 tag: not created
+- GitHub release: not created
+- PyPI: not published
+- TestPyPI upload for rc9: not performed
+- v1.0.0 approval: not granted
+
+## Reviewed Evidence
+
+- `docs/rc9_v1_readiness_suite.md`
+- `docs/rc9_v1_readiness_evidence_index.md`
+- `docs/rc9_v1_readiness_suite_review_decision.md`
+- `docs/rc9_v1_go_no_go_current_status.md`
+- `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
+- `docs/release_readiness_v0.9.0rc9.md`
+- `docs/rc9_release_strategy.md`
+- `docs/rc9_go_no_go_matrix.md`
+- `docs/v1_0_final_blocker_register.md`
+- `docs/v1_0_planning_review_decision.md`
+- `docs/rc9_pypi_publication_decision_review.md`
+
+## Draft Materials Prepared
+
+- `docs/release_notes_v0.9.0rc9.md`
+- `docs/github_release_draft_v0.9.0rc9.md`
+
+## Verification Evidence
+
+- Readiness suite: 21 passed / 0 failed / 0 skipped.
+- Full pytest: 1005 passed / 4 warnings.
+- Build passed.
+- Package, metadata, runtime, CI, API, and backend evidence audits passed.
+- `make check` passed after release notes exist.
+- NO SOLVER EXECUTION PERFORMED
+- NO UPLOAD PERFORMED
+- NO TAG CREATED
+- NO RELEASE CREATED
+
+## Open Decisions
+
+- Whether to approve rc9 release draft preparation.
+- Whether to approve version switch from 0.9.0rc9.dev0 to 0.9.0rc9.
+- Whether to approve tag creation.
+- Whether to approve GitHub release creation.
+- Whether to approve TestPyPI upload.
+- Whether to keep PyPI deferred.
+
+## Explicit Non-approvals
+
+- No release draft approval is granted by this packet.
+- No version switch is approved.
+- No tag creation is approved.
+- No GitHub release creation is approved.
+- No TestPyPI upload is approved.
+- No PyPI publication is approved.
+- No v1.0.0 release is approved.
+- No optional solver execution is approved.
+
+## Required Approval Phrase
+
+- For a future rc9 release draft approval:
+  "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
+- For future tag creation:
+  "I approve creating tag v0.9.0rc9 for optical-spec-agent."
+- For future GitHub release creation:
+  "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent."
+- For future TestPyPI upload:
+  "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9."
+
+## Next Safe Action
+
+- Continue backend readiness engineering and maintainer review.
+- Wait for explicit maintainer approval before version switch, tag/release,
+  upload, or publication.

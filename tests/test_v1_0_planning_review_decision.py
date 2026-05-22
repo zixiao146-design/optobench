@@ -66,9 +66,14 @@ def test_v1_0_planning_review_decision_keeps_boundaries_and_next_step_clear():
         "docs/rc9_v1_go_no_go_current_status.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
+        "docs/release_notes_v0.9.0rc9.md",
+        "docs/github_release_draft_v0.9.0rc9.md",
+        "docs/rc9_release_draft_decision_packet.md",
         "preflight evidence",
         "not sufficient release approval",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
+        "future maintainer review only",
+        "do not authorize version switch",
         "The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions",
     ]:
         assert phrase in text

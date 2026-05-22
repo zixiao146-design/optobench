@@ -30,6 +30,15 @@ prerelease. It is not a public release.
 - CLI examples passed.
 - Dist filenames contain `0.9.0rc9` only after the version is intentionally
   changed from `0.9.0rc9.dev0` to `0.9.0rc9`.
+- Review `docs/release_notes_v0.9.0rc9.md`,
+  `docs/github_release_draft_v0.9.0rc9.md`, and
+  `docs/rc9_release_draft_decision_packet.md`.
+- The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
+  future maintainer review only.
+- Draft materials do not authorize version switch, tag creation, GitHub release
+  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- Final dist artifact names remain pending until a separately approved version
+  switch.
 
 ## Non-goals
 
