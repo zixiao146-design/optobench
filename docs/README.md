@@ -24,6 +24,8 @@ Current main development version: `0.9.0rc9.dev0`.
 - [v0.9.0rc9 release notes draft](release_notes_v0.9.0rc9.md)
 - [v0.9.0rc9 GitHub release draft text](github_release_draft_v0.9.0rc9.md)
 - [rc9 release draft decision packet](rc9_release_draft_decision_packet.md)
+- [rc9 release draft approval review](rc9_release_draft_approval_review.md)
+- [rc9 version switch preflight checklist](rc9_version_switch_preflight_checklist.md)
 - [v1.0 planning package](v1_0_planning_package.md)
 - [v1.0 final blocker register](v1_0_final_blocker_register.md)
 - [v1.0 PyPI gate](v1_0_pypi_gate.md)

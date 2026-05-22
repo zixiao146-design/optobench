@@ -67,12 +67,18 @@ public release.
 - Release notes draft: `docs/release_notes_v0.9.0rc9.md`.
 - GitHub release draft text: `docs/github_release_draft_v0.9.0rc9.md`.
 - Decision packet: `docs/rc9_release_draft_decision_packet.md`.
+- Approval review: `docs/rc9_release_draft_approval_review.md`.
+- Version-switch preflight checklist:
+  `docs/rc9_version_switch_preflight_checklist.md`.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
   creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - Final dist artifact names remain pending until a separately approved version
   switch.
+- The rc9 release-draft approval review remains pending maintainer approval.
+- The version-switch preflight checklist is prepared for a future approved task
+  only.
 
 ## Non-goals
 

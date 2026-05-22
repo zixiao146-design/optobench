@@ -172,6 +172,13 @@ are prepared for future maintainer review only. Draft materials do not
 authorize version switch, tag creation, GitHub release creation, TestPyPI
 upload, PyPI publication, solver execution, or v1.0.0. Final dist artifact
 names remain pending until a separately approved version switch.
+The rc9 release-draft approval review
+([`docs/rc9_release_draft_approval_review.md`](docs/rc9_release_draft_approval_review.md))
+remains pending maintainer approval, and the version-switch preflight checklist
+([`docs/rc9_version_switch_preflight_checklist.md`](docs/rc9_version_switch_preflight_checklist.md))
+is prepared for a future approved task only. No version switch, tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+or v1.0.0 release is authorized.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

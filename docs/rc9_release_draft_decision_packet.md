@@ -33,6 +33,11 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 
 - `docs/release_notes_v0.9.0rc9.md`
 - `docs/github_release_draft_v0.9.0rc9.md`
+- `docs/rc9_release_draft_approval_review.md`
+- `docs/rc9_version_switch_preflight_checklist.md`
+
+The approval review remains pending maintainer approval. The version-switch
+preflight checklist is prepared for a future approved task only.
 
 ## Verification Evidence
 
@@ -70,6 +75,8 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 
 - For a future rc9 release draft approval:
   "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
+- For future version switch:
+  "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
 - For future tag creation:
   "I approve creating tag v0.9.0rc9 for optical-spec-agent."
 - For future GitHub release creation:
@@ -82,3 +89,6 @@ from `0.9.0rc9.dev0` development state toward a v0.9.0rc9 release draft.
 - Continue backend readiness engineering and maintainer review.
 - Wait for explicit maintainer approval before version switch, tag/release,
   upload, or publication.
+- No version switch, tag creation, GitHub release creation, TestPyPI upload,
+  PyPI publication, solver execution, or v1.0.0 release is authorized by this
+  packet.

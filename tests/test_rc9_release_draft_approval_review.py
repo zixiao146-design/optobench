@@ -1,0 +1,75 @@
+"""rc9 release draft approval review checks."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_rc9_release_draft_approval_review_files_exist():
+    for path in [
+        ROOT / "docs" / "rc9_release_draft_approval_review.md",
+        ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
+    ]:
+        assert path.exists()
+
+
+def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
+    text = (ROOT / "docs" / "rc9_release_draft_approval_review.md").read_text(
+        encoding="utf-8"
+    )
+
+    for phrase in [
+        "rc9 Release Draft Approval Review",
+        "review status: pending maintainer approval",
+        "rc9 release draft approval: not granted",
+        "version switch from 0.9.0rc9.dev0 to 0.9.0rc9: not approved",
+        "v0.9.0rc9 tag creation: not approved",
+        "GitHub release creation: not approved",
+        "TestPyPI upload: not approved",
+        "PyPI publication: not approved",
+        "v1.0.0 release approval: not granted",
+        "readiness suite: 21 passed / 0 failed / 0 skipped",
+        "full pytest: 1009 passed / 4 warnings",
+        "make check: passed, docs consistency ready",
+        "NO SOLVER EXECUTION PERFORMED",
+        "NO UPLOAD PERFORMED",
+        "NO TAG CREATED",
+        "NO RELEASE CREATED",
+        "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent",
+        "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9",
+        "I approve creating tag v0.9.0rc9 for optical-spec-agent",
+        "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent",
+        "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9",
+        "No version switch is approved by this review",
+        "No tag creation is approved by this review",
+        "No GitHub release creation is approved by this review",
+        "No TestPyPI upload is approved by this review",
+        "No PyPI publication is approved by this review",
+        "No v1.0.0 release is approved by this review",
+    ]:
+        assert phrase in text
+
+
+def test_rc9_version_switch_preflight_checklist_is_future_only():
+    text = (
+        ROOT / "docs" / "rc9_version_switch_preflight_checklist.md"
+    ).read_text(encoding="utf-8")
+
+    for phrase in [
+        "rc9 Version Switch Preflight Checklist",
+        "future checklist",
+        "current version remains 0.9.0rc9.dev0",
+        "pyproject.toml project.version from 0.9.0rc9.dev0 to 0.9.0rc9",
+        "__version__ from 0.9.0rc9.dev0 to 0.9.0rc9",
+        "This checklist does not approve the version switch",
+        "This checklist does not approve tag creation",
+        "This checklist does not approve GitHub release creation",
+        "This checklist does not approve TestPyPI upload",
+        "This checklist does not approve PyPI publication",
+        "This checklist does not approve v1.0.0",
+        "future approved version-switch task only",
+    ]:
+        assert phrase in text

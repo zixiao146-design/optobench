@@ -129,3 +129,9 @@ packet are also available for future maintainer review only; they do not
 authorize version switch, tag creation, GitHub release creation, TestPyPI
 upload, PyPI publication, solver execution, or v1.0.0.
 Draft materials do not authorize version switch.
+The rc9 release-draft approval review remains pending maintainer approval in
+`docs/rc9_release_draft_approval_review.md`. The version-switch preflight
+checklist in `docs/rc9_version_switch_preflight_checklist.md` is prepared for a
+future approved task only. No version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0 release
+is authorized.

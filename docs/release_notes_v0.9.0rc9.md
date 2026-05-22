@@ -40,6 +40,9 @@ This draft does not change the current main development version
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
 - Optional solver evidence remains documented but non-default.
 - PyPI, TestPyPI, tag, release, and version decisions remain separate.
+- The rc9 release-draft approval review remains pending maintainer approval.
+- The version-switch preflight checklist is prepared for a future approved task
+  only.
 
 ## Verification
 
@@ -83,5 +86,7 @@ from 0.9.0rc9.dev0 to 0.9.0rc9 is separately approved and performed.
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/rc9_release_strategy.md`
+- `docs/rc9_release_draft_approval_review.md`
+- `docs/rc9_version_switch_preflight_checklist.md`
 - `docs/v1_0_final_blocker_register.md`
 - `docs/rc9_pypi_publication_decision_review.md`

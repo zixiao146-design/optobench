@@ -116,3 +116,8 @@ The v0.9.0rc9 release notes draft, GitHub release draft text, and
 `docs/rc9_release_draft_decision_packet.md` are future maintainer review input
 only. They do not authorize version switch, tag creation, GitHub release
 creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+The rc9 release-draft approval review remains pending maintainer approval in
+`docs/rc9_release_draft_approval_review.md`, and
+`docs/rc9_version_switch_preflight_checklist.md` is a future checklist only.
+Neither document authorizes version switch, tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.

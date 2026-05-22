@@ -33,12 +33,17 @@ prerelease. It is not a public release.
 - Review `docs/release_notes_v0.9.0rc9.md`,
   `docs/github_release_draft_v0.9.0rc9.md`, and
   `docs/rc9_release_draft_decision_packet.md`.
+- Review `docs/rc9_release_draft_approval_review.md` and
+  `docs/rc9_version_switch_preflight_checklist.md`.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, tag creation, GitHub release
   creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - Final dist artifact names remain pending until a separately approved version
   switch.
+- The rc9 release-draft approval review remains pending maintainer approval.
+- The version-switch preflight checklist is prepared for a future approved task
+  only.
 
 ## Non-goals
 
@@ -100,3 +105,10 @@ solver execution not approved.
 The 2026-05-22 no-skip readiness suite run is available as evidence; it does
 not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
+
+The rc9 release-draft approval review is tracked in
+`docs/rc9_release_draft_approval_review.md`, and the future version-switch
+preflight checklist is tracked in `docs/rc9_version_switch_preflight_checklist.md`.
+Both are review inputs only; neither authorizes version switch, tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution, or
+v1.0.0.

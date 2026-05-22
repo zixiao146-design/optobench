@@ -151,6 +151,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "release_notes_v0.9.0rc9.md",
         "github_release_draft_v0.9.0rc9.md",
         "rc9_release_draft_decision_packet.md",
+        "rc9_release_draft_approval_review.md",
+        "rc9_version_switch_preflight_checklist.md",
         "backend_evidence_invariants.md",
         "backend_evidence_invariants.zh-CN.md",
         "api_surface_classification.md",

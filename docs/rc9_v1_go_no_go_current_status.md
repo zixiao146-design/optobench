@@ -28,6 +28,8 @@ release, upload, tag, version, solver, or publication actions.
 | Continue backend readiness engineering | Yes | Current safe next action. |
 | Frontend/demo polish | Optional future / not current blocker | Requires separate scope decision if pursued. |
 | Use rc9 release draft packet | Evidence input only / not approved | Draft materials are available for future maintainer review. |
+| Review rc9 release-draft approval | Pending maintainer approval / not approved | No explicit approval phrase has been recorded. |
+| Use rc9 version-switch preflight checklist | Future checklist only / not approved | Version remains `0.9.0rc9.dev0`. |
 
 ## Governance Notes
 
@@ -39,6 +41,10 @@ release, upload, tag, version, solver, or publication actions.
 - The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
   packet do not authorize version switch, tag creation, GitHub release creation,
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+- The rc9 release-draft approval review remains pending maintainer approval.
+- The version-switch preflight checklist is prepared for a future approved task only.
+- No version switch, tag creation, GitHub release creation, TestPyPI upload,
+  PyPI publication, solver execution, or v1.0.0 release is authorized.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.

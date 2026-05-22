@@ -100,6 +100,10 @@ items, and evidence already stable enough for maintainer review.
 - rc9 release notes draft: `docs/release_notes_v0.9.0rc9.md`.
 - rc9 GitHub release draft text: `docs/github_release_draft_v0.9.0rc9.md`.
 - rc9 release draft decision packet: `docs/rc9_release_draft_decision_packet.md`.
+- rc9 release-draft approval review:
+  `docs/rc9_release_draft_approval_review.md`.
+- rc9 version-switch preflight checklist:
+  `docs/rc9_version_switch_preflight_checklist.md`.
 - The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
   decisions, but it does not remove any hard blocker by itself.
 - A passing suite is necessary review input, not sufficient release approval.
@@ -109,3 +113,6 @@ items, and evidence already stable enough for maintainer review.
 - The rc9 draft materials are future maintainer review input only and do not
   authorize version switch, tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.
+- The rc9 release-draft approval review remains pending maintainer approval.
+- The version-switch preflight checklist is prepared for a future approved task
+  only.
