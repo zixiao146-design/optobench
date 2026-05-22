@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_rc9_release_draft_approval_review_files_exist():
     for path in [
         ROOT / "docs" / "rc9_release_draft_approval_review.md",
+        ROOT / "docs" / "rc9_release_draft_approval_2026-05-22.md",
+        ROOT / "docs" / "rc9_release_draft_approval_verification_2026-05-22.md",
         ROOT / "docs" / "rc9_version_switch_preflight_checklist.md",
         ROOT / "docs" / "rc9_release_approval_status_manifest.md",
         ROOT / "validation" / "rc9_release_approval_status.json",
@@ -26,15 +28,15 @@ def test_rc9_release_draft_approval_review_files_exist():
         assert path.exists()
 
 
-def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
+def test_rc9_release_draft_approval_review_records_draft_approval_boundaries():
     text = (ROOT / "docs" / "rc9_release_draft_approval_review.md").read_text(
         encoding="utf-8"
     )
 
     for phrase in [
         "rc9 Release Draft Approval Review",
-        "review status: pending maintainer approval",
-        "rc9 release draft approval: not granted",
+        "review status: release draft approval granted",
+        "rc9 release draft approval: granted",
         "version switch approval: granted and performed",
         "v0.9.0rc9 tag creation: not approved",
         "GitHub release creation: not approved",
@@ -43,6 +45,7 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "v1.0.0 release approval: not granted",
         "readiness suite: 21 passed / 0 failed / 0 skipped",
         "approval-gated readiness suite: 22 passed / 0 failed / 0 skipped",
+        "release-draft approval readiness suite: 22 passed / 0 failed / 0 skipped",
         "full pytest: 1009 passed / 4 warnings",
         "make check: passed, docs consistency ready",
         "NO SOLVER EXECUTION PERFORMED",
@@ -54,6 +57,7 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "I approve creating tag v0.9.0rc9 for optical-spec-agent",
         "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent",
         "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9",
+        "Release draft preparation approval is granted",
         "Version switch approval is recorded separately",
         "No tag creation is approved by this review",
         "No GitHub release creation is approved by this review",
@@ -61,7 +65,7 @@ def test_rc9_release_draft_approval_review_keeps_pending_boundaries():
         "No PyPI publication is approved by this review",
         "No v1.0.0 release is approved by this review",
         "machine-checkable approval status manifest",
-        "records only the approved",
+        "approved rc9 release draft preparation",
     ]:
         assert phrase in text
 

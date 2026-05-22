@@ -5,9 +5,9 @@
 
 ## Strategy
 
-- Keep main on `0.9.0rc9` while rc9 release-draft review continues.
-- Wait for a new substantive change or explicit maintainer decision before
-  preparing a v0.9.0rc9 release draft.
+- Keep main on `0.9.0rc9` while rc9 release-draft preparation proceeds as an
+  approved draft-preparation activity.
+- rc9 release draft preparation is approved and recorded.
 - Do not create a v0.9.0rc9 tag now.
 - Do not create a GitHub release now.
 - Keep PyPI publication as a separate decision.
@@ -36,15 +36,19 @@
 - Review `docs/rc9_release_draft_approval_review.md` and
   `docs/rc9_version_switch_preflight_checklist.md`.
 - Run `python scripts/check_rc9_release_approval_status.py --json` and keep
-  `validation/rc9_release_approval_status.json` in the pending state unless a
-  separate explicit approval record exists.
-- The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
-  future maintainer review only.
-- Draft materials do not authorize version switch, tag creation, GitHub release
-  creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+  `validation/rc9_release_approval_status.json` aligned with the recorded
+  version-switch and release-draft approval records.
+- The v0.9.0rc9 release notes draft and GitHub release draft are prepared under
+  the approved release draft preparation scope only.
+- Draft materials do not authorize further version change, tag creation,
+  GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+  or v1.0.0.
 - Final local dist artifact names are verified only after local build; no
   upload is authorized.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release-draft approval is recorded in
+  `docs/rc9_release_draft_approval_2026-05-22.md`.
+- The release-draft approval verification is recorded in
+  `docs/rc9_release_draft_approval_verification_2026-05-22.md`.
 - The version-switch approval and post-switch verification records are
   available for maintainer review.
 
@@ -77,7 +81,8 @@ claim.
 The v1.0 planning package review decision is recorded in
 `docs/v1_0_planning_review_decision.md`. The planning package is review-ready,
 but `v1.0.0` remains not approved, PyPI remains deferred, TestPyPI upload is
-not approved, and v0.9.0rc9 release draft preparation is not approved.
+not approved, and v0.9.0rc9 release draft preparation is approved for draft
+preparation only.
 
 The current rc9 next track is recorded in `docs/rc9_next_track_decision.md`:
 continue `0.9.0rc9.dev0` backend readiness engineering. Do not change version,
@@ -101,15 +106,18 @@ suite:
 - `validation/rc9_release_approval_status.json`
 - `docs/rc9_release_approval_status_manifest.md`
 - `scripts/check_rc9_release_approval_status.py`
+- `docs/rc9_release_draft_approval_2026-05-22.md`
+- `docs/rc9_release_draft_approval_verification_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 
 The suite provides ordered evidence and a concise report, but it is not release
 authorization and does not approve TestPyPI, PyPI, tag creation, GitHub release
 creation, solver execution, version change, or `v1.0.0`.
 
 The recorded review decision accepts the suite as preflight evidence input only.
-The current go/no-go status keeps rc9 release draft preparation, upload,
-publication, tag/release creation, version switch to `1.0.0`, and optional
-solver execution not approved.
+The current go/no-go status records rc9 release draft preparation as approved
+and keeps upload, publication, tag/release creation, version switch to `1.0.0`,
+and optional solver execution not approved.
 The 2026-05-22 no-skip readiness suite run is available as evidence; it does
 not authorize release, upload, tag/release creation, solver execution,
 publication, or version change.
@@ -123,8 +131,8 @@ v1.0.0.
 The rc9 release-draft approval review is tracked in
 `docs/rc9_release_draft_approval_review.md`, and the future version-switch
 preflight checklist is tracked in `docs/rc9_version_switch_preflight_checklist.md`.
-Both are review inputs only; neither authorizes version switch, tag creation,
-GitHub release creation, TestPyPI upload, PyPI publication, solver execution, or
-v1.0.0.
+The release draft approval is recorded separately and does not authorize tag
+creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.
 The approval status manifest is machine-checkable evidence for that same
-pending state and is included in quality/readiness gates.
+release-draft approval state and is included in quality/readiness gates.

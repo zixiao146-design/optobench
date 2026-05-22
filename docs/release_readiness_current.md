@@ -350,7 +350,7 @@ prerelease while `main` moves to post-v0.9.0rc8 development toward
 `v0.9.0rc9` tag has not been created; no GitHub release exists for rc9, and
 publication remains separately gated. TestPyPI contains
 the `0.9.0rc6.dev0` development package via manual Trusted Publishing, but
-TestPyPI upload for `0.9.0rc9.dev0` has not been performed; PyPI remains
+TestPyPI upload for `0.9.0rc9` has not been performed; PyPI remains
 unpublished.
 
 Use `docs/rc8_backend_roadmap.md`, `docs/rc8_capability_gap_audit.md`, and
@@ -518,20 +518,22 @@ Current v1.0 evidence artifacts:
 ## Release Blockers
 
 - No hard release blocker is currently recorded for the post-`v0.9.0rc8`
-  `0.9.0rc9.dev0` development state.
+  `0.9.0rc9` package state, except the separate approvals still required for
+  tag/release/upload/publication.
 - v1.0 hard blockers remain: explicit PyPI publication decision and final
   `v1.0.0` release criteria.
-- The v1.0 planning package is review-ready, but `v1.0.0` release approval,
-  PyPI publication approval, TestPyPI upload approval, and v0.9.0rc9 release
-  draft approval are not granted.
-- The current selected next track is continued `0.9.0rc9.dev0` backend
-  readiness engineering.
+- The v1.0 planning package is review-ready; `v1.0.0` release approval,
+  PyPI publication approval, TestPyPI upload approval, tag creation, and GitHub
+  release creation are not granted. v0.9.0rc9 release draft preparation is
+  approved and recorded.
+- The current selected next track is continued maintainer review for tag,
+  release, upload, and publication decisions.
 - The public contract freeze is approved for the documented surface.
 - Do not move `v0.9.0rc1`, `v0.9.0rc2`, `v0.9.0rc3`, `v0.9.0rc4`,
   `v0.9.0rc5`, `v0.9.0rc6`, `v0.9.0rc7`, or `v0.9.0rc8`.
 - Do not publish PyPI yet.
 - Do not re-upload the existing `0.9.0rc6.dev0` TestPyPI artifacts.
-- Do not upload `0.9.0rc9.dev0` to TestPyPI unless separately approved.
+- Do not upload `0.9.0rc9` to TestPyPI unless separately approved.
 - Keep generated adapter scaffolds presented as MVP inputs.
 - Keep default CI free of external solver and external LLM requirements.
 - Next blocker class: any future `v0.9.0rc9` candidate must pass the release smoke

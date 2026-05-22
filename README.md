@@ -186,15 +186,21 @@ GitHub release draft text
 ([`docs/github_release_draft_v0.9.0rc9.md`](docs/github_release_draft_v0.9.0rc9.md)),
 and rc9 release draft decision packet
 ([`docs/rc9_release_draft_decision_packet.md`](docs/rc9_release_draft_decision_packet.md))
-are prepared for future maintainer review only. Draft materials do not
-authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
-publication, solver execution, or v1.0.0. Local dist artifact names now verify
+are prepared under the approved release draft preparation scope only. Draft
+materials do not authorize tag creation, GitHub release creation, TestPyPI
+upload, PyPI publication, solver execution, or v1.0.0. Local dist artifact names now verify
 as `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
 `optical_spec_agent-0.9.0rc9.tar.gz` after local build; artifacts are not
 committed or uploaded.
 The rc9 release-draft approval review
 ([`docs/rc9_release_draft_approval_review.md`](docs/rc9_release_draft_approval_review.md))
-remains pending maintainer approval, and the version-switch preflight checklist
+has been completed, and release draft preparation is approved and recorded in
+[`docs/rc9_release_draft_approval_2026-05-22.md`](docs/rc9_release_draft_approval_2026-05-22.md).
+The release-draft approval verification record is
+[`docs/rc9_release_draft_approval_verification_2026-05-22.md`](docs/rc9_release_draft_approval_verification_2026-05-22.md),
+and the release-draft approval readiness suite report is
+`validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
+with 22 passed / 0 failed / 0 skipped. The version-switch preflight checklist
 ([`docs/rc9_version_switch_preflight_checklist.md`](docs/rc9_version_switch_preflight_checklist.md))
 records the completed version-switch trail. No tag creation, GitHub release
 creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0
@@ -204,9 +210,9 @@ The machine-checkable rc9 approval gate
 [`scripts/check_rc9_release_approval_status.py`](scripts/check_rc9_release_approval_status.py),
 and [`docs/rc9_release_approval_status_manifest.md`](docs/rc9_release_approval_status_manifest.md))
 keeps that post-version-switch state in the quality/readiness evidence chain.
-It does not approve release draft preparation, tag creation, GitHub release
-creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
-execution.
+It records the approved version switch and approved rc9 release draft
+preparation; it does not approve tag creation, GitHub release creation,
+TestPyPI upload, PyPI publication, v1.0.0, or optional solver execution.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or
@@ -278,8 +284,8 @@ The maintainer
 [`backend evidence review decision`](docs/backend_evidence_review_decision.md)
 recorded backend evidence as sufficient for the `v0.9.0rc7` release draft,
 which has now been published as the current GitHub prerelease. PyPI
-publication, TestPyPI upload for `0.9.0rc9.dev0`, a future `v0.9.0rc9` tag,
-and `v1.0.0` approval remain separate and not granted.
+publication, TestPyPI upload for `0.9.0rc9`, a future `v0.9.0rc9` tag, and
+`v1.0.0` approval remain separate and not granted.
 The backend also includes
 [`design requirement templates`](docs/design_requirement_templates.md) and a
 [`natural language to optical language`](docs/natural_language_to_optical_language.md)
@@ -319,16 +325,16 @@ optical constants, and PyPI/TestPyPI upload or GitHub tag/release controls are
 not exposed.
 
 Release status: the current public release candidate is `v0.9.0rc8`, while the
-current `main` development version is `0.9.0rc9.dev0`. The `v0.9.0rc9` tag
-has not been created, no `v0.9.0rc9` GitHub release exists, and
-`0.9.0rc9.dev0` is not a public release.
+current `main` package version is `0.9.0rc9`. The `v0.9.0rc9` tag has not been
+created, no `v0.9.0rc9` GitHub release exists, and `0.9.0rc9` is not a public
+release until tag/release approval is separately granted and performed.
 It includes v0.6 local/manual diagnostics, v0.7 multi-solver adapter MVP
 scaffolds, v0.8 LLM parser foundation work, and v0.9 synchronous workflow
 orchestration foundation work as preview/scaffold/evaluation capabilities.
 The `v0.9.0rc8` git tag and GitHub prerelease were created after maintainer
 review and supersede `v0.9.0rc7` as the current release candidate. PyPI remains
 unpublished. TestPyPI upload completed for `0.9.0rc6.dev0` through manual
-Trusted Publishing, but TestPyPI upload for `0.9.0rc9.dev0` has not been performed;
+Trusted Publishing, but TestPyPI upload for `0.9.0rc9` has not been performed;
 this repository state is not a final stable `1.0` release, and PyPI
 publication remains separately gated.
 See [`docs/versioning_policy.md`](docs/versioning_policy.md) and
@@ -379,7 +385,7 @@ and
 [`docs/pypi_post_publication_verification_plan.md`](docs/pypi_post_publication_verification_plan.md);
 the current recommendation remains not to publish PyPI yet. The rc9 PyPI
 decision review keeps PyPI deferred and no upload command authorized while
-`0.9.0rc9.dev0` remains an active development version.
+`0.9.0rc9` remains not tagged or released.
 The v1.0.0 planning package is documented in
 [`docs/v1_0_release_criteria.md`](docs/v1_0_release_criteria.md),
 [`docs/v1_0_release_plan.md`](docs/v1_0_release_plan.md),
@@ -399,10 +405,9 @@ The review decision is recorded in
 [`docs/v1_0_planning_review_decision.md`](docs/v1_0_planning_review_decision.md),
 and the selected rc9 next track is recorded in
 [`docs/rc9_next_track_decision.md`](docs/rc9_next_track_decision.md). The
-package is review-ready, but these docs do not authorize `v1.0.0`, PyPI,
-TestPyPI, tag creation, GitHub release creation, an rc9 release draft, or a
-version change. The current next track remains `0.9.0rc9.dev0` backend
-readiness engineering.
+package is review-ready, and rc9 release draft preparation is approved and
+recorded, but these docs do not authorize `v1.0.0`, PyPI, TestPyPI, tag
+creation, GitHub release creation, upload, or any further version change.
 The Agent Studio roadmap is local MVP work plus future/Phase 2 planning and is
 not a v1.0.0 release blocker.
 Local Agent API readiness is now tracked in
@@ -573,8 +578,8 @@ optical-spec-agent 是一个开源仿真工具链优先的光学仿真工作流 
 仿真需求转换为经过校验的 OpticalSpec JSON，并可进一步生成 Meep / MPB /
 Gmsh / Elmer / Optiland 的 solver-native input scaffold。当前公开
 pre-release 是 `v0.9.0rc8`，当前 `main` package version 是
-`0.9.0rc9.dev0` post-rc8 development state。`v0.9.0rc9` tag 尚未创建，
-`0.9.0rc9.dev0` 不是公开 release，也不是最终稳定版。
+`0.9.0rc9` post-version-switch candidate package state。`v0.9.0rc9` tag 尚未创建，
+`0.9.0rc9` 在单独批准并执行 tag/release 前不是公开 release，也不是最终稳定版。
 本项目不是求解器，也不提供 production-grade physical validation。完整中文文档见
 [README.zh-CN.md](README.zh-CN.md)。
 
@@ -616,7 +621,7 @@ Optical simulation tasks are inherently multi-parameter: geometry, materials, so
 - **Output**: typed, validated spec JSON with per-field provenance (confirmed / inferred / missing)
 - **Contract**: every field carries its status and derivation note, so downstream agents know what to trust and what to verify
 
-## Current scope (main `0.9.0rc9.dev0`: post-v0.9.0rc8 development)
+## Current scope (main `0.9.0rc9`: post-version-switch rc9 candidate package)
 
 `v0.6` diagnostics are post-hoc, local/manual checks around generated Meep run
 artifacts. `v0.7` adapters generate annotated solver-input scaffolds for
@@ -727,7 +732,7 @@ no-proprietary-solver flow, see
 [`examples/e2e/README.md`](examples/e2e/README.md).
 
 The checked-in fixtures under [`examples/`](examples/README.md) are the
-canonical no-network examples for the current `0.9.0rc9.dev0` main branch and
+canonical no-network examples for the current `0.9.0rc9` main branch and
 the public `v0.9.0rc8` RC line:
 
 ```bash

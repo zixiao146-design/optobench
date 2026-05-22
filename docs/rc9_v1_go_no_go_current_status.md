@@ -18,7 +18,7 @@ release, upload, tag, version, solver, or publication actions.
 
 | Decision | Current status | Notes |
 |---|---|---|
-| Prepare v0.9.0rc9 release draft | No / not approved | Requires separate maintainer release-draft approval. |
+| Prepare v0.9.0rc9 release draft | Yes / draft preparation approved | Approval is limited to release draft preparation. |
 | Upload TestPyPI | No / not approved | No upload command is authorized. |
 | Publish PyPI | No / not approved | PyPI publication approval remains not granted. |
 | Create v0.9.0rc9 tag | No / not approved | No tag command is authorized. |
@@ -29,9 +29,9 @@ release, upload, tag, version, solver, or publication actions.
 | Continue backend readiness engineering | Yes | Current safe next action. |
 | Frontend/demo polish | Optional future / not current blocker | Requires separate scope decision if pursued. |
 | Use rc9 release draft packet | Evidence input only / not approved | Draft materials are available for future maintainer review. |
-| Review rc9 release-draft approval | Pending maintainer approval / not approved | No explicit approval phrase has been recorded. |
+| Review rc9 release-draft approval | Done / draft preparation approved | Exact approval phrase is recorded in `docs/rc9_release_draft_approval_2026-05-22.md`. |
 | Use rc9 version-switch approval | Done / version switch only | Does not approve release draft, tag, GitHub release, upload, PyPI, solver execution, or v1.0.0. |
-| Check rc9 release approval status manifest | Post-switch gate / release still not approved | Machine-checkable gate records only the version switch as approved. |
+| Check rc9 release approval status manifest | Release-draft gate / tag-release still not approved | Machine-checkable gate records version switch and rc9 release draft preparation as approved. |
 | Record approval-gated readiness suite evidence | Yes / evidence only | Current 22-check evidence is recorded without approving release/upload/tag/version actions. |
 
 ## Governance Notes
@@ -44,16 +44,19 @@ release, upload, tag, version, solver, or publication actions.
 - The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
   packet do not authorize tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release-draft approval is recorded for release draft preparation only.
 - The version-switch approval is recorded and performed; the preflight
   checklist remains evidence for that completed task.
 - The version-switch approval does not approve release draft, tag, GitHub release, upload, PyPI, solver execution, or v1.0.0.
 - The rc9 release approval status manifest and checker are included in the
-  quality/readiness evidence chain and do not approve any release action.
+  quality/readiness evidence chain and do not approve tag/release/upload/PyPI
+  actions.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence.
 - The historical archived 2026-05-22 run remains 21-check evidence.
 - The post-version-switch readiness suite run is available as 22-check
+  evidence.
+- The release-draft approval readiness suite run is available as 22-check
   evidence.
 - These runs do not authorize tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.

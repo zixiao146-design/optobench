@@ -17,7 +17,7 @@ def test_rc9_pypi_publication_decision_review_keeps_publication_deferred():
         "PyPI published: no",
         "PyPI approval: not granted",
         "TestPyPI only 0.9.0rc6.dev0 verified",
-        "Current main dev: 0.9.0rc9.dev0",
+        "Current package version: 0.9.0rc9",
         "Current public prerelease: v0.9.0rc8",
         "Keep PyPI deferred",
         "No upload command is authorized",

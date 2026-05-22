@@ -1,14 +1,14 @@
 # rc9 PyPI Publication Decision Review
 
-This review records why PyPI remains deferred during `0.9.0rc9.dev0`
-development. It is not an upload approval record.
+This review records why PyPI remains deferred for the post-version-switch
+`0.9.0rc9` package state. It is not an upload approval record.
 
 ## Current status
 
 - PyPI published: no
 - PyPI approval: not granted
 - TestPyPI only 0.9.0rc6.dev0 verified
-- Current main dev: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
 - Current public prerelease: v0.9.0rc8
 - v0.9.0rc9 tag: not created
 - v1.0.0 tag: not created
@@ -113,11 +113,13 @@ does not authorize TestPyPI upload, PyPI publication, tag/release creation,
 solver execution, publication, or version change.
 
 The v0.9.0rc9 release notes draft, GitHub release draft text, and
-`docs/rc9_release_draft_decision_packet.md` are future maintainer review input
-only. They do not authorize version switch, tag creation, GitHub release
-creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-The rc9 release-draft approval review remains pending maintainer approval in
-`docs/rc9_release_draft_approval_review.md`, and
-`docs/rc9_version_switch_preflight_checklist.md` is a future checklist only.
-Neither document authorizes version switch, tag creation, GitHub release
-creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+`docs/rc9_release_draft_decision_packet.md` are available under the approved
+release draft preparation scope only. They do not authorize further version
+change, tag creation, GitHub release creation, TestPyPI upload, PyPI
+publication, solver execution, or v1.0.0.
+The rc9 release-draft approval review records approved release draft
+preparation in `docs/rc9_release_draft_approval_review.md`, and
+`docs/rc9_version_switch_preflight_checklist.md` records the completed
+approved version switch trail. Neither document authorizes tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+or v1.0.0.

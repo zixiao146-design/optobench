@@ -1,15 +1,16 @@
 # rc9 Release Draft Decision Packet
 
-This is a future maintainer review packet, not release approval. It collects
-draft materials and evidence so maintainers can decide later whether to move
-from the post-version-switch `0.9.0rc9` package state toward a v0.9.0rc9
-release draft.
+This is a maintainer review packet for rc9 release draft preparation. Release
+draft preparation is approved and recorded, but this packet is not tag
+creation, GitHub release creation, TestPyPI upload, PyPI publication, optional
+solver execution, or v1.0.0 approval.
 
 ## Current State
 
 - current public prerelease: v0.9.0rc8
 - current package version: 0.9.0rc9
 - version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
+- rc9 release draft preparation: approved
 - v0.9.0rc9 tag: not created
 - GitHub release: not created
 - PyPI: not published
@@ -29,6 +30,9 @@ release draft.
 - `docs/rc9_version_switch_approval_2026-05-22.md`
 - `docs/rc9_version_switch_verification_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
+- `docs/rc9_release_draft_approval_2026-05-22.md`
+- `docs/rc9_release_draft_approval_verification_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_go_no_go_matrix.md`
@@ -44,25 +48,30 @@ release draft.
 - `docs/release_notes_v0.9.0rc9.md`
 - `docs/github_release_draft_v0.9.0rc9.md`
 - `docs/rc9_release_draft_approval_review.md`
+- `docs/rc9_release_draft_approval_2026-05-22.md`
+- `docs/rc9_release_draft_approval_verification_2026-05-22.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
 - `validation/rc9_release_approval_status.json`
 - `docs/rc9_release_approval_status_manifest.md`
 
-The release-draft approval review remains pending maintainer approval. The
-version-switch approval is recorded separately and has been performed. The
-approval status manifest is machine-checkable post-version-switch evidence.
+The release-draft approval review is complete for release draft preparation
+only. The version-switch approval is recorded separately and has been
+performed. The approval status manifest is machine-checkable release-draft
+approval evidence.
 
 ## Verification Evidence
 
 - Readiness suite: 21 passed / 0 failed / 0 skipped.
 - Approval-gated readiness suite: 22 passed / 0 failed / 0 skipped.
 - Post-version-switch readiness suite: 22 passed / 0 failed / 0 skipped.
+- Release-draft approval readiness suite: 22 passed / 0 failed / 0 skipped.
 - Full pytest: 1005 passed / 4 warnings.
 - Build passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits passed.
 - `make check` passed after release notes exist.
-- rc9 release approval status gate passed with only the version switch approved
-  and all tag/release/upload/PyPI/v1.0.0 approvals not granted or not approved.
+- rc9 release approval status gate passed with version switch and rc9 release
+  draft preparation approved, and all tag/release/upload/PyPI/v1.0.0 approvals
+  not granted or not approved.
 - NO SOLVER EXECUTION PERFORMED
 - NO UPLOAD PERFORMED
 - NO TAG CREATED
@@ -70,7 +79,6 @@ approval status manifest is machine-checkable post-version-switch evidence.
 
 ## Open Decisions
 
-- Whether to approve rc9 release draft preparation.
 - Whether to approve tag creation.
 - Whether to approve GitHub release creation.
 - Whether to approve TestPyPI upload.
@@ -78,7 +86,8 @@ approval status manifest is machine-checkable post-version-switch evidence.
 
 ## Explicit Non-approvals
 
-- No release draft approval is granted by this packet.
+- Release draft preparation approval is granted by
+  `docs/rc9_release_draft_approval_2026-05-22.md`.
 - Version switch is approved and performed by
   `docs/rc9_version_switch_approval_2026-05-22.md`.
 - No tag creation is approved.
@@ -90,7 +99,7 @@ approval status manifest is machine-checkable post-version-switch evidence.
 
 ## Required Approval Phrase
 
-- For a future rc9 release draft approval:
+- Recorded rc9 release draft approval:
   "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
 - For future tag creation:
   "I approve creating tag v0.9.0rc9 for optical-spec-agent."

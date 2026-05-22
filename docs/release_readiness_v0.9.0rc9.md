@@ -57,6 +57,7 @@ tag/release approval is granted and performed.
 - `python -m build` passed.
 - `make check` passed.
 - rc9 release approval status gate passed.
+- rc9 release draft preparation is approved and recorded.
 - CLI examples passed.
 - E2E examples passed.
 - Dist filenames must contain 0.9.0rc9.
@@ -70,6 +71,10 @@ tag/release approval is granted and performed.
 - GitHub release draft text: `docs/github_release_draft_v0.9.0rc9.md`.
 - Decision packet: `docs/rc9_release_draft_decision_packet.md`.
 - Approval review: `docs/rc9_release_draft_approval_review.md`.
+- Release draft approval:
+  `docs/rc9_release_draft_approval_2026-05-22.md`.
+- Release draft approval verification:
+  `docs/rc9_release_draft_approval_verification_2026-05-22.md`.
 - Version-switch preflight checklist:
   `docs/rc9_version_switch_preflight_checklist.md`.
 - Approval status manifest: `validation/rc9_release_approval_status.json`.
@@ -83,11 +88,13 @@ tag/release approval is granted and performed.
   `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
   `optical_spec_agent-0.9.0rc9.tar.gz` after local build; artifacts are not
   committed or uploaded.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release-draft approval review is complete for release draft
+  preparation only.
 - The version-switch approval and post-switch verification records are
   available.
-- The machine-checkable approval status manifest records only the version
-  switch as approved; it does not authorize release/upload/tag actions.
+- The machine-checkable approval status manifest records the version switch and
+  rc9 release draft preparation as approved; it does not authorize
+  release/upload/tag actions.
 
 ## Non-goals
 
@@ -126,6 +133,9 @@ tag/release approval is granted and performed.
 - Post-version-switch JSON report:
   `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`.
 - Post-version-switch result: 22 passed / 0 failed / 0 skipped.
+- Release-draft approval JSON report:
+  `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`.
+- Release-draft approval result: 22 passed / 0 failed / 0 skipped.
 - The 2026-05-22 no-skip readiness suite run is available as evidence.
 - Current readiness suite after adding the rc9 approval status gate is expected
   to run 22 checks; the archived 2026-05-22 run remains 21-check evidence.

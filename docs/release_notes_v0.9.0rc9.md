@@ -6,7 +6,7 @@ solver execution, or any further version change.
 
 ## Current Status
 
-- v0.9.0rc9 release draft approval: not granted
+- v0.9.0rc9 release draft approval: granted
 - v0.9.0rc9 tag: not created
 - GitHub release: not created
 - TestPyPI upload: not approved / not performed
@@ -25,6 +25,10 @@ frozen-surface compatibility, validation claim audit, application benchmarks,
 and no-default solver/upload/tag boundaries are grouped for maintainer review.
 The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete,
 but `v0.9.0rc9` is not tagged or released.
+rc9 release draft preparation is approved and recorded in
+`docs/rc9_release_draft_approval_2026-05-22.md`; this approval does not create
+a tag, create a GitHub release, upload TestPyPI, publish PyPI, execute solvers,
+or approve v1.0.0.
 
 ## Highlights
 
@@ -40,7 +44,9 @@ but `v0.9.0rc9` is not tagged or released.
 - Application domain benchmarks: 19 pass / 0 warn / 0 fail.
 - Optional solver evidence remains documented but non-default.
 - PyPI, TestPyPI, tag, release, and v1.0.0 decisions remain separate.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release-draft approval review records release draft preparation
+  approval only.
+- The rc9 release-draft approval record and verification record are available.
 - The version-switch approval and post-switch verification records are
   available.
 
@@ -49,6 +55,7 @@ but `v0.9.0rc9` is not tagged or released.
 - Full readiness suite: 21 passed / 0 failed / 0 skipped.
 - Approval-gated post-version-switch readiness suite: 22 passed / 0 failed / 0
   skipped.
+- Release-draft approval readiness suite: 22 passed / 0 failed / 0 skipped.
 - Full pytest: 1005 passed, 4 warnings.
 - `python3.11 -m build`: passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits: passed.
@@ -95,6 +102,8 @@ uploaded.
 - `docs/release_readiness_v0.9.0rc9.md`
 - `docs/rc9_release_strategy.md`
 - `docs/rc9_release_draft_approval_review.md`
+- `docs/rc9_release_draft_approval_2026-05-22.md`
+- `docs/rc9_release_draft_approval_verification_2026-05-22.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
 - `docs/rc9_version_switch_approval_2026-05-22.md`
 - `docs/rc9_version_switch_verification_2026-05-22.md`

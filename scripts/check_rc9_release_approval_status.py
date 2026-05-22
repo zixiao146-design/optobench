@@ -14,10 +14,13 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "validation" / "rc9_release_approval_status.json"
-EXPECTED_SCHEMA = "rc9_release_approval_status.v2"
+EXPECTED_SCHEMA = "rc9_release_approval_status.v3"
 EXPECTED_VERSION = "0.9.0rc9"
 VERSION_SWITCH_APPROVAL = "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
-APPROVED_KEY = "version_switch_to_0_9_0rc9"
+RELEASE_DRAFT_APPROVAL = "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
+VERSION_SWITCH_KEY = "version_switch_to_0_9_0rc9"
+RELEASE_DRAFT_KEY = "rc9_release_draft"
+APPROVED_KEYS = {VERSION_SWITCH_KEY, RELEASE_DRAFT_KEY}
 ALLOWED_APPROVAL_STATUSES = {
     "approved",
     "not_granted",
@@ -26,7 +29,6 @@ ALLOWED_APPROVAL_STATUSES = {
     "pending_maintainer_approval",
 }
 MUST_NOT_BE_APPROVED = {
-    "rc9_release_draft",
     "tag_creation_v0_9_0rc9",
     "github_release_v0_9_0rc9",
     "testpypi_upload_0_9_0rc9",
@@ -71,21 +73,42 @@ def _assert_approval_record(manifest: dict[str, Any]) -> None:
     records = manifest.get("approval_records")
     if not isinstance(records, dict):
         raise CheckError("approval_records must be an object")
-    relative = records.get(APPROVED_KEY)
-    if relative != "docs/rc9_version_switch_approval_2026-05-22.md":
-        raise CheckError(f"approval_records.{APPROVED_KEY} must point to the version switch approval record")
+    version_relative = records.get(VERSION_SWITCH_KEY)
+    if version_relative != "docs/rc9_version_switch_approval_2026-05-22.md":
+        raise CheckError(
+            f"approval_records.{VERSION_SWITCH_KEY} must point to the version switch approval record"
+        )
     _require_text(
-        ROOT / relative,
+        ROOT / version_relative,
         [
             VERSION_SWITCH_APPROVAL,
             "version switch approval: granted",
             "approved target version: 0.9.0rc9",
-            "rc9 release draft approval: not granted",
             "v0.9.0rc9 tag creation: not approved",
             "GitHub release creation: not approved",
             "TestPyPI " "upload: not approved",
             "PyPI publication: not approved",
             "v1.0.0 release approval: not granted",
+        ],
+    )
+    release_relative = records.get(RELEASE_DRAFT_KEY)
+    if release_relative != "docs/rc9_release_draft_approval_2026-05-22.md":
+        raise CheckError(
+            f"approval_records.{RELEASE_DRAFT_KEY} must point to the release draft approval record"
+        )
+    _require_text(
+        ROOT / release_relative,
+        [
+            RELEASE_DRAFT_APPROVAL,
+            "rc9 release draft approval: granted",
+            "approval scope: release draft preparation only",
+            "package version: 0.9.0rc9",
+            "v0.9.0rc9 tag creation: not approved",
+            "GitHub release creation: not approved",
+            "TestPyPI " "upload: not approved",
+            "PyPI publication: not approved",
+            "v1.0.0 release approval: not granted",
+            "optional solver execution: not approved",
         ],
     )
 
@@ -129,8 +152,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         raise CheckError(f"schema_version must be {EXPECTED_SCHEMA}")
     if manifest.get("package_version") != EXPECTED_VERSION:
         raise CheckError(f"package_version must be {EXPECTED_VERSION}")
-    if manifest.get("review_status") != "version_switch_approved_and_performed":
-        raise CheckError("review_status must be version_switch_approved_and_performed")
+    if manifest.get("review_status") != "release_draft_approved_post_version_switch":
+        raise CheckError("review_status must be release_draft_approved_post_version_switch")
 
     project_version = _project_version()
     if project_version != EXPECTED_VERSION:
@@ -140,15 +163,16 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
     approvals = manifest.get("approvals")
     if not isinstance(approvals, dict) or not approvals:
         raise CheckError("approvals must be a non-empty object")
-    if approvals.get(APPROVED_KEY) != "approved":
-        raise CheckError(f"{APPROVED_KEY} must be approved")
+    for approved_key in APPROVED_KEYS:
+        if approvals.get(approved_key) != "approved":
+            raise CheckError(f"{approved_key} must be approved")
     for key, value in approvals.items():
         if value not in ALLOWED_APPROVAL_STATUSES:
             raise CheckError(f"approval {key} has unsupported status: {value}")
         if key in MUST_NOT_BE_APPROVED and value == "approved":
             raise CheckError(f"approval {key} must not be approved")
-        if key != APPROVED_KEY and value == "approved":
-            raise CheckError(f"only {APPROVED_KEY} may be approved")
+        if key not in APPROVED_KEYS and value == "approved":
+            raise CheckError(f"only {sorted(APPROVED_KEYS)} may be approved")
 
     safety = manifest.get("safety_boundaries")
     if not isinstance(safety, dict) or not safety:
@@ -158,6 +182,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
             raise CheckError(f"safety boundary {key} must be true")
     if safety.get("version_switch_performed") is not True:
         raise CheckError("version_switch_performed must be true")
+    if safety.get("release_draft_preparation_approved") is not True:
+        raise CheckError("release_draft_preparation_approved must be true")
 
     evidence = manifest.get("evidence")
     if not isinstance(evidence, dict) or not evidence:
@@ -173,8 +199,8 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
     _require_text(
         ROOT / "docs" / "rc9_release_draft_approval_review.md",
         [
-            "review status: pending maintainer approval",
-            "rc9 release draft approval: not granted",
+            "review status: release draft approval granted",
+            "rc9 release draft approval: granted",
             "version switch approval: granted and performed",
         ],
     )
@@ -196,6 +222,7 @@ def check_manifest(manifest_path: Path) -> dict[str, Any]:
         "package_version": package_version,
         "version_switch_approved": True,
         "version_switch_performed": True,
+        "rc9_release_draft_approved": True,
         "no_tag_created": True,
         "no_github_release_created": True,
         "no_upload_performed": True,

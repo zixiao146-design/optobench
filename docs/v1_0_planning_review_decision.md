@@ -32,7 +32,7 @@ release, TestPyPI upload, or PyPI publication.
 - v1.0.0 release approval: not granted
 - PyPI publication approval: not granted
 - TestPyPI upload approval: not granted
-- v0.9.0rc9 release draft approval: not granted
+- v0.9.0rc9 release draft preparation: approved and recorded
 - current next track: continue rc9 readiness/backend engineering; tag/release
   and v1.0.0 remain not approved
 
@@ -118,10 +118,14 @@ input:
 - `docs/release_notes_v0.9.0rc9.md`
 - `docs/github_release_draft_v0.9.0rc9.md`
 - `docs/rc9_release_draft_decision_packet.md`
+- `docs/rc9_release_draft_approval_2026-05-22.md`
+- `docs/rc9_release_draft_approval_verification_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 
-The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions,
-but it does not grant any of those approvals. `v1.0.0` remains not approved and
-PyPI remains deferred.
+The suite can support rc9 release draft, PyPI, TestPyPI, or v1.0 discussions.
+rc9 release draft preparation is approved and recorded, but tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, solver execution,
+and `v1.0.0` remain not approved.
 
 The recorded suite review decision accepts the suite as preflight evidence
 input only. A passing suite is necessary review input, not sufficient release approval.
@@ -138,14 +142,16 @@ the post-version-switch readiness suite run is available as 22-check evidence:
 `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`.
 This does not authorize tag creation, GitHub release creation, TestPyPI upload,
 PyPI publication, solver execution, or v1.0.0.
-The v0.9.0rc9 release notes draft, GitHub release draft text, and decision
-packet are also available for future maintainer review only; they do not
-authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
-publication, solver execution, or v1.0.0.
+The v0.9.0rc9 release notes draft, GitHub release draft text, decision packet,
+and release-draft approval record are available for the approved release draft
+preparation scope; they do not authorize tag creation, GitHub release creation,
+TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 Draft materials do not authorize tag creation, GitHub release creation,
 TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
-The rc9 release-draft approval review remains pending maintainer approval in
-`docs/rc9_release_draft_approval_review.md`. The version-switch preflight
-checklist in `docs/rc9_version_switch_preflight_checklist.md` is prepared for a
-completed approved task. No tag creation, GitHub release creation, TestPyPI
-upload, PyPI publication, solver execution, or v1.0.0 release is authorized.
+The rc9 release-draft approval review now records release draft preparation
+approval in `docs/rc9_release_draft_approval_review.md`. The version-switch
+release draft preparation approval is recorded for rc9 only.
+preflight checklist in `docs/rc9_version_switch_preflight_checklist.md` is
+prepared for a completed approved task. No tag creation, GitHub release
+creation, TestPyPI upload, PyPI publication, solver execution, or v1.0.0
+release is authorized.

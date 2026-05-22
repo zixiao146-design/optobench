@@ -108,6 +108,10 @@ items, and evidence already stable enough for maintainer review.
 - rc9 release draft decision packet: `docs/rc9_release_draft_decision_packet.md`.
 - rc9 release-draft approval review:
   `docs/rc9_release_draft_approval_review.md`.
+- rc9 release draft approval:
+  `docs/rc9_release_draft_approval_2026-05-22.md`.
+- rc9 release draft approval verification:
+  `docs/rc9_release_draft_approval_verification_2026-05-22.md`.
 - rc9 version-switch preflight checklist:
   `docs/rc9_version_switch_preflight_checklist.md`.
 - The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
@@ -121,9 +125,14 @@ items, and evidence already stable enough for maintainer review.
   evidence. This run does not authorize version switch, tag creation, GitHub
   release creation, TestPyPI upload, PyPI publication, solver execution, or
   v1.0.0.
-- The rc9 draft materials are future maintainer review input only and do not
-  authorize tag creation, GitHub release creation, TestPyPI upload, PyPI
-  publication, solver execution, or v1.0.0.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release draft preparation is approved and recorded, and the draft
+  materials are scoped to release draft preparation only. They do not authorize
+  tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
+  solver execution, or v1.0.0.
+- The release-draft approval readiness suite run is available as 22-check
+  evidence:
+  `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`.
+- The rc9 release-draft approval review records maintainer approval for release
+  draft preparation only.
 - The version-switch approval and post-switch verification records are
   available.

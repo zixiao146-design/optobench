@@ -3,6 +3,9 @@
 This is GitHub release draft text only. The v0.9.0rc9 tag has not been created,
 the GitHub release has not been created, and no TestPyPI or PyPI upload has
 been performed.
+rc9 release draft preparation is approved and recorded, but tag creation,
+GitHub release creation, TestPyPI upload, PyPI publication, optional solver
+execution, and v1.0.0 remain not approved.
 
 ## English Summary
 
@@ -32,7 +35,7 @@ evidence，并继续保持保守的验证边界。
 - Package, runtime, CI, API, and backend evidence audits.
 - Public contract and frozen surface compatibility.
 - PyPI and v1.0 remain separately gated.
-- rc9 release-draft approval review remains pending maintainer approval.
+- rc9 release draft preparation is approved and recorded.
 - Version switch is approved and performed; tag/release/upload remain
   separately gated.
 
@@ -41,6 +44,7 @@ evidence，并继续保持保守的验证边界。
 - Full readiness suite: 21 passed / 0 failed / 0 skipped.
 - Approval-gated post-version-switch readiness suite: 22 passed / 0 failed / 0
   skipped.
+- Release-draft approval readiness suite: 22 passed / 0 failed / 0 skipped.
 - Full pytest: 1005 passed, 4 warnings.
 - `python3.11 -m build`: passed.
 - Package, metadata, runtime, CI, API, and backend evidence audits: passed.

@@ -9,6 +9,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - Current public prerelease: v0.9.0rc8
 - Current package version: 0.9.0rc9
 - Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
+- rc9 release draft preparation: approved and recorded
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
 - v0.9.0rc9 tag: not created
@@ -38,14 +39,14 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 | Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | Approval-gated suite run evidence | `docs/rc9_v1_readiness_suite_with_approval_gate_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | Post-version-switch suite run evidence | `docs/rc9_version_switch_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
-| rc9 release draft materials | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, `docs/rc9_release_draft_decision_packet.md` | Review docs; draft materials are future maintainer review input only |
-| rc9 approval review | `docs/rc9_release_draft_approval_review.md`, `docs/rc9_version_switch_preflight_checklist.md` | Pending maintainer approval; version-switch checklist is future-only |
+| rc9 release draft materials | `docs/release_notes_v0.9.0rc9.md`, `docs/github_release_draft_v0.9.0rc9.md`, `docs/rc9_release_draft_decision_packet.md` | Review docs; release draft preparation is approved, but tag/release/upload remain separate |
+| rc9 approval review | `docs/rc9_release_draft_approval_review.md`, `docs/rc9_release_draft_approval_2026-05-22.md`, `docs/rc9_release_draft_approval_verification_2026-05-22.md`, `docs/rc9_version_switch_preflight_checklist.md` | Release draft preparation approval is recorded; tag/release/upload remain unapproved |
 | rc9 approval status gate | `validation/rc9_release_approval_status.json`, `docs/rc9_release_approval_status_manifest.md` | `python scripts/check_rc9_release_approval_status.py --json` |
 
 ## Release Relevance
 
-- rc9 release draft relevance: 统一套件可在未来 maintainer 批准 release draft
-  前确认 main 状态一致。
+- rc9 release draft relevance: 统一套件可在 maintainer 已批准 release draft
+  preparation 后确认 main 状态一致。
 - PyPI relevance: 套件检查 metadata、dependency boundaries、runtime state、
   CI safety 和 package contents，但不发布。
 - v1.0 relevance: 套件检查 frozen-surface compatibility、API classification、
@@ -64,28 +65,33 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - Suite review decision 只接受 suite 作为 preflight evidence input。
 - 2026-05-22 no-skip readiness suite run 已作为 evidence 记录。
 - A passing run is necessary review input, not sufficient release approval.
-- Go/no-go current status 仍保持 rc9 release draft、TestPyPI、PyPI、tag、
-  GitHub release、`1.0.0` version switch、`v1.0.0` release 和 optional solver
-  execution not approved。
+- Go/no-go current status 记录 rc9 release draft preparation 已批准；TestPyPI、
+  PyPI、tag、GitHub release、`1.0.0` version switch、`v1.0.0` release 和
+  optional solver execution 仍 not approved。
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
-  future maintainer review only.
+  the approved release draft preparation scope only.
 - Draft materials do not authorize tag creation, GitHub release creation,
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
 - Version switch is approved and performed; local dist artifact names now
   verify as `optical_spec_agent-0.9.0rc9-py3-none-any.whl` and
   `optical_spec_agent-0.9.0rc9.tar.gz` after local build.
-- The rc9 release-draft approval review remains pending maintainer approval.
+- The rc9 release-draft approval review has a recorded maintainer approval for
+  release draft preparation only.
 - The version-switch approval and post-switch verification records are
   available.
-- The machine-checkable rc9 approval status gate records only the version
-  switch as approved; release draft, tag, GitHub release, TestPyPI, PyPI,
-  v1.0.0, and optional solver execution remain not granted / not approved.
+- The machine-checkable rc9 approval status gate records the version switch
+  and rc9 release draft preparation as approved; tag creation, GitHub release,
+  TestPyPI, PyPI, v1.0.0, and optional solver execution remain not granted /
+  not approved.
 - Current readiness suite includes this approval gate and is expected to run 22
   checks; archived 2026-05-22 run remains historical 21-check evidence.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence.
 - The post-version-switch readiness suite run is available as 22-check
   evidence.
+- The release-draft approval readiness suite run is available as 22-check
+  evidence:
+  `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`.
 - The historical archived 2026-05-22 run remains 21-check evidence.
 - These runs do not authorize tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.

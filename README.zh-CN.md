@@ -150,7 +150,13 @@ release 创建、TestPyPI upload、PyPI publication、solver execution 或 `v1.0
 `optical_spec_agent-0.9.0rc9-py3-none-any.whl` 和
 `optical_spec_agent-0.9.0rc9.tar.gz`；artifacts 不提交、不上传。
 rc9 release-draft approval review（`docs/rc9_release_draft_approval_review.md`）
-仍是 pending maintainer approval；version-switch preflight checklist
+已完成，release draft preparation 已批准并记录在
+`docs/rc9_release_draft_approval_2026-05-22.md`。release-draft approval
+verification 记录为
+`docs/rc9_release_draft_approval_verification_2026-05-22.md`，
+release-draft approval readiness suite JSON 为
+`validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`，
+结果为 22 passed / 0 failed / 0 skipped。version-switch preflight checklist
 （`docs/rc9_version_switch_preflight_checklist.md`）记录已完成的
 version-switch trail。当前不授权 tag 创建、GitHub release 创建、TestPyPI
 upload、PyPI publication、solver execution 或 `v1.0.0` release。
@@ -158,9 +164,10 @@ machine-checkable rc9 approval gate
 （`validation/rc9_release_approval_status.json`、
 `scripts/check_rc9_release_approval_status.py` 和
 `docs/rc9_release_approval_status_manifest.md`）把这个 pending 状态接入
-quality/readiness evidence chain。它只记录已批准并完成的 version switch；
-不批准 release draft preparation、tag 创建、GitHub release 创建、TestPyPI
-upload、PyPI publication、`v1.0.0` 或 optional solver execution。
+quality/readiness evidence chain。它记录已批准并完成的 version switch 与
+已批准的 rc9 release draft preparation；不批准 tag 创建、GitHub release
+创建、TestPyPI upload、PyPI publication、`v1.0.0` 或 optional solver
+execution。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但
@@ -217,7 +224,7 @@ readiness 现在是 environment-aware：默认 profile 使用当前 Python 和�
 不是 release、upload、tag 或发布动作。
 维护者 `docs/backend_evidence_review_decision.md` 决策记录说明：后端证据已足以支撑
 `v0.9.0rc7` release draft，且 `v0.9.0rc7` 已发布为当前 GitHub prerelease。
-PyPI 发布、`0.9.0rc9.dev0` 的 TestPyPI 上传、未来 `v0.9.0rc9` tag 以及
+PyPI 发布、`0.9.0rc9` 的 TestPyPI 上传、未来 `v0.9.0rc9` tag 以及
 `v1.0.0` 批准仍保持分离，且尚未授权。
 后端还加入 `docs/design_requirement_templates.zh-CN.md` 设计需求模板和
 `docs/natural_language_to_optical_language.zh-CN.md` 自然语言到光学语言映射层。
@@ -263,9 +270,9 @@ PyPI/TestPyPI 上传或 GitHub tag/release 控制。
 
 ## 发布状态
 
-当前公开 release candidate 是 `v0.9.0rc8`。当前 `main` 的 development version 是
-`0.9.0rc9.dev0`。`v0.9.0rc9` tag 和 GitHub release 尚未创建；`0.9.0rc9.dev0`
-不是公开 release，也不是 final stable `1.0`。
+当前公开 release candidate 是 `v0.9.0rc8`。当前 `main` 的 package version 是
+`0.9.0rc9`。`v0.9.0rc9` tag 和 GitHub release 尚未创建；`0.9.0rc9`
+在单独批准并执行 tag/release 前不是公开 release，也不是 final stable `1.0`。
 
 `v0.6` 到 `v0.9` 的能力属于 preview/scaffold/evaluation capabilities：
 
@@ -278,7 +285,7 @@ PyPI/TestPyPI 上传或 GitHub tag/release 控制。
 release candidate supersede `v0.9.0rc7`。不要移动 `v0.9.0rc1`、`v0.9.0rc2`、
 `v0.9.0rc3`、`v0.9.0rc4`、`v0.9.0rc5`、`v0.9.0rc6`、`v0.9.0rc7` 或
 `v0.9.0rc8` tag。未来 post-release fix 应使用新的 RC tag。PyPI 仍未发布；
-TestPyPI 已通过手动 Trusted Publishing 上传 `0.9.0rc6.dev0`，但 `0.9.0rc9.dev0`
+TestPyPI 已通过手动 Trusted Publishing 上传 `0.9.0rc6.dev0`，但 `0.9.0rc9`
 尚未上传到 TestPyPI；这不授权正式 PyPI 发布。
 
 面向 `v1.0` 的公共契约边界见：
@@ -331,8 +338,9 @@ v1.0 compatibility 和 evidence 跟踪见 `docs/v1_0_compatibility_policy.md`、
 `docs/rc9_backend_stabilization_plan.md`、
 `docs/rc9_pypi_publication_decision_review.md`、
 `docs/rc9_go_no_go_matrix.md` 和 `docs/rc9_release_strategy.md`。这些文档保持
-当前公开候选版本为 `v0.9.0rc8`、main 开发版本为 `0.9.0rc9.dev0`，并说明
-PyPI 仍 deferred、`v1.0.0` 未批准。No production-grade validation is claimed.
+当前公开候选版本为 `v0.9.0rc8`、main package version 为 `0.9.0rc9`，并说明
+rc9 release draft preparation 已批准记录，但 tag/release/upload/PyPI 和
+`v1.0.0` 仍未批准。No production-grade validation is claimed.
 No formal convergence proof claim is made.
 
 当前 rc7 release draft readiness 和发布 gate 见 `docs/release_readiness_v0.9.0rc7.md`、
@@ -361,9 +369,8 @@ v1.0.0 planning package 见 `docs/v1_0_release_criteria.md`、
 `docs/v1_0_maintainer_approval_checklist.md`。review decision 记录在
 `docs/v1_0_planning_review_decision.md`，当前 rc9 next-track decision 记录在
 `docs/rc9_next_track_decision.md`。该 package 已达到 review-ready，但这些文档不授权
-`v1.0.0`、PyPI、TestPyPI、tag 创建、GitHub release 创建、rc9 release draft
-或 version change；当前 next track 仍是 `0.9.0rc9.dev0` backend readiness
-engineering。
+`v1.0.0`、PyPI、TestPyPI、tag 创建、GitHub release 创建、upload 或进一步
+version change；rc9 release draft preparation 已单独批准并记录。
 Agent Studio frontend/API roadmap
 包含当前本地 MVP 与后续 Phase 2 规划，不是 v1.0.0 release blocker。
 Local Agent API readiness 见 `docs/api_agent_contract.md` 和
@@ -515,7 +522,7 @@ pip install -e ".[dev]"
 完整的无网络、无外部 solver、无外部 LLM、无 proprietary solver 默认依赖的
 端到端路径见 `docs/offline_user_journey.md` 和 `examples/e2e/README.md`。
 
-`examples/` 目录中的 fixture 是当前 `0.9.0rc9.dev0` main 和公开
+`examples/` 目录中的 fixture 是当前 `0.9.0rc9` main 和公开
 `v0.9.0rc8` RC 线的本地示例证据：
 
 ```bash

@@ -36,6 +36,8 @@ def test_docs_index_exists_and_links_major_docs():
         "github_release_draft_v0.9.0rc9.md",
         "rc9_release_draft_decision_packet.md",
         "rc9_release_draft_approval_review.md",
+        "rc9_release_draft_approval_2026-05-22.md",
+        "rc9_release_draft_approval_verification_2026-05-22.md",
         "rc9_version_switch_preflight_checklist.md",
         "rc9_version_switch_approval_2026-05-22.md",
         "rc9_version_switch_verification_2026-05-22.md",
