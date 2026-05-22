@@ -31,6 +31,8 @@ release, upload, tag, version, solver, or publication actions.
 ## Governance Notes
 
 - readiness suite pass does not equal release approval.
+- The 2026-05-22 no-skip readiness suite run is available as evidence.
+- A passing run is necessary review input, not sufficient release approval.
 - Each release/upload/tag/version action requires separate explicit maintainer approval.
 - The current safe next action is backend readiness engineering and evidence review.
 - No production-grade physical validation claim is made.

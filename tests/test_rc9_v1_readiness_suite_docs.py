@@ -44,7 +44,10 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "It is not v1.0 approval",
         "docs/rc9_v1_readiness_suite_review_decision.md",
         "docs/rc9_v1_go_no_go_current_status.md",
+        "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
         "preflight evidence input only",
         "not sufficient release approval",
+        "The 2026-05-22 no-skip readiness suite run is available as evidence",
     ]:
         assert phrase in text

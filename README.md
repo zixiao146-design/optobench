@@ -152,11 +152,16 @@ The unified rc9/v1 readiness layer adds
 [`rc9 / v1.0 go/no-go review template`](docs/rc9_v1_go_no_go_review_template.md),
 [`rc9 / v1.0 readiness suite review decision`](docs/rc9_v1_readiness_suite_review_decision.md),
 [`rc9 / v1.0 go/no-go current status`](docs/rc9_v1_go_no_go_current_status.md),
+[`rc9 / v1.0 readiness suite run - 2026-05-22`](docs/rc9_v1_readiness_suite_run_2026-05-22.md),
 and `scripts/run_rc9_v1_readiness_suite.sh`; it runs or references the current
 readiness checks in a stable order and does not authorize release, PyPI,
 TestPyPI, tag creation, GitHub release creation, solver execution, or v1.0.0.
 The review decision accepts the suite as preflight evidence input only; passing
 the suite is necessary review input, not sufficient release approval.
+The 2026-05-22 no-skip run is also recorded as
+`validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`; that run is
+evidence only and does not authorize release, upload, tag/release creation,
+solver execution, publication, or version change.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

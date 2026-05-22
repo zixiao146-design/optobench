@@ -108,3 +108,6 @@ status is `docs/rc9_v1_go_no_go_current_status.md`.
 
 The unified suite does not authorize TestPyPI upload, PyPI publication,
 tag/release creation, solver execution, or `v1.0.0`.
+The 2026-05-22 no-skip readiness suite run is available as evidence, but it
+does not authorize TestPyPI upload, PyPI publication, tag/release creation,
+solver execution, publication, or version change.

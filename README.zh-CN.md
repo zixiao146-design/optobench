@@ -116,12 +116,17 @@ separate approval。
 `docs/rc9_v1_readiness_evidence_index.zh-CN.md`、
 `docs/rc9_v1_go_no_go_review_template.zh-CN.md`、
 `docs/rc9_v1_readiness_suite_review_decision.md`、
-`docs/rc9_v1_go_no_go_current_status.md` 和
+`docs/rc9_v1_go_no_go_current_status.md`、
+`docs/rc9_v1_readiness_suite_run_2026-05-22.md` 和
 `scripts/run_rc9_v1_readiness_suite.sh`；它按稳定顺序运行或引用当前
 readiness checks，但不授权 release、PyPI、TestPyPI、tag 创建、GitHub
 release 创建、solver 执行或 `v1.0.0`。
 review decision 只接受该 suite 作为 preflight evidence input；suite 通过是必要的
 review input，不是充分的 release approval。
+2026-05-22 的 no-skip run 已记录为
+`validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`；该 run 只是
+evidence，不授权 release、upload、tag/release、solver execution、publication
+或 version change。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

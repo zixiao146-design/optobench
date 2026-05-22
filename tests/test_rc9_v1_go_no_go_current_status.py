@@ -25,6 +25,8 @@ def test_rc9_v1_go_no_go_current_status_exists_and_lists_decisions():
         "Run optional solvers",
         "Continue backend readiness engineering",
         "readiness suite pass does not equal release approval",
+        "The 2026-05-22 no-skip readiness suite run is available as evidence",
+        "A passing run is necessary review input, not sufficient release approval",
         "separate explicit maintainer approval",
     ]:
         assert phrase in text

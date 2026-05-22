@@ -34,6 +34,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 | v1.0 planning | `docs/v1_0_planning_package.md`, `docs/v1_0_planning_review_decision.md` | Review docs and `scripts/run_rc9_v1_readiness_suite.sh` report |
 | PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
 | Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
+| Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 
 ## Release Relevance
 
@@ -55,6 +56,8 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - No GitHub release creation is approved.
 - Unified readiness suite 只是 evidence collection，不是 release authorization。
 - Suite review decision 只接受 suite 作为 preflight evidence input。
+- 2026-05-22 no-skip readiness suite run 已作为 evidence 记录。
+- A passing run is necessary review input, not sufficient release approval.
 - Go/no-go current status 仍保持 rc9 release draft、TestPyPI、PyPI、tag、
   GitHub release、`1.0.0` version switch、`v1.0.0` release 和 optional solver
   execution not approved。

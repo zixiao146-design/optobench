@@ -20,6 +20,7 @@ Current main development version: `0.9.0rc9.dev0`.
 - [rc9 / v1.0 go/no-go review template zh-CN](rc9_v1_go_no_go_review_template.zh-CN.md)
 - [rc9 / v1.0 readiness suite review decision](rc9_v1_readiness_suite_review_decision.md)
 - [rc9 / v1.0 go/no-go current status](rc9_v1_go_no_go_current_status.md)
+- [rc9 / v1.0 readiness suite run - 2026-05-22](rc9_v1_readiness_suite_run_2026-05-22.md)
 - [v1.0 planning package](v1_0_planning_package.md)
 - [v1.0 final blocker register](v1_0_final_blocker_register.md)
 - [v1.0 PyPI gate](v1_0_pypi_gate.md)

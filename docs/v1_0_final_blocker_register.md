@@ -95,6 +95,11 @@ items, and evidence already stable enough for maintainer review.
 - Go/no-go review template: `docs/rc9_v1_go_no_go_review_template.md`.
 - Suite review decision: `docs/rc9_v1_readiness_suite_review_decision.md`.
 - Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`.
+- No-skip run record: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`.
+- JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`.
 - The suite should be reviewed before future rc9 release draft, PyPI, or v1.0
   decisions, but it does not remove any hard blocker by itself.
 - A passing suite is necessary review input, not sufficient release approval.
+- The 2026-05-22 no-skip readiness suite run is available as evidence, but it
+  does not authorize release, upload, tag/release creation, solver execution,
+  publication, or version change.

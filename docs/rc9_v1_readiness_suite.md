@@ -53,12 +53,18 @@ scripts, API fixture checks, API smoke, pytest, build, package contents audit,
 
 - Review decision: `docs/rc9_v1_readiness_suite_review_decision.md`
 - Current go/no-go status: `docs/rc9_v1_go_no_go_current_status.md`
+- No-skip run evidence: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
+- JSON run report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 
 The review decision accepts the suite as preflight evidence input only. A
 passing suite is necessary review input, not sufficient release approval. rc9
 release draft approval, TestPyPI upload approval, PyPI publication approval,
 tag creation approval, GitHub release approval, version switch to `1.0.0`, and
 `v1.0.0` release approval remain not granted.
+
+The 2026-05-22 no-skip readiness suite run is available as evidence. This run
+does not authorize release, upload, tag/release creation, solver execution,
+publication, or version change.
 
 ## Expected Success Markers
 

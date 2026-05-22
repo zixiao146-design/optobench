@@ -85,3 +85,13 @@ public release.
 - Validation claim audit is available.
 - Backend evidence pack and backend capability report are available.
 - PyPI remains unpublished and PyPI publication approval remains not granted.
+
+## rc9 / v1.0 Readiness Suite Evidence
+
+- No-skip run record: `docs/rc9_v1_readiness_suite_run_2026-05-22.md`.
+- JSON report: `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`.
+- Result: 21 passed / 0 failed / 0 skipped.
+- The 2026-05-22 no-skip readiness suite run is available as evidence.
+- A passing run is necessary review input, not sufficient release approval.
+- This run does not authorize release, upload, tag/release creation, solver
+  execution, publication, or version change.

@@ -18,6 +18,8 @@ suite. It is a release-governance decision record, not a release authorization.
 - `docs/rc9_v1_readiness_suite.md`
 - `docs/rc9_v1_readiness_evidence_index.md`
 - `docs/rc9_v1_go_no_go_review_template.md`
+- `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 - `docs/v1_0_final_blocker_register.md`
 - `docs/rc9_pypi_publication_decision_review.md`
 - `docs/v1_0_planning_review_decision.md`
@@ -46,6 +48,15 @@ suite. It is a release-governance decision record, not a release authorization.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.
 - No optical correctness claim is made.
+
+## Run Evidence
+
+The 2026-05-22 no-skip readiness suite run is available as evidence in
+`docs/rc9_v1_readiness_suite_run_2026-05-22.md` and
+`validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`. The run passed
+with 21 checks passed, 0 failed, and 0 skipped. This run does not authorize
+release, upload, tag/release creation, solver execution, publication, or
+version change.
 
 ## Rationale
 

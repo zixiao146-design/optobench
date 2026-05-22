@@ -33,6 +33,7 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "v1.0 planning",
             "PyPI gate",
             "Suite review decision",
+            "Suite run evidence",
         ]:
             assert phrase in text
 
@@ -68,7 +69,11 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "No GitHub release creation is approved",
         "docs/rc9_v1_readiness_suite_review_decision.md",
         "docs/rc9_v1_go_no_go_current_status.md",
+        "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_2026-05-22.json",
         "preflight evidence input only",
+        "The 2026-05-22 no-skip readiness suite run is available as evidence",
+        "A passing run is necessary review input, not sufficient release approval",
         "optional solver",
     ]:
         assert phrase in text

@@ -35,6 +35,7 @@ release, upload, tag creation, or publication.
 | v1.0 planning | `docs/v1_0_planning_package.md`, `docs/v1_0_planning_review_decision.md` | Review docs and `scripts/run_rc9_v1_readiness_suite.sh` report |
 | PyPI gate | `docs/v1_0_pypi_gate.md`, `docs/pypi_publication_readiness_checklist.md` | Review docs; no upload command is authorized |
 | Suite review decision | `docs/rc9_v1_readiness_suite_review_decision.md`, `docs/rc9_v1_go_no_go_current_status.md` | Review docs; no release, upload, tag, solver, or version action is authorized |
+| Suite run evidence | `docs/rc9_v1_readiness_suite_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 
 ## Release Relevance
 
@@ -57,6 +58,8 @@ release, upload, tag creation, or publication.
 - The unified readiness suite is evidence collection, not release
   authorization.
 - The suite review decision accepts the suite as preflight evidence input only.
+- The 2026-05-22 no-skip readiness suite run is available as evidence.
+- A passing run is necessary review input, not sufficient release approval.
 - The go/no-go current status keeps rc9 release draft, TestPyPI, PyPI, tag,
   GitHub release, `1.0.0` version switch, `v1.0.0` release, and optional solver
   execution not approved.

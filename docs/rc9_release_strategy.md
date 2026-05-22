@@ -77,6 +77,8 @@ suite:
 - `docs/rc9_v1_go_no_go_review_template.md`
 - `docs/rc9_v1_readiness_suite_review_decision.md`
 - `docs/rc9_v1_go_no_go_current_status.md`
+- `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
 
 The suite provides ordered evidence and a concise report, but it is not release
 authorization and does not approve TestPyPI, PyPI, tag creation, GitHub release
@@ -86,3 +88,6 @@ The recorded review decision accepts the suite as preflight evidence input only.
 The current go/no-go status keeps rc9 release draft preparation, upload,
 publication, tag/release creation, version switch to `1.0.0`, and optional
 solver execution not approved.
+The 2026-05-22 no-skip readiness suite run is available as evidence; it does
+not authorize release, upload, tag/release creation, solver execution,
+publication, or version change.
