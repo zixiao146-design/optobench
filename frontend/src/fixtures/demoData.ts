@@ -6,11 +6,16 @@ import type {
   ExampleDetailResponse,
   ExamplesResponse,
   HealthResponse,
+  LlmProvidersResponse,
   MaterialSuggestionResponse,
   MaterialsResponse,
   ParseResponse,
+  RagSearchResponse,
   ReadinessResponse,
+  RequirementIntakeResponse,
   SchemaResponse,
+  UserMaterialLibraryMergeResponse,
+  UserMaterialLibraryValidateResponse,
   ValidateResponse,
   ValidationEvidenceResponse,
   VersionResponse,
@@ -73,9 +78,9 @@ export const demoHealth: HealthResponse = {
 
 export const demoVersion: VersionResponse = {
   ...base,
-  package_version: "0.9.0rc9.dev0",
-  current_public_prerelease: "v0.9.0rc8",
-  main_development_version: "0.9.0rc9.dev0",
+  package_version: "0.9.0rc9",
+  current_public_prerelease: "v0.9.0rc9",
+  main_development_version: "0.9.0rc9",
   pypi_published: false,
   testpypi_verified: true,
   testpypi_verified_version: "0.9.0rc6.dev0",
@@ -165,8 +170,8 @@ export const demoEvidence: ValidationEvidenceResponse = {
 
 export const demoReadiness: ReadinessResponse = {
   ...base,
-  current_public_prerelease: "v0.9.0rc8",
-  main_development_version: "0.9.0rc9.dev0",
+  current_public_prerelease: "v0.9.0rc9",
+  main_development_version: "0.9.0rc9",
   testpypi: {
     uploaded_and_verified: true,
     verified_version: "0.9.0rc6.dev0",
@@ -316,6 +321,256 @@ export const demoMaterialSuggestion: MaterialSuggestionResponse = {
   suggested_materials: demoMaterials.materials.filter((item) =>
     ["au", "ag", "sio2"].includes(item.material_id),
   ),
+};
+
+export const demoRequirementIntakeResponse: RequirementIntakeResponse = {
+  ...base,
+  diagnostics: {
+    ...base.diagnostics,
+    warnings: ["Which observables or monitors should be reported?"],
+    missing_fields: ["output_observable_or_monitor"],
+    limitations: [
+      "Requirement intake is preview/draft only.",
+      "Local RAG grounding is lexical evidence, not a correctness proof.",
+      "External LLM providers are disabled unless explicitly opted in by environment.",
+    ],
+  },
+  recommended_next_actions: ["Which observables or monitors should be reported?"],
+  intake: {
+    original_text:
+      "Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters.",
+    detected_language: "en",
+    application_domain_candidates: ["waveguide"],
+    extracted_constraints: [
+      {
+        name: "wavelength",
+        value: 1550,
+        unit: "nm",
+        status: "confirmed",
+        provenance: "deterministic_regex:nm",
+      },
+      {
+        name: "solver_hint",
+        value: "meep",
+        unit: null,
+        status: "inferred",
+        provenance: "deterministic_keyword",
+        note: "Solver hint is inferred from requirement text; no solver is executed.",
+      },
+      {
+        name: "application_hint",
+        value: "waveguide",
+        unit: null,
+        status: "inferred",
+        provenance: "deterministic_keyword",
+      },
+    ],
+    material_references: [
+      {
+        name: "Silicon (Si)",
+        source: "builtin",
+        status: "confirmed",
+        provenance: "deterministic_material_keyword",
+        user_must_verify: true,
+        note: "Builtin material catalog is preview/design-assist; verify optical constants.",
+      },
+      {
+        name: "Silicon dioxide (SiO2)",
+        source: "builtin",
+        status: "confirmed",
+        provenance: "deterministic_material_keyword",
+        user_must_verify: true,
+        note: "Builtin material catalog is preview/design-assist; verify optical constants.",
+      },
+    ],
+    missing_inputs: ["output_observable_or_monitor"],
+    recommended_questions: ["Which observables or monitors should be reported?"],
+    retrieved_context: [
+      {
+        source_id: "material:sio2",
+        title: "Silicon dioxide (SiO2)",
+        snippet:
+          "Silicon dioxide is a low-index dielectric used for waveguide cladding. Verify optical constants before drawing physical conclusions.",
+        score: 0.5,
+        provenance: "local_lexical_overlap:material:sio2",
+        metadata: { kind: "material", user_must_verify: true },
+      },
+      {
+        source_id: "material:si",
+        title: "Silicon (Si)",
+        snippet:
+          "Silicon is a high-index semiconductor used in waveguides, photonic crystals, and metasurfaces. This is preview/design-assist context.",
+        score: 0.3333,
+        provenance: "local_lexical_overlap:material:si",
+        metadata: { kind: "material", user_must_verify: true },
+      },
+    ],
+    llm_used: false,
+    external_llm_called: false,
+    llm_suggestions: [],
+    conflicts: [],
+    safety_flags: {
+      external_llm_called: false,
+      external_solver_executed: false,
+      upload_performed: false,
+      tag_or_release_action_performed: false,
+      production_grade_validation_claimed: false,
+      formal_convergence_proof_claimed: false,
+      optical_correctness_claimed: false,
+    },
+    draft_optical_spec_fields: {
+      draft_status: "proposed",
+      application_domain_candidates: ["waveguide"],
+      materials: ["Silicon (Si)", "Silicon dioxide (SiO2)"],
+      solver_hints: ["meep"],
+      not_confirmed_by_llm: true,
+    },
+    confidence: 0.95,
+  },
+  external_llm_called: false,
+  upload_performed: false,
+  tag_or_release_action_performed: false,
+  optical_correctness_claimed: false,
+  preview_only: true,
+};
+
+export const demoUserMaterialValidateResponse: UserMaterialLibraryValidateResponse = {
+  ...base,
+  diagnostics: {
+    ...base.diagnostics,
+    warnings: [
+      "User material records are preview/design-assist data and must be verified by the user.",
+    ],
+    limitations: ["No external material database lookup was performed."],
+  },
+  recommended_next_actions: [
+    "Review warnings before using user material records in requirement intake.",
+    "Verify wavelength-dependent n/k data against trusted sources.",
+  ],
+  valid: true,
+  records: [
+    {
+      name: "UserGlassX",
+      aliases: ["ugx"],
+      wavelength_min_nm: 400,
+      wavelength_max_nm: 900,
+      n: 1.52,
+      k: 0,
+      source_note: "User pasted lab note",
+      provenance: "user_uploaded",
+      user_must_verify: true,
+      warnings: [],
+    },
+    {
+      name: "SiO2",
+      aliases: [],
+      wavelength_min_nm: null,
+      wavelength_max_nm: null,
+      n: 1.46,
+      k: null,
+      source_note: "User override candidate, must verify",
+      provenance: "user_uploaded",
+      user_must_verify: true,
+      warnings: ["Missing wavelength range; user must verify validity band."],
+    },
+  ],
+  warnings: [],
+  errors: [],
+  preview_only: true,
+  user_must_verify: true,
+  external_llm_called: false,
+  upload_performed: false,
+};
+
+export const demoUserMaterialMergeResponse: UserMaterialLibraryMergeResponse = {
+  ...base,
+  diagnostics: {
+    ...base.diagnostics,
+    warnings: ["Conflict: user material SiO2 overlaps builtin material aliases."],
+    limitations: [
+      "User materials are kept as separate candidates and do not silently override builtins.",
+    ],
+  },
+  builtin_count: 4,
+  user_count: 2,
+  merged_count: 6,
+  conflicts: [
+    {
+      name: "SiO2",
+      conflict_type: "builtin_name_or_alias",
+      builtin_record: "sio2",
+      user_record: "SiO2",
+      resolution: "kept_as_separate_candidate",
+    },
+  ],
+  warnings: ["Conflict: user material SiO2 overlaps builtin material aliases."],
+  records: [
+    ...demoMaterials.materials.map((material) => ({ ...material })),
+    ...demoUserMaterialValidateResponse.records.map((record) => ({
+      ...record,
+      source: record.provenance,
+      preview_only: true,
+    })),
+  ],
+  preview_only: true,
+  user_must_verify: true,
+  external_llm_called: false,
+  upload_performed: false,
+};
+
+export const demoRagSearchResponse: RagSearchResponse = {
+  ...base,
+  diagnostics: {
+    ...base.diagnostics,
+    warnings: [],
+    limitations: [
+      "RAG search is local lexical grounding only.",
+      "Retrieved context is not a correctness proof.",
+    ],
+  },
+  recommended_next_actions: ["Use retrieved context as review evidence, not as a validation claim."],
+  query: "Si waveguide 1550 nm silica cladding",
+  contexts: demoRequirementIntakeResponse.intake.retrieved_context,
+  retrieval_mode: "local_lexical",
+  correctness_proof_claimed: false,
+  external_llm_called: false,
+  upload_performed: false,
+};
+
+export const demoLlmProvidersResponse: LlmProvidersResponse = {
+  ...base,
+  diagnostics: {
+    ...base.diagnostics,
+    warnings: ["API keys are never returned by this endpoint."],
+    limitations: ["Provider metadata only; no external LLM call was made."],
+  },
+  recommended_next_actions: [],
+  providers: [
+    {
+      provider: "none",
+      default: true,
+      called_by_default: false,
+      api_key_env: null,
+      notes: ["No external LLM call is made."],
+    },
+    {
+      provider: "openai_compatible",
+      default: false,
+      called_by_default: false,
+      api_key_env: "configured by OSA_LLM_API_KEY_ENV",
+      requires: ["OSA_ENABLE_EXTERNAL_LLM=1", "provider config", "API key env"],
+    },
+    {
+      provider: "qwen_dashscope",
+      default: false,
+      called_by_default: false,
+      api_key_env: "DASHSCOPE_API_KEY",
+      profile: "openai_compatible",
+      requires: ["OSA_ENABLE_EXTERNAL_LLM=1", "OSA_LLM_PROVIDER=qwen_dashscope"],
+    },
+  ],
+  external_llm_called: false,
+  api_key_returned: false,
 };
 
 export const demoAgentTrace: AgentTraceResponse = {

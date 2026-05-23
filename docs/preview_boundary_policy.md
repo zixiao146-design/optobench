@@ -31,6 +31,7 @@ Users must verify:
 | Requirement intake | Deterministic draft extraction and recommended questions; fields are proposed/inferred unless independently confirmed. |
 | Local RAG grounding | Lexical local retrieval only; not a factual guarantee, convergence proof, or optical correctness claim. |
 | External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
+| Requirement Intake frontend workspace | Agent Studio preview UI for intake, user materials, local RAG, and provider metadata; defaults to `use_external_llm=false`, displays `user_must_verify=true`, and has no solver/upload/tag/release controls. |
 | Calculators | Sanity-checked analytic previews; not production-grade physical validation. |
 | Application domains | Benchmarks check deterministic routing and diagnostics, not physical correctness. |
 | Source/monitor models | Preview metadata only; no real solver monitor result is claimed. |

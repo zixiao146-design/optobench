@@ -38,6 +38,20 @@ Qwen/DashScope integration. It is documented in
 not add an external LLM SDK to default dependencies and tests must mock any
 provider transport.
 
+## Agent Studio Phase 2
+
+Agent Studio includes an LLM Provider Status panel and a default-off
+Requirement Intake checkbox for `use_external_llm`. Provider status is metadata
+only: it may show provider names, configured model names, enabled flags,
+required environment-variable names, and warnings. It must not show API key
+values and must not trigger a provider call.
+
+Checking `use_external_llm` only sends an opt-in request to the local backend;
+the backend still refuses external calls unless `OSA_ENABLE_EXTERNAL_LLM=1`,
+provider configuration is enabled, and the configured API key environment
+variable is present. The default UI fixture and default API result keep
+`external_llm_called=false`.
+
 ## Token and log safety
 
 - Do not print, commit, or store provider tokens.

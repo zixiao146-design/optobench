@@ -512,3 +512,8 @@ def test_docs_index_exists_and_links_major_docs():
     ]
     for phrase in required:
         assert phrase in text
+    assert "rc9+1 Phase 2 Agent Studio integration" in text
+    assert "Requirement Intake / 需求输入" in text
+    assert "use_external_llm=false" in text
+    assert "user_must_verify=true" in text
+    assert "no solver/upload/tag/release controls" in text

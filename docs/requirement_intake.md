@@ -46,6 +46,18 @@ and cannot silently overwrite deterministic constraints.
 - `POST /api/requirements/intake`
 - `optical-spec requirement-intake --text "..." --json`
 
+## Agent Studio Phase 2
+
+Agent Studio now includes a Requirement Intake / 需求输入 workspace for this
+preview surface. The workspace accepts English or Chinese requirement text,
+defaults to `use_external_llm=false`, and displays extracted constraints,
+material references, missing inputs, recommended questions, local RAG context,
+draft optical spec fields, confidence, conflicts, safety flags, and raw JSON.
+
+The UI labels these outputs as draft/preview. Local RAG context is grounding
+evidence, not a correctness proof. The workspace has no solver execution,
+upload, tag, or release controls.
+
 `--use-external-llm` and `use_external_llm=true` are opt-in requests only. They
 still do not call a provider unless `OSA_ENABLE_EXTERNAL_LLM=1`, provider
 configuration is enabled, and the configured API key environment variable is

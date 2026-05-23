@@ -34,6 +34,13 @@ code, fixtures, tests, docs, logs, or workflow output.
 Any future Qwen/DashScope call must be explicit, mocked in tests, and treated
 as draft/proposed/inferred assistance only.
 
+## Agent Studio Phase 2
+
+The frontend may display Qwen/DashScope as an OpenAI-compatible opt-in provider
+scaffold in the LLM Provider Status panel. The panel displays provider metadata
+and required environment-variable names only. It does not display API key
+values, does not require the OpenAI SDK, and does not call Qwen/DashScope.
+
 ## Boundaries
 
 - External LLM access is opt-in and disabled by default.

@@ -27,6 +27,12 @@ export const GUIDED_DEMO_STEPS = [
     safety: "No external LLM is called by default.",
   },
   {
+    key: "requirementIntake",
+    label: "Run requirement intake",
+    endpoint: "POST /api/requirements/intake",
+    safety: "Requirement intake is local preview grounding with external LLM disabled by default.",
+  },
+  {
     key: "validate",
     label: "Validate spec",
     endpoint: "POST /api/validate",
@@ -78,6 +84,7 @@ export const GUIDED_DEMO_STEPS = [
 
 export type GuidedDemoPage =
   | "Agent Command Center"
+  | "Requirement Intake"
   | "Dashboard"
   | "Spec Input"
   | "Example Gallery"
@@ -98,6 +105,7 @@ const STEP_PAGE: Record<string, GuidedDemoPage> = {
   "Browse Example Gallery": "Example Gallery",
   "Load example spec": "Spec Input",
   "Parse locally": "Spec Input",
+  "Run requirement intake": "Requirement Intake",
   "Validate spec": "Spec Input",
   "Review adapter matrix": "Adapter Matrix",
   "Review material library": "Material Library",
@@ -124,6 +132,10 @@ const STEP_KEYS = {
   parse: {
     label: "guided.step.parse",
     safety: "guided.safety.parse",
+  },
+  requirementIntake: {
+    label: "guided.step.requirementIntake",
+    safety: "guided.safety.requirementIntake",
   },
   validate: {
     label: "guided.step.validate",

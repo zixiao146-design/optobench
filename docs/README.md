@@ -208,6 +208,10 @@ Current package version: `0.9.0rc9`.
 - [Local RAG grounding](local_rag_grounding.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
+- rc9+1 Phase 2 Agent Studio integration: Requirement Intake / 需求输入 now
+  connects these preview APIs in the frontend with `use_external_llm=false` by
+  default, `user_must_verify=true` material displays, local RAG retrieval
+  evidence, provider metadata only, and no solver/upload/tag/release controls.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)

@@ -422,6 +422,11 @@ API 默认仍不运行外部 solver、不调用外部 LLM、不依赖 proprietar
 convergence proof。
 用户材料记录全部为 `user_must_verify=true`；local RAG grounding 不是
 correctness proof；external LLM provider 只是 opt-in scaffold，默认不会调用。
+rc9+1 Phase 2 已把这些 Phase 1 API 接入 Agent Studio，新增 Requirement
+Intake / 需求输入工作区。前端可以提交本地 intake 请求、validate/merge 粘贴的
+用户材料记录、运行本地 RAG search、显示 external LLM provider metadata；
+默认仍为 `use_external_llm=false`，并且没有 solver、upload、tag 或 release
+控制入口。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

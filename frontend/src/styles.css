@@ -19,6 +19,7 @@ body {
 }
 
 button,
+input,
 textarea,
 select {
   font: inherit;
@@ -294,16 +295,20 @@ main {
   overflow-wrap: anywhere;
 }
 
+input,
 textarea {
   width: 100%;
-  min-height: 220px;
-  resize: vertical;
   border: 1px solid #cdd7d1;
   border-radius: 8px;
   padding: 12px;
   color: #1f2933;
   background: #fbfcfb;
   line-height: 1.45;
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
 }
 
 select {
@@ -456,6 +461,70 @@ label {
   color: #176144;
   font-size: 13px;
   font-weight: 700;
+}
+
+.form-grid,
+.toggle-row,
+.inline-controls,
+.safety-flag-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.toggle-row,
+.inline-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.check-label {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.check-label input {
+  width: auto;
+}
+
+.secondary-button.no-margin {
+  margin-left: 0;
+}
+
+.compact-left {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.intake-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.safety-flag-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.safety-flag-grid > div {
+  border: 1px solid #e2e9e5;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.safety-flag-grid span:first-child {
+  color: #4e5b57;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .artifact-grid,
@@ -899,6 +968,7 @@ td span {
 
   .page-grid,
   .status-grid,
+  .form-grid,
   .artifact-grid,
   .permission-grid {
     grid-template-columns: 1fr;

@@ -104,6 +104,16 @@ def test_validation_boundary_docs_keep_non_overclaiming_contract():
         assert phrase in text
 
 
+def test_requirement_intake_frontend_docs_keep_release_safety_boundaries():
+    text = (ROOT / "docs" / "frontend_safety_policy.md").read_text(encoding="utf-8")
+    assert "Requirement Intake workspace is preview-only" in text
+    assert "use_external_llm=false" in text
+    assert "user_must_verify=true" in text
+    assert "retrieval evidence, not a correctness proof" in text
+    assert "must not display API key values" in text
+    assert "no solver, upload, tag, or release controls" in text
+
+
 def test_pypi_publication_decision_requires_explicit_approval():
     text = (ROOT / "docs" / "pypi_publication_decision.md").read_text(encoding="utf-8")
     assert "PyPI published: no" in text

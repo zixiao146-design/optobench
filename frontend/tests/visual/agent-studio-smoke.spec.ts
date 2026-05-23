@@ -4,6 +4,7 @@ const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost"]);
 
 const pages = [
   { nav: "Agent Command Center", heading: "Agent Command Center" },
+  { nav: "Requirement Intake", heading: "Requirement Intake" },
   { nav: "Dashboard", heading: "Local Agent API workbench" },
   { nav: "Spec Input", heading: "Parse and validate local optical specs" },
   { nav: "Example Gallery", heading: "Optical design example gallery" },
@@ -116,4 +117,10 @@ test("fixture-backed interactions are visible without solver or LLM controls", a
   await expect(page.getByText("does not call an external LLM").first()).toBeVisible();
 
   await expectForbiddenControlsAbsent(page);
+
+  await page.getByRole("button", { name: "Requirement Intake" }).click();
+  await expect(page.getByRole("heading", { name: "Requirement Intake", exact: true }).first()).toBeVisible();
+  await expect(page.getByText("external_llm_called").first()).toBeVisible();
+  await expect(page.getByText("user_must_verify=true").first()).toBeVisible();
+  await expect(page.getByText("Local RAG grounding is retrieval evidence, not a correctness proof.").first()).toBeVisible();
 });

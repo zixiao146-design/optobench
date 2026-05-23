@@ -71,6 +71,9 @@ def test_api_agent_contract_doc_exists_and_bounds_defaults():
     assert "API keys" in text
     assert "deterministic local Agent Task Session" in text
     assert "Frontend Agent Studio calls this API" in text
+    assert "Requirement Intake / 需求输入 workspace" in text
+    assert "use_external_llm=false" in text
+    assert "does not show API key values" in text
 
 
 def test_api_error_model_doc_exists_and_defines_stable_shape():

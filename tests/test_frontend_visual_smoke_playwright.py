@@ -38,6 +38,7 @@ def test_playwright_smoke_covers_pages_safety_and_forbidden_controls():
     for phrase in [
         "Dashboard",
         "Agent Command Center",
+        "Requirement Intake",
         "Spec Input",
         "Example Gallery",
         "Adapter Matrix",
@@ -57,6 +58,8 @@ def test_playwright_smoke_covers_pages_safety_and_forbidden_controls():
         "Create release",
         "Run solver",
         "External LLM",
+        "user_must_verify=true",
+        "Local RAG grounding is retrieval evidence, not a correctness proof.",
         "LOCAL_HOSTS",
         "blockedbyclient",
     ]:

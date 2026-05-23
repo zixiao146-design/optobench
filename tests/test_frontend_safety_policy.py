@@ -22,3 +22,9 @@ def test_frontend_safety_policy_keeps_mvp_local_and_non_publishing():
     assert "Optional solver execution, if ever added, must require explicit approval gates" in text
     assert "demo fixture mode must be labeled as not live validation" in text
     assert "Loading, empty, error, and API disconnected states" in text
+    assert "Requirement Intake workspace is preview-only" in text
+    assert "use_external_llm=false" in text
+    assert "external_llm_called=false" in text
+    assert "user_must_verify=true" in text
+    assert "retrieval evidence, not a correctness" in text
+    assert "must not display API key values" in text

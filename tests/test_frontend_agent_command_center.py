@@ -48,8 +48,6 @@ def test_frontend_agent_command_center_keeps_forbidden_controls_absent():
         "create tag",
         "create release",
         "run solver",
-        "external llm provider",
     ]
     for phrase in forbidden:
         assert phrase not in source
-

@@ -2,12 +2,13 @@
 
 ## Current Status
 
-- Current public prerelease: v0.9.0rc8
-- Current main development version: `0.9.0rc9.dev0`
+- Current GitHub Release/prerelease: v0.9.0rc9
+- Current package version: `0.9.0rc9`
 - API contract version: 0.1
 - Frontend MVP: implemented under `frontend/`
 - PyPI: not published
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified
+- GitHub Release v0.9.0rc9: manually created and verified
 - v1.0.0 tag: not created
 
 ## Local Demo Readiness
@@ -17,6 +18,9 @@
 - Confirm Dashboard loads live health, version, readiness, and recommended next actions.
 - Confirm every page remains navigable if the API is disconnected.
 - Confirm demo fixture mode is visibly labeled as not live validation.
+- Confirm Requirement Intake / 需求输入 can submit local intake requests,
+  validate/merge user materials, run local RAG search, and display provider
+  metadata without API key values.
 - Confirm fixture loading buttons fill forms without calling the API until the
   user submits.
 - Confirm Dashboard and System Status show the API mode indicator and API base
@@ -46,6 +50,12 @@
 - This UI does not control PyPI/TestPyPI publication or GitHub releases.
 - No PyPI/TestPyPI upload buttons are present.
 - No tag/release buttons are present.
+- Requirement Intake defaults to `use_external_llm=false`.
+- Requirement Intake shows `external_llm_called=false`,
+  `external_solver_executed=false`, and `upload_performed=false` by default.
+- User material records show `user_must_verify=true`.
+- Local RAG grounding is retrieval evidence, not a correctness proof.
+- LLM provider status must not display API key values.
 
 ## Accessibility Basics
 

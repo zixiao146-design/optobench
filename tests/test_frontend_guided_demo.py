@@ -64,7 +64,6 @@ def test_frontend_guided_demo_contains_all_steps_and_boundaries():
         "Create tag",
         "Create release",
         "Run solver",
-        "External LLM provider",
     ]
     for phrase in forbidden:
         assert phrase not in source

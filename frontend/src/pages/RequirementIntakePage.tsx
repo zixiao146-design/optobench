@@ -1,0 +1,226 @@
+import { useEffect, useMemo, useState } from "react";
+import { agentApi } from "../api/client";
+import { stateFromPayload, type RemoteState } from "../api/state";
+import type {
+  LlmProvidersResponse,
+  RagSearchResponse,
+  RequirementIntakeRequest,
+  RequirementIntakeResponse,
+  UserMaterialLibraryMergeResponse,
+  UserMaterialLibraryRequest,
+  UserMaterialLibraryValidateResponse,
+} from "../api/types";
+import { ApiDisconnectedNotice } from "../components/ApiDisconnectedNotice";
+import { BoundaryBadge } from "../components/BoundaryBadge";
+import { ConstraintTable } from "../components/ConstraintTable";
+import { DiagnosticsPanel } from "../components/DiagnosticsPanel";
+import { DraftSpecPreview } from "../components/DraftSpecPreview";
+import { ErrorState } from "../components/ErrorState";
+import { IntakeSafetyFlags } from "../components/IntakeSafetyFlags";
+import { JsonPanel } from "../components/JsonPanel";
+import { LlmProviderStatusPanel } from "../components/LlmProviderStatusPanel";
+import { LoadingState } from "../components/LoadingState";
+import { MaterialReferenceList } from "../components/MaterialReferenceList";
+import { MissingInputQuestions } from "../components/MissingInputQuestions";
+import { RagContextList } from "../components/RagContextList";
+import { RagSearchPanel } from "../components/RagSearchPanel";
+import { RecommendedActions } from "../components/RecommendedActions";
+import { RequirementIntakePanel } from "../components/RequirementIntakePanel";
+import { UserMaterialLibraryPanel } from "../components/UserMaterialLibraryPanel";
+import {
+  demoLlmProvidersResponse,
+  demoRagSearchResponse,
+  demoRequirementIntakeResponse,
+  demoUserMaterialMergeResponse,
+  demoUserMaterialValidateResponse,
+} from "../fixtures/demoData";
+import { useI18n } from "../i18n/useI18n";
+
+const ENGLISH_EXAMPLE =
+  "Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters.";
+const CHINESE_EXAMPLE = "设计一个 1550nm 的硅波导，包层 SiO2，如果缺参数请提问。";
+
+export function RequirementIntakePage() {
+  const { language, t } = useI18n();
+  const [intake, setIntake] = useState<RemoteState<RequirementIntakeResponse>>({ status: "idle" });
+  const [materialValidate, setMaterialValidate] = useState<RemoteState<UserMaterialLibraryValidateResponse>>({
+    status: "idle",
+  });
+  const [materialMerge, setMaterialMerge] = useState<RemoteState<UserMaterialLibraryMergeResponse>>({
+    status: "idle",
+  });
+  const [ragSearch, setRagSearch] = useState<RemoteState<RagSearchResponse>>({ status: "idle" });
+  const [providers, setProviders] = useState<RemoteState<LlmProvidersResponse>>({ status: "loading" });
+
+  useEffect(() => {
+    let active = true;
+    void agentApi.listLlmProviders().then((payload) => {
+      if (active) {
+        setProviders(stateFromPayload(payload, demoLlmProvidersResponse, t("intake.llm.demo")));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [t]);
+
+  const exampleText = language === "zh-CN" ? CHINESE_EXAMPLE : ENGLISH_EXAMPLE;
+  const isBusy = [intake.status, materialValidate.status, materialMerge.status, ragSearch.status].includes("loading");
+  const intakeResult = intake.data?.intake;
+  const combinedActions = useMemo(
+    () =>
+      intake.data?.recommended_next_actions ||
+      intake.error?.recommended_next_actions ||
+      materialValidate.data?.recommended_next_actions ||
+      materialMerge.data?.recommended_next_actions,
+    [intake.data, intake.error, materialMerge.data, materialValidate.data],
+  );
+
+  async function runIntake(request: RequirementIntakeRequest) {
+    setIntake({ status: "loading", message: t("intake.loading") });
+    const payload = await agentApi.requirementIntake({
+      ...request,
+      use_external_llm: request.use_external_llm === true,
+    });
+    setIntake(stateFromPayload(payload, demoRequirementIntakeResponse, t("intake.demo")));
+  }
+
+  async function validateMaterials(request: UserMaterialLibraryRequest) {
+    setMaterialValidate({ status: "loading", message: t("intake.materialLibrary.validating") });
+    const payload = await agentApi.validateUserMaterialLibrary(request);
+    setMaterialValidate(stateFromPayload(payload, demoUserMaterialValidateResponse, t("intake.materialLibrary.demo")));
+  }
+
+  async function mergeMaterials(request: UserMaterialLibraryRequest) {
+    setMaterialMerge({ status: "loading", message: t("intake.materialLibrary.merging") });
+    const payload = await agentApi.mergeUserMaterialLibrary(request);
+    setMaterialMerge(stateFromPayload(payload, demoUserMaterialMergeResponse, t("intake.materialLibrary.demo")));
+  }
+
+  async function searchRag(request: { query: string; top_k?: number }) {
+    setRagSearch({ status: "loading", message: t("intake.ragSearch.searching") });
+    const payload = await agentApi.ragSearch(request);
+    setRagSearch(stateFromPayload(payload, demoRagSearchResponse, t("intake.ragSearch.demo")));
+  }
+
+  return (
+    <div className="page-grid">
+      <section className="page-panel wide command-hero">
+        <div className="page-title">
+          <span>{t("intake.kicker")}</span>
+          <h2>{t("intake.title")}</h2>
+          <p>{t("intake.description")}</p>
+        </div>
+        <div className="boundary-row">
+          <BoundaryBadge>{t("intake.badge.local")}</BoundaryBadge>
+          <BoundaryBadge>{t("intake.badge.noSolver")}</BoundaryBadge>
+          <BoundaryBadge>{t("intake.badge.noLlm")}</BoundaryBadge>
+          <BoundaryBadge tone="notice">{t("intake.badge.noRelease")}</BoundaryBadge>
+        </div>
+      </section>
+
+      <RequirementIntakePanel initialText={exampleText} onSubmit={runIntake} loading={intake.status === "loading"} />
+
+      {intake.status === "loading" ? <LoadingState label={t("intake.loading")} /> : null}
+      {intake.status === "demo" ? <ApiDisconnectedNotice message={intake.message} /> : null}
+      {intake.status === "error" && intake.error ? (
+        <ErrorState message={intake.error.message} actions={intake.error.recommended_next_actions} />
+      ) : null}
+
+      <section className="page-panel wide">
+        <h3>{t("intake.summary.title")}</h3>
+        <div className="status-grid compact-grid">
+          <div>
+            <span>{t("intake.summary.language")}</span>
+            <strong>{intakeResult?.detected_language || "—"}</strong>
+          </div>
+          <div>
+            <span>{t("intake.summary.domains")}</span>
+            <strong>{intakeResult?.application_domain_candidates.join(", ") || "—"}</strong>
+          </div>
+          <div>
+            <span>{t("intake.summary.confidence")}</span>
+            <strong>{intakeResult?.confidence ?? "—"}</strong>
+          </div>
+          <div>
+            <span>external_llm_called</span>
+            <strong>{String(intake.data?.external_llm_called ?? false)}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-panel wide">
+        <h3>{t("intake.constraints.title")}</h3>
+        <ConstraintTable constraints={intakeResult?.extracted_constraints || []} />
+      </section>
+
+      <section className="page-panel">
+        <h3>{t("intake.materialRefs.title")}</h3>
+        <MaterialReferenceList references={intakeResult?.material_references || []} />
+      </section>
+
+      <section className="page-panel">
+        <h3>{t("intake.missing.title")}</h3>
+        <MissingInputQuestions
+          missingInputs={intakeResult?.missing_inputs || []}
+          questions={intakeResult?.recommended_questions || []}
+        />
+      </section>
+
+      <section className="page-panel">
+        <h3>{t("intake.rag.title")}</h3>
+        <p className="inline-boundary">{t("intake.rag.boundary")}</p>
+        <RagContextList contexts={intakeResult?.retrieved_context || []} />
+      </section>
+
+      <section className="page-panel">
+        <h3>{t("intake.safety.title")}</h3>
+        <IntakeSafetyFlags flags={intakeResult?.safety_flags} />
+      </section>
+
+      <section className="page-panel wide">
+        <h3>{t("intake.draft.title")}</h3>
+        <DraftSpecPreview
+          fields={intakeResult?.draft_optical_spec_fields}
+          llmSuggestions={intakeResult?.llm_suggestions || []}
+        />
+      </section>
+
+      <UserMaterialLibraryPanel
+        validateResult={materialValidate.data}
+        mergeResult={materialMerge.data}
+        onValidate={validateMaterials}
+        onMerge={mergeMaterials}
+        loading={isBusy}
+      />
+
+      {materialValidate.status === "demo" ? <ApiDisconnectedNotice message={materialValidate.message} /> : null}
+      {materialMerge.status === "demo" ? <ApiDisconnectedNotice message={materialMerge.message} /> : null}
+      {materialValidate.status === "error" && materialValidate.error ? (
+        <ErrorState message={materialValidate.error.message} actions={materialValidate.error.recommended_next_actions} />
+      ) : null}
+      {materialMerge.status === "error" && materialMerge.error ? (
+        <ErrorState message={materialMerge.error.message} actions={materialMerge.error.recommended_next_actions} />
+      ) : null}
+
+      <RagSearchPanel result={ragSearch.data} onSearch={searchRag} loading={ragSearch.status === "loading"} />
+      {ragSearch.status === "demo" ? <ApiDisconnectedNotice message={ragSearch.message} /> : null}
+      {ragSearch.status === "error" && ragSearch.error ? (
+        <ErrorState message={ragSearch.error.message} actions={ragSearch.error.recommended_next_actions} />
+      ) : null}
+
+      <LlmProviderStatusPanel providers={providers.data} />
+      {providers.status === "demo" ? <ApiDisconnectedNotice message={providers.message} /> : null}
+      {providers.status === "error" && providers.error ? (
+        <ErrorState message={providers.error.message} actions={providers.error.recommended_next_actions} />
+      ) : null}
+
+      <DiagnosticsPanel diagnostics={intake.data?.diagnostics || intake.error?.diagnostics} title={t("intake.diagnostics")} />
+      <RecommendedActions actions={combinedActions} title={t("intake.actions")} />
+      <JsonPanel title={t("intake.rawJson")} value={intake.data || intake.error || { status: intake.status }} />
+      <JsonPanel title={t("intake.materialJson")} value={materialMerge.data || materialValidate.data || { status: materialValidate.status }} />
+      <JsonPanel title={t("intake.ragJson")} value={ragSearch.data || { status: ragSearch.status }} />
+      <JsonPanel title={t("intake.llmJson")} value={providers.data || providers.error || { status: providers.status }} />
+    </div>
+  );
+}

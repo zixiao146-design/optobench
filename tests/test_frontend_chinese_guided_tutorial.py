@@ -46,7 +46,6 @@ def test_frontend_contains_chinese_guided_tutorial_surface():
         "Upload to TestPyPI",
         "Create release",
         "Run solver",
-        "External LLM provider",
     ]
     for phrase in forbidden:
         assert phrase not in source

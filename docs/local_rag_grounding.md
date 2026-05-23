@@ -30,6 +30,14 @@ RAG documents for local grounding.
 - `POST /api/rag/search`
 - `optical-spec rag-search --query "..." --json`
 
+## Agent Studio Phase 2
+
+Agent Studio exposes a local RAG search panel inside Requirement Intake. It
+accepts a query and `top_k`, calls `POST /api/rag/search`, and displays
+`source_id`, title, snippet, score, provenance, and metadata. It is a local
+lexical retrieval view only; it does not call an external LLM or access the
+network.
+
 The endpoint and CLI command are local-only. They do not call external LLMs,
 run solvers, upload packages, create tags, or create releases.
 

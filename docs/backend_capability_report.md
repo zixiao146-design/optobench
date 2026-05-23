@@ -22,7 +22,7 @@ and `v1.0.0` approval remain separate and not granted.
 
 ## What The Report Proves
 
-- Package metadata remains `0.9.0rc9.dev0`; PyPI is not published.
+- Package metadata remains `0.9.0rc9`; PyPI is not published.
 - Sub-agent roles appear in a real sample `AgentTaskSession` trace.
 - Internal tools are importable, callable, and recorded in the sample
   `tool_call_ledger`.
@@ -52,6 +52,11 @@ and `v1.0.0` approval remain separate and not granted.
   surfaces. They are local-first by default, return
   `external_llm_called=false`, keep user materials `user_must_verify=true`,
   and do not run solvers, upload packages, create tags, or create releases.
+- Agent Studio rc9+1 Phase 2 now exposes those preview surfaces in the
+  Requirement Intake / 需求输入 workspace. The frontend integration displays
+  draft constraints, user material conflicts, local RAG retrieval evidence, and
+  provider metadata without API keys, external LLM calls by default, solver
+  execution, upload, tag, or release controls.
 
 ## Report Sections
 

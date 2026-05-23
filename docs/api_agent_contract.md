@@ -143,6 +143,14 @@ Frontend Agent Studio calls this API rather than shelling out to the CLI
 directly. The first local MVP is implemented under `frontend/` and uses the
 `examples/api/` fixtures for local mock data and contract checks.
 
+rc9+1 Phase 2 adds an Agent Studio Requirement Intake / 需求输入 workspace that
+calls the Phase 1 preview APIs from the frontend. The workspace renders draft
+requirement-intake constraints, material references, missing-input questions,
+local RAG contexts, draft optical spec fields, user-material validation and
+merge results, and external LLM provider metadata. It defaults to
+`use_external_llm=false`, does not show API key values, and does not run
+solvers, upload packages, create tags, or create releases.
+
 ## Handoff readiness
 
 The local launch guide, frontend handoff spec, curl examples, API smoke script,

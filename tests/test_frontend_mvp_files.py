@@ -34,6 +34,14 @@ def test_frontend_mvp_files_exist_and_scripts_are_defined():
         "AgentPlanPanel.tsx",
         "AgentArtifactPanel.tsx",
         "PermissionGatePanel.tsx",
+        "RequirementIntakePanel.tsx",
+        "ConstraintTable.tsx",
+        "MaterialReferenceList.tsx",
+        "RagContextList.tsx",
+        "IntakeSafetyFlags.tsx",
+        "UserMaterialLibraryPanel.tsx",
+        "RagSearchPanel.tsx",
+        "LlmProviderStatusPanel.tsx",
     ]:
         assert (FRONTEND / "src" / "components" / component).exists()
     assert (FRONTEND / "src" / "i18n" / "en.ts").exists()
@@ -43,6 +51,7 @@ def test_frontend_mvp_files_exist_and_scripts_are_defined():
     assert (FRONTEND / "src" / "pages" / "AgentCollaborationPage.tsx").exists()
     assert (FRONTEND / "src" / "pages" / "ExampleGalleryPage.tsx").exists()
     assert (FRONTEND / "src" / "pages" / "AgentCommandCenterPage.tsx").exists()
+    assert (FRONTEND / "src" / "pages" / "RequirementIntakePage.tsx").exists()
 
     package_json = _read(FRONTEND / "package.json")
     assert '"dev"' in package_json
@@ -65,7 +74,6 @@ def test_frontend_source_has_no_release_or_upload_controls():
         "create release",
         "publish package",
         "upload package",
-        "external llm provider",
         "Run solver",
         "Execute solver",
         "Upload to PyPI",
@@ -82,6 +90,8 @@ def test_frontend_source_has_no_release_or_upload_controls():
     assert "Example Gallery" in source
     assert "Agent Trace Timeline" in source
     assert "Agent Command Center" in source
+    assert "Requirement Intake" in source
+    assert "需求输入" in source
     assert "Permission and safety gates" in source
     assert "Load workflow fixture" in source
     assert "Load minimal spec" in source

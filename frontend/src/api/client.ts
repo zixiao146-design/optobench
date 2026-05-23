@@ -15,10 +15,18 @@ import type {
   MaterialSuggestionRequest,
   MaterialSuggestionResponse,
   MaterialsResponse,
+  LlmProvidersResponse,
   ParseRequest,
   ParseResponse,
+  RagSearchRequest,
+  RagSearchResponse,
   ReadinessResponse,
+  RequirementIntakeRequest,
+  RequirementIntakeResponse,
   SchemaResponse,
+  UserMaterialLibraryMergeResponse,
+  UserMaterialLibraryRequest,
+  UserMaterialLibraryValidateResponse,
   ValidateRequest,
   ValidateResponse,
   ValidationEvidenceResponse,
@@ -115,6 +123,20 @@ export const agentApi = {
     request<MaterialDetailResponse>(`/api/materials/${encodeURIComponent(materialId)}`),
   suggestMaterials: (body: MaterialSuggestionRequest) =>
     post<MaterialSuggestionResponse, MaterialSuggestionRequest>("/api/materials/suggest", body),
+  requirementIntake: (body: RequirementIntakeRequest) =>
+    post<RequirementIntakeResponse, RequirementIntakeRequest>("/api/requirements/intake", body),
+  validateUserMaterialLibrary: (body: UserMaterialLibraryRequest) =>
+    post<UserMaterialLibraryValidateResponse, UserMaterialLibraryRequest>(
+      "/api/materials/user-library/validate",
+      body,
+    ),
+  mergeUserMaterialLibrary: (body: UserMaterialLibraryRequest) =>
+    post<UserMaterialLibraryMergeResponse, UserMaterialLibraryRequest>(
+      "/api/materials/user-library/merge",
+      body,
+    ),
+  ragSearch: (body: RagSearchRequest) => post<RagSearchResponse, RagSearchRequest>("/api/rag/search", body),
+  listLlmProviders: () => request<LlmProvidersResponse>("/api/llm/providers"),
   getAgentTrace: (body: AgentTraceRequest) =>
     post<AgentTraceResponse, AgentTraceRequest>("/api/agent-trace", body),
   getAgentSession: (body: AgentSessionRequest) =>

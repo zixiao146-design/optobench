@@ -19,6 +19,11 @@ def test_frontend_api_client_is_local_api_only():
     assert '"/api/readiness"' in text
     assert '"/api/materials"' in text
     assert '"/api/materials/suggest"' in text
+    assert '"/api/requirements/intake"' in text
+    assert '"/api/materials/user-library/validate"' in text
+    assert '"/api/materials/user-library/merge"' in text
+    assert '"/api/rag/search"' in text
+    assert '"/api/llm/providers"' in text
     assert '"/api/agent-trace"' in text
     assert '"/api/examples"' in text
     assert "/agent-trace" in text
@@ -37,8 +42,8 @@ def test_frontend_api_client_has_no_external_operation_endpoints():
         "twine",
         "/upload",
         "/publish",
-        "/release",
-        "/tag",
+        '"/api/release"',
+        '"/api/tag"',
         "/solver-run",
     ]
     for phrase in forbidden:

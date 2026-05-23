@@ -66,7 +66,21 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 - It uses `VITE_API_BASE_URL` and defaults to `http://127.0.0.1:8000`.
 - It calls the Local Agent API rather than shelling out to the CLI.
 - It includes Dashboard, Spec Input, Adapter Matrix, Workflow Plan, Artifact
-  Preview, Validation Evidence, and System Status views.
+  Preview, Validation Evidence, System Status, and Requirement Intake views.
+- rc9+1 Phase 2 integrates the Phase 1 requirement-intake APIs into Agent
+  Studio. The Requirement Intake workspace renders extracted constraints,
+  material references, missing-input questions, local RAG contexts, draft
+  optical spec fields, user material validation/merge results, and external
+  LLM provider metadata.
+- The Requirement Intake workspace defaults to `use_external_llm=false`, shows
+  `external_llm_called=false`, `external_solver_executed=false`, and
+  `upload_performed=false`, and contains no solver, upload, tag, or release
+  controls.
+- User material records are preview/design-assist data with
+  `user_must_verify=true`. Local RAG grounding is retrieval evidence, not a
+  correctness proof; provider metadata does not expose API keys.
+- Local RAG grounding is retrieval evidence, not a correctness proof.
+- Provider metadata does not expose API keys.
 - It includes shared `LoadingState`, `EmptyState`, `ErrorState`,
   `SafetyNotice`, `ApiDisconnectedNotice`, `ApiModeIndicator`,
   `DiagnosticsPanel`, `RecommendedActions`, and `DemoModeBanner` components.

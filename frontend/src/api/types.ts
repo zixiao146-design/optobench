@@ -176,6 +176,149 @@ export interface MaterialSuggestionResponse extends ApiResponseBase {
   catalog_note: string;
 }
 
+export type RequirementLanguageHint = "auto" | "en" | "zh";
+export type MaterialSourceMode = "builtin" | "user" | "merged";
+export type UserMaterialFormat = "auto" | "json" | "csv" | "text";
+
+export interface RequirementIntakeRequest {
+  text: string;
+  language_hint?: RequirementLanguageHint | null;
+  material_source_mode?: MaterialSourceMode;
+  use_external_llm?: boolean;
+  use_rag?: boolean;
+  application_hint?: string | null;
+  user_materials?: unknown;
+  top_k_context?: number;
+}
+
+export interface ExtractedConstraint {
+  name: string;
+  value?: string | number | null;
+  unit?: string | null;
+  status: "confirmed" | "inferred" | "missing" | "ambiguous";
+  provenance: string;
+  note?: string | null;
+}
+
+export interface MaterialReference {
+  name: string;
+  source: "builtin" | "user_uploaded" | "user_pasted" | "unknown";
+  status: "confirmed" | "inferred" | "missing" | "ambiguous";
+  provenance: string;
+  user_must_verify: boolean;
+  note?: string | null;
+}
+
+export interface RetrievedContext {
+  source_id: string;
+  title: string;
+  snippet: string;
+  score: number;
+  provenance: string;
+  metadata: Record<string, unknown>;
+}
+
+export interface RequirementIntakeResult {
+  original_text: string;
+  detected_language: string;
+  application_domain_candidates: string[];
+  extracted_constraints: ExtractedConstraint[];
+  material_references: MaterialReference[];
+  missing_inputs: string[];
+  recommended_questions: string[];
+  retrieved_context: RetrievedContext[];
+  llm_used: boolean;
+  external_llm_called: boolean;
+  llm_suggestions: unknown[];
+  conflicts: unknown[];
+  safety_flags: Record<string, boolean>;
+  draft_optical_spec_fields: Record<string, unknown>;
+  confidence: number;
+}
+
+export interface RequirementIntakeResponse extends ApiResponseBase {
+  intake: RequirementIntakeResult;
+  external_llm_called: boolean;
+  upload_performed: boolean;
+  tag_or_release_action_performed: boolean;
+  optical_correctness_claimed: boolean;
+  preview_only: boolean;
+}
+
+export interface UserMaterialLibraryRequest {
+  payload: unknown;
+  format?: UserMaterialFormat;
+}
+
+export interface UserMaterialRecord {
+  name: string;
+  aliases: string[];
+  wavelength_min_nm?: number | null;
+  wavelength_max_nm?: number | null;
+  n?: number | null;
+  k?: number | null;
+  source_note?: string | null;
+  provenance: "user_uploaded" | "user_pasted";
+  user_must_verify: boolean;
+  warnings: string[];
+}
+
+export interface UserMaterialLibraryValidateResponse extends ApiResponseBase {
+  valid: boolean;
+  records: UserMaterialRecord[];
+  warnings: string[];
+  errors: string[];
+  preview_only: boolean;
+  user_must_verify: boolean;
+  external_llm_called: boolean;
+  upload_performed: boolean;
+}
+
+export interface UserMaterialLibraryMergeResponse extends ApiResponseBase {
+  builtin_count: number;
+  user_count: number;
+  merged_count: number;
+  conflicts: Record<string, unknown>[];
+  warnings: string[];
+  records: Record<string, unknown>[];
+  preview_only: boolean;
+  user_must_verify: boolean;
+  external_llm_called: boolean;
+  upload_performed: boolean;
+}
+
+export interface RagSearchRequest {
+  query: string;
+  top_k?: number;
+}
+
+export interface RagSearchResponse extends ApiResponseBase {
+  query: string;
+  contexts: RetrievedContext[];
+  retrieval_mode: string;
+  correctness_proof_claimed: boolean;
+  external_llm_called: boolean;
+  upload_performed: boolean;
+}
+
+export interface LlmProviderMetadata {
+  provider: string;
+  default?: boolean;
+  called_by_default?: boolean;
+  api_key_env?: string | null;
+  model?: string | null;
+  base_url?: string | null;
+  profile?: string;
+  requires?: string[];
+  notes?: string[];
+}
+
+export interface LlmProvidersResponse extends ApiResponseBase {
+  providers: LlmProviderMetadata[];
+  external_llm_called: boolean;
+  api_key_returned: boolean;
+}
+
 export interface AgentStep {
   step_index: number;
   agent_name: string;

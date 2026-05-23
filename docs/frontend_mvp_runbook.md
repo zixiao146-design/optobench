@@ -107,7 +107,31 @@ python -m uvicorn optical_spec_agent.api.app:app --reload --host 127.0.0.1 --por
 Diagnostics and recommended next actions are rendered in shared panels across
 parse, validate, workflow, preview, and readiness views.
 
-## 5. Safety Notes
+## 5. Requirement Intake Workspace
+
+Open `Requirement Intake` / `需求输入` from the sidebar to exercise the
+rc9+1 Phase 2 frontend integration of the Phase 1 APIs:
+
+- `POST /api/requirements/intake`
+- `POST /api/materials/user-library/validate`
+- `POST /api/materials/user-library/merge`
+- `POST /api/rag/search`
+- `GET /api/llm/providers`
+
+The workspace accepts English or Chinese requirement text, defaults to
+`use_external_llm=false`, and renders extracted constraints, material
+references, missing questions, draft optical spec fields, local RAG retrieved
+contexts, safety flags, provider metadata, and raw JSON. The external LLM
+checkbox is default-off and remains gated by backend environment checks.
+Provider metadata may show environment-variable names such as
+`DASHSCOPE_API_KEY`, but never key values.
+
+User material JSON/CSV/text entries are preview/design-assist data and display
+`user_must_verify=true`. Local RAG grounding is retrieval evidence, not a
+correctness proof. This workspace does not run solvers, upload packages, create
+tags, create releases, or modify GitHub releases.
+
+## 6. Safety Notes
 
 - No solver execution.
 - No external LLM.
@@ -115,8 +139,9 @@ parse, validate, workflow, preview, and readiness views.
 - No release controls.
 - No production-grade validation claim.
 - No formal convergence proof claim.
+- No optical correctness claim.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 - API not running: start the FastAPI command above and refresh the frontend.
 - API disconnected but demo visible: this is expected fixture mode, not live

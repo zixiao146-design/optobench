@@ -12,12 +12,14 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { EvidencePage } from "./pages/EvidencePage";
 import { ExampleGalleryPage } from "./pages/ExampleGalleryPage";
 import { MaterialLibraryPage } from "./pages/MaterialLibraryPage";
+import { RequirementIntakePage } from "./pages/RequirementIntakePage";
 import { SpecInputPage } from "./pages/SpecInputPage";
 import { SystemStatusPage } from "./pages/SystemStatusPage";
 import { WorkflowPlanPage } from "./pages/WorkflowPlanPage";
 
 const PAGES = [
   "Agent Command Center",
+  "Requirement Intake",
   "Dashboard",
   "Spec Input",
   "Example Gallery",
@@ -34,6 +36,7 @@ type Page = (typeof PAGES)[number];
 
 const PAGE_LABEL_KEYS: Record<Page, string> = {
   "Agent Command Center": "nav.agentCommandCenter",
+  "Requirement Intake": "nav.requirementIntake",
   Dashboard: "nav.dashboard",
   "Spec Input": "nav.specInput",
   "Example Gallery": "nav.exampleGallery",
@@ -50,6 +53,8 @@ function pageComponent(page: Page, onNavigate: (page: Page) => void) {
   switch (page) {
     case "Agent Command Center":
       return <AgentCommandCenterPage />;
+    case "Requirement Intake":
+      return <RequirementIntakePage />;
     case "Spec Input":
       return <SpecInputPage />;
     case "Example Gallery":

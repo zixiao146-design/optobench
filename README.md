@@ -474,6 +474,12 @@ validation claim, and no formal convergence proof claim.
 User material records are `user_must_verify=true`; local RAG grounding is not a
 correctness proof; external LLM providers are opt-in scaffolds only and are not
 called by default.
+rc9+1 Phase 2 wires those Phase 1 APIs into Agent Studio through a new
+Requirement Intake / 需求输入 workspace. The frontend can submit local intake
+requests, validate and merge pasted user material records, run local RAG
+search, and show external LLM provider metadata while keeping
+`use_external_llm=false` by default and exposing no solver, upload, tag, or
+release controls.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

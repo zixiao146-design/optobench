@@ -103,3 +103,42 @@
   and recommendations.
 - UI state: show Agent Trace Timeline and final recommendation.
 - Safety boundary copy: "Sub-agent collaboration is a local deterministic trace."
+
+## User Flow 5: Requirement intake and local grounding
+
+- User action: open Requirement Intake / 需求输入 and paste an English or
+  Chinese optical requirement.
+- API call: `POST /api/requirements/intake`.
+- Expected response: detected language, application-domain candidates,
+  extracted constraints, material references, missing inputs, recommended
+  questions, retrieved local context, draft optical spec fields, confidence,
+  conflicts, and safety flags.
+- UI state: show draft/preview constraints, material references with
+  `user_must_verify=true`, missing-input questions, local RAG contexts, draft
+  optical spec fields, and raw JSON.
+- Safety boundary copy: "External LLM is opt-in and disabled unless explicitly
+  enabled by environment gates."
+- User action: paste JSON, CSV, or text material records.
+- API call: `POST /api/materials/user-library/validate` and
+  `POST /api/materials/user-library/merge`.
+- Expected response: parsed records, warnings, errors, conflicts, builtin
+  count, user count, and merged count.
+- UI state: show preview/design-assist material records and warning-styled
+  merge conflicts rather than silently overwriting builtin materials.
+- Safety boundary copy: "User material records are preview/design-assist data
+  and must be verified by the user."
+- User action: search local grounding context.
+- API call: `POST /api/rag/search`.
+- Expected response: source id, title, snippet, score, provenance, and
+  metadata.
+- UI state: show lexical retrieval evidence.
+- Safety boundary copy: "Local RAG grounding is retrieval evidence, not a
+  correctness proof."
+- User action: inspect LLM provider status.
+- API call: `GET /api/llm/providers`.
+- Expected response: provider names, enabled flags, model names if configured,
+  required environment-variable names, and warnings.
+- UI state: show provider metadata without API keys and without triggering an
+  external provider call.
+- Safety boundary copy: "No solver, upload, tag, release, or external LLM call
+  is performed by default."

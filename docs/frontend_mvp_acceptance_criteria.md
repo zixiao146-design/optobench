@@ -6,6 +6,18 @@
 - Can call all frontend-ready endpoints.
 - Can render Agent Command Center.
 - Can submit a natural language goal to `POST /api/agent-session`.
+- Can render Requirement Intake / 需求输入.
+- Can submit a local requirement-intake request to
+  `POST /api/requirements/intake` with `use_external_llm=false` by default.
+- Can render extracted constraints, material references, missing questions,
+  recommended questions, local RAG contexts, draft optical spec fields,
+  confidence, conflicts, safety flags, and raw JSON.
+- Can validate and merge user material libraries through
+  `POST /api/materials/user-library/validate` and
+  `POST /api/materials/user-library/merge`.
+- Can run local lexical grounding search through `POST /api/rag/search`.
+- Can render LLM provider metadata from `GET /api/llm/providers` without
+  showing API keys or calling an external provider.
 - Can render optical intent, design case, agent plan, artifacts, permission
   gates, final recommendation, and recommended next actions.
 - Can render readiness state.
@@ -48,6 +60,14 @@
 - UI must not imply formal convergence proof.
 - UI must show material catalog is preview-only.
 - UI must show sub-agent trace does not call external LLMs.
+- UI must show external LLM is default-off and opt-in only.
+- UI must show `external_llm_called=false`, `external_solver_executed=false`,
+  and `upload_performed=false` by default in Requirement Intake.
+- UI must show user material records are preview/design-assist data and
+  `user_must_verify=true`.
+- UI must show local RAG grounding is retrieval evidence, not a correctness
+  proof.
+- UI must not display API key values.
 - UI must show permission gates for external solver, external LLM, upload,
   publication, tag, and release actions.
 - Demo fixture mode must state that it is not live validation.

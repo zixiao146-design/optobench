@@ -17,6 +17,16 @@ def test_frontend_mvp_acceptance_criteria_cover_functional_safety_and_technical_
     assert "Technical criteria" in text
     assert "Can call all frontend-ready endpoints" in text
     assert "Can render Agent Command Center" in text
+    assert "Can render Requirement Intake / 需求输入" in text
+    assert "POST /api/requirements/intake" in text
+    assert "POST /api/materials/user-library/validate" in text
+    assert "POST /api/rag/search" in text
+    assert "GET /api/llm/providers" in text
+    assert "use_external_llm=false" in text
+    assert "external_llm_called=false" in text
+    assert "user_must_verify=true" in text
+    assert "retrieval evidence, not a correctness" in text
+    assert "must not display API key values" in text
     assert "POST /api/agent-session" in text
     assert "permission gates" in text
     assert "Can render adapter matrix" in text

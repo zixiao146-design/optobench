@@ -59,6 +59,13 @@ def test_frontend_handoff_spec_maps_screens_to_endpoints_and_limits_scope():
     assert "React + Vite + TypeScript frontend app exists under `frontend/`" in text
     assert "VITE_API_BASE_URL" in text
     assert "Dashboard, Spec Input, Adapter Matrix, Workflow Plan" in text
+    assert "Requirement Intake workspace renders extracted constraints" in text
+    assert "external_llm_called=false" in text
+    assert "external_solver_executed=false" in text
+    assert "upload_performed=false" in text
+    assert "user_must_verify=true" in text
+    assert "retrieval evidence, not a correctness proof" in text
+    assert "Provider metadata does not expose API keys" in text
     assert "LoadingState" in text
     assert "ApiDisconnectedNotice" in text
     assert "No session history" in text

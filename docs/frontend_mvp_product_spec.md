@@ -9,12 +9,14 @@ readiness status.
 
 ## Current status
 
-- Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current GitHub Release/prerelease: v0.9.0rc9
+- Current package version: 0.9.0rc9
 - API contract version: 0.1
 - Frontend implementation: MVP implemented under `frontend/`
 - PyPI: not published
 - v1.0.0: not released
+- rc9+1 Phase 2: Requirement Intake frontend integration implemented as a
+  preview workspace.
 
 ## MVP goals
 
@@ -28,6 +30,9 @@ readiness status.
 - Show recommended next actions.
 - Provide a polished guided quickstart demo for first-time local users.
 - Show a quickstart success / next-action experience.
+- Provide a Requirement Intake workspace for natural-language requirements,
+  user material validation/merge, local RAG grounding, and external LLM
+  provider metadata.
 - Preserve the no-default-solver and no-default-LLM policy.
 - Support English / 中文 UI switching for local demos while preserving stable
   English API JSON field names, adapter tool names, package metadata, and
@@ -63,6 +68,13 @@ readiness status.
 - User can preview adapter artifact.
 - User can see validation evidence.
 - User can see readiness and publication status.
+- User can enter English or Chinese requirements and review draft constraints,
+  material references, missing questions, draft optical spec fields, local RAG
+  contexts, and safety flags.
+- User can validate and merge pasted JSON/CSV/text material records while
+  seeing `user_must_verify=true` and conflicts.
+- User can inspect external LLM provider metadata without seeing API keys or
+  triggering a provider call.
 - All views preserve safety boundary language.
 
 ## Implementation status
@@ -71,11 +83,23 @@ readiness status.
 - Frontend API client calls only the configured local API base URL and `/api/*`
   endpoints.
 - The MVP includes dashboard/readiness, spec input, adapter matrix, workflow
-  plan, artifact preview, validation evidence, system status, and Agent Command
-  Center views.
+  plan, artifact preview, validation evidence, system status, Agent Command
+  Center, and Requirement Intake views.
+- The Requirement Intake view wires Phase 1 APIs into Agent Studio:
+  `POST /api/requirements/intake`,
+  `POST /api/materials/user-library/validate`,
+  `POST /api/materials/user-library/merge`, `POST /api/rag/search`, and
+  `GET /api/llm/providers`.
+- Requirement Intake is preview-only: `use_external_llm=false` by default,
+  user materials are preview/design-assist and must be verified by the user,
+  local RAG is retrieval evidence not a correctness proof, and provider
+  metadata never exposes API keys. The provider metadata never exposes API keys
+  boundary is part of the Phase 2 frontend acceptance surface.
 - No PyPI/TestPyPI upload controls, tag/release controls, solver-run controls,
-  external LLM controls, login, cloud backend, or production deployment are
-  included.
+  external LLM call buttons, login, cloud backend, or production deployment are
+  included. The Requirement Intake workspace includes only a default-off
+  external LLM request checkbox that remains governed by backend environment
+  gates.
 - Loading, empty, error, API disconnected, and demo fixture states are included
   for local demos and continued development.
 - Demo fixture mode is labeled as not live validation.

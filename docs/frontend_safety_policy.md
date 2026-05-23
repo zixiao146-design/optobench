@@ -30,6 +30,23 @@
 - The Agent Studio demo package is local-only. It must not upload packages,
   publish PyPI/TestPyPI, create tags, create GitHub releases, execute solvers,
   or call external LLMs.
+- The Requirement Intake workspace is preview-only. It must default to
+  `use_external_llm=false`, keep `external_llm_called=false` unless the backend
+  explicitly opts in through environment gates, and expose no solver, upload,
+  tag, or release controls.
+- User material records shown in the frontend are preview/design-assist data
+  and must display `user_must_verify=true`; conflicts must be visible instead
+  of silently overwriting builtin material records.
+- Local RAG grounding in the frontend is retrieval evidence, not a correctness
+  proof.
+- External LLM provider status is metadata only. The frontend may show provider
+  names, model names, and required environment-variable names, but must not
+  display API key values. The provider-status panel must not display API key
+  values or trigger a provider call from the provider-status
+  panel.
+- The frontend must not display API key values.
+- The Requirement Intake workspace has no solver, upload, tag, or release controls.
+- Local RAG grounding is retrieval evidence, not a correctness proof.
 - Quickstart scripts and guided demo mode are local-only. They must not upload
   packages, publish PyPI/TestPyPI, create tags, create GitHub releases, execute
   solvers, or call external LLMs.

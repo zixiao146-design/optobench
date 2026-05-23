@@ -30,4 +30,5 @@ def test_frontend_agent_trace_timeline_is_visible_and_safe():
     assert "safety_notes" in source
     assert "/api/examples/" in source
     assert "solver-run" not in source
-    assert "external LLM provider" not in source
+    assert "External LLM is opt-in" in source
+    assert "external_llm_called" in source

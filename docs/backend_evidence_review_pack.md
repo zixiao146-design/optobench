@@ -117,6 +117,12 @@ approval remain separate and not granted.
   provider metadata. These surfaces are local by default, do not call an
   external LLM without explicit opt-in gates, keep user materials
   `user_must_verify=true`, and do not prove optical correctness.
+- rc9+1 Phase 2 frontend integration: Agent Studio Requirement Intake /
+  需求输入 renders those preview capabilities through local API calls. It shows
+  `external_llm_called=false` by default, user material conflicts and
+  `user_must_verify=true`, local RAG retrieval evidence, and provider metadata
+  without API keys. It does not run solvers, upload, create tags, or create or
+  edit GitHub releases.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

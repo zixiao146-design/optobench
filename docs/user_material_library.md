@@ -34,6 +34,17 @@ requirement intake and local grounding, not for production optical constants.
 - `POST /api/materials/user-library/merge`
 - `optical-spec material-validate --file materials.json --json`
 
+## Agent Studio Phase 2
+
+The Agent Studio Requirement Intake workspace includes a User Material Library
+panel for pasted JSON, CSV, or text. Validate and merge actions call the local
+API only. The UI shows records, warnings, errors, conflicts, builtin/user/merge
+counts, provenance, wavelength range, `n`/`k` values when available, and
+`user_must_verify=true` for every user material record.
+
+Conflicts are shown as warnings. User materials are preview/design-assist data
+and must not be treated as an authoritative or production material database.
+
 These commands do not access the network, do not call an external LLM, do not
 run solvers, do not upload packages, and do not create tags or releases.
 
