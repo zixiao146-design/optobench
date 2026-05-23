@@ -166,6 +166,8 @@ def test_rc9_github_release_view_is_read_only_and_present_if_gh_available():
     )
     if result.returncode == 127:
         pytest.skip("gh is not available in this environment")
+    if result.returncode == 4 and "GH_TOKEN" in result.stderr:
+        pytest.skip("gh is available but not authenticated in this environment")
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["tagName"] == "v0.9.0rc9"

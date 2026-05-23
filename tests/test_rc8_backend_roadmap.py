@@ -6,6 +6,8 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +45,8 @@ def test_git_tags_for_future_releases_match_manual_rc9_tag_state_when_available(
         timeout=30,
     )
     assert rc9.returncode == 0, rc9.stderr
+    if rc9.stdout.strip() == "":
+        pytest.skip("v0.9.0rc9 tag is not available in this checkout")
     assert rc9.stdout.strip() == "v0.9.0rc9"
 
     v1 = subprocess.run(

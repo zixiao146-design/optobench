@@ -7,11 +7,44 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "validation" / "rc9_release_approval_status.json"
 CHECKER = ROOT / "scripts" / "check_rc9_release_approval_status.py"
 DOC = ROOT / "docs" / "rc9_release_approval_status_manifest.md"
+
+
+def _local_rc9_tag_available() -> bool:
+    result = subprocess.run(
+        ["git", "tag", "--list", "v0.9.0rc9"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    return result.stdout.strip() == "v0.9.0rc9"
+
+
+def _github_release_view_available() -> bool:
+    result = subprocess.run(
+        ["gh", "release", "view", "v0.9.0rc9", "--json", "tagName"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=30,
+        check=False,
+    )
+    if result.returncode == 127:
+        return False
+    if result.returncode == 4 and "GH_TOKEN" in result.stderr:
+        return False
+    return result.returncode == 0
 
 
 def test_rc9_release_approval_status_files_exist():
@@ -102,6 +135,10 @@ def test_rc9_release_approval_status_manifest_records_manual_github_release_veri
 
 
 def test_rc9_release_approval_status_checker_passes_with_json_output():
+    if not _local_rc9_tag_available():
+        pytest.skip("v0.9.0rc9 tag is not available in this checkout")
+    if not _github_release_view_available():
+        pytest.skip("GitHub Release view is not available in this environment")
     result = subprocess.run(
         [
             sys.executable,
