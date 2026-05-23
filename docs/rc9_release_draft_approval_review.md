@@ -31,7 +31,7 @@ workflows.
 - GitHub release draft text: prepared
 - rc9 release draft decision packet: prepared
 - readiness suite run evidence: available
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - GitHub release: not created
 - PyPI: not published
 - TestPyPI upload for rc9: not performed
@@ -129,3 +129,16 @@ workflows.
   not create or push the tag.
 - Wait for explicit maintainer approval phrase before GitHub release creation,
   TestPyPI upload, PyPI publication, or any further version change.
+
+## Post-tag Verification
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer after
+the manual tag approval packet. Codex / automation did not create or push the
+tag.
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+GitHub release creation, TestPyPI upload, PyPI publication, optional solver
+execution, and v1.0.0 remain not approved.

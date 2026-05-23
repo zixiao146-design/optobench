@@ -158,6 +158,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "rc9_tag_creation_approval_2026-05-22.md",
         "rc9_manual_tag_creation_packet.md",
         "rc9_tag_creation_preflight_verification_2026-05-22.md",
+        "rc9_tag_creation_verification_2026-05-22.md",
+        "rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
         "rc9_version_switch_preflight_checklist.md",
         "rc9_release_approval_status_manifest.md",
         "backend_evidence_invariants.md",

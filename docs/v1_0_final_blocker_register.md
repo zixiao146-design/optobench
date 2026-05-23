@@ -144,3 +144,13 @@ items, and evidence already stable enough for maintainer review.
   available.
 - Tag creation approval is recorded for manual maintainer action only; Codex /
   automation must not create or push the tag.
+
+## rc9 Post-tag Evidence
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer. This
+closes the tag verification evidence item without approving GitHub release
+creation, upload, publication, optional solver execution, or v1.0.0.
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`

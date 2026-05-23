@@ -42,6 +42,8 @@ def test_rc9_v1_readiness_evidence_index_docs_exist_and_list_categories():
             "rc9 approval review",
             "rc9 approval status gate",
             "rc9 manual tag preflight evidence",
+            "Post-tag Evidence",
+            "Post-tag readiness JSON",
         ]:
             assert phrase in text
 
@@ -94,6 +96,9 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "docs/rc9_tag_creation_approval_2026-05-22.md",
         "docs/rc9_manual_tag_creation_packet.md",
         "docs/rc9_tag_creation_preflight_verification_2026-05-22.md",
+        "docs/rc9_tag_creation_verification_2026-05-22.md",
+        "docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json",
         "validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json",
         "validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json",
         "validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json",
@@ -107,6 +112,8 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "local dist artifact names now",
         "release draft preparation as approved",
         "manual tag approval",
+        "tag was manually created and verified by the maintainer",
+        "Codex / automation did not create or push the tag",
         "post-switch verification records are",
         "release-draft approval readiness suite run is available as 22-check",
         "expected to run 22 checks",

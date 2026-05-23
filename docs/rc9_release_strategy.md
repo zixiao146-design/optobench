@@ -1,7 +1,8 @@
 # rc9 Release Strategy
 
 `0.9.0rc9` is the post-version-switch package version after the verified
-`v0.9.0rc8` GitHub prerelease. It is not tagged or released.
+`v0.9.0rc8` GitHub prerelease. The `v0.9.0rc9` tag was manually created and
+verified by the maintainer; GitHub Release creation remains not approved.
 
 ## Strategy
 
@@ -146,3 +147,16 @@ publication, solver execution, or v1.0.0.
 The approval status manifest is machine-checkable evidence for that same
 release-draft and manual tag-approval state and is included in
 quality/readiness gates.
+
+## Post-tag Verification Status
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer:
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+Codex / automation did not create or push the tag. Current GitHub
+Release/prerelease page remains `v0.9.0rc8` until GitHub Release creation is
+separately approved and performed. TestPyPI upload, PyPI publication, optional
+solver execution, and v1.0.0 remain not approved.

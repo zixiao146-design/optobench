@@ -15,7 +15,7 @@ release, TestPyPI upload, or PyPI publication. Tag creation approval for
 - automation tag creation: prohibited by project policy
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v1.0.0 tag: not created
 - v1.0 public contract freeze: approved
 
@@ -163,3 +163,17 @@ preflight checklist in `docs/rc9_version_switch_preflight_checklist.md` is
 prepared for a completed approved task. No automation tag creation, GitHub
 release creation, TestPyPI upload, PyPI publication, solver execution, or
 v1.0.0 release is authorized.
+
+## rc9 Post-tag Evidence
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer. Codex /
+automation did not create or push the tag. Current GitHub Release/prerelease
+page remains `v0.9.0rc8` until GitHub Release creation is separately approved
+and performed.
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+GitHub release creation, TestPyPI upload, PyPI publication, optional solver
+execution, and v1.0.0 remain not approved.

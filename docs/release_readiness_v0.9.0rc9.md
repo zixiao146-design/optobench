@@ -12,7 +12,7 @@ v1.0.0 release authorization.
 - v0.9.0rc8 target commit: e9b219863026665dcf59c52a4dc29205eb1e15f4
 - Current package version: 0.9.0rc9
 - Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v0.9.0rc9 tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
 - v1.0.0 tag: not created
@@ -25,7 +25,7 @@ v1.0.0 release authorization.
 
 v0.9.0rc8 is already a published GitHub prerelease. Post-release commits on
 `main` should not keep building as 0.9.0rc8. The approved switch to 0.9.0rc9
-marks the rc9 candidate package version. 0.9.0rc9 is not a public release until
+marks the rc9 candidate package version. 0.9.0rc9 is not a GitHub Release until
 tag/release approval is granted and performed.
 
 ## v0.9.0rc9 Development Goals
@@ -67,7 +67,8 @@ tag/release approval is granted and performed.
 - E2E examples passed.
 - Dist filenames must contain 0.9.0rc9.
 - Release draft notes must exist.
-- v0.9.0rc9 tag must be absent before creation.
+- v0.9.0rc9 tag must be verified as manually created by the maintainer before
+  any GitHub Release action is considered.
 - PyPI/TestPyPI decision must be explicit.
 
 ## Release Draft Materials
@@ -154,3 +155,19 @@ tag/release approval is granted and performed.
   execution, publication, or further version change.
 - These runs do not authorize tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.
+
+## Post-tag Verification Update
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer.
+Codex / automation did not create, push, move, delete, or recreate the tag.
+
+- Tag verification: `docs/rc9_tag_creation_verification_2026-05-22.md`
+- Post-tag readiness suite run:
+  `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- Post-tag readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+Current GitHub Release/prerelease page remains `v0.9.0rc8` until GitHub Release
+creation is separately approved and performed. GitHub release creation,
+TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0 remain
+not approved.

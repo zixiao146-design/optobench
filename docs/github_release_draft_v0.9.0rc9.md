@@ -1,8 +1,8 @@
 # optical-spec-agent v0.9.0rc9 Release Draft
 
-This is GitHub release draft text only. The v0.9.0rc9 tag has not been created,
-the GitHub release has not been created, and no TestPyPI or PyPI upload has
-been performed.
+This is GitHub release draft text only. The v0.9.0rc9 tag was manually created
+and verified by the maintainer, the GitHub release has not been created, and
+no TestPyPI or PyPI upload has been performed.
 rc9 release draft preparation is approved and recorded. Tag creation approval
 is recorded for manual maintainer action only; Codex / automation must not
 create or push the tag. GitHub release creation, TestPyPI upload, PyPI
@@ -84,3 +84,16 @@ evidence，并继续保持保守的验证边界。
   `docs/rc9_version_switch_preflight_checklist.md` are review inputs only; they
   do not authorize automation tag creation, GitHub release creation,
   TestPyPI upload, PyPI publication, solver execution, or v1.0.0.
+
+## Post-tag Status
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer. Codex /
+automation did not create or push the tag.
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+GitHub release creation remains not approved and this draft text is still only
+draft text. TestPyPI upload, PyPI publication, optional solver execution, and
+v1.0.0 remain not approved.

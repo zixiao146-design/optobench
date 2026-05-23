@@ -31,6 +31,8 @@ Current package version: `0.9.0rc9`.
 - [rc9 tag creation approval - 2026-05-22](rc9_tag_creation_approval_2026-05-22.md)
 - [rc9 manual tag creation packet](rc9_manual_tag_creation_packet.md)
 - [rc9 tag creation preflight verification - 2026-05-22](rc9_tag_creation_preflight_verification_2026-05-22.md)
+- [rc9 tag creation verification - 2026-05-22](rc9_tag_creation_verification_2026-05-22.md)
+- [rc9 / v1.0 readiness suite post-tag run - 2026-05-22](rc9_v1_readiness_suite_post_tag_run_2026-05-22.md)
 - [rc9 version switch preflight checklist](rc9_version_switch_preflight_checklist.md)
 - [rc9 version switch approval - 2026-05-22](rc9_version_switch_approval_2026-05-22.md)
 - [rc9 version switch verification - 2026-05-22](rc9_version_switch_verification_2026-05-22.md)

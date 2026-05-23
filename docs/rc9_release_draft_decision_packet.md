@@ -14,7 +14,7 @@ solver execution, or v1.0.0 approval.
 - rc9 release draft preparation: approved
 - tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - GitHub release: not created
 - PyPI: not published
 - TestPyPI upload for rc9: not performed
@@ -131,3 +131,15 @@ tag creation remains prohibited by `docs/versioning_policy.md`.
 - No automation tag creation, GitHub release creation, TestPyPI upload, PyPI
   publication, solver execution, or v1.0.0 release is authorized by this
   packet.
+
+## Post-tag Verification
+
+Tag creation approval has now been completed by manual maintainer action and
+verified without automation tag creation:
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+This does not approve GitHub release creation, TestPyPI upload, PyPI
+publication, optional solver execution, or v1.0.0.

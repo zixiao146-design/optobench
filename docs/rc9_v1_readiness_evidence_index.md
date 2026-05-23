@@ -17,7 +17,7 @@ release, upload, tag creation, or publication.
 - release draft preparation as approved.
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v1.0.0 tag: not created
 - v1.0 planning package: review-ready
 - v1.0.0 release approval: not granted
@@ -118,3 +118,17 @@ Version switch records:
 - The historical archived 2026-05-22 run remains 21-check evidence.
 - These runs do not authorize automation tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.
+
+## Post-tag Evidence
+
+- rc9 tag creation verification:
+  `docs/rc9_tag_creation_verification_2026-05-22.md`.
+- Post-tag readiness run:
+  `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`.
+- Post-tag readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
+- The `v0.9.0rc9` tag was manually created and verified by the maintainer.
+- Codex / automation did not create or push the tag.
+- Current GitHub Release/prerelease page remains `v0.9.0rc8`; GitHub release
+  creation, TestPyPI upload, PyPI publication, optional solver execution, and
+  v1.0.0 remain not approved.

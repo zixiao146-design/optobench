@@ -177,9 +177,9 @@ with post-switch verification in
 [`docs/rc9_version_switch_verification_2026-05-22.md`](docs/rc9_version_switch_verification_2026-05-22.md).
 The post-version-switch readiness suite report is
 `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
-with 22 passed / 0 failed / 0 skipped. `v0.9.0rc9` is not tagged or released;
-tag creation, GitHub release creation, TestPyPI upload, PyPI publication,
-solver execution, and `v1.0.0` remain not approved.
+with 22 passed / 0 failed / 0 skipped. The `v0.9.0rc9` tag was later manually
+created and verified by the maintainer; GitHub release creation, TestPyPI
+upload, PyPI publication, solver execution, and `v1.0.0` remain not approved.
 The v0.9.0rc9 release notes draft
 ([`docs/release_notes_v0.9.0rc9.md`](docs/release_notes_v0.9.0rc9.md)),
 GitHub release draft text
@@ -214,16 +214,25 @@ It records the approved version switch and approved rc9 release draft
 preparation; it does not approve automation tag creation, GitHub release
 creation, TestPyPI upload, PyPI publication, v1.0.0, or optional solver
 execution.
-The tag creation approval is now recorded for manual maintainer action only in
+The `v0.9.0rc9` tag was manually created and verified by the maintainer; Codex /
+automation did not create or push the tag. The tag creation approval is recorded in
 [`docs/rc9_tag_creation_approval_2026-05-22.md`](docs/rc9_tag_creation_approval_2026-05-22.md),
 with a manual command packet in
 [`docs/rc9_manual_tag_creation_packet.md`](docs/rc9_manual_tag_creation_packet.md).
 Final pre-tag verification is recorded in
 [`docs/rc9_tag_creation_preflight_verification_2026-05-22.md`](docs/rc9_tag_creation_preflight_verification_2026-05-22.md).
+Post-tag verification is recorded in
+[`docs/rc9_tag_creation_verification_2026-05-22.md`](docs/rc9_tag_creation_verification_2026-05-22.md),
+and the post-tag readiness suite evidence is
+[`docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`](docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md)
+with JSON report
+`validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
 Codex / automation must not create or push the tag under
 [`docs/versioning_policy.md`](docs/versioning_policy.md); GitHub release
-creation, TestPyPI upload, PyPI publication, optional solver execution, and
-v1.0.0 remain not approved.
+creation remains not approved, and the current GitHub Release/prerelease page
+remains `v0.9.0rc8` until a GitHub Release is separately approved and created.
+TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0 remain
+not approved.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or
@@ -396,7 +405,7 @@ and
 [`docs/pypi_post_publication_verification_plan.md`](docs/pypi_post_publication_verification_plan.md);
 the current recommendation remains not to publish PyPI yet. The rc9 PyPI
 decision review keeps PyPI deferred and no upload command authorized while
-`0.9.0rc9` remains not tagged or released.
+`0.9.0rc9` has a manually verified tag but no GitHub Release page.
 The v1.0.0 planning package is documented in
 [`docs/v1_0_release_criteria.md`](docs/v1_0_release_criteria.md),
 [`docs/v1_0_release_plan.md`](docs/v1_0_release_plan.md),

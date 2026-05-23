@@ -143,3 +143,9 @@ release-draft approval record do not authorize automation tag creation, GitHub
 release creation, TestPyPI upload, PyPI publication, solver execution, or
 v1.0.0. Tag creation approval is recorded for manual maintainer action only
 and does not authorize any upload.
+The `v0.9.0rc9` tag was manually created and verified by the maintainer, but
+this does not authorize TestPyPI upload, PyPI publication, GitHub release
+creation, optional solver execution, or v1.0.0. Post-tag evidence is recorded
+in `docs/rc9_tag_creation_verification_2026-05-22.md`,
+`docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`, and
+`validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.

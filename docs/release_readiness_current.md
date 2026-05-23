@@ -8,14 +8,16 @@ This document describes the current `main` branch. It is not a release tag.
 - Current public prerelease: `v0.9.0rc8`
 - Current package version: `0.9.0rc9`
 - Version switch from `0.9.0rc9.dev0` to `0.9.0rc9`: approved and performed
-- Main branch state: post-version-switch rc9 candidate package state; v0.9.0rc9
-  remains untagged and unreleased
+- Main branch state: post-tag rc9 candidate package state; v0.9.0rc9 tag was
+  manually created and verified, while the GitHub Release page remains
+  uncreated
 - Product positioning: open-source-solver-first
 - `v0.9.0rc8` GitHub prerelease has been created and verified
-- `0.9.0rc9` is not a public release until tag/release approval is granted and
-  performed
+- `0.9.0rc9` is not a GitHub Release until release creation approval is granted
+  and performed
 - GitHub release for `v0.9.0rc9`: not created
-- `v0.9.0rc9` tag has not been created
+- `v0.9.0rc9` tag was manually created and verified by the maintainer
+- Codex / automation did not create or push the tag
 - `v1.0.0` tag has not been created
 - Current public GitHub prerelease created: yes (`v0.9.0rc8`)
 - Current public prerelease verified: yes

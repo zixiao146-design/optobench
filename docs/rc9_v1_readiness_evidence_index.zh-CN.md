@@ -104,3 +104,17 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - The historical archived 2026-05-22 run remains 21-check evidence.
 - These runs do not authorize automation tag creation, GitHub release creation, TestPyPI
   upload, PyPI publication, solver execution, or v1.0.0.
+
+## Post-tag Evidence
+
+- rc9 tag creation verification:
+  `docs/rc9_tag_creation_verification_2026-05-22.md`。
+- Post-tag readiness run:
+  `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`。
+- Post-tag readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`。
+- `v0.9.0rc9` tag 已由 maintainer 手动创建并验证。
+- Codex / automation did not create or push the tag。
+- Current GitHub Release/prerelease page 仍是 `v0.9.0rc8`；GitHub release
+  creation、TestPyPI upload、PyPI publication、optional solver execution 和
+  v1.0.0 仍未批准。

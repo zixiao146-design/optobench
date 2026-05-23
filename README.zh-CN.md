@@ -168,13 +168,19 @@ quality/readiness evidence chain。它记录已批准并完成的 version switch
 已批准的 rc9 release draft preparation；不批准自动化 tag 创建、GitHub
 release 创建、TestPyPI upload、PyPI publication、`v1.0.0` 或 optional
 solver execution。
-tag creation approval 现在只作为 manual maintainer action 记录在
+`v0.9.0rc9` tag 已由 maintainer 手动创建并验证；Codex / automation
+没有创建或 push tag。tag creation approval 记录在
 `docs/rc9_tag_creation_approval_2026-05-22.md`，手动命令包在
-`docs/rc9_manual_tag_creation_packet.md`，最终 pre-tag verification 记录在
-`docs/rc9_tag_creation_preflight_verification_2026-05-22.md`。根据 `docs/versioning_policy.md`，
-Codex / automation must not create the tag，也不得 push tag；GitHub release
-creation、TestPyPI upload、PyPI publication、optional solver execution 和
-`v1.0.0` 仍未批准。
+`docs/rc9_manual_tag_creation_packet.md`，pre-tag verification 记录在
+`docs/rc9_tag_creation_preflight_verification_2026-05-22.md`，post-tag
+verification 记录在 `docs/rc9_tag_creation_verification_2026-05-22.md`。
+post-tag readiness suite evidence 位于
+`docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md` 和
+`validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`。根据
+`docs/versioning_policy.md`，Codex / automation must not create the tag，也不得
+push tag；GitHub release creation 仍未批准，current GitHub Release/prerelease
+page 仍是 `v0.9.0rc8`，直到 GitHub Release creation 被单独批准并执行。
+TestPyPI upload、PyPI publication、optional solver execution 和 `v1.0.0` 仍未批准。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但

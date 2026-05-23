@@ -15,7 +15,8 @@ def test_v1_0_planning_package_records_current_state_and_evidence():
 
     for phrase in [
         "Current public prerelease: v0.9.0rc8",
-        "Current main development version: 0.9.0rc9.dev0",
+        "Current package version: 0.9.0rc9",
+        "v0.9.0rc9 tag: manually created and verified by maintainer",
         "PyPI: not published",
         "TestPyPI: only 0.9.0rc6.dev0 uploaded/verified",
         "v1.0 public contract freeze: approved",
@@ -40,6 +41,7 @@ def test_v1_0_planning_package_lists_gates_questions_and_conservative_recommenda
         "Should the existing no production-grade validation claim and no formal",
         "Do not prepare `v1.0.0` yet",
         "Keep PyPI deferred until an explicit maintainer",
+        "Continue `0.9.0rc9` readiness/backend stabilization",
         "docs/v1_0_planning_review_decision.md",
         "The package is review-ready",
         "docs/rc9_next_track_decision.md",

@@ -75,7 +75,7 @@ def test_rc9_tag_creation_approval_files_exist():
     assert MANIFEST.exists()
 
 
-def test_rc9_tag_creation_approval_keeps_package_version_and_no_local_tag():
+def test_rc9_tag_creation_approval_keeps_package_version_and_records_manual_tag():
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert pyproject["project"]["version"] == "0.9.0rc9"
     init_text = (ROOT / "src" / "optical_spec_agent" / "__init__.py").read_text(
@@ -92,7 +92,7 @@ def test_rc9_tag_creation_approval_keeps_package_version_and_no_local_tag():
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert result.stdout.strip() == ""
+    assert result.stdout.strip() == "v0.9.0rc9"
 
 
 def test_rc9_tag_creation_approval_record_bounds_scope():
@@ -145,19 +145,23 @@ def test_rc9_manual_tag_creation_packet_is_manual_only():
 
 def test_rc9_release_approval_manifest_records_manual_tag_status():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert data["schema_version"] == "rc9_release_approval_status.v4"
-    assert data["review_status"] == "tag_creation_approved_pending_manual_creation"
+    assert data["schema_version"] == "rc9_release_approval_status.v5"
+    assert data["review_status"] == "tag_manually_created_and_verified"
     approvals = data["approvals"]
     assert approvals["version_switch_to_0_9_0rc9"] == "approved"
     assert approvals["rc9_release_draft"] == "approved"
-    assert approvals["tag_creation_v0_9_0rc9"] == "approved_pending_manual_creation"
+    assert approvals["tag_creation_v0_9_0rc9"] == "manually_created_and_verified"
     assert approvals["github_release_v0_9_0rc9"] == "not_approved"
     assert approvals["testpypi_upload_0_9_0rc9"] == "not_approved"
     assert approvals["pypi_publication"] == "not_approved"
     assert approvals["v1_0_0_release"] == "not_granted"
     assert approvals["optional_solver_execution"] == "not_approved"
-    assert data["safety_boundaries"]["no_tag_created"] is True
-    assert data["safety_boundaries"]["no_automation_tag_creation"] is True
+    assert data["safety_boundaries"]["tag_created_by_maintainer"] is True
+    assert data["safety_boundaries"]["automation_tag_creation_disallowed"] is True
+    assert (
+        data["operation_records"]["tag_creation_v0_9_0rc9"]
+        == "docs/rc9_tag_creation_verification_2026-05-22.md"
+    )
 
 
 def test_rc9_release_approval_checker_passes_after_manual_tag_approval():
@@ -173,10 +177,10 @@ def test_rc9_release_approval_checker_passes_after_manual_tag_approval():
     assert result.returncode == 0, result.stdout + result.stderr
     summary = json.loads(result.stdout)
     assert summary["status"] == "passed"
-    assert summary["schema_version"] == "rc9_release_approval_status.v4"
-    assert summary["tag_creation_approved_pending_manual_creation"] is True
+    assert summary["schema_version"] == "rc9_release_approval_status.v5"
+    assert summary["tag_manually_created_and_verified"] is True
+    assert summary["local_tag_present"] is True
     assert summary["automation_tag_creation_allowed"] is False
-    assert summary["no_tag_created"] is True
     assert summary["no_github_release_created"] is True
     assert summary["no_upload_performed"] is True
 

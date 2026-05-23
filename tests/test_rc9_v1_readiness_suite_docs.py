@@ -25,7 +25,8 @@ def test_rc9_v1_readiness_suite_docs_exist_and_describe_script():
             "RC9 V1 READINESS SUITE PASSED",
             "NO SOLVER EXECUTION PERFORMED",
             "NO UPLOAD PERFORMED",
-            "NO TAG CREATED",
+            "NO AUTOMATION TAG CREATED",
+            "TAG EXISTS FROM MANUAL MAINTAINER ACTION",
             "NO RELEASE CREATED",
         ]:
             assert phrase in text
@@ -52,17 +53,21 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json",
         "docs/rc9_tag_creation_approval_2026-05-22.md",
         "docs/rc9_manual_tag_creation_packet.md",
+        "docs/rc9_tag_creation_verification_2026-05-22.md",
+        "docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json",
         "validation/rc9_release_approval_status.json",
         "scripts/check_rc9_release_approval_status.py",
         "preflight evidence input only",
         "not sufficient release approval",
         "release draft preparation is approved and recorded",
-        "Tag creation approval is recorded for manual maintainer action only",
+        "tag was manually created and verified by the maintainer",
         "automation tag creation",
         "The 2026-05-22 no-skip readiness suite run is available as evidence",
         "expected to report 22 checks passed",
         "historical evidence with 21 checks passed",
         "approval-gated 2026-05-22 readiness suite run is available as current",
         "release-draft approval readiness suite run is available as 22-check",
+        "post-tag readiness suite run is available as 22-check",
     ]:
         assert phrase in text

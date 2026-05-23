@@ -28,6 +28,11 @@ with Path("pyproject.toml").open("rb") as handle:
 print(data["project"]["version"])
 PY
 )"
+if git for-each-ref --format='%(refname:short)' refs/tags/v0.9.0rc9 | grep -qx "v0.9.0rc9"; then
+  RC9_TAG_PRESENT="1"
+else
+  RC9_TAG_PRESENT="0"
+fi
 
 for solver_opt_in in \
   OSA_RUN_OPTIONAL_GMSH_VALIDATION \
@@ -97,7 +102,7 @@ write_report() {
     return
   fi
   python - "${REPORT_PATH}" "${STATUS_FILE}" "${PROJECT_VERSION}" "${STARTED_AT}" \
-    "${PASSED}" "${FAILED}" "${SKIPPED}" <<'PY'
+    "${PASSED}" "${FAILED}" "${SKIPPED}" "${RC9_TAG_PRESENT}" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -109,6 +114,7 @@ started_at = sys.argv[4]
 passed = int(sys.argv[5])
 failed = int(sys.argv[6])
 skipped = int(sys.argv[7])
+tag_present = sys.argv[8] == "1"
 
 checks = []
 if status_path.exists():
@@ -130,6 +136,8 @@ report = {
     "no_solver_execution_by_default": True,
     "no_upload": True,
     "no_tag": True,
+    "no_automation_tag": True,
+    "tag_exists_from_manual_maintainer_action": tag_present,
     "no_release": True,
 }
 report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -192,7 +200,12 @@ echo "- failed: ${FAILED}"
 echo "- skipped: ${SKIPPED}"
 echo "NO SOLVER EXECUTION PERFORMED"
 echo "NO UPLOAD PERFORMED"
-echo "NO TAG CREATED"
+if [[ "${RC9_TAG_PRESENT}" == "1" ]]; then
+  echo "NO AUTOMATION TAG CREATED"
+  echo "TAG EXISTS FROM MANUAL MAINTAINER ACTION"
+else
+  echo "NO TAG CREATED"
+fi
 echo "NO RELEASE CREATED"
 
 if [[ "${OVERALL_STATUS}" == "0" ]]; then

@@ -20,17 +20,17 @@ def test_rc9_release_approval_status_files_exist():
     assert DOC.exists()
 
 
-def test_rc9_release_approval_status_manifest_records_manual_tag_approval():
+def test_rc9_release_approval_status_manifest_records_verified_manual_tag():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
-    assert data["schema_version"] == "rc9_release_approval_status.v4"
+    assert data["schema_version"] == "rc9_release_approval_status.v5"
     assert data["package_version"] == "0.9.0rc9"
-    assert data["review_status"] == "tag_creation_approved_pending_manual_creation"
+    assert data["review_status"] == "tag_manually_created_and_verified"
 
     approvals = data["approvals"]
     assert approvals["rc9_release_draft"] == "approved"
     assert approvals["version_switch_to_0_9_0rc9"] == "approved"
-    assert approvals["tag_creation_v0_9_0rc9"] == "approved_pending_manual_creation"
+    assert approvals["tag_creation_v0_9_0rc9"] == "manually_created_and_verified"
     assert approvals["github_release_v0_9_0rc9"] == "not_approved"
     assert approvals["testpypi_upload_0_9_0rc9"] == "not_approved"
     assert approvals["pypi_publication"] == "not_approved"
@@ -59,14 +59,20 @@ def test_rc9_release_approval_status_manifest_records_manual_tag_approval():
         data["approval_records"]["tag_creation_v0_9_0rc9"]
         == "docs/rc9_tag_creation_approval_2026-05-22.md"
     )
-    assert data["safety_boundaries"]["no_tag_created"] is True
-    assert data["safety_boundaries"]["no_automation_tag_creation"] is True
+    assert (
+        data["operation_records"]["tag_creation_v0_9_0rc9"]
+        == "docs/rc9_tag_creation_verification_2026-05-22.md"
+    )
+    assert data["safety_boundaries"]["tag_created_by_maintainer"] is True
+    assert data["safety_boundaries"]["automation_tag_creation_disallowed"] is True
     assert all(data["safety_boundaries"].values())
+    assert data["tag_verification"]["local_tag_present"] is True
+    assert data["tag_verification"]["remote_tag_present"] is True
 
 
 def test_rc9_release_approval_status_checker_passes_with_json_output():
     result = subprocess.run(
-        [sys.executable, str(CHECKER), "--json"],
+        [sys.executable, str(CHECKER), "--json", "--require-remote-tag"],
         cwd=ROOT,
         text=True,
         stdout=subprocess.PIPE,
@@ -77,14 +83,15 @@ def test_rc9_release_approval_status_checker_passes_with_json_output():
     assert result.returncode == 0, result.stdout + result.stderr
     summary = json.loads(result.stdout)
     assert summary["status"] == "passed"
-    assert summary["schema_version"] == "rc9_release_approval_status.v4"
+    assert summary["schema_version"] == "rc9_release_approval_status.v5"
     assert summary["package_version"] == "0.9.0rc9"
     assert summary["version_switch_approved"] is True
     assert summary["version_switch_performed"] is True
     assert summary["rc9_release_draft_approved"] is True
-    assert summary["tag_creation_approved_pending_manual_creation"] is True
+    assert summary["tag_manually_created_and_verified"] is True
+    assert summary["local_tag_present"] is True
+    assert summary["remote_tag_present"] is True
     assert summary["automation_tag_creation_allowed"] is False
-    assert summary["no_tag_created"] is True
     assert summary["no_upload_performed"] is True
 
 
@@ -94,10 +101,12 @@ def test_rc9_release_approval_status_doc_keeps_non_approval_boundaries():
         "rc9 Release Approval Status Manifest",
         "machine-checkable approval gate",
         "release draft preparation is approved",
-        "only `version_switch_to_0_9_0rc9` and `rc9_release_draft` are approved",
-        "tag creation approval is granted for manual maintainer action",
-        "automation tag creation is not allowed",
+        "schema version is `rc9_release_approval_status.v5`",
+        "`tag_creation_v0_9_0rc9` is `manually_created_and_verified`",
+        "local `v0.9.0rc9` tag exists",
+        "remote `v0.9.0rc9` tag can be required",
         "This manifest records approved rc9 release draft preparation",
+        "This manifest records that the `v0.9.0rc9` tag was manually created and verified",
         "This manifest does not approve automation tag creation",
         "This manifest does not approve GitHub release creation",
         "This manifest does not approve TestPyPI upload",
@@ -111,10 +120,12 @@ def test_rc9_release_approval_status_doc_keeps_non_approval_boundaries():
         "docs/rc9_release_draft_approval_2026-05-22.md",
         "docs/rc9_release_draft_approval_verification_2026-05-22.md",
         "docs/rc9_tag_creation_approval_2026-05-22.md",
+        "docs/rc9_tag_creation_verification_2026-05-22.md",
+        "docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
         "docs/rc9_manual_tag_creation_packet.md",
+        "validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json",
         "validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json",
         "validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json",
-        "current 22-check evidence",
         "historical archived 2026-05-22 run remains 21-check evidence",
     ]:
         assert phrase in text

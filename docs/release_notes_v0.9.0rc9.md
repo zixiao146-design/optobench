@@ -7,7 +7,7 @@ solver execution, or any further version change.
 ## Current Status
 
 - v0.9.0rc9 release draft approval: granted
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v0.9.0rc9 tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
 - GitHub release: not created
@@ -26,7 +26,8 @@ Backend evidence, API governance, packaging/runtime audits, CI safety,
 frozen-surface compatibility, validation claim audit, application benchmarks,
 and no-default solver/upload/tag boundaries are grouped for maintainer review.
 The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete,
-but `v0.9.0rc9` is not tagged or released.
+and the `v0.9.0rc9` tag was manually created and verified by the maintainer.
+GitHub release creation remains not approved.
 rc9 release draft preparation is approved and recorded in
 `docs/rc9_release_draft_approval_2026-05-22.md`; this approval does not create
 a tag, create a GitHub release, upload TestPyPI, publish PyPI, execute solvers,
@@ -120,3 +121,17 @@ uploaded.
 - `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`
 - `docs/v1_0_final_blocker_register.md`
 - `docs/rc9_pypi_publication_decision_review.md`
+
+## Post-tag Evidence
+
+The `v0.9.0rc9` tag was manually created and verified by the maintainer after
+release draft preparation approval. Codex / automation did not create or push
+the tag.
+
+- `docs/rc9_tag_creation_verification_2026-05-22.md`
+- `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+
+This tag verification does not create a GitHub Release, does not upload
+TestPyPI or PyPI, does not approve optional solver execution, and does not
+approve v1.0.0.

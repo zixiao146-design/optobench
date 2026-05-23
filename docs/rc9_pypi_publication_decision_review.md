@@ -10,7 +10,7 @@ This review records why PyPI remains deferred for the post-version-switch
 - TestPyPI only 0.9.0rc6.dev0 verified
 - Current package version: 0.9.0rc9
 - Current public prerelease: v0.9.0rc8
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v0.9.0rc9 tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
 - v1.0.0 tag: not created

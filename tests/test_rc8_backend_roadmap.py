@@ -23,28 +23,39 @@ def test_current_versions_remain_post_rc8_dev_state():
     assert "Current public prerelease: `v0.9.0rc8`" in readiness
     assert "Current package version: `0.9.0rc9`" in readiness
     assert "Version switch from `0.9.0rc9.dev0` to `0.9.0rc9`:" in readiness
-    assert "`v0.9.0rc9` tag has not been created" in readiness
-    assert "`v0.9.0rc9` tag has not been created" in readiness
+    assert "`v0.9.0rc9` tag was manually created and verified" in readiness
+    assert "Codex / automation did not create or push the tag" in readiness
     assert "`v1.0.0` tag has not been created" in readiness
     assert "PyPI published: no" in readiness
     assert "TestPyPI upload for `0.9.0rc9`: not performed" in readiness
 
 
-def test_git_tags_for_future_releases_are_absent_when_git_metadata_is_available():
+def test_git_tags_for_future_releases_match_manual_rc9_tag_state_when_available():
     if not (ROOT / ".git").exists():
         return
-    for tag in ["v0.9.0rc9", "v1.0.0"]:
-        result = subprocess.run(
-            ["git", "tag", "--list", tag],
-            cwd=ROOT,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=False,
-            timeout=30,
-        )
-        assert result.returncode == 0, result.stderr
-        assert result.stdout.strip() == ""
+    rc9 = subprocess.run(
+        ["git", "tag", "--list", "v0.9.0rc9"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        timeout=30,
+    )
+    assert rc9.returncode == 0, rc9.stderr
+    assert rc9.stdout.strip() == "v0.9.0rc9"
+
+    v1 = subprocess.run(
+        ["git", "tag", "--list", "v1.0.0"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        timeout=30,
+    )
+    assert v1.returncode == 0, v1.stderr
+    assert v1.stdout.strip() == ""
 
 
 def test_rc8_backend_roadmap_exists_and_classifies_capabilities():

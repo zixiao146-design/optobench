@@ -63,13 +63,17 @@ pytest、build、package contents audit、`make check` 和
 - Release-draft approval JSON report: `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 - Tag creation approval: `docs/rc9_tag_creation_approval_2026-05-22.md`
 - Manual tag creation packet: `docs/rc9_manual_tag_creation_packet.md`
+- Tag creation verification: `docs/rc9_tag_creation_verification_2026-05-22.md`
+- Post-tag readiness run: `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
+- Post-tag JSON report: `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
 该 review decision 只接受 suite 作为 preflight evidence input。suite 通过是必要
 review input，不是充分的 release approval。rc9 release draft preparation 已
 approved and recorded；tag creation approval 仅记录为 manual maintainer action，
-automation tag creation 仍被禁止；TestPyPI upload approval、PyPI publication
+且 `v0.9.0rc9` tag 已由 maintainer 手动创建并验证。Codex / automation did
+not create or push the tag；TestPyPI upload approval、PyPI publication
 approval、GitHub release approval、version switch to `1.0.0` 和 `v1.0.0`
 release approval 仍然 not granted。
 
@@ -82,11 +86,15 @@ Release-draft approval readiness suite run 作为 22-check evidence 记录；它
 记录 release draft preparation approval scope，不授权 automation tag creation、
 GitHub release creation、TestPyPI upload、PyPI publication、solver execution
 或 v1.0.0。
+Post-tag readiness suite run 作为 22-check evidence 记录；它只记录 tag exists
+from manual maintainer action，不授权 GitHub release creation、TestPyPI
+upload、PyPI publication、solver execution 或 v1.0.0。
 
 ## Expected Success Markers
 
 - `RC9 V1 READINESS SUITE PASSED`
 - `NO SOLVER EXECUTION PERFORMED`
 - `NO UPLOAD PERFORMED`
-- `NO TAG CREATED`
+- `NO AUTOMATION TAG CREATED` for post-tag evidence
+- `TAG EXISTS FROM MANUAL MAINTAINER ACTION` for post-tag evidence
 - `NO RELEASE CREATED`

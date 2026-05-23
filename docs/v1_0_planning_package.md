@@ -7,10 +7,10 @@ create a GitHub release, upload TestPyPI, or publish PyPI.
 ## Current state
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
 - PyPI: not published
 - TestPyPI: only 0.9.0rc6.dev0 uploaded/verified
-- v0.9.0rc9 tag: not created
+- v0.9.0rc9 tag: manually created and verified by maintainer
 - v1.0.0 tag: not created
 - v1.0 public contract freeze: approved
 
@@ -55,7 +55,7 @@ create a GitHub release, upload TestPyPI, or publish PyPI.
 ## Recommendation
 
 Do not prepare `v1.0.0` yet. Keep PyPI deferred until an explicit maintainer
-decision. Continue `0.9.0rc9.dev0` readiness/backend stabilization. Prepare
+decision. Continue `0.9.0rc9` readiness/backend stabilization. Prepare
 `v1.0.0` only after maintainer approval for the release goal, version switch,
 release notes, final verification, tag creation, GitHub release creation, and
 publication path.
@@ -66,7 +66,7 @@ The planning package review decision is recorded in
 `docs/v1_0_planning_review_decision.md`. The package is review-ready, but
 `v1.0.0` release approval is not granted, PyPI publication remains deferred,
 TestPyPI upload is not approved, and the current next track is
-`0.9.0rc9.dev0` backend readiness engineering.
+`0.9.0rc9` backend readiness engineering.
 
 The selected rc9 next track is recorded in `docs/rc9_next_track_decision.md`.
 The selected path is to continue backend readiness engineering; rc9 release

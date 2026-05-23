@@ -17,8 +17,9 @@ def test_rc9_development_readiness_doc_records_post_rc8_state():
     required = [
         "Current public prerelease: v0.9.0rc8",
         "Current package version: 0.9.0rc9",
-        "0.9.0rc9 is not a public release until",
-        "v0.9.0rc9 tag: not created",
+        "0.9.0rc9 is not a GitHub Release until",
+        "v0.9.0rc9 tag: manually created and verified by maintainer",
+        "automation tag creation: not allowed by project policy",
         "v1.0.0 tag: not created",
         "PyPI: not published",
         "TestPyPI uploaded and verified only for 0.9.0rc6.dev0",
