@@ -11,7 +11,8 @@ solver execution, or any further version change.
 - v0.9.0rc9 tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
 - GitHub release creation approval: granted for manual maintainer action only
-- GitHub release: not created by this task
+- GitHub release: manually created and verified by maintainer as prerelease
+- GitHub release body correction: manual-only packet prepared
 - TestPyPI upload: not approved / not performed
 - PyPI publication: not approved / not published
 - version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
@@ -28,8 +29,11 @@ frozen-surface compatibility, validation claim audit, application benchmarks,
 and no-default solver/upload/tag boundaries are grouped for maintainer review.
 The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete,
 and the `v0.9.0rc9` tag was manually created and verified by the maintainer.
-GitHub Release creation is now approved for manual maintainer action only, but
-Codex / automation must not create or modify the release.
+GitHub Release creation was approved for manual maintainer action only, and the
+maintainer manually created and verified the `v0.9.0rc9` GitHub Release as a
+prerelease. Codex / automation did not create or modify the release. The
+current release body still contains draft-only / release-not-created wording
+from the draft text, so a manual-only body correction packet is available.
 rc9 release draft preparation is approved and recorded in
 `docs/rc9_release_draft_approval_2026-05-22.md`; this approval does not create
 a tag, create a GitHub release, upload TestPyPI, publish PyPI, execute solvers,
@@ -62,6 +66,9 @@ Codex / automation must not create or push the tag.
   prohibited.
 - GitHub Release creation approval is manual-only; automation GitHub Release
   creation remains prohibited.
+- GitHub Release verification is recorded; automation GitHub Release
+  modification remains prohibited.
+- GitHub Release body correction is manual-only.
 
 ## Verification
 
@@ -76,7 +83,8 @@ Codex / automation must not create or push the tag.
 - NO SOLVER EXECUTION PERFORMED
 - NO UPLOAD PERFORMED
 - NO TAG CREATED
-- NO RELEASE CREATED
+- NO AUTOMATION RELEASE CREATED
+- GITHUB RELEASE EXISTS FROM MANUAL MAINTAINER ACTION
 
 ## Dist Artifacts
 
@@ -95,6 +103,7 @@ uploaded.
 - No TestPyPI upload.
 - No automation tag creation.
 - No automation GitHub Release creation.
+- No automation GitHub Release modification.
 - No production-grade physical validation.
 - No production-grade solver validation.
 - No formal convergence proof.
@@ -122,6 +131,8 @@ uploaded.
 - `docs/rc9_github_release_creation_approval_2026-05-22.md`
 - `docs/rc9_manual_github_release_creation_packet.md`
 - `docs/rc9_github_release_preflight_verification_2026-05-22.md`
+- `docs/rc9_github_release_verification_2026-05-22.md`
+- `docs/rc9_manual_github_release_body_correction_packet.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
 - `docs/rc9_version_switch_approval_2026-05-22.md`
 - `docs/rc9_version_switch_verification_2026-05-22.md`
@@ -136,14 +147,18 @@ release draft preparation approval. Codex / automation did not create or push
 the tag.
 
 GitHub Release creation approval is recorded for manual maintainer action only.
-Codex / automation must not create or modify the GitHub Release. TestPyPI
-upload, PyPI publication, optional solver execution, and v1.0.0 remain not
-approved.
+The maintainer manually created and verified the `v0.9.0rc9` GitHub Release as
+a prerelease. Codex / automation did not create or modify the GitHub Release.
+TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0 remain
+not approved.
 
 - `docs/rc9_tag_creation_verification_2026-05-22.md`
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+- `docs/rc9_github_release_verification_2026-05-22.md`
+- `docs/rc9_manual_github_release_body_correction_packet.md`
 
-This tag verification does not create a GitHub Release, does not upload
-TestPyPI or PyPI, does not approve optional solver execution, and does not
-approve v1.0.0.
+The GitHub Release body correction packet is manual-only because the current
+body was created from draft text. This tag and release verification does not
+upload TestPyPI or PyPI, does not approve optional solver execution, and does
+not approve v1.0.0.

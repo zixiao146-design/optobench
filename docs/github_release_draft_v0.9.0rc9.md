@@ -1,14 +1,16 @@
 # optical-spec-agent v0.9.0rc9 Release Draft
 
-This is GitHub release draft text only. The v0.9.0rc9 tag was manually created
-and verified by the maintainer, the GitHub release has not been created, and
-no TestPyPI or PyPI upload has been performed.
+This file is the GitHub release draft text that was used by the maintainer to
+create the `v0.9.0rc9` GitHub Release. The v0.9.0rc9 tag was manually created
+and verified by the maintainer, the GitHub Release was manually created and
+verified by the maintainer as a prerelease, and no TestPyPI or PyPI upload has
+been performed.
 rc9 release draft preparation is approved and recorded. Tag creation approval
 is recorded for manual maintainer action only; Codex / automation must not
-create or push the tag. GitHub Release creation is approved for manual
-maintainer action only; Codex / automation must not create or modify the
-release. TestPyPI upload, PyPI publication, optional solver execution, and
-v1.0.0 remain not approved.
+create or push the tag. GitHub Release creation was approved for manual
+maintainer action only and performed by the maintainer; Codex / automation did
+not create or modify the release. TestPyPI upload, PyPI publication, optional
+solver execution, and v1.0.0 remain not approved.
 
 ## English Summary
 
@@ -34,7 +36,8 @@ evidence，并继续保持保守的验证边界。
 - Go/no-go current status.
 - No-skip suite run evidence.
 - Full readiness suite: 21 passed / 0 failed / 0 skipped.
-- No solver, upload, tag, or release performed.
+- No solver, upload, automation tag creation, or automation release creation
+  performed.
 - Package, runtime, CI, API, and backend evidence audits.
 - Public contract and frozen surface compatibility.
 - PyPI and v1.0 remain separately gated.
@@ -45,6 +48,9 @@ evidence，并继续保持保守的验证边界。
 - Automation tag creation is not allowed by project policy.
 - GitHub Release creation approval is granted for manual maintainer action only.
 - Automation GitHub Release creation is not allowed by project policy.
+- GitHub Release verification is recorded after manual maintainer creation.
+- GitHub Release body correction is manual-only because this draft contained
+  release-not-created wording when used as the release body.
 
 ## Verification
 
@@ -58,15 +64,16 @@ evidence，并继续保持保守的验证边界。
 - `PYTHON=python3.11 make check`: passed after this draft note exists.
 - NO SOLVER EXECUTION PERFORMED
 - NO UPLOAD PERFORMED
-- NO TAG CREATED
-- NO RELEASE CREATED
+- NO AUTOMATION TAG CREATED
+- NO AUTOMATION RELEASE CREATED
+- GITHUB RELEASE EXISTS FROM MANUAL MAINTAINER ACTION
 
 ## Scope Limitations
 
 - No PyPI publish.
 - No TestPyPI upload.
 - No automation tag creation.
-- No automation GitHub Release creation.
+- No automation GitHub Release creation or modification.
 - No production-grade physical validation.
 - No production-grade solver validation.
 - No formal convergence proof.
@@ -81,8 +88,8 @@ evidence，并继续保持保守的验证边界。
 - v0.9.0rc8 tag remains unchanged.
 - v0.9.0rc9 tag creation approval is recorded for manual maintainer action
   only.
-- This task does not create a tag, push a tag, create a GitHub Release, upload
-  TestPyPI, or publish PyPI.
+- This task history does not create a tag, push a tag, create or modify a
+  GitHub Release from automation, upload TestPyPI, or publish PyPI.
 - Version is now 0.9.0rc9 after the separate approved version switch.
 - `docs/rc9_release_draft_approval_review.md` and
   `docs/rc9_version_switch_preflight_checklist.md` are review inputs only; they
@@ -99,6 +106,8 @@ automation did not create or push the tag.
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 
 GitHub Release creation approval is recorded for manual maintainer action only,
-and this draft text is still only draft text until the maintainer manually
-creates the release. TestPyPI upload, PyPI publication, optional solver
-execution, and v1.0.0 remain not approved.
+and the maintainer manually created and verified the `v0.9.0rc9` GitHub
+Release as a prerelease. Because this draft text was used as the release body
+while it still contained draft-only wording, the manual body correction packet
+is `docs/rc9_manual_github_release_body_correction_packet.md`. TestPyPI upload,
+PyPI publication, optional solver execution, and v1.0.0 remain not approved.

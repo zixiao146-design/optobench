@@ -66,6 +66,9 @@ pytest、build、package contents audit、`make check` 和
 - Tag creation verification: `docs/rc9_tag_creation_verification_2026-05-22.md`
 - Post-tag readiness run: `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - Post-tag JSON report: `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+- GitHub Release verification: `docs/rc9_github_release_verification_2026-05-22.md`
+- Manual GitHub Release body correction packet: `docs/rc9_manual_github_release_body_correction_packet.md`
+- Post-GitHub-release JSON report: `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
@@ -75,7 +78,9 @@ approved and recorded；tag creation approval 仅记录为 manual maintainer act
 且 `v0.9.0rc9` tag 已由 maintainer 手动创建并验证。Codex / automation did
 not create or push the tag；TestPyPI upload approval、PyPI publication
 approval、GitHub release approval、version switch to `1.0.0` 和 `v1.0.0`
-release approval 仍然 not granted。
+release approval 仍然 not granted。GitHub Release 已由 maintainer 手动创建并
+验证为 prerelease；Codex / automation 没有创建或修改该 release，body correction
+packet 仅供 maintainer 手动使用。
 
 2026-05-22 no-skip readiness suite run 已作为 evidence 记录。该 run 不授权
 release、upload、tag/release creation、solver execution、publication 或 version
@@ -91,7 +96,10 @@ from manual maintainer action，不授权 automation GitHub Release creation、
 TestPyPI upload、PyPI publication、solver execution 或 v1.0.0。
 GitHub-release approval readiness suite run 作为 22-check evidence 记录；它只
 记录 GitHub Release approval for manual maintainer action，不创建或修改
-GitHub Release。
+GitHub Release。Post-GitHub-release readiness suite run 作为 22-check evidence
+记录；它记录 manual GitHub Release verification，不授权 automation GitHub
+Release creation/modification、TestPyPI upload、PyPI publication、solver
+execution 或 v1.0.0。
 
 ## Expected Success Markers
 
@@ -100,4 +108,6 @@ GitHub Release。
 - `NO UPLOAD PERFORMED`
 - `NO AUTOMATION TAG CREATED` for post-tag evidence
 - `TAG EXISTS FROM MANUAL MAINTAINER ACTION` for post-tag evidence
-- `NO RELEASE CREATED`
+- `NO RELEASE CREATED` in checks that perform no release action
+- `NO AUTOMATION RELEASE CREATED` for post-GitHub-release evidence
+- `GITHUB RELEASE EXISTS FROM MANUAL MAINTAINER ACTION` for post-GitHub-release evidence

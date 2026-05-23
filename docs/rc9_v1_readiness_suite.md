@@ -67,6 +67,10 @@ pytest, build, package contents audit, `make check`, and
 - Tag creation verification: `docs/rc9_tag_creation_verification_2026-05-22.md`
 - Post-tag readiness run: `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - Post-tag JSON report: `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+- GitHub Release verification: `docs/rc9_github_release_verification_2026-05-22.md`
+- Manual GitHub Release body correction packet: `docs/rc9_manual_github_release_body_correction_packet.md`
+- Post-GitHub-release readiness run: `docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`
+- Post-GitHub-release JSON report: `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`
 - Approval status manifest: `validation/rc9_release_approval_status.json`
 - Approval status checker: `scripts/check_rc9_release_approval_status.py`
 
@@ -75,15 +79,18 @@ passing suite is necessary review input, not sufficient release approval. rc9
 release draft preparation is approved and recorded. Tag creation approval was
 recorded for manual maintainer action only, and the `v0.9.0rc9` tag was
 manually created and verified by the maintainer. Codex / automation did not
-create or push the tag. TestPyPI upload approval, PyPI publication approval,
-GitHub release approval, version switch to `1.0.0`, and `v1.0.0` release
-approval remain not granted.
+create or push the tag. GitHub Release creation approval was recorded for
+manual maintainer action only, and the `v0.9.0rc9` GitHub Release was manually
+created and verified by the maintainer as a prerelease. TestPyPI upload
+approval, PyPI publication approval, version switch to `1.0.0`, and `v1.0.0`
+release approval remain not granted.
 The tag was manually created and verified by the maintainer; automation tag
 creation remains disallowed.
 The rc9 version switch to `0.9.0rc9` is approved and performed.
 Tag creation approval is recorded for manual maintainer action only.
 GitHub Release creation approval is recorded for manual maintainer action only;
-automation GitHub Release creation remains disallowed.
+automation GitHub Release creation/modification remains disallowed. GitHub
+Release body correction is manual-only.
 
 The 2026-05-22 no-skip readiness suite run is available as evidence. This run
 does not authorize release, upload, tag/release creation, solver execution,
@@ -95,19 +102,27 @@ expected to report 22 checks passed when all current gates pass. The archived
 The approval-gated 2026-05-22 readiness suite run is available as current
 22-check evidence. The post-version-switch readiness suite run is also
 available as 22-check evidence. These runs do not authorize automation tag
-creation, automation GitHub Release creation, TestPyPI upload, PyPI
+creation, automation GitHub Release creation/modification, TestPyPI upload, PyPI
 publication, solver execution, or v1.0.0.
 The release-draft approval readiness suite run is available as 22-check
 evidence. It records the approved release draft preparation scope only and does
-not authorize automation tag creation, automation GitHub Release creation, TestPyPI
+not authorize automation tag creation, automation GitHub Release creation/modification, TestPyPI
 upload, PyPI publication, solver execution, or v1.0.0.
 The post-tag readiness suite run is available as 22-check evidence. It records
 that the tag exists from manual maintainer action and does not authorize
-automation GitHub Release creation, TestPyPI upload, PyPI publication, solver
+automation GitHub Release creation/modification, TestPyPI upload, PyPI publication, solver
 execution, or v1.0.0.
 The GitHub-release approval readiness suite run is available as 22-check
 evidence. It records GitHub Release approval for manual maintainer action only
 and does not create or modify the GitHub Release.
+The post-GitHub-release readiness suite run is available as 22-check evidence.
+It records manual GitHub Release verification and does not authorize automation
+GitHub Release creation/modification, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.
+The post-GitHub-release run record is
+`docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`. It records
+that the GitHub Release exists from manual maintainer action and that release
+body correction remains manual-only.
 
 ## Expected Success Markers
 
@@ -116,4 +131,6 @@ and does not create or modify the GitHub Release.
 - `NO UPLOAD PERFORMED`
 - `NO AUTOMATION TAG CREATED` for post-tag evidence
 - `TAG EXISTS FROM MANUAL MAINTAINER ACTION` for post-tag evidence
-- `NO RELEASE CREATED`
+- `NO RELEASE CREATED` in checks that perform no release action
+- `NO AUTOMATION RELEASE CREATED` for post-GitHub-release evidence
+- `GITHUB RELEASE EXISTS FROM MANUAL MAINTAINER ACTION` for post-GitHub-release evidence

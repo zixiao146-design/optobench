@@ -56,6 +56,8 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "docs/rc9_tag_creation_verification_2026-05-22.md",
         "docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
         "validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json",
+        "docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md",
+        "validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json",
         "validation/rc9_release_approval_status.json",
         "scripts/check_rc9_release_approval_status.py",
         "preflight evidence input only",
@@ -69,5 +71,7 @@ def test_rc9_v1_readiness_suite_docs_keep_authorization_boundaries():
         "approval-gated 2026-05-22 readiness suite run is available as current",
         "release-draft approval readiness suite run is available as 22-check",
         "post-tag readiness suite run is available as 22-check",
+        "post-GitHub-release readiness suite run is available as 22-check",
+        "GitHub Release exists from manual maintainer action",
     ]:
         assert phrase in text

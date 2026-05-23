@@ -104,7 +104,11 @@ automation GitHub Release creation, or upload workflows.
   `docs/rc9_tag_creation_approval_2026-05-22.md`.
 - No automation tag creation is approved by this review.
 - GitHub Release creation is approved for manual maintainer action only.
+- The GitHub Release was manually created and verified by the maintainer.
+- manual GitHub Release approval is recorded as maintainer manual action only.
 - No automation GitHub Release creation is approved by this review.
+- No automation GitHub Release creation or modification is approved by this
+  review.
 - No TestPyPI upload is approved by this review.
 - No PyPI publication is approved by this review.
 - No v1.0.0 release is approved by this review.
@@ -113,17 +117,17 @@ automation GitHub Release creation, or upload workflows.
 ## Boundary
 
 - This review does not authorize upload, automation tag creation,
-  automation GitHub Release creation, solver execution, publication, or any further
-  version change.
+  automation GitHub Release creation/modification, solver execution,
+  publication, or any further version change.
 - A passing readiness suite is necessary review input, not sufficient release
   approval.
 - Draft release notes and GitHub draft text are future maintainer review input
   only.
 - The machine-checkable approval status manifest records the approved version
   switch, approved rc9 release draft preparation, manual tag verification, and
-  manual GitHub Release approval; it does not approve upload, automation tag
-  creation, automation GitHub Release creation, solver execution, publication,
-  or v1.0.0.
+  manual GitHub Release verification; it does not approve upload, automation
+  tag creation, automation GitHub Release creation/modification, solver
+  execution, publication, or v1.0.0.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.
@@ -151,6 +155,17 @@ tag.
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 
-GitHub Release creation is approved for manual maintainer action only. Codex /
-automation must not create or modify the GitHub Release. TestPyPI upload, PyPI
-publication, optional solver execution, and v1.0.0 remain not approved.
+GitHub Release creation is approved for manual maintainer action only. The
+maintainer manually created and verified the `v0.9.0rc9` GitHub Release as a
+prerelease. Codex / automation did not create or modify it. TestPyPI upload,
+PyPI publication, optional solver execution, and v1.0.0 remain not approved.
+
+## Post-GitHub-Release Verification
+
+- `docs/rc9_github_release_verification_2026-05-22.md`
+- `docs/rc9_manual_github_release_body_correction_packet.md`
+- `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`
+
+The current GitHub Release body contains draft-only / release-not-created
+wording from the draft text. Any correction is manual-only; Codex / automation
+must not run `gh release edit` or modify the GitHub Release.

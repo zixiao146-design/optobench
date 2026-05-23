@@ -135,6 +135,8 @@ Before any future TestPyPI or PyPI publication decision, review:
 - `docs/rc9_github_release_creation_approval_2026-05-22.md`
 - `docs/rc9_manual_github_release_creation_packet.md`
 - `docs/rc9_github_release_preflight_verification_2026-05-22.md`
+- `docs/rc9_github_release_verification_2026-05-22.md`
+- `docs/rc9_manual_github_release_body_correction_packet.md`
 - `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 
 The suite can provide a single readiness summary, but no upload command is authorized by the suite, by the evidence index, or by the go/no-go template.
@@ -148,8 +150,13 @@ execution, or v1.0.0. Tag creation and GitHub Release creation approvals are
 recorded for manual maintainer action only and do not authorize any upload.
 The `v0.9.0rc9` tag was manually created and verified by the maintainer, but
 this does not authorize TestPyPI upload, PyPI publication, optional solver
-execution, or v1.0.0. GitHub Release creation is approved for manual maintainer
-action only and still does not authorize TestPyPI or PyPI. Post-tag evidence is recorded
+execution, or v1.0.0. GitHub Release creation was approved for manual
+maintainer action only and the maintainer manually created and verified the
+`v0.9.0rc9` GitHub Release as a prerelease; this still does not authorize
+TestPyPI or PyPI. The current GitHub Release body correction is manual-only.
+Post-tag and post-GitHub-release evidence is recorded
 in `docs/rc9_tag_creation_verification_2026-05-22.md`,
 `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`, and
-`validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
+`validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`, plus
+`docs/rc9_github_release_verification_2026-05-22.md` and
+`docs/rc9_manual_github_release_body_correction_packet.md`.

@@ -33,6 +33,11 @@ if git for-each-ref --format='%(refname:short)' refs/tags/v0.9.0rc9 | grep -qx "
 else
   RC9_TAG_PRESENT="0"
 fi
+if command -v gh >/dev/null 2>&1 && gh release view v0.9.0rc9 >/dev/null 2>&1; then
+  RC9_GITHUB_RELEASE_PRESENT="1"
+else
+  RC9_GITHUB_RELEASE_PRESENT="0"
+fi
 
 for solver_opt_in in \
   OSA_RUN_OPTIONAL_GMSH_VALIDATION \
@@ -102,7 +107,8 @@ write_report() {
     return
   fi
   python - "${REPORT_PATH}" "${STATUS_FILE}" "${PROJECT_VERSION}" "${STARTED_AT}" \
-    "${PASSED}" "${FAILED}" "${SKIPPED}" "${RC9_TAG_PRESENT}" <<'PY'
+    "${PASSED}" "${FAILED}" "${SKIPPED}" "${RC9_TAG_PRESENT}" \
+    "${RC9_GITHUB_RELEASE_PRESENT}" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -115,6 +121,7 @@ passed = int(sys.argv[5])
 failed = int(sys.argv[6])
 skipped = int(sys.argv[7])
 tag_present = sys.argv[8] == "1"
+github_release_present = sys.argv[9] == "1"
 
 checks = []
 if status_path.exists():
@@ -139,6 +146,8 @@ report = {
     "no_automation_tag": True,
     "tag_exists_from_manual_maintainer_action": tag_present,
     "no_release": True,
+    "no_automation_release": True,
+    "github_release_exists_from_manual_maintainer_action": github_release_present,
 }
 report_path.parent.mkdir(parents=True, exist_ok=True)
 report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -207,6 +216,10 @@ else
   echo "NO TAG CREATED"
 fi
 echo "NO RELEASE CREATED"
+if [[ "${RC9_GITHUB_RELEASE_PRESENT}" == "1" ]]; then
+  echo "NO AUTOMATION RELEASE CREATED"
+  echo "GITHUB RELEASE EXISTS FROM MANUAL MAINTAINER ACTION"
+fi
 
 if [[ "${OVERALL_STATUS}" == "0" ]]; then
   echo "RC9 V1 READINESS SUITE PASSED"

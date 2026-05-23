@@ -138,9 +138,10 @@ solver execution 或 `v1.0.0`。
 `docs/rc9_version_switch_verification_2026-05-22.md`。post-version-switch
 readiness suite JSON 为
 `validation/readiness/rc9_v1_readiness_suite_post_version_switch_2026-05-22.json`，
-结果为 22 passed / 0 failed / 0 skipped。`v0.9.0rc9` 仍未 tag/release；
-tag 创建、GitHub release 创建、TestPyPI upload、PyPI publication、solver
-execution 和 `v1.0.0` 仍未批准。
+结果为 22 passed / 0 failed / 0 skipped。`v0.9.0rc9` tag 和 GitHub Release
+已由 maintainer 手动创建并验证；Codex / automation 没有创建、push 或修改
+tag/GitHub Release。TestPyPI upload、PyPI publication、solver execution 和
+`v1.0.0` 仍未批准。
 v0.9.0rc9 release notes draft（`docs/release_notes_v0.9.0rc9.md`）、
 GitHub release draft text（`docs/github_release_draft_v0.9.0rc9.md`）和
 rc9 release draft decision packet（`docs/rc9_release_draft_decision_packet.md`）
@@ -178,14 +179,23 @@ post-tag readiness suite evidence 位于
 `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md` 和
 `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`。根据
 `docs/versioning_policy.md`，Codex / automation must not create the tag，也不得
-push tag。GitHub Release creation 现在仅批准 maintainer 手动执行，approval
+push tag。GitHub Release creation 已批准 maintainer 手动执行，approval
 record 为 `docs/rc9_github_release_creation_approval_2026-05-22.md`，manual
 operation packet 为 `docs/rc9_manual_github_release_creation_packet.md`，
 pre-release verification 为
 `docs/rc9_github_release_preflight_verification_2026-05-22.md`。Codex /
-automation 不得创建或修改 GitHub Release；current GitHub Release/prerelease
-page 仍是 `v0.9.0rc8`，直到 maintainer 手动执行 release creation。TestPyPI
-upload、PyPI publication、optional solver execution 和 `v1.0.0` 仍未批准。
+automation 不得创建或修改 GitHub Release。Maintainer 已手动创建并验证
+`v0.9.0rc9` GitHub Release as prerelease，verification 记录在
+`docs/rc9_github_release_verification_2026-05-22.md`。由于 release body
+来自 draft text，仍含 draft-only / release-not-created 旧措辞；manual-only body
+correction packet 位于
+`docs/rc9_manual_github_release_body_correction_packet.md`。Codex /
+automation 不得运行 release edit 命令，也不得修改 release body。post-GitHub-release
+readiness suite run 记录在
+`docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`，JSON 为
+`validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`，
+结果为 22 passed / 0 failed / 0 skipped。TestPyPI upload、PyPI publication、
+optional solver execution 和 `v1.0.0` 仍未批准。
 验证成熟度矩阵会把计算器、材料、应用域、adapter metadata、sub-agent session 和
 前端 UI/demo surface 分级，但不会把任何条目升级为生产级物理验证或形式化收敛证明。
 可选 solver-backed micro-benchmark 规划提供微型开源 solver 检查的手动路径，但
@@ -288,9 +298,10 @@ PyPI/TestPyPI 上传或 GitHub tag/release 控制。
 
 ## 发布状态
 
-当前公开 release candidate 是 `v0.9.0rc8`。当前 `main` 的 package version 是
-`0.9.0rc9`。`v0.9.0rc9` tag 和 GitHub release 尚未创建；`0.9.0rc9`
-在单独批准并执行 tag/release 前不是公开 release，也不是 final stable `1.0`。
+当前 package version 是 `0.9.0rc9`。`v0.9.0rc9` tag 和 GitHub Release
+已由 maintainer 手动创建并验证为 prerelease；Codex / automation 没有创建、push
+或修改 tag/GitHub Release。TestPyPI upload、PyPI publication、solver execution
+和 `v1.0.0` 仍未批准；这不是 final stable `1.0`。
 
 `v0.6` 到 `v0.9` 的能力属于 preview/scaffold/evaluation capabilities：
 

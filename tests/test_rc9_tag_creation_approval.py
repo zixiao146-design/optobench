@@ -145,13 +145,13 @@ def test_rc9_manual_tag_creation_packet_is_manual_only():
 
 def test_rc9_release_approval_manifest_records_manual_tag_status():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert data["schema_version"] == "rc9_release_approval_status.v6"
-    assert data["review_status"] == "github_release_approved_pending_manual_creation"
+    assert data["schema_version"] == "rc9_release_approval_status.v7"
+    assert data["review_status"] == "github_release_manually_created_and_verified"
     approvals = data["approvals"]
     assert approvals["version_switch_to_0_9_0rc9"] == "approved"
     assert approvals["rc9_release_draft"] == "approved"
     assert approvals["tag_creation_v0_9_0rc9"] == "manually_created_and_verified"
-    assert approvals["github_release_v0_9_0rc9"] == "approved_pending_manual_creation"
+    assert approvals["github_release_v0_9_0rc9"] == "manually_created_and_verified"
     assert approvals["testpypi_upload_0_9_0rc9"] == "not_approved"
     assert approvals["pypi_publication"] == "not_approved"
     assert approvals["v1_0_0_release"] == "not_granted"
@@ -160,7 +160,9 @@ def test_rc9_release_approval_manifest_records_manual_tag_status():
     assert data["safety_boundaries"]["automation_tag_creation_disallowed"] is True
     assert data["safety_boundaries"]["github_release_creation_approved_for_manual_action"] is True
     assert data["safety_boundaries"]["automation_github_release_creation_disallowed"] is True
-    assert data["safety_boundaries"]["no_github_release_created"] is True
+    assert data["safety_boundaries"]["github_release_created_by_maintainer"] is True
+    assert data["safety_boundaries"]["no_github_release_created_by_automation"] is True
+    assert data["safety_boundaries"]["no_github_release_modified_by_automation"] is True
     assert (
         data["operation_records"]["tag_creation_v0_9_0rc9"]
         == "docs/rc9_tag_creation_verification_2026-05-22.md"
@@ -180,13 +182,15 @@ def test_rc9_release_approval_checker_passes_after_manual_tag_approval():
     assert result.returncode == 0, result.stdout + result.stderr
     summary = json.loads(result.stdout)
     assert summary["status"] == "passed"
-    assert summary["schema_version"] == "rc9_release_approval_status.v6"
+    assert summary["schema_version"] == "rc9_release_approval_status.v7"
     assert summary["tag_manually_created_and_verified"] is True
     assert summary["github_release_approved_for_manual_creation"] is True
-    assert summary["github_release_created"] is False
+    assert summary["github_release_manually_created_and_verified"] is True
+    assert summary["github_release_created"] is True
     assert summary["local_tag_present"] is True
     assert summary["automation_tag_creation_allowed"] is False
-    assert summary["no_github_release_created"] is True
+    assert summary["no_github_release_created_by_automation"] is True
+    assert summary["no_github_release_modified_by_automation"] is True
     assert summary["no_upload_performed"] is True
 
 

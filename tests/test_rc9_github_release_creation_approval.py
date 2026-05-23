@@ -136,19 +136,28 @@ def test_rc9_github_release_preflight_verification_records_final_checks():
 
 def test_rc9_github_release_approval_manifest_records_manual_release_status():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert data["schema_version"] == "rc9_release_approval_status.v6"
-    assert data["review_status"] == "github_release_approved_pending_manual_creation"
+    assert data["schema_version"] == "rc9_release_approval_status.v7"
+    assert data["review_status"] == "github_release_manually_created_and_verified"
     approvals = data["approvals"]
     assert approvals["version_switch_to_0_9_0rc9"] == "approved"
     assert approvals["rc9_release_draft"] == "approved"
     assert approvals["tag_creation_v0_9_0rc9"] == "manually_created_and_verified"
-    assert approvals["github_release_v0_9_0rc9"] == "approved_pending_manual_creation"
+    assert approvals["github_release_v0_9_0rc9"] == "manually_created_and_verified"
     assert approvals["testpypi_upload_0_9_0rc9"] == "not_approved"
     assert approvals["pypi_publication"] == "not_approved"
     assert approvals["v1_0_0_release"] == "not_granted"
     assert approvals["optional_solver_execution"] == "not_approved"
-    assert data["github_release_verification"]["github_release_created"] is False
-    assert data["github_release_verification"]["github_release_absent"] is True
+    assert data["operation_records"]["github_release_v0_9_0rc9"] == (
+        "docs/rc9_github_release_verification_2026-05-22.md"
+    )
+    assert data["manual_operation_packets"]["github_release_body_correction"] == (
+        "docs/rc9_manual_github_release_body_correction_packet.md"
+    )
+    assert data["github_release_verification"]["github_release_present"] is True
+    assert data["github_release_verification"]["github_release_created_by_maintainer"] is True
+    assert data["github_release_verification"]["github_release_created_by_automation"] is False
+    assert data["github_release_verification"]["github_release_modified_by_automation"] is False
+    assert data["github_release_verification"]["body_correction_needed"] is True
 
 
 def test_rc9_github_release_approval_readiness_reports_are_stable():
@@ -161,9 +170,9 @@ def test_rc9_github_release_approval_readiness_reports_are_stable():
         _assert_report_counts(PRE_RELEASE_REPORT, 22)
 
 
-def test_rc9_github_release_still_absent_if_gh_is_available():
+def test_rc9_github_release_is_present_if_gh_is_available():
     result = subprocess.run(
-        ["gh", "release", "view", "v0.9.0rc9"],
+        ["gh", "release", "view", "v0.9.0rc9", "--json", "tagName,isPrerelease,url"],
         cwd=ROOT,
         text=True,
         stdout=subprocess.PIPE,
@@ -173,5 +182,8 @@ def test_rc9_github_release_still_absent_if_gh_is_available():
     )
     if result.returncode == 127:
         pytest.skip("gh is not available in this environment")
-    assert result.returncode != 0
-    assert "not found" in (result.stdout + result.stderr).lower()
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["tagName"] == "v0.9.0rc9"
+    assert payload["isPrerelease"] is True
+    assert payload["url"].endswith("/releases/tag/v0.9.0rc9")

@@ -14,7 +14,9 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - automation tag creation: prohibited by `docs/versioning_policy.md`
 - GitHub Release creation approval: granted for manual maintainer action only
 - automation GitHub Release creation: prohibited by `docs/versioning_policy.md`
-- GitHub Release: not created by Codex / automation
+- GitHub Release: manually created and verified by maintainer
+- automation GitHub Release creation/modification: not performed
+- GitHub Release body correction: manual-only packet prepared
 - Release draft preparation approval is recorded.
 - release draft preparation as approved.
 - PyPI: not published
@@ -51,6 +53,7 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 | rc9 approval status gate | `validation/rc9_release_approval_status.json`, `docs/rc9_release_approval_status_manifest.md` | `python scripts/check_rc9_release_approval_status.py --json` |
 | rc9 manual tag preflight evidence | `docs/rc9_tag_creation_preflight_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | rc9 manual GitHub Release preflight evidence | `docs/rc9_github_release_preflight_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_github_release_approval_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_github_release_approval_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
+| rc9 manual GitHub Release verification evidence | `docs/rc9_github_release_verification_2026-05-22.md`, `docs/rc9_manual_github_release_body_correction_packet.md`, `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 
 ## Release Relevance
 
@@ -94,9 +97,9 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
   available.
 - The machine-checkable rc9 approval status gate records the version switch,
   rc9 release draft preparation, manual tag verification, and manual GitHub
-  Release approval; automation tag creation, automation GitHub Release
-  creation, TestPyPI, PyPI, v1.0.0, and optional solver execution remain not
-  granted / not approved.
+  Release verification; automation tag creation, automation GitHub Release
+  creation/modification, TestPyPI, PyPI, v1.0.0, and optional solver execution
+  remain not granted / not approved.
 - Current readiness suite includes this approval gate and is expected to run 22
   checks; archived 2026-05-22 run remains historical 21-check evidence.
 - The approval-gated 2026-05-22 readiness suite run is available as current
@@ -109,8 +112,9 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
 - The tag-approval readiness suite run is available as 22-check evidence:
   `validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json`.
 - The historical archived 2026-05-22 run remains 21-check evidence.
-- These runs do not authorize automation tag creation, automation GitHub Release creation, TestPyPI
-  upload, PyPI publication, solver execution, or v1.0.0.
+- These runs do not authorize automation tag creation, automation GitHub Release
+  creation/modification, TestPyPI upload, PyPI publication, solver execution,
+  or v1.0.0.
 
 ## Post-tag Evidence
 
@@ -122,8 +126,16 @@ rc9 release draft、PyPI 决策或 v1.0 planning 时按同一套证据复查。�
   `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`。
 - `v0.9.0rc9` tag 已由 maintainer 手动创建并验证。
 - Codex / automation did not create or push the tag。
-- GitHub Release creation approval 仅限 maintainer 手动执行。
-- Current GitHub Release/prerelease page 仍是 `v0.9.0rc8`，直到 maintainer
-  手动执行 release creation。
+- GitHub Release creation approval 已由 maintainer 手动执行并验证。
+- `v0.9.0rc9` GitHub Release 已由 maintainer 手动创建并验证为 prerelease。
+- Codex / automation 没有创建或修改 GitHub Release。
+- Manual GitHub Release body correction packet:
+  `docs/rc9_manual_github_release_body_correction_packet.md`。
+- Post-GitHub-release readiness run:
+  `docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`。
+- Post-GitHub-release readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`。
+- post-GitHub-release readiness suite run 已作为 22-check evidence 记录。
+- 该记录说明 GitHub Release 来自 maintainer 手动动作，body correction 仍是 manual-only。
 - TestPyPI upload、PyPI publication、optional solver execution 和 v1.0.0
   仍未批准。

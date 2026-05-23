@@ -17,7 +17,9 @@ v1.0.0 release authorization.
 - automation tag creation: not allowed by project policy
 - GitHub Release creation approval: granted for manual maintainer action only
 - automation GitHub Release creation: not allowed by project policy
-- GitHub Release: not created by Codex / automation
+- GitHub Release: manually created and verified by maintainer as prerelease
+- automation GitHub Release creation/modification: not performed
+- GitHub Release body correction: manual-only packet prepared
 - v1.0.0 tag: not created
 - PyPI: not published
 - TestPyPI uploaded and verified only for 0.9.0rc6.dev0
@@ -72,10 +74,10 @@ tag/release approval is granted and performed.
 - Release draft notes must exist.
 - v0.9.0rc9 tag must be verified as manually created by the maintainer before
   any GitHub Release action is considered.
-- GitHub Release creation approval must be recorded for maintainer manual
-  action only before any maintainer release action is considered.
-- `docs/rc9_manual_github_release_creation_packet.md` is reviewed by the
-  maintainer before any manual GitHub Release command.
+- GitHub Release creation approval and verification must remain recorded as
+  maintainer manual action only.
+- GitHub Release body correction must remain manual-only if the maintainer
+  updates the current body text.
 - PyPI/TestPyPI decision must be explicit.
 
 ## Release Draft Materials
@@ -102,6 +104,10 @@ tag/release approval is granted and performed.
   `docs/rc9_manual_github_release_creation_packet.md`.
 - GitHub Release preflight verification:
   `docs/rc9_github_release_preflight_verification_2026-05-22.md`.
+- GitHub Release verification:
+  `docs/rc9_github_release_verification_2026-05-22.md`.
+- Manual GitHub Release body correction packet:
+  `docs/rc9_manual_github_release_body_correction_packet.md`.
 - The v0.9.0rc9 release notes draft and GitHub release draft are prepared for
   future maintainer review only.
 - Draft materials do not authorize version switch, automation tag creation,
@@ -117,8 +123,8 @@ tag/release approval is granted and performed.
   available.
 - The machine-checkable approval status manifest records the version switch,
   rc9 release draft preparation, manual tag verification, and manual GitHub
-  Release creation approval; it does not authorize automation tag creation,
-  automation GitHub Release creation, upload, or publication.
+  Release verification; it does not authorize automation tag creation,
+  automation GitHub Release creation/modification, upload, or publication.
 
 ## Non-goals
 
@@ -182,15 +188,15 @@ Codex / automation did not create, push, move, delete, or recreate the tag.
 - Post-tag readiness JSON:
   `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 
-Current GitHub Release/prerelease page remains `v0.9.0rc8` until GitHub Release
-creation is manually performed by the maintainer. GitHub Release creation is
-approved for manual maintainer action only; Codex / automation must not create
-or modify it. TestPyPI upload, PyPI publication, optional solver execution, and
-v1.0.0 remain not approved.
+The `v0.9.0rc9` GitHub Release was manually created and verified by the
+maintainer as a prerelease. Codex / automation did not create or modify it.
+TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0 remain
+not approved.
 
 ## GitHub Release Manual Approval Update
 
 GitHub Release creation approval is recorded for manual maintainer action only.
+The maintainer manually created and verified the `v0.9.0rc9` GitHub Release.
 Codex / automation must not create or modify the GitHub Release.
 
 - GitHub Release approval:
@@ -199,7 +205,16 @@ Codex / automation must not create or modify the GitHub Release.
   `docs/rc9_manual_github_release_creation_packet.md`
 - Pre-GitHub-release verification:
   `docs/rc9_github_release_preflight_verification_2026-05-22.md`
+- GitHub Release verification:
+  `docs/rc9_github_release_verification_2026-05-22.md`
+- Manual GitHub Release body correction packet:
+  `docs/rc9_manual_github_release_body_correction_packet.md`
+- Post-GitHub-release readiness run:
+  `docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`
+- Post-GitHub-release readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`
 
-The current GitHub Release/prerelease page remains `v0.9.0rc8` until the
-maintainer performs the manual GitHub Release creation. TestPyPI upload, PyPI
-publication, optional solver execution, and v1.0.0 remain not approved.
+The current GitHub Release body contains draft-only / release-not-created
+wording inherited from the draft text; correction is manual-only. TestPyPI
+upload, PyPI publication, optional solver execution, and v1.0.0 remain not
+approved.

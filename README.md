@@ -229,16 +229,27 @@ with JSON report
 `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
 Codex / automation must not create or push the tag under
 [`docs/versioning_policy.md`](docs/versioning_policy.md). GitHub Release
-creation is now approved for manual maintainer action only and recorded in
+creation was approved for manual maintainer action only and recorded in
 [`docs/rc9_github_release_creation_approval_2026-05-22.md`](docs/rc9_github_release_creation_approval_2026-05-22.md),
 with a manual operation packet in
 [`docs/rc9_manual_github_release_creation_packet.md`](docs/rc9_manual_github_release_creation_packet.md)
 and pre-release verification in
 [`docs/rc9_github_release_preflight_verification_2026-05-22.md`](docs/rc9_github_release_preflight_verification_2026-05-22.md).
-Codex / automation must not create or modify the GitHub Release, and the
-current GitHub Release/prerelease page remains `v0.9.0rc8` until the maintainer
-performs that manual action. TestPyPI upload, PyPI publication, optional solver
-execution, and v1.0.0 remain not approved.
+The maintainer manually created and verified the `v0.9.0rc9` GitHub Release as
+a prerelease; verification is recorded in
+[`docs/rc9_github_release_verification_2026-05-22.md`](docs/rc9_github_release_verification_2026-05-22.md).
+Codex / automation did not create or modify the GitHub Release. Because the
+release body was created from the draft text, a manual-only body correction
+packet is available at
+[`docs/rc9_manual_github_release_body_correction_packet.md`](docs/rc9_manual_github_release_body_correction_packet.md).
+The post-GitHub-release readiness suite run is recorded in
+[`docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`](docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md)
+with JSON report
+`validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`
+and 22 passed / 0 failed / 0 skipped.
+Codex / automation must not run release edit commands or modify the release
+body. TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0
+remain not approved.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or
@@ -350,10 +361,11 @@ external LLM is called by default, material values are not production-grade
 optical constants, and PyPI/TestPyPI upload or GitHub tag/release controls are
 not exposed.
 
-Release status: the current public release candidate is `v0.9.0rc8`, while the
-current `main` package version is `0.9.0rc9`. The `v0.9.0rc9` tag has not been
-created, no `v0.9.0rc9` GitHub release exists, and `0.9.0rc9` is not a public
-release until tag/release approval is separately granted and performed.
+Release status: the current package version is `0.9.0rc9`. The `v0.9.0rc9`
+tag and GitHub Release were manually created and verified by the maintainer as
+a prerelease. Codex / automation did not create or modify the tag or GitHub
+Release. TestPyPI upload, PyPI publication, solver execution, and `v1.0.0`
+remain not approved.
 It includes v0.6 local/manual diagnostics, v0.7 multi-solver adapter MVP
 scaffolds, v0.8 LLM parser foundation work, and v0.9 synchronous workflow
 orchestration foundation work as preview/scaffold/evaluation capabilities.
@@ -411,7 +423,7 @@ and
 [`docs/pypi_post_publication_verification_plan.md`](docs/pypi_post_publication_verification_plan.md);
 the current recommendation remains not to publish PyPI yet. The rc9 PyPI
 decision review keeps PyPI deferred and no upload command authorized while
-`0.9.0rc9` has a manually verified tag but no GitHub Release page.
+`0.9.0rc9` has a manually verified tag and GitHub Release prerelease.
 The v1.0.0 planning package is documented in
 [`docs/v1_0_release_criteria.md`](docs/v1_0_release_criteria.md),
 [`docs/v1_0_release_plan.md`](docs/v1_0_release_plan.md),
@@ -603,9 +615,10 @@ optical-spec-agent 是一个开源仿真工具链优先的光学仿真工作流 
 一个面向光学仿真的规格编译层：它把中英文自然语言
 仿真需求转换为经过校验的 OpticalSpec JSON，并可进一步生成 Meep / MPB /
 Gmsh / Elmer / Optiland 的 solver-native input scaffold。当前公开
-pre-release 是 `v0.9.0rc8`，当前 `main` package version 是
-`0.9.0rc9` post-version-switch candidate package state。`v0.9.0rc9` tag 尚未创建，
-`0.9.0rc9` 在单独批准并执行 tag/release 前不是公开 release，也不是最终稳定版。
+pre-release 是 `v0.9.0rc9`，当前 `main` package version 是
+`0.9.0rc9`。`v0.9.0rc9` tag 和 GitHub Release 已由 maintainer 手动创建并验证；
+Codex / automation 没有创建、push 或修改 tag/GitHub Release。TestPyPI/PyPI
+仍未上传或发布，`v1.0.0` 仍未批准。
 本项目不是求解器，也不提供 production-grade physical validation。完整中文文档见
 [README.zh-CN.md](README.zh-CN.md)。
 

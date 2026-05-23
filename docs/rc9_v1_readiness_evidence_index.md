@@ -7,7 +7,9 @@ release, upload, tag creation, or publication.
 
 ## Current State
 
+- Current GitHub prerelease: v0.9.0rc9
 - Current public prerelease: v0.9.0rc8
+- Previous public prerelease: v0.9.0rc8
 - Current package version: 0.9.0rc9
 - Version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
 - rc9 release draft preparation: approved and recorded
@@ -15,7 +17,9 @@ release, upload, tag creation, or publication.
 - automation tag creation: prohibited by `docs/versioning_policy.md`
 - GitHub Release creation approval: granted for manual maintainer action only
 - automation GitHub Release creation: prohibited by `docs/versioning_policy.md`
-- GitHub Release: not created by Codex / automation
+- GitHub Release: manually created and verified by maintainer
+- automation GitHub Release creation/modification: not performed
+- GitHub Release body correction: manual-only packet prepared
 - Release draft preparation approval is recorded.
 - release draft preparation as approved.
 - PyPI: not published
@@ -52,6 +56,7 @@ release, upload, tag creation, or publication.
 | rc9 approval status gate | `validation/rc9_release_approval_status.json`, `docs/rc9_release_approval_status_manifest.md` | `python scripts/check_rc9_release_approval_status.py --json` |
 | rc9 manual tag preflight evidence | `docs/rc9_tag_creation_preflight_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_tag_creation_approval_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 | rc9 manual GitHub Release preflight evidence | `docs/rc9_github_release_preflight_verification_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_github_release_approval_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_github_release_approval_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
+| rc9 manual GitHub Release verification evidence | `docs/rc9_github_release_verification_2026-05-22.md`, `docs/rc9_manual_github_release_body_correction_packet.md`, `docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`, `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json` | `OSA_READINESS_SUITE_REPORT=validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json ./scripts/run_rc9_v1_readiness_suite.sh` |
 
 Version switch records:
 
@@ -64,6 +69,8 @@ Version switch records:
 - docs/rc9_github_release_creation_approval_2026-05-22.md
 - docs/rc9_manual_github_release_creation_packet.md
 - docs/rc9_github_release_preflight_verification_2026-05-22.md
+- docs/rc9_github_release_verification_2026-05-22.md
+- docs/rc9_manual_github_release_body_correction_packet.md
 
 ## Release Relevance
 
@@ -86,6 +93,10 @@ Version switch records:
 - No automation tag creation is approved.
 - GitHub Release creation approval is granted for manual maintainer action only.
 - No automation GitHub Release creation is approved.
+- The `v0.9.0rc9` GitHub Release was manually created and verified by the
+  maintainer as a prerelease.
+- No automation GitHub Release modification is approved.
+- The GitHub Release body correction packet is manual-only.
 - The unified readiness suite is evidence collection, not release
   authorization.
 - The suite review decision accepts the suite as preflight evidence input only.
@@ -108,10 +119,10 @@ Version switch records:
 - The version-switch approval and post-switch verification records are
   available.
 - The machine-checkable rc9 approval status gate records the version switch,
-  rc9 release draft preparation, manual tag verification, and GitHub Release
-  approval for manual maintainer action only; automation tag creation,
-  automation GitHub Release creation, TestPyPI, PyPI, v1.0.0, and optional
-  solver execution remain not granted / not approved.
+  rc9 release draft preparation, manual tag verification, and manual GitHub
+  Release verification; automation tag creation, automation GitHub Release
+  creation/modification, TestPyPI, PyPI, v1.0.0, and optional solver execution
+  remain not granted / not approved.
 - The current readiness suite is expected to run 22 checks.
 - The current readiness suite includes this approval gate and is expected to
   run 22 checks; the archived 2026-05-22 run remains a historical 21-check
@@ -140,8 +151,18 @@ Version switch records:
   `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
 - The `v0.9.0rc9` tag was manually created and verified by the maintainer.
 - Codex / automation did not create or push the tag.
-- GitHub Release creation is approved for manual maintainer action only.
-- Current GitHub Release/prerelease page remains `v0.9.0rc8` until the
-  maintainer performs that manual action.
+- GitHub Release creation was approved for manual maintainer action only.
+- The `v0.9.0rc9` GitHub Release was manually created and verified by the
+  maintainer as a prerelease.
+- Codex / automation did not create or modify the GitHub Release.
+- Manual GitHub Release body correction packet:
+  `docs/rc9_manual_github_release_body_correction_packet.md`.
+- Post-GitHub-release readiness run:
+  `docs/rc9_v1_readiness_suite_post_github_release_run_2026-05-22.md`.
+- Post-GitHub-release readiness JSON:
+  `validation/readiness/rc9_v1_readiness_suite_post_github_release_2026-05-22.json`.
+- The post-GitHub-release readiness suite run is available as 22-check evidence.
+- It records that the GitHub Release exists from manual maintainer action and
+  that body correction remains manual-only.
 - TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0
   remain not approved.
