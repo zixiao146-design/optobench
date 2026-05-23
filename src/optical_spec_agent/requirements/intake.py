@@ -27,6 +27,8 @@ class RequirementIntakeRequest(BaseModel):
     application_hint: str | None = None
     user_materials: Any | None = None
     top_k_context: int = Field(5, ge=0, le=20)
+    include_user_material_details_for_llm: bool = False
+    llm_provider: Literal["env", "mock_openai_compatible"] = "env"
 
 
 class ExtractedConstraint(BaseModel):
@@ -58,6 +60,9 @@ class RequirementIntakeResult(BaseModel):
     retrieved_context: list[dict[str, Any]] = Field(default_factory=list)
     llm_used: bool = False
     external_llm_called: bool = False
+    prompt_policy_version: str | None = None
+    llm_call_audit: dict[str, Any] | None = None
+    redacted_prompt_preview: str | None = None
     llm_suggestions: list[dict[str, Any]] = Field(default_factory=list)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
     safety_flags: dict[str, bool] = Field(default_factory=dict)

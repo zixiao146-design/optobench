@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import re
+import os
 from typing import Any
 
+from optical_spec_agent.llm.audit import LLMCallAuditRecord
+from optical_spec_agent.llm.prompting import (
+    LLMPromptBundle,
+    LLMPromptContext,
+    PROMPT_POLICY_VERSION,
+    build_requirement_intake_prompt_bundle,
+)
 from optical_spec_agent.llm.providers import (
     BaseExternalLLMProvider,
+    ExternalLLMConfig,
     ExternalLLMResult,
+    MockOpenAICompatibleProvider,
     build_external_llm_provider_from_env,
 )
 from optical_spec_agent.materials.catalog import list_materials
@@ -64,7 +74,7 @@ def run_requirement_intake(
     """Run deterministic requirement intake with optional local RAG and opt-in LLM."""
 
     text = request.text.strip()
-    detected_language = request.language_hint or _detect_language(text)
+    detected_language = _detect_language(text) if request.language_hint in {None, "auto"} else request.language_hint
     builtin_materials = list_materials()
     user_records = _parse_user_material_payload(request.user_materials)
     material_conflicts: list[dict[str, Any]] = []
@@ -91,23 +101,26 @@ def run_requirement_intake(
             for item in index.search(text, top_k=request.top_k_context)
         ]
 
-    llm_result = _maybe_run_llm(request, constraints, retrieved_context, llm_provider)
-    llm_suggestions: list[dict[str, Any]] = []
-    if llm_result.content:
-        llm_suggestions.append(
-            {
-                "status": "draft",
-                "content": llm_result.content,
-                "provider": llm_result.provider,
-                "model": llm_result.model,
-            }
-        )
+    llm_result, prompt_bundle, llm_audit = _maybe_run_llm(
+        request=request,
+        constraints=constraints,
+        materials=materials,
+        user_records=user_records,
+        detected_language=detected_language,
+        retrieved_context=retrieved_context,
+        missing_inputs=missing_inputs,
+        recommended_questions=questions,
+        provider=llm_provider,
+    )
+    llm_suggestions = _llm_suggestions(llm_result)
 
     conflicts = list(material_conflicts)
     if llm_result.called and llm_result.content:
         conflicts.extend(_detect_llm_conflicts(llm_result.content, constraints))
 
-    warnings = [*material_warnings, *llm_result.warnings]
+    warnings = [*material_warnings, *llm_result.warnings, *llm_audit.warnings]
+    if prompt_bundle:
+        warnings.extend(prompt_bundle.warnings)
     confidence = _confidence(constraints, materials, application_candidates)
     draft_fields = {
         "draft_status": "proposed",
@@ -131,10 +144,14 @@ def run_requirement_intake(
         retrieved_context=retrieved_context,
         llm_used=llm_result.called,
         external_llm_called=llm_result.called,
+        prompt_policy_version=PROMPT_POLICY_VERSION,
+        llm_call_audit=llm_audit.model_dump(mode="json"),
+        redacted_prompt_preview=prompt_bundle.redacted_prompt_preview if prompt_bundle else None,
         llm_suggestions=llm_suggestions,
         conflicts=conflicts,
         safety_flags={
             "external_llm_called": llm_result.called,
+            "network_call_performed": llm_result.network_call_performed,
             "external_solver_executed": False,
             "upload_performed": False,
             "tag_or_release_action_performed": False,
@@ -298,30 +315,122 @@ def _recommended_questions(missing_inputs: list[str], language: str) -> list[str
 
 
 def _maybe_run_llm(
+    *,
     request: RequirementIntakeRequest,
     constraints: list[ExtractedConstraint],
+    materials: list[MaterialReference],
+    user_records: list[UserMaterialRecord],
+    detected_language: str,
     retrieved_context: list[dict[str, Any]],
+    missing_inputs: list[str],
+    recommended_questions: list[str],
     provider: BaseExternalLLMProvider | None,
-) -> ExternalLLMResult:
+) -> tuple[ExternalLLMResult, LLMPromptBundle | None, LLMCallAuditRecord]:
     if not request.use_external_llm:
-        return ExternalLLMResult(provider="none", called=False)
-    llm = provider or build_external_llm_provider_from_env()
-    prompt = _llm_prompt(request, constraints, retrieved_context)
-    return llm.generate(prompt)
+        audit = LLMCallAuditRecord(
+            provider="none",
+            enabled_requested=False,
+            environment_gate_enabled=os.getenv("OSA_ENABLE_EXTERNAL_LLM") == "1",
+            called=False,
+            blocked_reason="not_requested",
+            prompt_policy_version=PROMPT_POLICY_VERSION,
+            output_status="not_called",
+        )
+        return ExternalLLMResult(provider="none", called=False), None, audit
 
-
-def _llm_prompt(
-    request: RequirementIntakeRequest,
-    constraints: list[ExtractedConstraint],
-    retrieved_context: list[dict[str, Any]],
-) -> str:
-    return (
-        "Draft optical requirement intake suggestions only. "
-        "Do not mark fields confirmed. "
-        f"Requirement: {request.text}\n"
-        f"Deterministic constraints: {[item.model_dump() for item in constraints]}\n"
-        f"Local context: {retrieved_context[:3]}"
+    prompt_context = LLMPromptContext(
+        original_text=request.text,
+        detected_language=detected_language,
+        deterministic_constraints=[item.model_dump(mode="json") for item in constraints],
+        material_references=[item.model_dump(mode="json") for item in materials],
+        retrieved_context=retrieved_context,
+        missing_inputs=missing_inputs,
+        recommended_questions=recommended_questions,
+        safety_flags={
+            "external_solver_executed": False,
+            "upload_performed": False,
+            "tag_or_release_action_performed": False,
+            "production_grade_validation_claimed": False,
+            "formal_convergence_proof_claimed": False,
+            "optical_correctness_claimed": False,
+        },
+        include_user_material_details=request.include_user_material_details_for_llm,
+        user_material_details=[item.model_dump(mode="json") for item in user_records],
     )
+    prompt_bundle = build_requirement_intake_prompt_bundle(prompt_context)
+    if provider is not None:
+        llm = provider
+    elif request.llm_provider == "mock_openai_compatible":
+        llm = MockOpenAICompatibleProvider(
+            ExternalLLMConfig(
+                provider="mock_openai_compatible",
+                model="mock-qwen-compatible-preview",
+                enabled=os.getenv("OSA_ENABLE_EXTERNAL_LLM") == "1",
+            )
+        )
+    else:
+        llm = build_external_llm_provider_from_env()
+
+    llm_result = llm.generate(
+        f"{prompt_bundle.system_prompt}\n\n{prompt_bundle.redacted_user_prompt}"
+    )
+    config = getattr(llm, "config", None)
+    api_key_env = getattr(config, "api_key_env", None)
+    blocked_reason = _blocked_reason(llm_result)
+    output_status = (
+        "mocked"
+        if llm_result.called and llm_result.provider == "mock_openai_compatible"
+        else ("proposed" if llm_result.called else ("failed" if "error" in " ".join(llm_result.warnings).lower() else "not_called"))
+    )
+    audit = LLMCallAuditRecord(
+        provider=llm_result.provider,
+        model=llm_result.model,
+        enabled_requested=True,
+        environment_gate_enabled=os.getenv("OSA_ENABLE_EXTERNAL_LLM") == "1",
+        api_key_env_present=bool(api_key_env and os.getenv(str(api_key_env))),
+        called=llm_result.called,
+        blocked_reason=blocked_reason,
+        prompt_policy_version=prompt_bundle.prompt_policy_version,
+        redacted_prompt_preview=prompt_bundle.redacted_prompt_preview,
+        retrieved_context_sources=prompt_bundle.included_context_sources,
+        user_material_details_included=request.include_user_material_details_for_llm,
+        warnings=[*prompt_bundle.warnings, *llm_result.warnings],
+        output_status=output_status,  # type: ignore[arg-type]
+        network_call_performed=llm_result.network_call_performed,
+    )
+    return llm_result, prompt_bundle, audit
+
+
+def _blocked_reason(result: ExternalLLMResult) -> str | None:
+    if result.called:
+        return None
+    joined = " ".join(result.warnings)
+    if "OSA_ENABLE_EXTERNAL_LLM=1" in joined:
+        return "environment_gate_disabled"
+    if "api_key_env" in joined or "API_KEY" in joined or "DASHSCOPE_API_KEY" in joined:
+        return "api_key_env_missing"
+    if "transport is not configured" in joined:
+        return "transport_not_configured"
+    if "error" in joined.lower():
+        return "provider_error"
+    return "not_called"
+
+
+def _llm_suggestions(result: ExternalLLMResult) -> list[dict[str, Any]]:
+    if not result.content:
+        return []
+    source = "external_llm_mock" if result.provider == "mock_openai_compatible" else "external_llm_provider"
+    return [
+        {
+            "status": "proposed",
+            "source": source,
+            "confirmed": False,
+            "content": result.content,
+            "provider": result.provider,
+            "model": result.model,
+            "network_call_performed": result.network_call_performed,
+        }
+    ]
 
 
 def _detect_llm_conflicts(content: str, constraints: list[ExtractedConstraint]) -> list[dict[str, Any]]:
@@ -331,11 +440,17 @@ def _detect_llm_conflicts(content: str, constraints: list[ExtractedConstraint]) 
         for item in constraints
         if item.name == "wavelength" and item.value is not None
     }
-    if deterministic_wavelengths and not any(value in content for value in deterministic_wavelengths):
+    llm_wavelengths = {
+        str(int(value)) if float(value).is_integer() else str(float(value))
+        for value, _unit in _wavelengths_nm(content)
+    }
+    if deterministic_wavelengths and llm_wavelengths and not llm_wavelengths <= deterministic_wavelengths:
         conflicts.append(
             {
                 "type": "llm_draft_mismatch",
                 "field": "wavelength",
+                "deterministic_values": sorted(deterministic_wavelengths),
+                "llm_values": sorted(llm_wavelengths),
                 "resolution": "keep_deterministic_constraint; review_llm_suggestion",
             }
         )

@@ -135,6 +135,10 @@ Requirement intake, user-material-library, local-RAG, and LLM-provider fixtures
 show the rc9+1 preview intake layer: deterministic draft extraction, local
 lexical grounding, `user_must_verify=true` material records, provider metadata
 without API keys, and `external_llm_called=false` by default.
+`requirement_intake_llm_mock_response.json` separately demonstrates the local
+`mock_openai_compatible` audit path with proposed suggestions, redacted prompt
+preview, and `network_call_performed=false`; it is not a real external LLM
+call and is not part of the default no-LLM fixture manifest.
 They preserve the same no-solver, no-external-LLM, no-upload, no-tag, and
 no-release boundaries.
 

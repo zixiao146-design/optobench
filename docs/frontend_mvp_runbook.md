@@ -123,6 +123,9 @@ The workspace accepts English or Chinese requirement text, defaults to
 references, missing questions, draft optical spec fields, local RAG retrieved
 contexts, safety flags, provider metadata, and raw JSON. The external LLM
 checkbox is default-off and remains gated by backend environment checks.
+Phase 3a also shows the LLM audit record, redacted prompt preview, proposed
+suggestions, and conflicts when available. The user-material-details prompt
+checkbox is default-off and should be enabled only for explicit opt-in review.
 Provider metadata may show environment-variable names such as
 `DASHSCOPE_API_KEY`, but never key values.
 

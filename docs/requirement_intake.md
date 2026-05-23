@@ -36,6 +36,8 @@ The intake result includes:
 - LLM suggestions only when an explicitly enabled provider is available;
 - conflicts between deterministic extraction, user materials, and LLM
   suggestions;
+- `prompt_policy_version`, `llm_call_audit`, and redacted prompt preview
+  metadata for opt-in LLM auditability;
 - draft optical spec fields marked as proposed.
 
 LLM output is always draft/proposed/inferred. It is never marked as confirmed
@@ -62,6 +64,20 @@ upload, tag, or release controls.
 still do not call a provider unless `OSA_ENABLE_EXTERNAL_LLM=1`, provider
 configuration is enabled, and the configured API key environment variable is
 present.
+
+## rc9+1 Phase 3a LLM Audit Hardening
+
+Phase 3a makes the opt-in LLM path auditable before any provider call. The
+backend builds a prompt bundle with deterministic constraints, selected local
+RAG snippets, missing-input questions, and safety flags. The returned prompt
+preview is redacted. User material details are excluded from the LLM prompt by
+default and are included only when explicitly requested; even then they remain
+`user_must_verify=true`.
+
+The `mock_openai_compatible` provider is local and deterministic. It can return
+proposed suggestions for tests and fixtures without network access. LLM
+suggestions are labelled proposed / not confirmed, and deterministic
+constraints remain authoritative when conflicts are detected.
 
 ## Boundaries
 

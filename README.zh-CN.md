@@ -427,6 +427,11 @@ Intake / 需求输入工作区。前端可以提交本地 intake 请求、valida
 用户材料记录、运行本地 RAG search、显示 external LLM provider metadata；
 默认仍为 `use_external_llm=false`，并且没有 solver、upload、tag 或 release
 控制入口。
+rc9+1 Phase 3a 对 external LLM opt-in 路径做 hardening：新增 redacted
+prompt preview、`llm_call_audit`、Qwen/DashScope OpenAI-compatible metadata，
+以及仅用于测试和 fixture 的本地 `mock_openai_compatible` provider。这不是真实
+外部 LLM 接入：默认不访问网络、不返回 API key、用户材料详情默认不进入 prompt，
+LLM 建议只能是 proposed / not confirmed。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

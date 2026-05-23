@@ -21,6 +21,9 @@
 - Confirm Requirement Intake / 需求输入 can submit local intake requests,
   validate/merge user materials, run local RAG search, and display provider
   metadata without API key values.
+- Confirm Requirement Intake shows LLM opt-in confirmation, redacted prompt
+  preview language, audit metadata, proposed / not confirmed suggestion labels,
+  and default-off user-material-details prompt inclusion.
 - Confirm fixture loading buttons fill forms without calling the API until the
   user submits.
 - Confirm Dashboard and System Status show the API mode indicator and API base

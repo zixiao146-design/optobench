@@ -123,4 +123,6 @@ test("fixture-backed interactions are visible without solver or LLM controls", a
   await expect(page.getByText("external_llm_called").first()).toBeVisible();
   await expect(page.getByText("user_must_verify=true").first()).toBeVisible();
   await expect(page.getByText("Local RAG grounding is retrieval evidence, not a correctness proof.").first()).toBeVisible();
+  await expect(page.getByText("LLM audit and redacted prompt preview").first()).toBeVisible();
+  await expect(page.getByText("LLM suggestions").first()).toBeVisible();
 });

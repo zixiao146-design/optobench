@@ -463,6 +463,23 @@ label {
   font-weight: 700;
 }
 
+.warning-panel,
+.warning-card {
+  background: #fff9ea;
+  border: 1px solid #efdaaa;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+}
+
+.prompt-preview summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
 .form-grid,
 .toggle-row,
 .inline-controls,

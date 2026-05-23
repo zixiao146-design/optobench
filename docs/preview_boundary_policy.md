@@ -32,6 +32,7 @@ Users must verify:
 | Local RAG grounding | Lexical local retrieval only; not a factual guarantee, convergence proof, or optical correctness claim. |
 | External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
 | Requirement Intake frontend workspace | Agent Studio preview UI for intake, user materials, local RAG, and provider metadata; defaults to `use_external_llm=false`, displays `user_must_verify=true`, and has no solver/upload/tag/release controls. |
+| LLM prompt audit hardening | Redacted prompt preview, audit metadata, and local mock suggestions only; not real external LLM access, not confirmation, and not a correctness proof. |
 | Calculators | Sanity-checked analytic previews; not production-grade physical validation. |
 | Application domains | Benchmarks check deterministic routing and diagnostics, not physical correctness. |
 | Source/monitor models | Preview metadata only; no real solver monitor result is claimed. |

@@ -10,12 +10,14 @@ interface RequirementIntakePanelProps {
 }
 
 export function RequirementIntakePanel({ initialText, onSubmit, loading }: RequirementIntakePanelProps) {
-  const { language, t } = useI18n();
+  const { t } = useI18n();
   const [text, setText] = useState(initialText);
   const [languageHint, setLanguageHint] = useState<RequirementLanguageHint>("auto");
   const [materialSourceMode, setMaterialSourceMode] = useState<MaterialSourceMode>("builtin");
   const [useRag, setUseRag] = useState(true);
   const [useExternalLlm, setUseExternalLlm] = useState(false);
+  const [includeUserMaterialDetails, setIncludeUserMaterialDetails] = useState(false);
+  const [llmProvider, setLlmProvider] = useState<"env" | "mock_openai_compatible">("env");
   const [topK, setTopK] = useState(5);
 
   useEffect(() => {
@@ -29,6 +31,8 @@ export function RequirementIntakePanel({ initialText, onSubmit, loading }: Requi
       material_source_mode: materialSourceMode,
       use_rag: useRag,
       use_external_llm: useExternalLlm,
+      include_user_material_details_for_llm: useExternalLlm && includeUserMaterialDetails,
+      llm_provider: llmProvider,
       top_k_context: topK,
     });
   }
@@ -97,6 +101,17 @@ export function RequirementIntakePanel({ initialText, onSubmit, loading }: Requi
             ))}
           </select>
         </div>
+        <div>
+          <label htmlFor="requirement-llm-provider">{t("intake.form.llmProvider")}</label>
+          <select
+            id="requirement-llm-provider"
+            value={llmProvider}
+            onChange={(event) => setLlmProvider(event.target.value as "env" | "mock_openai_compatible")}
+          >
+            <option value="env">env</option>
+            <option value="mock_openai_compatible">mock_openai_compatible</option>
+          </select>
+        </div>
       </div>
       <div className="toggle-row">
         <label className="check-label">
@@ -115,10 +130,21 @@ export function RequirementIntakePanel({ initialText, onSubmit, loading }: Requi
           />
           {t("intake.form.useExternalLlm")}
         </label>
+        <label className="check-label">
+          <input
+            type="checkbox"
+            checked={includeUserMaterialDetails}
+            disabled={!useExternalLlm}
+            onChange={(event) => setIncludeUserMaterialDetails(event.target.checked)}
+          />
+          {t("intake.form.includeUserMaterialDetails")}
+        </label>
       </div>
-      <p className="inline-boundary">
-        {t("intake.form.llmWarning")} {language === "zh-CN" ? "" : ""}
-      </p>
+      <div className={useExternalLlm ? "warning-panel" : "inline-boundary"}>
+        <strong>{t("intake.form.llmWarningTitle")}</strong>
+        <p>{t("intake.form.llmWarning")}</p>
+        {useExternalLlm ? <p>{t("intake.form.llmConfirmation")}</p> : null}
+      </div>
       <div className="boundary-row">
         <BoundaryBadge>{t("intake.badge.noSolver")}</BoundaryBadge>
         <BoundaryBadge>{t("intake.badge.noUpload")}</BoundaryBadge>

@@ -52,6 +52,21 @@ provider configuration is enabled, and the configured API key environment
 variable is present. The default UI fixture and default API result keep
 `external_llm_called=false`.
 
+## rc9+1 Phase 3a Prompt / Audit Hardening
+
+Phase 3a adds prompt construction, deterministic redaction, LLM call audit
+metadata, and a local `mock_openai_compatible` provider for tests and preview
+fixtures. This is not real external LLM integration. It does not access the
+network, does not require a real API key, and does not add an external LLM SDK
+to default dependencies.
+
+Requirement intake now returns `prompt_policy_version`, `llm_call_audit`, and a
+redacted prompt preview when an external LLM request is made or audited. Raw API
+key values must never be returned. User material details are excluded from the
+LLM prompt by default and may appear only after explicit opt-in, still marked
+`user_must_verify=true`. LLM suggestions are proposed / not confirmed and
+cannot overwrite deterministic constraints.
+
 ## Token and log safety
 
 - Do not print, commit, or store provider tokens.

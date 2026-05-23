@@ -46,6 +46,11 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 | `POST /api/rag/search` | Search local lexical grounding context. | `examples/api/rag_search_request.json` | `examples/api/rag_search_response.json` | Local grounding only; not a correctness proof. |
 | `GET /api/llm/providers` | Show provider metadata. | none | `examples/api/llm_providers_response.json` | API keys are never returned; external LLM calls are disabled by default. |
 
+The additional fixture
+`examples/api/requirement_intake_llm_mock_response.json` demonstrates the local
+`mock_openai_compatible` path. It is proposed / not confirmed, performs no
+network call, and does not contain API key values.
+
 ## Frontend screens mapped to endpoints
 
 - Spec input screen -> `POST /api/parse` and `POST /api/validate`
@@ -79,6 +84,10 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 - User material records are preview/design-assist data with
   `user_must_verify=true`. Local RAG grounding is retrieval evidence, not a
   correctness proof; provider metadata does not expose API keys.
+- rc9+1 Phase 3a adds LLM opt-in hardening in the Requirement Intake workspace:
+  confirmation copy, a default-off user-material-details prompt checkbox,
+  LLM audit metadata, redacted prompt preview, proposed suggestions, and
+  conflict display. It still does not call external LLMs by default.
 - Local RAG grounding is retrieval evidence, not a correctness proof.
 - Provider metadata does not expose API keys.
 - It includes shared `LoadingState`, `EmptyState`, `ErrorState`,

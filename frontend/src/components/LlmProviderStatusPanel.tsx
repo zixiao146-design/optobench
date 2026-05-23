@@ -30,10 +30,16 @@ export function LlmProviderStatusPanel({ providers }: LlmProviderStatusPanelProp
             <span>{provider.default ? t("intake.llm.defaultProvider") : t("intake.llm.optInProvider")}</span>
             <h3>{provider.provider}</h3>
             {provider.profile ? <p>{provider.profile}</p> : null}
-            {provider.model ? <p>{provider.model}</p> : null}
-            {provider.api_key_env ? <code>{provider.api_key_env}</code> : <p>{t("intake.llm.noEnv")}</p>}
+            {provider.configured_model || provider.model ? <p>{provider.configured_model || provider.model}</p> : null}
+            {provider.api_key_env_name || provider.api_key_env ? (
+              <code>{provider.api_key_env_name || provider.api_key_env}</code>
+            ) : (
+              <p>{t("intake.llm.noEnv")}</p>
+            )}
+            {provider.base_url_env_name ? <p>{provider.base_url_env_name}</p> : null}
             {provider.requires?.length ? <p>{provider.requires.join(", ")}</p> : null}
             {provider.notes?.length ? <p>{provider.notes.join(" ")}</p> : null}
+            {provider.warnings?.length ? <p>{provider.warnings.join(" ")}</p> : null}
             {provider.provider === "qwen_dashscope" ? <p>{t("intake.llm.qwenNote")}</p> : null}
           </article>
         ))}

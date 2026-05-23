@@ -212,6 +212,10 @@ Current package version: `0.9.0rc9`.
   connects these preview APIs in the frontend with `use_external_llm=false` by
   default, `user_must_verify=true` material displays, local RAG retrieval
   evidence, provider metadata only, and no solver/upload/tag/release controls.
+- rc9+1 Phase 3a adds prompt/redaction/audit hardening for the external LLM
+  opt-in path. It introduces redacted prompt preview, `llm_call_audit`, local
+  mock provider suggestions, and Qwen/DashScope metadata without real network
+  calls or API key exposure.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)

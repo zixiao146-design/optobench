@@ -27,6 +27,8 @@ def test_requirement_intake_frontend_files_exist():
         FRONTEND / "components" / "RagContextList.tsx",
         FRONTEND / "components" / "IntakeSafetyFlags.tsx",
         FRONTEND / "components" / "DraftSpecPreview.tsx",
+        FRONTEND / "components" / "LlmAuditPanel.tsx",
+        FRONTEND / "components" / "LlmConflictPanel.tsx",
         FRONTEND / "components" / "UserMaterialLibraryPanel.tsx",
         FRONTEND / "components" / "UserMaterialInput.tsx",
         FRONTEND / "components" / "UserMaterialValidationResult.tsx",
@@ -51,6 +53,8 @@ def test_requirement_intake_page_registered_and_localized():
     assert "Local RAG grounding is retrieval evidence, not a correctness proof." in source
     assert "用户材料记录是预览/设计辅助数据，必须由用户自行验证。" in source
     assert "External LLM is opt-in and disabled unless explicitly enabled by environment gates." in source
+    assert "Redacted prompt preview" in source
+    assert "LLM Prompt Audit" in source
 
 
 def test_requirement_intake_api_client_methods_are_local_api_only():
@@ -86,6 +90,8 @@ def test_requirement_intake_demo_fixtures_keep_safety_boundaries():
         "demoUserMaterialMergeResponse",
         "demoRagSearchResponse",
         "demoLlmProvidersResponse",
+        "redacted_prompt_preview",
+        "llm_call_audit",
         "external_llm_called: false",
         "external_solver_executed: false",
         "upload_performed: false",
@@ -115,5 +121,8 @@ def test_requirement_intake_frontend_has_no_dangerous_controls():
     for phrase in forbidden:
         assert phrase not in source
     assert "Use external LLM" in source
+    assert "Include user material details in LLM prompt" in source
+    assert "External LLM opt-in confirmation" in source
     assert "external_llm_called" in source
     assert "LLM output is proposed only and is not confirmed." in source
+    assert "Deterministic constraints are not overwritten by LLM suggestions." in source

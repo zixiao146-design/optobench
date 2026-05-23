@@ -113,6 +113,13 @@ a correctness proof. The LLM provider endpoint returns metadata only and never
 returns API keys. These endpoints do not call external LLMs by default, do not
 run solvers, do not upload packages, and do not create tags or releases.
 
+rc9+1 Phase 3a extends requirement intake with `prompt_policy_version`,
+`llm_call_audit`, `redacted_prompt_preview`, proposed `llm_suggestions`, and
+conflict records. The mock OpenAI-compatible provider is local-only and used
+for tests/fixtures; real provider calls remain opt-in and environment-gated.
+User material details are not included in LLM prompts unless explicitly
+requested.
+
 ## Response shape principles
 
 - JSON only.

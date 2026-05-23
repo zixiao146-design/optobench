@@ -123,6 +123,10 @@ approval remain separate and not granted.
   `user_must_verify=true`, local RAG retrieval evidence, and provider metadata
   without API keys. It does not run solvers, upload, create tags, or create or
   edit GitHub releases.
+- rc9+1 Phase 3a hardening: requirement intake can produce redacted prompt
+  preview and `llm_call_audit` metadata, and the local
+  `mock_openai_compatible` provider can return proposed suggestions without
+  network access. Real external LLM calls remain blocked by default.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

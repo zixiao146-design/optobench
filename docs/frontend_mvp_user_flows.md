@@ -115,9 +115,11 @@
   conflicts, and safety flags.
 - UI state: show draft/preview constraints, material references with
   `user_must_verify=true`, missing-input questions, local RAG contexts, draft
-  optical spec fields, and raw JSON.
+  optical spec fields, LLM audit metadata, redacted prompt preview, proposed
+  LLM suggestions, conflicts, and raw JSON.
 - Safety boundary copy: "External LLM is opt-in and disabled unless explicitly
   enabled by environment gates."
+- Safety boundary copy: "LLM suggestions are proposed and not confirmed."
 - User action: paste JSON, CSV, or text material records.
 - API call: `POST /api/materials/user-library/validate` and
   `POST /api/materials/user-library/merge`.

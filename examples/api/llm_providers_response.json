@@ -24,8 +24,11 @@
       "provider": "none",
       "default": true,
       "called_by_default": false,
-      "api_key_env": null,
-      "notes": [
+      "enabled": true,
+      "configured_model": null,
+      "api_key_env_name": null,
+      "base_url_env_name": null,
+      "warnings": [
         "No external LLM call is made."
       ]
     },
@@ -33,22 +36,43 @@
       "provider": "openai_compatible",
       "default": false,
       "called_by_default": false,
-      "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
-      "requires": [
-        "OSA_ENABLE_EXTERNAL_LLM=1",
-        "provider config",
-        "API key env"
+      "enabled": false,
+      "configured_model": null,
+      "api_key_env_name": "configured by OSA_LLM_API_KEY_ENV",
+      "base_url_env_name": "OSA_LLM_BASE_URL",
+      "warnings": [
+        "Requires OSA_ENABLE_EXTERNAL_LLM=1, provider config, and API key env.",
+        "API key values are never returned."
       ]
     },
     {
       "provider": "qwen_dashscope",
+      "profile": "openai_compatible",
+      "compatible_mode": "openai_compatible",
       "default": false,
       "called_by_default": false,
-      "api_key_env": "DASHSCOPE_API_KEY",
+      "enabled": false,
+      "configured_model": null,
+      "api_key_env_name": "DASHSCOPE_API_KEY",
+      "base_url_env_name": "OSA_LLM_BASE_URL",
+      "model_env_name": "OSA_LLM_MODEL",
+      "warnings": [
+        "Qwen/DashScope is an opt-in OpenAI-compatible scaffold.",
+        "API key values are never returned."
+      ]
+    },
+    {
+      "provider": "mock_openai_compatible",
       "profile": "openai_compatible",
-      "requires": [
-        "OSA_ENABLE_EXTERNAL_LLM=1",
-        "OSA_LLM_PROVIDER=qwen_dashscope"
+      "default": false,
+      "called_by_default": false,
+      "enabled": false,
+      "configured_model": "mock-qwen-compatible-preview",
+      "api_key_env_name": null,
+      "base_url_env_name": null,
+      "warnings": [
+        "Local deterministic mock provider for tests and preview fixtures.",
+        "No network call is performed."
       ]
     }
   ],

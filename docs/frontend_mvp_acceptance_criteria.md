@@ -63,6 +63,9 @@
 - UI must show external LLM is default-off and opt-in only.
 - UI must show `external_llm_called=false`, `external_solver_executed=false`,
   and `upload_performed=false` by default in Requirement Intake.
+- UI must show LLM audit metadata, redacted prompt preview language, and
+  proposed / not confirmed labels for any LLM suggestions.
+- UI must keep user-material-details inclusion for LLM prompts default-off.
 - UI must show user material records are preview/design-assist data and
   `user_must_verify=true`.
 - UI must show local RAG grounding is retrieval evidence, not a correctness

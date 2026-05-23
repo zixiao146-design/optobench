@@ -480,6 +480,12 @@ requests, validate and merge pasted user material records, run local RAG
 search, and show external LLM provider metadata while keeping
 `use_external_llm=false` by default and exposing no solver, upload, tag, or
 release controls.
+rc9+1 Phase 3a hardens the external LLM opt-in path with redacted prompt
+preview, `llm_call_audit`, Qwen/DashScope OpenAI-compatible metadata, and a
+local `mock_openai_compatible` provider for tests and fixtures. This is not
+real external LLM integration: no network call is made by default, API keys are
+never returned, user material details are excluded from prompts unless
+explicitly opted in, and LLM suggestions remain proposed / not confirmed.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

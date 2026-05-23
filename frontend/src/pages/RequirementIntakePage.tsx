@@ -18,6 +18,8 @@ import { DraftSpecPreview } from "../components/DraftSpecPreview";
 import { ErrorState } from "../components/ErrorState";
 import { IntakeSafetyFlags } from "../components/IntakeSafetyFlags";
 import { JsonPanel } from "../components/JsonPanel";
+import { LlmAuditPanel } from "../components/LlmAuditPanel";
+import { LlmConflictPanel } from "../components/LlmConflictPanel";
 import { LlmProviderStatusPanel } from "../components/LlmProviderStatusPanel";
 import { LoadingState } from "../components/LoadingState";
 import { MaterialReferenceList } from "../components/MaterialReferenceList";
@@ -81,6 +83,8 @@ export function RequirementIntakePage() {
     const payload = await agentApi.requirementIntake({
       ...request,
       use_external_llm: request.use_external_llm === true,
+      include_user_material_details_for_llm:
+        request.use_external_llm === true && request.include_user_material_details_for_llm === true,
     });
     setIntake(stateFromPayload(payload, demoRequirementIntakeResponse, t("intake.demo")));
   }
@@ -185,6 +189,13 @@ export function RequirementIntakePage() {
           llmSuggestions={intakeResult?.llm_suggestions || []}
         />
       </section>
+
+      <LlmAuditPanel
+        audit={intakeResult?.llm_call_audit || intake.data?.llm_call_audit}
+        redactedPromptPreview={intakeResult?.redacted_prompt_preview || intake.data?.redacted_prompt_preview}
+      />
+
+      <LlmConflictPanel conflicts={intakeResult?.conflicts || intake.data?.conflicts || []} />
 
       <UserMaterialLibraryPanel
         validateResult={materialValidate.data}

@@ -189,6 +189,8 @@ export interface RequirementIntakeRequest {
   application_hint?: string | null;
   user_materials?: unknown;
   top_k_context?: number;
+  include_user_material_details_for_llm?: boolean;
+  llm_provider?: "env" | "mock_openai_compatible";
 }
 
 export interface ExtractedConstraint {
@@ -229,6 +231,9 @@ export interface RequirementIntakeResult {
   retrieved_context: RetrievedContext[];
   llm_used: boolean;
   external_llm_called: boolean;
+  prompt_policy_version?: string | null;
+  llm_call_audit?: Record<string, unknown> | null;
+  redacted_prompt_preview?: string | null;
   llm_suggestions: unknown[];
   conflicts: unknown[];
   safety_flags: Record<string, boolean>;
@@ -239,6 +244,11 @@ export interface RequirementIntakeResult {
 export interface RequirementIntakeResponse extends ApiResponseBase {
   intake: RequirementIntakeResult;
   external_llm_called: boolean;
+  prompt_policy_version?: string | null;
+  llm_call_audit?: Record<string, unknown> | null;
+  redacted_prompt_preview?: string | null;
+  llm_suggestions?: unknown[];
+  conflicts?: unknown[];
   upload_performed: boolean;
   tag_or_release_action_performed: boolean;
   optical_correctness_claimed: boolean;
@@ -306,11 +316,18 @@ export interface LlmProviderMetadata {
   default?: boolean;
   called_by_default?: boolean;
   api_key_env?: string | null;
+  api_key_env_name?: string | null;
   model?: string | null;
+  configured_model?: string | null;
   base_url?: string | null;
+  base_url_env_name?: string | null;
+  model_env_name?: string | null;
+  enabled?: boolean;
+  compatible_mode?: string;
   profile?: string;
   requires?: string[];
   notes?: string[];
+  warnings?: string[];
 }
 
 export interface LlmProvidersResponse extends ApiResponseBase {

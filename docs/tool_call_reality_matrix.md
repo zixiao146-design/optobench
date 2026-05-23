@@ -64,6 +64,7 @@ golden coverage and review questions, run
 | `adapter_native_golden.check` | yes through backend smoke script | yes | Verifies five adapter-native golden preview cases and strict metadata diffs without solver execution. |
 | `adapter_native_golden.coverage_report` | yes through backend capability report and API | yes | Builds a machine-readable coverage matrix for Meep, MPB, Gmsh, Elmer, and Optiland golden preview cases. |
 | `requirement_intake.run` | yes through API/CLI | yes | Deterministic draft intake with local lexical grounding; no external LLM call by default. |
+| `requirement_intake.llm_prompt_audit` | yes through API/CLI | yes | Builds redacted prompt preview and audit metadata; mock provider is local-only and suggestions are proposed / not confirmed. |
 | `user_material_library.validate` | yes through API/CLI | yes | Parses JSON/CSV/text user materials as `user_must_verify=true` preview records. |
 | `user_material_library.merge` | yes through API | yes | Records conflicts with builtin materials without silently overwriting them. |
 | `local_rag.search` | yes through API/CLI | yes | Local lexical retrieval only; not a correctness proof. |

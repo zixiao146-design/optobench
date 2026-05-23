@@ -1,0 +1,257 @@
+{
+  "external_solver_executed": false,
+  "external_llm_required": false,
+  "proprietary_solver_required": false,
+  "production_grade_validation_claimed": false,
+  "formal_convergence_proof_claimed": false,
+  "api_contract_version": "0.1",
+  "status": "ok",
+  "diagnostics": {
+    "errors": [],
+    "warnings": [
+      "Which solver or numerical method should be used?",
+      "Which observables or monitors should be reported?",
+      "Mock provider only; no network call was performed."
+    ],
+    "missing_fields": [
+      "solver_or_method",
+      "output_observable_or_monitor"
+    ],
+    "assumptions": [],
+    "limitations": [
+      "Requirement intake is preview/draft only.",
+      "Local RAG grounding is lexical evidence, not a correctness proof.",
+      "External LLM providers are disabled unless explicitly opted in by environment."
+    ],
+    "details": {}
+  },
+  "recommended_next_actions": [
+    "Which solver or numerical method should be used?",
+    "Which observables or monitors should be reported?",
+    "Mock provider only; no network call was performed."
+  ],
+  "intake": {
+    "original_text": "Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters.",
+    "detected_language": "en",
+    "application_domain_candidates": [
+      "waveguide"
+    ],
+    "extracted_constraints": [
+      {
+        "name": "wavelength",
+        "value": 1550.0,
+        "unit": "nm",
+        "status": "confirmed",
+        "provenance": "deterministic_regex:nm",
+        "note": null
+      },
+      {
+        "name": "application_hint",
+        "value": "waveguide",
+        "unit": null,
+        "status": "inferred",
+        "provenance": "deterministic_keyword",
+        "note": null
+      }
+    ],
+    "material_references": [
+      {
+        "name": "Silicon dioxide (SiO2)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "SiO2",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Silicon (Si)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Si",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      }
+    ],
+    "missing_inputs": [
+      "solver_or_method",
+      "output_observable_or_monitor"
+    ],
+    "recommended_questions": [
+      "Which solver or numerical method should be used?",
+      "Which observables or monitors should be reported?",
+      "Mock provider only; no network call was performed."
+    ],
+    "retrieved_context": [
+      {
+        "source_id": "material:sio2",
+        "title": "Silicon dioxide (SiO2)",
+        "snippet": "Silicon dioxide (SiO2) silica oxide fused_silica dielectric low-index dielectric thin film coating waveguide cladding spacer Curated local preview value for examples only; verify against a trusted material database or me",
+        "score": 0.2667,
+        "provenance": "local_lexical_overlap:material:sio2",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "material:si",
+        "title": "Silicon (Si)",
+        "snippet": "Silicon (Si) silicon semiconductor high-index semiconductor waveguide photonic crystal metasurface Curated local preview value for examples only; verify against a trusted material database or measurement before drawing p",
+        "score": 0.2,
+        "provenance": "local_lexical_overlap:material:si",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "requirement-intake",
+        "title": "Requirement intake preview",
+        "snippet": "Requirement intake extracts draft constraints, materials, solver hints, missing inputs, and review questions from optical design text.",
+        "score": 0.2,
+        "provenance": "local_lexical_overlap:requirement-intake",
+        "metadata": {
+          "kind": "feature"
+        }
+      }
+    ],
+    "llm_used": true,
+    "external_llm_called": true,
+    "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+    "llm_call_audit": {
+      "provider": "mock_openai_compatible",
+      "model": "mock-qwen-compatible-preview",
+      "enabled_requested": true,
+      "environment_gate_enabled": true,
+      "api_key_env_present": false,
+      "called": true,
+      "blocked_reason": null,
+      "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+      "redacted_prompt_preview": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters. Detected language: en Deterministic extracted constraints: [{'name': 'wavelength', 'value': 1550.0, 'unit': 'nm', 'status': 'confirmed', 'provenance': 'deterministic_regex:nm', 'note': None}, {'name': 'application_hint', 'value': 'waveguide', 'unit': None, 'status': 'inferred', 'provenance': 'deterministic_keyword', 'note': None}] Material references: [{'name': 'Silicon dioxide (SiO2)', 'source': 'builtin', 'status': 'confirmed', 'provenance': 'deterministic_material_keyword',…",
+      "retrieved_context_sources": [
+        "material:sio2",
+        "material:si",
+        "requirement-intake"
+      ],
+      "user_material_details_included": false,
+      "warnings": [
+        "Mock provider only; no network call was performed."
+      ],
+      "output_status": "mocked",
+      "network_call_performed": false
+    },
+    "redacted_prompt_preview": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters. Detected language: en Deterministic extracted constraints: [{'name': 'wavelength', 'value': 1550.0, 'unit': 'nm', 'status': 'confirmed', 'provenance': 'deterministic_regex:nm', 'note': None}, {'name': 'application_hint', 'value': 'waveguide', 'unit': None, 'status': 'inferred', 'provenance': 'deterministic_keyword', 'note': None}] Material references: [{'name': 'Silicon dioxide (SiO2)', 'source': 'builtin', 'status': 'confirmed', 'provenance': 'deterministic_material_keyword',…",
+    "llm_suggestions": [
+      {
+        "status": "proposed",
+        "source": "external_llm_mock",
+        "confirmed": false,
+        "content": "Proposed suggestion: ask for waveguide width, simulation boundary conditions, mesh resolution, and output monitors. This is not confirmed.",
+        "provider": "mock_openai_compatible",
+        "model": "mock-qwen-compatible-preview",
+        "network_call_performed": false
+      }
+    ],
+    "conflicts": [],
+    "safety_flags": {
+      "external_llm_called": true,
+      "network_call_performed": false,
+      "external_solver_executed": false,
+      "upload_performed": false,
+      "tag_or_release_action_performed": false,
+      "production_grade_validation_claimed": false,
+      "formal_convergence_proof_claimed": false,
+      "optical_correctness_claimed": false
+    },
+    "draft_optical_spec_fields": {
+      "draft_status": "proposed",
+      "application_domain_candidates": [
+        "waveguide"
+      ],
+      "materials": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "constraints": [
+        {
+          "name": "wavelength",
+          "value": 1550.0,
+          "unit": "nm",
+          "status": "confirmed",
+          "provenance": "deterministic_regex:nm",
+          "note": null
+        },
+        {
+          "name": "application_hint",
+          "value": "waveguide",
+          "unit": null,
+          "status": "inferred",
+          "provenance": "deterministic_keyword",
+          "note": null
+        }
+      ],
+      "solver_hints": [],
+      "not_confirmed_by_llm": true
+    },
+    "confidence": 0.8
+  },
+  "external_llm_called": true,
+  "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+  "llm_call_audit": {
+    "provider": "mock_openai_compatible",
+    "model": "mock-qwen-compatible-preview",
+    "enabled_requested": true,
+    "environment_gate_enabled": true,
+    "api_key_env_present": false,
+    "called": true,
+    "blocked_reason": null,
+    "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+    "redacted_prompt_preview": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters. Detected language: en Deterministic extracted constraints: [{'name': 'wavelength', 'value': 1550.0, 'unit': 'nm', 'status': 'confirmed', 'provenance': 'deterministic_regex:nm', 'note': None}, {'name': 'application_hint', 'value': 'waveguide', 'unit': None, 'status': 'inferred', 'provenance': 'deterministic_keyword', 'note': None}] Material references: [{'name': 'Silicon dioxide (SiO2)', 'source': 'builtin', 'status': 'confirmed', 'provenance': 'deterministic_material_keyword',…",
+    "retrieved_context_sources": [
+      "material:sio2",
+      "material:si",
+      "requirement-intake"
+    ],
+    "user_material_details_included": false,
+    "warnings": [
+      "Mock provider only; no network call was performed."
+    ],
+    "output_status": "mocked",
+    "network_call_performed": false
+  },
+  "redacted_prompt_preview": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding and suggest missing simulation parameters. Detected language: en Deterministic extracted constraints: [{'name': 'wavelength', 'value': 1550.0, 'unit': 'nm', 'status': 'confirmed', 'provenance': 'deterministic_regex:nm', 'note': None}, {'name': 'application_hint', 'value': 'waveguide', 'unit': None, 'status': 'inferred', 'provenance': 'deterministic_keyword', 'note': None}] Material references: [{'name': 'Silicon dioxide (SiO2)', 'source': 'builtin', 'status': 'confirmed', 'provenance': 'deterministic_material_keyword',…",
+  "llm_suggestions": [
+    {
+      "status": "proposed",
+      "source": "external_llm_mock",
+      "confirmed": false,
+      "content": "Proposed suggestion: ask for waveguide width, simulation boundary conditions, mesh resolution, and output monitors. This is not confirmed.",
+      "provider": "mock_openai_compatible",
+      "model": "mock-qwen-compatible-preview",
+      "network_call_performed": false
+    }
+  ],
+  "conflicts": [],
+  "upload_performed": false,
+  "tag_or_release_action_performed": false,
+  "optical_correctness_claimed": false,
+  "preview_only": true
+}

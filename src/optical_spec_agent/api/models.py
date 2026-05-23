@@ -260,6 +260,11 @@ class RequirementIntakeApiRequest(RequirementIntakeRequest, ApiRequestBase):
 class RequirementIntakeApiResponse(ApiResponseBase):
     intake: RequirementIntakeResult
     external_llm_called: bool = False
+    prompt_policy_version: str | None = None
+    llm_call_audit: dict[str, Any] | None = None
+    redacted_prompt_preview: str | None = None
+    llm_suggestions: list[dict[str, Any]] = Field(default_factory=list)
+    conflicts: list[dict[str, Any]] = Field(default_factory=list)
     external_solver_executed: bool = False
     upload_performed: bool = False
     tag_or_release_action_performed: bool = False

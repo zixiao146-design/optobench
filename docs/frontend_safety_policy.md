@@ -44,6 +44,10 @@
   display API key values. The provider-status panel must not display API key
   values or trigger a provider call from the provider-status
   panel.
+- rc9+1 Phase 3a LLM controls are confirmation and audit UI only. The external
+  LLM checkbox remains default-off, the user-material-details prompt checkbox
+  remains default-off, redacted prompt previews must not expose secrets, and
+  LLM suggestions must be labelled proposed / not confirmed.
 - The frontend must not display API key values.
 - The Requirement Intake workspace has no solver, upload, tag, or release controls.
 - Local RAG grounding is retrieval evidence, not a correctness proof.

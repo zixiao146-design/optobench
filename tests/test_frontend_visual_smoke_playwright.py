@@ -60,6 +60,8 @@ def test_playwright_smoke_covers_pages_safety_and_forbidden_controls():
         "External LLM",
         "user_must_verify=true",
         "Local RAG grounding is retrieval evidence, not a correctness proof.",
+        "LLM audit and redacted prompt preview",
+        "LLM suggestions",
         "LOCAL_HOSTS",
         "blockedbyclient",
     ]:

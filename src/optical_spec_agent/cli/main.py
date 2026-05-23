@@ -857,6 +857,16 @@ def requirement_intake(
     material_source_mode: str = typer.Option("builtin", "--material-source-mode", help="builtin, user, or merged"),
     user_materials_file: Path | None = typer.Option(None, "--user-materials-file", help="Optional JSON/CSV/text user material file"),
     use_external_llm: bool = typer.Option(False, "--use-external-llm", help="Request opt-in external LLM suggestions"),
+    include_user_material_details_for_llm: bool = typer.Option(
+        False,
+        "--include-user-material-details-for-llm",
+        help="Explicitly include user material details in the redacted LLM prompt preview",
+    ),
+    llm_provider: str = typer.Option(
+        "env",
+        "--llm-provider",
+        help="Requirement-intake LLM provider: env or mock_openai_compatible",
+    ),
     no_rag: bool = typer.Option(False, "--no-rag", help="Disable local lexical RAG grounding"),
     top_k_context: int = typer.Option(5, "--top-k-context", help="Number of local RAG snippets"),
     json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
@@ -874,6 +884,8 @@ def requirement_intake(
         use_rag=not no_rag,
         user_materials=user_materials,
         top_k_context=top_k_context,
+        include_user_material_details_for_llm=include_user_material_details_for_llm,
+        llm_provider=llm_provider,  # type: ignore[arg-type]
     )
     result = run_requirement_intake(request)
     payload = result.model_dump(mode="json")
@@ -947,23 +959,10 @@ def llm_providers(
 ):
     """List external LLM provider metadata without returning API keys."""
 
+    from optical_spec_agent.llm.providers import list_external_llm_provider_metadata
+
     payload: dict[str, Any] = {
-        "providers": [
-            {"provider": "none", "default": True, "called_by_default": False, "api_key_env": None},
-            {
-                "provider": "openai_compatible",
-                "default": False,
-                "called_by_default": False,
-                "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
-            },
-            {
-                "provider": "qwen_dashscope",
-                "default": False,
-                "called_by_default": False,
-                "api_key_env": "DASHSCOPE_API_KEY",
-                "profile": "openai_compatible",
-            },
-        ],
+        "providers": list_external_llm_provider_metadata(),
         "external_llm_called": False,
         "api_key_returned": False,
     }

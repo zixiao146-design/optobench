@@ -17,6 +17,9 @@ readiness status.
 - v1.0.0: not released
 - rc9+1 Phase 2: Requirement Intake frontend integration implemented as a
   preview workspace.
+- rc9+1 Phase 3a: External LLM prompt/redaction/audit hardening is exposed as
+  opt-in confirmation UI, redacted prompt preview, audit metadata, proposed
+  suggestions, and conflict display.
 
 ## MVP goals
 
@@ -75,6 +78,8 @@ readiness status.
   seeing `user_must_verify=true` and conflicts.
 - User can inspect external LLM provider metadata without seeing API keys or
   triggering a provider call.
+- User can inspect LLM audit metadata and redacted prompt preview when external
+  LLM is requested; suggestions remain proposed / not confirmed.
 - All views preserve safety boundary language.
 
 ## Implementation status
@@ -95,6 +100,10 @@ readiness status.
   local RAG is retrieval evidence not a correctness proof, and provider
   metadata never exposes API keys. The provider metadata never exposes API keys
   boundary is part of the Phase 2 frontend acceptance surface.
+- Phase 3a keeps the external LLM request checkbox default-off and adds a
+  default-off user-material-details prompt checkbox. User material details are
+  not sent to prompts unless explicitly selected; no real network provider call
+  is required for the mock preview path.
 - No PyPI/TestPyPI upload controls, tag/release controls, solver-run controls,
   external LLM call buttons, login, cloud backend, or production deployment are
   included. The Requirement Intake workspace includes only a default-off

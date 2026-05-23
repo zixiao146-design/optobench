@@ -41,6 +41,15 @@ scaffold in the LLM Provider Status panel. The panel displays provider metadata
 and required environment-variable names only. It does not display API key
 values, does not require the OpenAI SDK, and does not call Qwen/DashScope.
 
+## rc9+1 Phase 3a
+
+Qwen/DashScope remains an OpenAI-compatible opt-in scaffold. Phase 3a adds
+prompt redaction, audit metadata, and a deterministic `mock_openai_compatible`
+transport for local tests. The mock transport can produce proposed suggestions
+without network access. Real Qwen/DashScope calls remain blocked unless a
+future approved integration supplies a transport, `OSA_ENABLE_EXTERNAL_LLM=1`,
+provider configuration, and an API key environment variable.
+
 ## Boundaries
 
 - External LLM access is opt-in and disabled by default.

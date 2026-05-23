@@ -182,6 +182,7 @@ from optical_spec_agent.optics import (
 from optical_spec_agent.services.spec_service import SpecService
 from optical_spec_agent.rag.index import LocalRagIndex, build_default_rag_documents
 from optical_spec_agent.requirements.service import run_requirement_intake
+from optical_spec_agent.llm.providers import list_external_llm_provider_metadata
 from optical_spec_agent.validation_maturity import (
     BackendValidationMaturityResponse,
     build_backend_validation_maturity_summary,
@@ -1616,6 +1617,11 @@ def agent_requirement_intake(req: RequirementIntakeApiRequest):
     return RequirementIntakeApiResponse(
         intake=result,
         external_llm_called=result.external_llm_called,
+        prompt_policy_version=result.prompt_policy_version,
+        llm_call_audit=result.llm_call_audit,
+        redacted_prompt_preview=result.redacted_prompt_preview,
+        llm_suggestions=result.llm_suggestions,
+        conflicts=result.conflicts,
         external_solver_executed=False,
         upload_performed=False,
         tag_or_release_action_performed=False,
@@ -1736,30 +1742,7 @@ def agent_rag_search(req: RagSearchRequest):
 @router.get("/api/llm/providers", response_model=LLMProvidersResponse)
 def agent_llm_providers():
     return LLMProvidersResponse(
-        providers=[
-            {
-                "provider": "none",
-                "default": True,
-                "called_by_default": False,
-                "api_key_env": None,
-                "notes": ["No external LLM call is made."],
-            },
-            {
-                "provider": "openai_compatible",
-                "default": False,
-                "called_by_default": False,
-                "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
-                "requires": ["OSA_ENABLE_EXTERNAL_LLM=1", "provider config", "API key env"],
-            },
-            {
-                "provider": "qwen_dashscope",
-                "default": False,
-                "called_by_default": False,
-                "api_key_env": "DASHSCOPE_API_KEY",
-                "profile": "openai_compatible",
-                "requires": ["OSA_ENABLE_EXTERNAL_LLM=1", "OSA_LLM_PROVIDER=qwen_dashscope"],
-            },
-        ],
+        providers=list_external_llm_provider_metadata(),
         diagnostics=ApiDiagnostic(
             warnings=["API keys are never returned by this endpoint."],
             limitations=["Provider metadata only; no external LLM call was made."],

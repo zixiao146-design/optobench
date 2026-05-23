@@ -57,6 +57,10 @@ and `v1.0.0` approval remain separate and not granted.
   draft constraints, user material conflicts, local RAG retrieval evidence, and
   provider metadata without API keys, external LLM calls by default, solver
   execution, upload, tag, or release controls.
+- rc9+1 Phase 3a adds external LLM opt-in hardening: redacted prompt previews,
+  `llm_call_audit`, local mock OpenAI-compatible suggestions, and
+  Qwen/DashScope metadata. It does not perform real network LLM calls or return
+  API key values.
 
 ## Report Sections
 
