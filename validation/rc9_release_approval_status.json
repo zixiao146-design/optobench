@@ -1,14 +1,14 @@
 {
-  "schema_version": "rc9_release_approval_status.v5",
+  "schema_version": "rc9_release_approval_status.v6",
   "current_github_prerelease": "v0.9.0rc8",
   "package_version": "0.9.0rc9",
   "target_release": "v0.9.0rc9",
-  "review_status": "tag_manually_created_and_verified",
+  "review_status": "github_release_approved_pending_manual_creation",
   "approvals": {
     "rc9_release_draft": "approved",
     "version_switch_to_0_9_0rc9": "approved",
     "tag_creation_v0_9_0rc9": "manually_created_and_verified",
-    "github_release_v0_9_0rc9": "not_approved",
+    "github_release_v0_9_0rc9": "approved_pending_manual_creation",
     "testpypi_upload_0_9_0rc9": "not_approved",
     "pypi_publication": "not_approved",
     "v1_0_0_release": "not_granted",
@@ -17,13 +17,15 @@
   "approval_records": {
     "rc9_release_draft": "docs/rc9_release_draft_approval_2026-05-22.md",
     "version_switch_to_0_9_0rc9": "docs/rc9_version_switch_approval_2026-05-22.md",
-    "tag_creation_v0_9_0rc9": "docs/rc9_tag_creation_approval_2026-05-22.md"
+    "tag_creation_v0_9_0rc9": "docs/rc9_tag_creation_approval_2026-05-22.md",
+    "github_release_v0_9_0rc9": "docs/rc9_github_release_creation_approval_2026-05-22.md"
   },
   "operation_records": {
     "tag_creation_v0_9_0rc9": "docs/rc9_tag_creation_verification_2026-05-22.md"
   },
   "manual_operation_packets": {
-    "tag_creation_v0_9_0rc9": "docs/rc9_manual_tag_creation_packet.md"
+    "tag_creation_v0_9_0rc9": "docs/rc9_manual_tag_creation_packet.md",
+    "github_release_v0_9_0rc9": "docs/rc9_manual_github_release_creation_packet.md"
   },
   "required_approval_phrases": {
     "rc9_release_draft": "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent.",
@@ -38,6 +40,8 @@
     "release_draft_preparation_approved": true,
     "tag_created_by_maintainer": true,
     "automation_tag_creation_disallowed": true,
+    "github_release_creation_approved_for_manual_action": true,
+    "automation_github_release_creation_disallowed": true,
     "no_github_release_created": true,
     "no_testpypi_upload_performed": true,
     "no_pypi_publication_performed": true,
@@ -55,7 +59,16 @@
     "remote_peeled_tag_ref": "e2a981456899973bb9b455aa3a2ce4d7928f5172\trefs/tags/v0.9.0rc9^{}",
     "tagged_commit": "e2a981456899973bb9b455aa3a2ce4d7928f5172"
   },
+  "github_release_verification": {
+    "release": "v0.9.0rc9",
+    "github_release_created": false,
+    "github_release_absent": true,
+    "checked_command": "gh release view v0.9.0rc9",
+    "checked_result": "release not found"
+  },
   "evidence": {
+    "github_release_creation_approval": "docs/rc9_github_release_creation_approval_2026-05-22.md",
+    "manual_github_release_creation_packet": "docs/rc9_manual_github_release_creation_packet.md",
     "tag_creation_verification": "docs/rc9_tag_creation_verification_2026-05-22.md",
     "tag_creation_approval": "docs/rc9_tag_creation_approval_2026-05-22.md",
     "manual_tag_creation_packet": "docs/rc9_manual_tag_creation_packet.md",
@@ -66,6 +79,7 @@
     "versioning_policy": "docs/versioning_policy.md",
     "release_notes_draft": "docs/release_notes_v0.9.0rc9.md",
     "github_release_draft": "docs/github_release_draft_v0.9.0rc9.md",
-    "release_draft_approval_readiness_suite_json": "validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json"
+    "release_draft_approval_readiness_suite_json": "validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json",
+    "post_tag_readiness_suite_json": "validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json"
   }
 }

@@ -42,7 +42,8 @@ def test_rc9_release_draft_approval_review_records_draft_approval_boundaries():
         "version switch approval: granted and performed",
         "v0.9.0rc9 tag creation: approved for manual maintainer action only",
         "automation tag creation: not allowed by project policy",
-        "GitHub release creation: not approved",
+        "GitHub Release creation: approved for manual maintainer action only",
+        "automation GitHub Release creation: not allowed by project policy",
         "TestPyPI upload: not approved",
         "PyPI publication: not approved",
         "v1.0.0 release approval: not granted",
@@ -63,13 +64,15 @@ def test_rc9_release_draft_approval_review_records_draft_approval_boundaries():
         "Release draft preparation approval is granted",
         "Version switch approval is recorded separately",
         "Tag creation approval is granted for manual maintainer action only",
+        "GitHub Release creation is approved for manual maintainer action only",
         "No automation tag creation is approved by this review",
-        "No GitHub release creation is approved by this review",
+        "No automation GitHub Release creation is approved by this review",
         "No TestPyPI upload is approved by this review",
         "No PyPI publication is approved by this review",
         "No v1.0.0 release is approved by this review",
         "machine-checkable approval status manifest",
         "approved rc9 release draft preparation",
+        "manual GitHub Release approval",
     ]:
         assert phrase in text
 

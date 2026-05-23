@@ -84,11 +84,14 @@ change。
 checks passed；archived 2026-05-22 run 保持为 21-check 历史 evidence。
 Release-draft approval readiness suite run 作为 22-check evidence 记录；它只
 记录 release draft preparation approval scope，不授权 automation tag creation、
-GitHub release creation、TestPyPI upload、PyPI publication、solver execution
-或 v1.0.0。
+automation GitHub Release creation、TestPyPI upload、PyPI publication、solver
+execution 或 v1.0.0。
 Post-tag readiness suite run 作为 22-check evidence 记录；它只记录 tag exists
-from manual maintainer action，不授权 GitHub release creation、TestPyPI
-upload、PyPI publication、solver execution 或 v1.0.0。
+from manual maintainer action，不授权 automation GitHub Release creation、
+TestPyPI upload、PyPI publication、solver execution 或 v1.0.0。
+GitHub-release approval readiness suite run 作为 22-check evidence 记录；它只
+记录 GitHub Release approval for manual maintainer action，不创建或修改
+GitHub Release。
 
 ## Expected Success Markers
 

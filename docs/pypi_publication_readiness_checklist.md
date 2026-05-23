@@ -132,6 +132,9 @@ Before any future TestPyPI or PyPI publication decision, review:
 - `docs/rc9_release_draft_approval_verification_2026-05-22.md`
 - `docs/rc9_tag_creation_approval_2026-05-22.md`
 - `docs/rc9_manual_tag_creation_packet.md`
+- `docs/rc9_github_release_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_github_release_creation_packet.md`
+- `docs/rc9_github_release_preflight_verification_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_release_draft_approval_2026-05-22.json`
 
 The suite can provide a single readiness summary, but no upload command is authorized by the suite, by the evidence index, or by the go/no-go template.
@@ -140,12 +143,13 @@ a passing suite is necessary review input, not sufficient PyPI, TestPyPI, releas
 The v0.9.0rc9 release notes draft and GitHub release draft are prepared under
 the approved release draft preparation scope only. Draft materials and the
 release-draft approval record do not authorize automation tag creation, GitHub
-release creation, TestPyPI upload, PyPI publication, solver execution, or
-v1.0.0. Tag creation approval is recorded for manual maintainer action only
-and does not authorize any upload.
+Release creation by automation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0. Tag creation and GitHub Release creation approvals are
+recorded for manual maintainer action only and do not authorize any upload.
 The `v0.9.0rc9` tag was manually created and verified by the maintainer, but
-this does not authorize TestPyPI upload, PyPI publication, GitHub release
-creation, optional solver execution, or v1.0.0. Post-tag evidence is recorded
+this does not authorize TestPyPI upload, PyPI publication, optional solver
+execution, or v1.0.0. GitHub Release creation is approved for manual maintainer
+action only and still does not authorize TestPyPI or PyPI. Post-tag evidence is recorded
 in `docs/rc9_tag_creation_verification_2026-05-22.md`,
 `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`, and
 `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.

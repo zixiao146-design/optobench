@@ -77,7 +77,9 @@ after `python -m build` when evaluating PyPI/TestPyPI/v1.0 readiness.
 
 - No upload.
 - No automation tag creation.
-- No GitHub release creation.
+- No automation GitHub Release creation.
+- GitHub Release creation approval, when recorded, is manual maintainer action
+  only and is not performed by quality gates.
 - Automatic CI must not upload, publish, create tags/releases, or run optional
   solvers by default.
 - No external solver by default.

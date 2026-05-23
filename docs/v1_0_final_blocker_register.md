@@ -128,12 +128,12 @@ items, and evidence already stable enough for maintainer review.
   publication, or version change.
 - The approval-gated 2026-05-22 readiness suite run is available as current
   22-check evidence. The historical archived 2026-05-22 run remains 21-check
-  evidence. This run does not authorize version switch, automation tag creation, GitHub
-  release creation, TestPyPI upload, PyPI publication, solver execution, or
-  v1.0.0.
+evidence. This run does not authorize version switch, automation tag creation,
+automation GitHub Release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.
 - The rc9 release draft preparation is approved and recorded, and the draft
   materials are scoped to release draft preparation only. They do not authorize
-  automation tag creation, GitHub release creation, TestPyPI upload, PyPI
+  automation tag creation, automation GitHub Release creation, TestPyPI upload, PyPI
   publication, solver execution, or v1.0.0.
 - The release-draft approval readiness suite run is available as 22-check
   evidence:
@@ -144,13 +144,19 @@ items, and evidence already stable enough for maintainer review.
   available.
 - Tag creation approval is recorded for manual maintainer action only; Codex /
   automation must not create or push the tag.
+- GitHub Release creation approval is recorded for manual maintainer action
+  only; Codex / automation must not create or modify the GitHub Release.
 
 ## rc9 Post-tag Evidence
 
 The `v0.9.0rc9` tag was manually created and verified by the maintainer. This
-closes the tag verification evidence item without approving GitHub release
-creation, upload, publication, optional solver execution, or v1.0.0.
+closes the tag verification evidence item. GitHub Release creation is approved
+for manual maintainer action only, while upload, publication, optional solver
+execution, and v1.0.0 remain not approved.
 
 - `docs/rc9_tag_creation_verification_2026-05-22.md`
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
+- `docs/rc9_github_release_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_github_release_creation_packet.md`
+- `docs/rc9_github_release_preflight_verification_2026-05-22.md`

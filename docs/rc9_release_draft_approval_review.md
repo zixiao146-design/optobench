@@ -4,8 +4,9 @@ This is a maintainer approval review record, not release authorization. It
 records the review entry point that led to approved rc9 release draft
 preparation from the post-version-switch `0.9.0rc9` package state. Tag
 creation approval is now recorded separately for manual maintainer action only;
-this review does not approve automation tag creation, GitHub release, or upload
-workflows.
+GitHub Release creation approval is now recorded separately for manual
+maintainer action only; this review does not approve automation tag creation,
+automation GitHub Release creation, or upload workflows.
 
 ## Review Status
 
@@ -14,7 +15,8 @@ workflows.
 - version switch approval: granted and performed
 - v0.9.0rc9 tag creation: approved for manual maintainer action only
 - automation tag creation: not allowed by project policy
-- GitHub release creation: not approved
+- GitHub Release creation: approved for manual maintainer action only
+- automation GitHub Release creation: not allowed by project policy
 - TestPyPI upload: not approved
 - PyPI publication: not approved
 - v1.0.0 release approval: not granted
@@ -27,6 +29,7 @@ workflows.
 - rc9 release draft approval record: prepared
 - rc9 tag creation approval record: prepared
 - manual tag creation packet: prepared
+- manual GitHub Release creation packet: prepared
 - v0.9.0rc9 release notes draft: prepared
 - GitHub release draft text: prepared
 - rc9 release draft decision packet: prepared
@@ -46,6 +49,9 @@ workflows.
 - `docs/rc9_release_draft_approval_2026-05-22.md`
 - `docs/rc9_tag_creation_approval_2026-05-22.md`
 - `docs/rc9_manual_tag_creation_packet.md`
+- `docs/rc9_github_release_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_github_release_creation_packet.md`
+- `docs/rc9_github_release_preflight_verification_2026-05-22.md`
 - `docs/versioning_policy.md`
 - `docs/rc9_v1_readiness_suite_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_2026-05-22.json`
@@ -83,7 +89,7 @@ workflows.
   "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
 - Recorded phrase for manual tag creation approval:
   "I approve creating tag v0.9.0rc9 for optical-spec-agent."
-- Required phrase for future GitHub release creation:
+- Recorded phrase for manual GitHub Release creation approval:
   "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent."
 - Required phrase for future TestPyPI upload:
   "I approve TestPyPI upload for optical-spec-agent version 0.9.0rc9."
@@ -97,7 +103,8 @@ workflows.
 - Tag creation approval is granted for manual maintainer action only by
   `docs/rc9_tag_creation_approval_2026-05-22.md`.
 - No automation tag creation is approved by this review.
-- No GitHub release creation is approved by this review.
+- GitHub Release creation is approved for manual maintainer action only.
+- No automation GitHub Release creation is approved by this review.
 - No TestPyPI upload is approved by this review.
 - No PyPI publication is approved by this review.
 - No v1.0.0 release is approved by this review.
@@ -105,17 +112,18 @@ workflows.
 
 ## Boundary
 
-- This review does not authorize release, upload, automation tag creation,
-  GitHub release creation, solver execution, publication, or any further
+- This review does not authorize upload, automation tag creation,
+  automation GitHub Release creation, solver execution, publication, or any further
   version change.
 - A passing readiness suite is necessary review input, not sufficient release
   approval.
 - Draft release notes and GitHub draft text are future maintainer review input
   only.
 - The machine-checkable approval status manifest records the approved version
-  switch, approved rc9 release draft preparation, and manual tag approval; it
-  does not approve upload, automation tag creation, GitHub release creation,
-  solver execution, publication, or v1.0.0.
+  switch, approved rc9 release draft preparation, manual tag verification, and
+  manual GitHub Release approval; it does not approve upload, automation tag
+  creation, automation GitHub Release creation, solver execution, publication,
+  or v1.0.0.
 - No production-grade physical validation claim is made.
 - No production-grade solver validation claim is made.
 - No formal convergence proof claim is made.
@@ -123,12 +131,15 @@ workflows.
 
 ## Next Safe Action
 
-- Continue maintainer review for GitHub release/upload decisions.
+- Continue maintainer review for upload decisions.
 - If the maintainer chooses to proceed with the approved tag, use
   `docs/rc9_manual_tag_creation_packet.md` manually; Codex / automation must
   not create or push the tag.
-- Wait for explicit maintainer approval phrase before GitHub release creation,
-  TestPyPI upload, PyPI publication, or any further version change.
+- If the maintainer chooses to create the approved GitHub Release, use
+  `docs/rc9_manual_github_release_creation_packet.md` manually; Codex /
+  automation must not run the release commands.
+- Wait for explicit maintainer approval phrase before TestPyPI upload, PyPI
+  publication, or any further version change.
 
 ## Post-tag Verification
 
@@ -140,5 +151,6 @@ tag.
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 
-GitHub release creation, TestPyPI upload, PyPI publication, optional solver
-execution, and v1.0.0 remain not approved.
+GitHub Release creation is approved for manual maintainer action only. Codex /
+automation must not create or modify the GitHub Release. TestPyPI upload, PyPI
+publication, optional solver execution, and v1.0.0 remain not approved.

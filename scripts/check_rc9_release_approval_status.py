@@ -14,18 +14,23 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "validation" / "rc9_release_approval_status.json"
-EXPECTED_SCHEMA = "rc9_release_approval_status.v5"
+EXPECTED_SCHEMA = "rc9_release_approval_status.v6"
 EXPECTED_VERSION = "0.9.0rc9"
 EXPECTED_TAG = "v0.9.0rc9"
 TESTPYPI_UPLOAD = "TestPyPI " + "upload"
 VERSION_SWITCH_APPROVAL = "I approve switching optical-spec-agent from 0.9.0rc9.dev0 to 0.9.0rc9."
 RELEASE_DRAFT_APPROVAL = "I approve preparing the v0.9.0rc9 release draft for optical-spec-agent."
 TAG_CREATION_APPROVAL = "I approve creating tag v0.9.0rc9 for optical-spec-agent."
+GITHUB_RELEASE_APPROVAL = (
+    "I approve creating the GitHub release v0.9.0rc9 for optical-spec-agent."
+)
 VERSION_SWITCH_KEY = "version_switch_to_0_9_0rc9"
 RELEASE_DRAFT_KEY = "rc9_release_draft"
 TAG_CREATION_KEY = "tag_creation_v0_9_0rc9"
+GITHUB_RELEASE_KEY = "github_release_v0_9_0rc9"
 APPROVED_KEYS = {VERSION_SWITCH_KEY, RELEASE_DRAFT_KEY}
 TAG_VERIFIED_STATUS = "manually_created_and_verified"
+GITHUB_RELEASE_PENDING_STATUS = "approved_pending_manual_creation"
 ALLOWED_APPROVAL_STATUSES = {
     "approved",
     "approved_pending_manual_creation",
@@ -37,7 +42,6 @@ ALLOWED_APPROVAL_STATUSES = {
     "pending_maintainer_approval",
 }
 MUST_NOT_BE_APPROVED = {
-    "github_release_v0_9_0rc9",
     "testpypi_upload_0_9_0rc9",
     "pypi_publication",
     "v1_0_0_release",
@@ -154,6 +158,29 @@ def _assert_approval_records(manifest: dict[str, Any]) -> None:
         ],
     )
 
+    release_relative = records.get(GITHUB_RELEASE_KEY)
+    if release_relative != "docs/rc9_github_release_creation_approval_2026-05-22.md":
+        raise CheckError(
+            f"approval_records.{GITHUB_RELEASE_KEY} must point to the GitHub release approval record"
+        )
+    _require_text(
+        ROOT / release_relative,
+        [
+            GITHUB_RELEASE_APPROVAL,
+            "GitHub release creation approval: granted for manual maintainer action",
+            "automation GitHub release creation: not allowed by project policy",
+            "package version: 0.9.0rc9",
+            "target release: v0.9.0rc9",
+            "GitHub release: not created by this task",
+            "This approval record does not create a GitHub release",
+            "This approval record does not run any release creation command",
+            f"{TESTPYPI_UPLOAD}: not approved",
+            "PyPI publication: not approved",
+            "v1.0.0 release approval: not granted",
+            "optional solver execution: not approved",
+        ],
+    )
+
 
 def _assert_operation_records(manifest: dict[str, Any]) -> None:
     records = manifest.get("operation_records")
@@ -184,7 +211,6 @@ def _assert_operation_records(manifest: dict[str, Any]) -> None:
         ],
     )
 
-
 def _assert_manual_operation_packets(manifest: dict[str, Any]) -> None:
     packets = manifest.get("manual_operation_packets")
     if not isinstance(packets, dict):
@@ -200,6 +226,21 @@ def _assert_manual_operation_packets(manifest: dict[str, Any]) -> None:
             "rc9 Manual Tag Creation Packet",
             "Codex / automation must not create the tag",
             "Maintainer must execute tag commands manually",
+            "Manual maintainer commands, do not run from automation",
+        ],
+    )
+
+    release_relative = packets.get(GITHUB_RELEASE_KEY)
+    if release_relative != "docs/rc9_manual_github_release_creation_packet.md":
+        raise CheckError(
+            f"manual_operation_packets.{GITHUB_RELEASE_KEY} must point to the manual GitHub release packet"
+        )
+    _require_text(
+        ROOT / release_relative,
+        [
+            "rc9 Manual GitHub Release Creation Packet",
+            "Codex / automation must not create the GitHub Release",
+            "Maintainer must execute release creation manually",
             "Manual maintainer commands, do not run from automation",
         ],
     )
@@ -274,10 +315,45 @@ def _check_remote_git_tag(
     return remote_present, remote_ref, peeled_ref
 
 
+def _check_github_release_absent(
+    *,
+    warnings: list[str],
+    require_github_release_absent: bool,
+) -> tuple[bool, str | None]:
+    try:
+        result = subprocess.run(
+            ["gh", "release", "view", EXPECTED_TAG],
+            cwd=ROOT,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        message = f"could not check GitHub release state: {exc}"
+        if require_github_release_absent:
+            raise CheckError(message) from exc
+        warnings.append(message)
+        return False, None
+
+    output = (result.stdout + result.stderr).strip()
+    if result.returncode == 0:
+        raise CheckError(f"GitHub release {EXPECTED_TAG} must not exist yet")
+    if "release not found" in output.lower() or "not found" in output.lower():
+        return True, output
+    message = f"could not confirm GitHub release absence: {output}"
+    if require_github_release_absent:
+        raise CheckError(message)
+    warnings.append(message)
+    return False, output
+
+
 def check_manifest(
     manifest_path: Path,
     *,
     require_remote_tag: bool = False,
+    require_github_release_absent: bool = False,
 ) -> dict[str, Any]:
     manifest = _read_json(manifest_path)
     warnings: list[str] = []
@@ -286,8 +362,8 @@ def check_manifest(
         raise CheckError(f"schema_version must be {EXPECTED_SCHEMA}")
     if manifest.get("package_version") != EXPECTED_VERSION:
         raise CheckError(f"package_version must be {EXPECTED_VERSION}")
-    if manifest.get("review_status") != "tag_manually_created_and_verified":
-        raise CheckError("review_status must be tag_manually_created_and_verified")
+    if manifest.get("review_status") != "github_release_approved_pending_manual_creation":
+        raise CheckError("review_status must be github_release_approved_pending_manual_creation")
 
     project_version = _project_version()
     if project_version != EXPECTED_VERSION:
@@ -302,6 +378,8 @@ def check_manifest(
             raise CheckError(f"{approved_key} must be approved")
     if approvals.get(TAG_CREATION_KEY) != TAG_VERIFIED_STATUS:
         raise CheckError(f"{TAG_CREATION_KEY} must be {TAG_VERIFIED_STATUS}")
+    if approvals.get(GITHUB_RELEASE_KEY) != GITHUB_RELEASE_PENDING_STATUS:
+        raise CheckError(f"{GITHUB_RELEASE_KEY} must be {GITHUB_RELEASE_PENDING_STATUS}")
     for key, value in approvals.items():
         if value not in ALLOWED_APPROVAL_STATUSES:
             raise CheckError(f"approval {key} has unsupported status: {value}")
@@ -309,12 +387,17 @@ def check_manifest(
             raise CheckError(f"approval {key} must not be approved")
         if key not in APPROVED_KEYS and value == "approved":
             raise CheckError(f"only {sorted(APPROVED_KEYS)} may be approved")
-        if key != TAG_CREATION_KEY and value in {
+        if key not in {TAG_CREATION_KEY, GITHUB_RELEASE_KEY} and value in {
             "approved_pending_manual_creation",
             "approved_for_manual_creation",
             TAG_VERIFIED_STATUS,
         }:
-            raise CheckError(f"manual tag status is only valid for {TAG_CREATION_KEY}")
+            raise CheckError("manual operation statuses are only valid for tag/GitHub release gates")
+        if key == GITHUB_RELEASE_KEY and value not in {
+            "approved_pending_manual_creation",
+            "approved_for_manual_creation",
+        }:
+            raise CheckError(f"{GITHUB_RELEASE_KEY} must remain pending manual creation")
 
     safety = manifest.get("safety_boundaries")
     if not isinstance(safety, dict) or not safety:
@@ -327,6 +410,8 @@ def check_manifest(
         "release_draft_preparation_approved",
         "tag_created_by_maintainer",
         "automation_tag_creation_disallowed",
+        "github_release_creation_approved_for_manual_action",
+        "automation_github_release_creation_disallowed",
         "no_github_release_created",
         "no_testpypi_upload_performed",
         "no_pypi_publication_performed",
@@ -358,6 +443,10 @@ def check_manifest(
         warnings=warnings,
         require_remote_tag=require_remote_tag,
     )
+    github_release_absent, github_release_check = _check_github_release_absent(
+        warnings=warnings,
+        require_github_release_absent=require_github_release_absent,
+    )
 
     tag_verification = manifest.get("tag_verification")
     if not isinstance(tag_verification, dict):
@@ -373,6 +462,16 @@ def check_manifest(
     if remote_ref and tag_verification.get("remote_tag_ref") != remote_ref:
         raise CheckError("tag_verification.remote_tag_ref must match remote git tag")
 
+    github_release_verification = manifest.get("github_release_verification")
+    if not isinstance(github_release_verification, dict):
+        raise CheckError("github_release_verification must be an object")
+    if github_release_verification.get("release") != EXPECTED_TAG:
+        raise CheckError("github_release_verification.release must be v0.9.0rc9")
+    if github_release_verification.get("github_release_created") is not False:
+        raise CheckError("github_release_verification.github_release_created must be false")
+    if require_github_release_absent and github_release_verification.get("github_release_absent") is not True:
+        raise CheckError("github_release_verification.github_release_absent must be true")
+
     return {
         "schema_version": manifest["schema_version"],
         "status": "passed",
@@ -386,12 +485,17 @@ def check_manifest(
         "version_switch_performed": True,
         "rc9_release_draft_approved": True,
         "tag_manually_created_and_verified": True,
+        "github_release_approved_for_manual_creation": True,
+        "github_release_created": False,
+        "github_release_absent": github_release_absent,
+        "github_release_check": github_release_check,
         "local_tag_present": local_tag_present,
         "remote_tag_present": remote_tag_present,
         "remote_tag_ref": remote_ref,
         "remote_peeled_tag_ref": peeled_ref,
         "tagged_commit": tagged_commit,
         "automation_tag_creation_allowed": False,
+        "automation_github_release_creation_allowed": False,
         "no_github_release_created": True,
         "no_upload_performed": True,
         "warnings": warnings,
@@ -407,6 +511,11 @@ def main() -> int:
         action="store_true",
         help="Fail if the remote v0.9.0rc9 tag cannot be verified",
     )
+    parser.add_argument(
+        "--require-github-release-absent",
+        action="store_true",
+        help="Fail if GitHub release absence cannot be verified",
+    )
     args = parser.parse_args()
 
     manifest_path = Path(args.manifest)
@@ -414,7 +523,11 @@ def main() -> int:
         manifest_path = ROOT / manifest_path
 
     try:
-        summary = check_manifest(manifest_path, require_remote_tag=args.require_remote_tag)
+        summary = check_manifest(
+            manifest_path,
+            require_remote_tag=args.require_remote_tag,
+            require_github_release_absent=args.require_github_release_absent,
+        )
     except CheckError as exc:
         print(f"RC9 RELEASE APPROVAL STATUS CHECK FAILED: {exc}", file=sys.stderr)
         return 1

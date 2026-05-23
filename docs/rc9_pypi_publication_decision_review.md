@@ -117,7 +117,7 @@ solver execution, publication, or version change.
 The v0.9.0rc9 release notes draft, GitHub release draft text, and
 `docs/rc9_release_draft_decision_packet.md` are available under the approved
 release draft preparation scope only. They do not authorize further version
-change, automation tag creation, GitHub release creation, TestPyPI upload, PyPI
+change, automation tag creation, automation GitHub Release creation, TestPyPI upload, PyPI
 publication, solver execution, or v1.0.0.
 The rc9 release-draft approval review records approved release draft
 preparation in `docs/rc9_release_draft_approval_review.md`, and

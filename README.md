@@ -228,11 +228,17 @@ and the post-tag readiness suite evidence is
 with JSON report
 `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`.
 Codex / automation must not create or push the tag under
-[`docs/versioning_policy.md`](docs/versioning_policy.md); GitHub release
-creation remains not approved, and the current GitHub Release/prerelease page
-remains `v0.9.0rc8` until a GitHub Release is separately approved and created.
-TestPyPI upload, PyPI publication, optional solver execution, and v1.0.0 remain
-not approved.
+[`docs/versioning_policy.md`](docs/versioning_policy.md). GitHub Release
+creation is now approved for manual maintainer action only and recorded in
+[`docs/rc9_github_release_creation_approval_2026-05-22.md`](docs/rc9_github_release_creation_approval_2026-05-22.md),
+with a manual operation packet in
+[`docs/rc9_manual_github_release_creation_packet.md`](docs/rc9_manual_github_release_creation_packet.md)
+and pre-release verification in
+[`docs/rc9_github_release_preflight_verification_2026-05-22.md`](docs/rc9_github_release_preflight_verification_2026-05-22.md).
+Codex / automation must not create or modify the GitHub Release, and the
+current GitHub Release/prerelease page remains `v0.9.0rc8` until the maintainer
+performs that manual action. TestPyPI upload, PyPI publication, optional solver
+execution, and v1.0.0 remain not approved.
 The validation maturity matrix classifies calculators, materials, application
 domains, adapter metadata, sub-agent sessions, and the frontend UI/demo surface
 without upgrading any of them into production-grade physical validation or

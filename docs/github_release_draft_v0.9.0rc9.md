@@ -5,8 +5,10 @@ and verified by the maintainer, the GitHub release has not been created, and
 no TestPyPI or PyPI upload has been performed.
 rc9 release draft preparation is approved and recorded. Tag creation approval
 is recorded for manual maintainer action only; Codex / automation must not
-create or push the tag. GitHub release creation, TestPyPI upload, PyPI
-publication, optional solver execution, and v1.0.0 remain not approved.
+create or push the tag. GitHub Release creation is approved for manual
+maintainer action only; Codex / automation must not create or modify the
+release. TestPyPI upload, PyPI publication, optional solver execution, and
+v1.0.0 remain not approved.
 
 ## English Summary
 
@@ -41,6 +43,8 @@ evidence，并继续保持保守的验证边界。
   separately gated.
 - Tag creation approval is granted for manual maintainer action only.
 - Automation tag creation is not allowed by project policy.
+- GitHub Release creation approval is granted for manual maintainer action only.
+- Automation GitHub Release creation is not allowed by project policy.
 
 ## Verification
 
@@ -62,7 +66,7 @@ evidence，并继续保持保守的验证边界。
 - No PyPI publish.
 - No TestPyPI upload.
 - No automation tag creation.
-- No GitHub release creation.
+- No automation GitHub Release creation.
 - No production-grade physical validation.
 - No production-grade solver validation.
 - No formal convergence proof.
@@ -77,7 +81,7 @@ evidence，并继续保持保守的验证边界。
 - v0.9.0rc8 tag remains unchanged.
 - v0.9.0rc9 tag creation approval is recorded for manual maintainer action
   only.
-- This task does not create a tag, push a tag, create a GitHub release, upload
+- This task does not create a tag, push a tag, create a GitHub Release, upload
   TestPyPI, or publish PyPI.
 - Version is now 0.9.0rc9 after the separate approved version switch.
 - `docs/rc9_release_draft_approval_review.md` and
@@ -94,6 +98,7 @@ automation did not create or push the tag.
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`
 - `validation/readiness/rc9_v1_readiness_suite_post_tag_2026-05-22.json`
 
-GitHub release creation remains not approved and this draft text is still only
-draft text. TestPyPI upload, PyPI publication, optional solver execution, and
-v1.0.0 remain not approved.
+GitHub Release creation approval is recorded for manual maintainer action only,
+and this draft text is still only draft text until the maintainer manually
+creates the release. TestPyPI upload, PyPI publication, optional solver
+execution, and v1.0.0 remain not approved.

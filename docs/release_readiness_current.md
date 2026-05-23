@@ -526,11 +526,12 @@ Current v1.0 evidence artifacts:
   `v1.0.0` release criteria.
 - The v1.0 planning package is review-ready; `v1.0.0` release approval,
   PyPI publication approval, TestPyPI upload approval, automation tag creation,
-  and GitHub release creation are not granted. v0.9.0rc9 release draft
-  preparation is approved and recorded, and tag creation approval is granted
-  for manual maintainer action only.
+  and automation GitHub Release creation are not granted. v0.9.0rc9 release
+  draft preparation is approved and recorded, tag creation is manually verified,
+  and GitHub Release creation approval is granted for manual maintainer action
+  only.
 - The current selected next track is continued maintainer review for manual
-  tag execution, release, upload, and publication decisions.
+  GitHub Release execution, upload, and publication decisions.
 - The public contract freeze is approved for the documented surface.
 - Do not move `v0.9.0rc1`, `v0.9.0rc2`, `v0.9.0rc3`, `v0.9.0rc4`,
   `v0.9.0rc5`, `v0.9.0rc6`, `v0.9.0rc7`, or `v0.9.0rc8`.
@@ -701,6 +702,6 @@ Current readiness now includes a conservative validation maturity layer:
   gives maintainers a consistent review record for future rc9 release draft,
   PyPI, and v1.0 decisions.
 - The unified suite does not authorize TestPyPI upload, PyPI publication,
-  automation tag creation, GitHub release creation, solver execution, version
-  change, or `v1.0.0`. Tag creation approval is manual-only and remains outside
-  Codex/automation.
+  automation tag creation, automation GitHub Release creation, solver
+  execution, version change, or `v1.0.0`. Tag creation and GitHub Release
+  creation approvals are manual-only and remain outside Codex/automation.

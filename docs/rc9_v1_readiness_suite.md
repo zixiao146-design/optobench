@@ -82,6 +82,8 @@ The tag was manually created and verified by the maintainer; automation tag
 creation remains disallowed.
 The rc9 version switch to `0.9.0rc9` is approved and performed.
 Tag creation approval is recorded for manual maintainer action only.
+GitHub Release creation approval is recorded for manual maintainer action only;
+automation GitHub Release creation remains disallowed.
 
 The 2026-05-22 no-skip readiness suite run is available as evidence. This run
 does not authorize release, upload, tag/release creation, solver execution,
@@ -93,16 +95,19 @@ expected to report 22 checks passed when all current gates pass. The archived
 The approval-gated 2026-05-22 readiness suite run is available as current
 22-check evidence. The post-version-switch readiness suite run is also
 available as 22-check evidence. These runs do not authorize automation tag
-creation, GitHub release creation, TestPyPI upload, PyPI publication, solver
-execution, or v1.0.0.
+creation, automation GitHub Release creation, TestPyPI upload, PyPI
+publication, solver execution, or v1.0.0.
 The release-draft approval readiness suite run is available as 22-check
 evidence. It records the approved release draft preparation scope only and does
-not authorize automation tag creation, GitHub release creation, TestPyPI
+not authorize automation tag creation, automation GitHub Release creation, TestPyPI
 upload, PyPI publication, solver execution, or v1.0.0.
 The post-tag readiness suite run is available as 22-check evidence. It records
-that the tag exists from manual maintainer action and does not authorize GitHub
-release creation, TestPyPI upload, PyPI publication, solver execution, or
-v1.0.0.
+that the tag exists from manual maintainer action and does not authorize
+automation GitHub Release creation, TestPyPI upload, PyPI publication, solver
+execution, or v1.0.0.
+The GitHub-release approval readiness suite run is available as 22-check
+evidence. It records GitHub Release approval for manual maintainer action only
+and does not create or modify the GitHub Release.
 
 ## Expected Success Markers
 

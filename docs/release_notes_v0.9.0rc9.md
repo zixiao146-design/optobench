@@ -10,7 +10,8 @@ solver execution, or any further version change.
 - v0.9.0rc9 tag: manually created and verified by maintainer
 - v0.9.0rc9 tag creation approval: granted for manual maintainer action only
 - automation tag creation: not allowed by project policy
-- GitHub release: not created
+- GitHub release creation approval: granted for manual maintainer action only
+- GitHub release: not created by this task
 - TestPyPI upload: not approved / not performed
 - PyPI publication: not approved / not published
 - version switch from 0.9.0rc9.dev0 to 0.9.0rc9: approved and performed
@@ -27,7 +28,8 @@ frozen-surface compatibility, validation claim audit, application benchmarks,
 and no-default solver/upload/tag boundaries are grouped for maintainer review.
 The approved version switch from `0.9.0rc9.dev0` to `0.9.0rc9` is complete,
 and the `v0.9.0rc9` tag was manually created and verified by the maintainer.
-GitHub release creation remains not approved.
+GitHub Release creation is now approved for manual maintainer action only, but
+Codex / automation must not create or modify the release.
 rc9 release draft preparation is approved and recorded in
 `docs/rc9_release_draft_approval_2026-05-22.md`; this approval does not create
 a tag, create a GitHub release, upload TestPyPI, publish PyPI, execute solvers,
@@ -58,6 +60,8 @@ Codex / automation must not create or push the tag.
   available.
 - Tag creation approval is manual-only; automation tag creation remains
   prohibited.
+- GitHub Release creation approval is manual-only; automation GitHub Release
+  creation remains prohibited.
 
 ## Verification
 
@@ -90,7 +94,7 @@ uploaded.
 - No PyPI publish.
 - No TestPyPI upload.
 - No automation tag creation.
-- No GitHub release creation.
+- No automation GitHub Release creation.
 - No production-grade physical validation.
 - No production-grade solver validation.
 - No formal convergence proof.
@@ -115,6 +119,9 @@ uploaded.
 - `docs/rc9_release_draft_approval_verification_2026-05-22.md`
 - `docs/rc9_tag_creation_approval_2026-05-22.md`
 - `docs/rc9_manual_tag_creation_packet.md`
+- `docs/rc9_github_release_creation_approval_2026-05-22.md`
+- `docs/rc9_manual_github_release_creation_packet.md`
+- `docs/rc9_github_release_preflight_verification_2026-05-22.md`
 - `docs/rc9_version_switch_preflight_checklist.md`
 - `docs/rc9_version_switch_approval_2026-05-22.md`
 - `docs/rc9_version_switch_verification_2026-05-22.md`
@@ -127,6 +134,11 @@ uploaded.
 The `v0.9.0rc9` tag was manually created and verified by the maintainer after
 release draft preparation approval. Codex / automation did not create or push
 the tag.
+
+GitHub Release creation approval is recorded for manual maintainer action only.
+Codex / automation must not create or modify the GitHub Release. TestPyPI
+upload, PyPI publication, optional solver execution, and v1.0.0 remain not
+approved.
 
 - `docs/rc9_tag_creation_verification_2026-05-22.md`
 - `docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md`

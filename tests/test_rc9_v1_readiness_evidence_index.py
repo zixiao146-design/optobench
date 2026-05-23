@@ -77,7 +77,8 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "No TestPyPI or PyPI upload is approved",
         "Tag creation approval is granted for manual maintainer action only",
         "No automation tag creation is approved",
-        "No GitHub release creation is approved",
+        "GitHub Release creation approval is granted for manual maintainer action only",
+        "No automation GitHub Release creation is approved",
         "docs/rc9_v1_readiness_suite_review_decision.md",
         "docs/rc9_v1_go_no_go_current_status.md",
         "docs/rc9_v1_readiness_suite_run_2026-05-22.md",
@@ -95,6 +96,9 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "docs/rc9_release_draft_approval_verification_2026-05-22.md",
         "docs/rc9_tag_creation_approval_2026-05-22.md",
         "docs/rc9_manual_tag_creation_packet.md",
+        "docs/rc9_github_release_creation_approval_2026-05-22.md",
+        "docs/rc9_manual_github_release_creation_packet.md",
+        "docs/rc9_github_release_preflight_verification_2026-05-22.md",
         "docs/rc9_tag_creation_preflight_verification_2026-05-22.md",
         "docs/rc9_tag_creation_verification_2026-05-22.md",
         "docs/rc9_v1_readiness_suite_post_tag_run_2026-05-22.md",
@@ -120,7 +124,7 @@ def test_rc9_v1_readiness_evidence_index_records_commands_relevance_and_boundari
         "archived 2026-05-22 run remains a historical 21-check",
         "approval-gated 2026-05-22 readiness suite run is available as current",
         "historical archived 2026-05-22 run remains 21-check evidence",
-        "This run does not authorize version switch, automation tag creation, GitHub release",
+        "This run does not authorize version switch, automation tag creation, automation GitHub Release",
         "optional solver",
     ]:
         assert phrase in text
