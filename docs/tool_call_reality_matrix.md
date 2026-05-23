@@ -1,7 +1,7 @@
 # Tool-call Reality Matrix
 
 Current public prerelease: v0.9.0rc8. Current main development version:
-`0.9.0rc9.dev0`.
+`0.9.0rc9`.
 
 This matrix records what the backend actually imports, calls, skips, or blocks.
 It is intended to answer whether the Agent Studio sub-agents are real backend
@@ -63,6 +63,11 @@ golden coverage and review questions, run
 | `optical_language.map_source_monitor_to_adapter` | yes through API and agent session | yes | Maps source/monitor/observable intent to adapter-native preview semantics. |
 | `adapter_native_golden.check` | yes through backend smoke script | yes | Verifies five adapter-native golden preview cases and strict metadata diffs without solver execution. |
 | `adapter_native_golden.coverage_report` | yes through backend capability report and API | yes | Builds a machine-readable coverage matrix for Meep, MPB, Gmsh, Elmer, and Optiland golden preview cases. |
+| `requirement_intake.run` | yes through API/CLI | yes | Deterministic draft intake with local lexical grounding; no external LLM call by default. |
+| `user_material_library.validate` | yes through API/CLI | yes | Parses JSON/CSV/text user materials as `user_must_verify=true` preview records. |
+| `user_material_library.merge` | yes through API | yes | Records conflicts with builtin materials without silently overwriting them. |
+| `local_rag.search` | yes through API/CLI | yes | Local lexical retrieval only; not a correctness proof. |
+| `llm_providers.metadata` | yes through API/CLI | yes | Reports provider scaffold metadata without returning API keys or calling providers. |
 
 ## External Solvers
 

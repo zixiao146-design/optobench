@@ -23,6 +23,11 @@ def test_cli_api_parity_doc_maps_major_cli_surface_to_api():
         "POST /api/validate",
         "POST /api/workflow-plan",
         "POST /api/adapter-preview",
+        "POST /api/requirements/intake",
+        "POST /api/materials/user-library/validate",
+        "POST /api/materials/user-library/merge",
+        "POST /api/rag/search",
+        "GET /api/llm/providers",
         "POST /api/agent-session",
         "command-center task session",
         "External solvers are not run by default",
@@ -51,6 +56,13 @@ def test_cli_api_parity_doc_maps_major_cli_surface_to_api():
         "docs/api_curl_examples.md",
         "scripts/smoke_agent_api.sh",
         "scripts/check_api_fixtures.py",
+        "optical-spec requirement-intake --json",
+        "optical-spec material-validate --json",
+        "optical-spec rag-search --json",
+        "optical-spec llm-providers --json",
+        "user_must_verify=true",
+        "not a correctness proof",
+        "no API keys returned",
     ]
     for phrase in required:
         assert phrase in text

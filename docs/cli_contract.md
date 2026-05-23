@@ -1,9 +1,9 @@
 # CLI Contract
 
-Version scope: current public prerelease `v0.9.0rc7`; current `main` development
-version `0.9.0rc9.dev0`. The `v0.9.0rc8` GitHub prerelease has been created, and the `v0.9.0rc9` tag has not been created, PyPI remains
-unpublished, TestPyPI contains the `0.9.0rc6.dev0` development package, and
-TestPyPI upload for `0.9.0rc8` has not been performed.
+Version scope: current package version `0.9.0rc9`. The `v0.9.0rc9` tag and
+GitHub prerelease were manually created and verified by the maintainer. PyPI
+remains unpublished, TestPyPI contains the `0.9.0rc6.dev0` development package,
+and TestPyPI/PyPI uploads remain not approved.
 
 The `optical-spec` console script is the supported command-line entry point:
 
@@ -31,6 +31,10 @@ optical-spec = "optical_spec_agent.cli.main:app"
 | `workflow-run` | Run a synchronous local workflow and write `workflow_run.json`. | Preview workflow |
 | `workflow-replay` | Replay an existing workflow run with deterministic local settings. | Preview workflow |
 | `workflow-report` | Render workflow artifacts as Markdown or JSON. | Preview workflow |
+| `requirement-intake` | Parse optical design requirements into draft fields, questions, and local grounding. | Preview intake |
+| `material-validate` | Validate user-supplied material JSON/CSV/text as user-must-verify data. | Preview material intake |
+| `rag-search` | Search the local lexical grounding index. | Preview local RAG |
+| `llm-providers` | List external LLM provider scaffold metadata without returning secrets. | Preview provider metadata |
 
 ## Stable arguments and options
 
@@ -47,6 +51,12 @@ optical-spec = "optical_spec_agent.cli.main:app"
 - `workflow-run TEXT` supports parser/tool selection, `--output-dir`,
   `--no-execute`, `--execute-meep`, diagnostics flags, strictness flags, and
   `--json`.
+- `requirement-intake --text TEXT` supports `--language-hint`,
+  `--material-source-mode`, `--application-hint`, `--top-k-context`,
+  `--use-external-llm`, `--no-rag`, and `--json`.
+- `material-validate --file PATH` supports `--format` and `--json`.
+- `rag-search --query TEXT` supports `--top-k` and `--json`.
+- `llm-providers` supports `--json`.
 
 The help text is the source of truth for incidental wording. Contract tests
 assert stable fragments rather than full rich-formatted help snapshots.
@@ -58,6 +68,13 @@ assert stable fragments rather than full rich-formatted help snapshots.
 - `parse --output` writes an `OpticalSpec` JSON file.
 - `adapter-list --json` returns a top-level object with an `adapters` array.
 - `workflow-plan --json` returns a `workflow_plan.v0.9` compatible object.
+- `requirement-intake --json` returns draft intake fields, safety flags, local
+  context, and optional warnings; `external_llm_called=false` by default.
+- `material-validate --json` returns user-material validation records,
+  warnings, and `user_must_verify=true`.
+- `rag-search --json` returns local lexical contexts; it is not a correctness
+  proof.
+- `llm-providers --json` returns provider metadata and never returns API keys.
 - Workflow commands write artifacts under the requested output directory.
 
 ## Research-preview commands
@@ -73,6 +90,9 @@ Default CLI paths must not require external LLM providers or external solvers.
 The mock LLM provider is deterministic and local. External solver execution is
 manual and explicit, currently only through `meep-run` or external commands run
 by the user.
+Requirement intake, user material validation, local RAG search, and provider
+metadata listing are local preview commands. They do not run solvers, upload
+packages, create tags/releases, or call external LLMs by default.
 
 ## Offline examples
 
@@ -83,6 +103,10 @@ optical-spec validate examples/specs/minimal_nanoparticle.json
 optical-spec parse examples/specs/minimal_nanoparticle.json --json
 optical-spec adapter-list --json
 optical-spec workflow-plan examples/workflows/local_preview_request.json --json
+optical-spec requirement-intake --text "Design a Si waveguide at 1550 nm with Meep FDTD" --json
+optical-spec material-validate --file examples/api/user_material_validate_request.json --json
+optical-spec rag-search --query "Si waveguide 1550 nm" --json
+optical-spec llm-providers --json
 ```
 
 The JSON example fixtures are documented in `examples/README.md` and tested by

@@ -1,0 +1,9 @@
+{
+  "text": "Design a Si waveguide at 1550 nm with Meep FDTD and silica cladding.",
+  "language_hint": "en",
+  "material_source_mode": "builtin",
+  "use_external_llm": false,
+  "use_rag": true,
+  "application_hint": "waveguide",
+  "top_k_context": 3
+}

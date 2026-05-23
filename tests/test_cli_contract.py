@@ -69,6 +69,10 @@ def test_optical_spec_help_lists_public_commands():
         "workflow-run",
         "workflow-replay",
         "workflow-report",
+        "requirement-intake",
+        "material-validate",
+        "rag-search",
+        "llm-providers",
     ]:
         assert command in result.stdout
 
@@ -89,6 +93,10 @@ def test_documented_help_fragments_remain_available():
         ("validate", "--help"): ["PATH"],
         ("adapter-list", "--help"): ["--json"],
         ("workflow-plan", "--help"): ["--parser", "--llm-provider", "--tool", "--json"],
+        ("requirement-intake", "--help"): ["--text", "--use-external-llm", "--json"],
+        ("material-validate", "--help"): ["--file", "--format", "--json"],
+        ("rag-search", "--help"): ["--query", "--top-k", "--json"],
+        ("llm-providers", "--help"): ["--json"],
     }
     for args, fragments in help_checks.items():
         result = _run_cli(*args)
@@ -142,6 +150,29 @@ def test_offline_json_commands_have_stable_top_level_shape(tmp_path):
     assert plan_data["schema_version"] == "workflow_plan.v0.9"
     assert plan_data["selected_tool"] == "mpb"
     assert plan_data["execute_policy"] == "no_execute_by_default"
+
+    intake = _run_cli(
+        "requirement-intake",
+        "--text",
+        "Design a Si waveguide at 1550 nm with Meep FDTD.",
+        "--json",
+    )
+    assert intake.returncode == 0, intake.stdout + intake.stderr
+    intake_data = json.loads(intake.stdout)
+    assert {"original_text", "safety_flags", "external_llm_called"} <= set(intake_data)
+    assert intake_data["safety_flags"]["external_llm_called"] is False
+
+    rag = _run_cli("rag-search", "--query", "Si waveguide 1550 nm", "--json")
+    assert rag.returncode == 0, rag.stdout + rag.stderr
+    rag_data = json.loads(rag.stdout)
+    assert {"query", "contexts", "retrieval_mode"} <= set(rag_data)
+    assert rag_data["retrieval_mode"] == "local_lexical"
+
+    providers = _run_cli("llm-providers", "--json")
+    assert providers.returncode == 0, providers.stdout + providers.stderr
+    provider_data = json.loads(providers.stdout)
+    assert {"providers", "external_llm_called", "api_key_returned"} <= set(provider_data)
+    assert provider_data["api_key_returned"] is False
 
 
 def test_parse_rule_json_is_offline_default_path():

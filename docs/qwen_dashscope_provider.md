@@ -1,0 +1,44 @@
+# Qwen / DashScope Provider Scaffold
+
+The Qwen / DashScope provider is currently an opt-in, OpenAI-compatible
+configuration scaffold. It does not perform network calls by default and it
+does not add any external LLM SDK to default dependencies.
+
+## Configuration Profile
+
+Example environment variable names:
+
+```bash
+OSA_ENABLE_EXTERNAL_LLM=1
+OSA_LLM_PROVIDER=qwen_dashscope
+OSA_LLM_MODEL=<model-name>
+OSA_LLM_BASE_URL=<openai-compatible-base-url>
+OSA_LLM_API_KEY_ENV=DASHSCOPE_API_KEY
+DASHSCOPE_API_KEY=<secret-from-env>
+```
+
+The example intentionally uses placeholders. Do not write real API keys into
+code, fixtures, tests, docs, logs, or workflow output.
+
+## Behavior
+
+- Default provider: `none`.
+- Default call state: `external_llm_called=false`.
+- If `use_external_llm=true` but `OSA_ENABLE_EXTERNAL_LLM=1` is not set, no
+  provider is called and a warning is returned.
+- If `OSA_ENABLE_EXTERNAL_LLM=1` is set but the configured API key environment
+  variable is missing, no provider is called and a warning is returned.
+- If a provider integration is unavailable, the intake result returns warnings
+  rather than failing the whole request.
+
+Any future Qwen/DashScope call must be explicit, mocked in tests, and treated
+as draft/proposed/inferred assistance only.
+
+## Boundaries
+
+- External LLM access is opt-in and disabled by default.
+- API keys are read from environment variables only and are never returned.
+- User materials are not sent to an external LLM unless a future user flow
+  explicitly opts in.
+- LLM output is not confirmed evidence.
+- No solver execution, upload, tag, or release action is authorized.

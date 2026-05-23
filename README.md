@@ -453,11 +453,27 @@ Local Agent API readiness is now tracked in
 [`docs/cli_api_parity.md`](docs/cli_api_parity.md). The API exposes local
 health/version, adapter registry, schema, parse, validate, workflow-plan,
 adapter-preview, validation-evidence, and readiness endpoints for Agent Studio.
+rc9+1 Phase 1 adds preview requirement intake, user material library,
+local lexical RAG grounding, and external LLM provider scaffold surfaces:
+[`docs/requirement_intake.md`](docs/requirement_intake.md),
+[`docs/user_material_library.md`](docs/user_material_library.md),
+[`docs/local_rag_grounding.md`](docs/local_rag_grounding.md),
+[`docs/external_llm_policy.md`](docs/external_llm_policy.md), and
+[`docs/qwen_dashscope_provider.md`](docs/qwen_dashscope_provider.md).
+The matching local API/CLI surfaces are `POST /api/requirements/intake`,
+`POST /api/materials/user-library/validate`,
+`POST /api/materials/user-library/merge`, `POST /api/rag/search`,
+`GET /api/llm/providers`, `optical-spec requirement-intake`,
+`optical-spec material-validate`, `optical-spec rag-search`, and
+`optical-spec llm-providers`.
 The local frontend MVP is implemented under [`frontend/`](frontend/), and the
 API/frontend stack keeps the same default boundaries: no external solver
 execution, no external LLM call, no proprietary solver dependency, no network
 requirement for documented local examples, no production-grade physical
 validation claim, and no formal convergence proof claim.
+User material records are `user_must_verify=true`; local RAG grounding is not a
+correctness proof; external LLM providers are opt-in scaffolds only and are not
+called by default.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

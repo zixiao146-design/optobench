@@ -112,6 +112,11 @@ approval remain separate and not granted.
 - Blocked or deferred capabilities: external solver execution, external LLM,
   publication, tag/release, Elmer Level 3, production-grade validation, and
   formal convergence proof.
+- rc9+1 preview intake capabilities: deterministic requirement intake,
+  user-material validation/merge, local lexical RAG grounding, and external LLM
+  provider metadata. These surfaces are local by default, do not call an
+  external LLM without explicit opt-in gates, keep user materials
+  `user_must_verify=true`, and do not prove optical correctness.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

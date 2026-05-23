@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import typer
 from rich.console import Console
@@ -849,6 +850,129 @@ def workflow_report(
         console.print_json(json.dumps(rendered, ensure_ascii=False)) if isinstance(rendered, dict) else console.print(rendered)
 
 
+@app.command("requirement-intake")
+def requirement_intake(
+    text: str = typer.Option(..., "--text", help="Natural language optical design or simulation requirement"),
+    language_hint: str | None = typer.Option(None, "--language-hint", help="Optional language hint"),
+    material_source_mode: str = typer.Option("builtin", "--material-source-mode", help="builtin, user, or merged"),
+    user_materials_file: Path | None = typer.Option(None, "--user-materials-file", help="Optional JSON/CSV/text user material file"),
+    use_external_llm: bool = typer.Option(False, "--use-external-llm", help="Request opt-in external LLM suggestions"),
+    no_rag: bool = typer.Option(False, "--no-rag", help="Disable local lexical RAG grounding"),
+    top_k_context: int = typer.Option(5, "--top-k-context", help="Number of local RAG snippets"),
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Run local preview requirement intake."""
+
+    from optical_spec_agent.requirements import RequirementIntakeRequest, run_requirement_intake
+
+    user_materials = user_materials_file.read_text(encoding="utf-8") if user_materials_file else None
+    request = RequirementIntakeRequest(
+        text=text,
+        language_hint=language_hint,
+        material_source_mode=material_source_mode,  # type: ignore[arg-type]
+        use_external_llm=use_external_llm,
+        use_rag=not no_rag,
+        user_materials=user_materials,
+        top_k_context=top_k_context,
+    )
+    result = run_requirement_intake(request)
+    payload = result.model_dump(mode="json")
+    if json_output:
+        typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+    console.print(f"[green]Detected language:[/green] {result.detected_language}")
+    console.print(f"[green]Confidence:[/green] {result.confidence}")
+    console.print(f"[green]External LLM called:[/green] {result.external_llm_called}")
+    if result.recommended_questions:
+        console.print("[yellow]Recommended questions:[/yellow]")
+        for question in result.recommended_questions:
+            console.print(f"  - {question}")
+
+
+@app.command("material-validate")
+def material_validate(
+    file: Path = typer.Option(..., "--file", help="JSON, CSV, or pasted-text material file"),
+    format_hint: str = typer.Option("auto", "--format", help="auto, json, csv, or text"),
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Validate user material records without uploading or external lookup."""
+
+    from optical_spec_agent.materials.user_library import validate_user_material_records
+
+    payload = file.read_text(encoding="utf-8")
+    records = _parse_user_material_payload_for_cli(payload, format_hint)
+    validation = validate_user_material_records(records)
+    result = validation.model_dump(mode="json")
+    if json_output:
+        typer.echo(json.dumps(result, indent=2, ensure_ascii=False))
+        return
+    style = "green" if validation.valid else "red"
+    console.print(f"[{style}]Valid: {validation.valid}[/{style}]")
+    for warning in validation.warnings:
+        console.print(f"[yellow]Warning:[/yellow] {warning}")
+
+
+@app.command("rag-search")
+def rag_search(
+    query: str = typer.Option(..., "--query", help="Local lexical RAG query"),
+    top_k: int = typer.Option(5, "--top-k", help="Number of snippets"),
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Search local lexical grounding snippets."""
+
+    from optical_spec_agent.rag import LocalRagIndex, build_default_rag_documents
+
+    index = LocalRagIndex(build_default_rag_documents())
+    results = index.search(query, top_k=top_k)
+    payload = {
+        "query": query,
+        "retrieval_mode": "local_lexical",
+        "contexts": [item.model_dump(mode="json") for item in results],
+        "external_llm_called": False,
+        "external_solver_executed": False,
+        "upload_performed": False,
+        "correctness_proof_claimed": False,
+    }
+    if json_output:
+        typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+    for item in results:
+        console.print(f"[green]{item.title}[/green] score={item.score}")
+        console.print(item.snippet)
+
+
+@app.command("llm-providers")
+def llm_providers(
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """List external LLM provider metadata without returning API keys."""
+
+    payload: dict[str, Any] = {
+        "providers": [
+            {"provider": "none", "default": True, "called_by_default": False, "api_key_env": None},
+            {
+                "provider": "openai_compatible",
+                "default": False,
+                "called_by_default": False,
+                "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
+            },
+            {
+                "provider": "qwen_dashscope",
+                "default": False,
+                "called_by_default": False,
+                "api_key_env": "DASHSCOPE_API_KEY",
+                "profile": "openai_compatible",
+            },
+        ],
+        "external_llm_called": False,
+        "api_key_returned": False,
+    }
+    if json_output:
+        typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+    console.print_json(json.dumps(payload, ensure_ascii=False))
+
+
 def _print_workflow_run_summary(payload: dict) -> None:
     status_style = {"success": "green", "warning": "yellow", "error": "red"}.get(
         payload["status"],
@@ -891,6 +1015,28 @@ def _diagnose_error_payload(*, error: str, spec_path: Path, output_dir: Path) ->
         "timeout_detected": False,
         "notes": ["Diagnostics did not run."],
     }
+
+
+def _parse_user_material_payload_for_cli(payload: str, format_hint: str):
+    from optical_spec_agent.materials.user_library import (
+        parse_user_material_csv,
+        parse_user_material_json,
+        parse_user_material_text,
+    )
+
+    normalized = format_hint.strip().lower()
+    if normalized == "json":
+        return parse_user_material_json(payload)
+    if normalized == "csv":
+        return parse_user_material_csv(payload)
+    if normalized == "text":
+        return parse_user_material_text(payload)
+    stripped = payload.strip()
+    if stripped.startswith("{") or stripped.startswith("["):
+        return parse_user_material_json(stripped)
+    if stripped and "," in stripped.splitlines()[0]:
+        return parse_user_material_csv(stripped)
+    return parse_user_material_text(stripped)
 
 
 def _load_spec_file(path: Path) -> OpticalSpec:

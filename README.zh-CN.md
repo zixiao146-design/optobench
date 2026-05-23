@@ -407,9 +407,21 @@ Local Agent API readiness 见 `docs/api_agent_contract.md` 和
 health/version、adapter registry、schema、parse、validate、workflow-plan、
 adapter-preview、validation evidence 和 readiness/status；本地 frontend MVP
 已在 `frontend/` 中实现。
+rc9+1 Phase 1 新增 preview 级 requirement intake、user material library、
+local lexical RAG grounding 和 external LLM provider scaffold，文档见
+`docs/requirement_intake.md`、`docs/user_material_library.md`、
+`docs/local_rag_grounding.md`、`docs/external_llm_policy.md` 和
+`docs/qwen_dashscope_provider.md`。对应本地 API/CLI 为
+`POST /api/requirements/intake`、`POST /api/materials/user-library/validate`、
+`POST /api/materials/user-library/merge`、`POST /api/rag/search`、
+`GET /api/llm/providers`、`optical-spec requirement-intake`、
+`optical-spec material-validate`、`optical-spec rag-search` 和
+`optical-spec llm-providers`。
 API 默认仍不运行外部 solver、不调用外部 LLM、不依赖 proprietary solver、
 不要求网络、不声称 production-grade physical validation，也不声称 formal
 convergence proof。
+用户材料记录全部为 `user_must_verify=true`；local RAG grounding 不是
+correctness proof；external LLM provider 只是 opt-in scaffold，默认不会调用。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

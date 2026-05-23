@@ -14,7 +14,7 @@ def test_api_agent_contract_doc_exists_and_bounds_defaults():
     text = path.read_text(encoding="utf-8")
     assert "Local Agent API Contract" in text
     assert "Current public prerelease: v0.9.0rc8" in text
-    assert "Current main development version: 0.9.0rc9.dev0" in text
+    assert "Current package version: 0.9.0rc9" in text
     assert "API readiness: in progress" in text
     assert "`api_contract_version`: 0.1" in text
     assert "frontend-readiness / candidate API" in text
@@ -55,10 +55,20 @@ def test_api_agent_contract_doc_exists_and_bounds_defaults():
         "POST /api/adapter-preview",
         "GET /api/validation-evidence",
         "GET /api/readiness",
+        "POST /api/requirements/intake",
+        "POST /api/materials/user-library/validate",
+        "POST /api/materials/user-library/merge",
+        "POST /api/rag/search",
+        "GET /api/llm/providers",
         "POST /api/agent-session",
     ]:
         assert endpoint in text
     assert "Agent Command Center" in text
+    assert "Requirement intake returns draft" in text
+    assert "optical spec fields" in text
+    assert "user_must_verify=true" in text
+    assert "correctness proof" in text
+    assert "API keys" in text
     assert "deterministic local Agent Task Session" in text
     assert "Frontend Agent Studio calls this API" in text
 

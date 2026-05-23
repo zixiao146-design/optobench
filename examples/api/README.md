@@ -101,6 +101,15 @@ The manifest also includes Material Library and Agent Collaboration fixtures:
 - `waveguide_sweep_response.json`
 - `waveguide_single_mode_range_request.json`
 - `waveguide_single_mode_range_response.json`
+- `requirement_intake_request.json`
+- `requirement_intake_response.json`
+- `user_material_validate_request.json`
+- `user_material_validate_response.json`
+- `user_material_merge_request.json`
+- `user_material_merge_response.json`
+- `rag_search_request.json`
+- `rag_search_response.json`
+- `llm_providers_response.json`
 
 These fixtures are local preview/design-assist data only. They do not perform
 external material database lookup, solver execution, external LLM calls,
@@ -122,6 +131,10 @@ candidate templates, confidence, and the resulting optical language summary
 without external LLM calls.
 Application domain fixtures show deterministic domain matching and
 material-template cross-check coverage across ten local preview domains.
+Requirement intake, user-material-library, local-RAG, and LLM-provider fixtures
+show the rc9+1 preview intake layer: deterministic draft extraction, local
+lexical grounding, `user_must_verify=true` material records, provider metadata
+without API keys, and `external_llm_called=false` by default.
 They preserve the same no-solver, no-external-LLM, no-upload, no-tag, and
 no-release boundaries.
 

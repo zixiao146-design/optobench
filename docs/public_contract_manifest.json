@@ -148,7 +148,12 @@
       "/api/optical-language/infer",
       "/api/optical-language/diagnose",
       "/api/optical-language/observables/diagnose",
-      "/api/optical-language/adapter-mapping"
+      "/api/optical-language/adapter-mapping",
+      "/api/requirements/intake",
+      "/api/materials/user-library/validate",
+      "/api/materials/user-library/merge",
+      "/api/rag/search",
+      "/api/llm/providers"
     ]
   },
   "maintainer_governance_surface": {

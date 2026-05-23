@@ -1,0 +1,197 @@
+{
+  "external_solver_executed": false,
+  "external_llm_required": false,
+  "proprietary_solver_required": false,
+  "production_grade_validation_claimed": false,
+  "formal_convergence_proof_claimed": false,
+  "api_contract_version": "0.1",
+  "status": "ok",
+  "diagnostics": {
+    "errors": [],
+    "warnings": [
+      "Which observables or monitors should be reported?"
+    ],
+    "missing_fields": [
+      "output_observable_or_monitor"
+    ],
+    "assumptions": [],
+    "limitations": [
+      "Requirement intake is preview/draft only.",
+      "Local RAG grounding is lexical evidence, not a correctness proof.",
+      "External LLM providers are disabled unless explicitly opted in by environment."
+    ],
+    "details": {}
+  },
+  "recommended_next_actions": [
+    "Which observables or monitors should be reported?"
+  ],
+  "intake": {
+    "original_text": "Design a Si waveguide at 1550 nm with Meep FDTD and silica cladding.",
+    "detected_language": "en",
+    "application_domain_candidates": [
+      "waveguide"
+    ],
+    "extracted_constraints": [
+      {
+        "name": "wavelength",
+        "value": 1550.0,
+        "unit": "nm",
+        "status": "confirmed",
+        "provenance": "deterministic_regex:nm",
+        "note": null
+      },
+      {
+        "name": "solver_hint",
+        "value": "meep",
+        "unit": null,
+        "status": "inferred",
+        "provenance": "deterministic_keyword",
+        "note": "Solver hint is inferred from requirement text; no solver is executed."
+      },
+      {
+        "name": "application_hint",
+        "value": "waveguide",
+        "unit": null,
+        "status": "inferred",
+        "provenance": "deterministic_keyword",
+        "note": null
+      }
+    ],
+    "material_references": [
+      {
+        "name": "Silicon dioxide (SiO2)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "SiO2",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Silicon (Si)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Si",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      }
+    ],
+    "missing_inputs": [
+      "output_observable_or_monitor"
+    ],
+    "recommended_questions": [
+      "Which observables or monitors should be reported?"
+    ],
+    "retrieved_context": [
+      {
+        "source_id": "material:sio2",
+        "title": "Silicon dioxide (SiO2)",
+        "snippet": "Silicon dioxide (SiO2) silica oxide fused_silica dielectric low-index dielectric thin film coating waveguide cladding spacer Curated local preview value for examples only; verify against a trusted material database or me",
+        "score": 0.3077,
+        "provenance": "local_lexical_overlap:material:sio2",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "material:si",
+        "title": "Silicon (Si)",
+        "snippet": "Silicon (Si) silicon semiconductor high-index semiconductor waveguide photonic crystal metasurface Curated local preview value for examples only; verify against a trusted material database or measurement before drawing p",
+        "score": 0.2308,
+        "provenance": "local_lexical_overlap:material:si",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "material:gaas",
+        "title": "Gallium arsenide (GaAs)",
+        "snippet": "Gallium arsenide (GaAs) gallium_arsenide semiconductor high-index III-V semiconductor photonic crystal waveguide emitter platform Curated local preview value for examples only; verify against a trusted material database",
+        "score": 0.1538,
+        "provenance": "local_lexical_overlap:material:gaas",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      }
+    ],
+    "llm_used": false,
+    "external_llm_called": false,
+    "llm_suggestions": [],
+    "conflicts": [],
+    "safety_flags": {
+      "external_llm_called": false,
+      "external_solver_executed": false,
+      "upload_performed": false,
+      "tag_or_release_action_performed": false,
+      "production_grade_validation_claimed": false,
+      "formal_convergence_proof_claimed": false,
+      "optical_correctness_claimed": false
+    },
+    "draft_optical_spec_fields": {
+      "draft_status": "proposed",
+      "application_domain_candidates": [
+        "waveguide"
+      ],
+      "materials": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "constraints": [
+        {
+          "name": "wavelength",
+          "value": 1550.0,
+          "unit": "nm",
+          "status": "confirmed",
+          "provenance": "deterministic_regex:nm",
+          "note": null
+        },
+        {
+          "name": "solver_hint",
+          "value": "meep",
+          "unit": null,
+          "status": "inferred",
+          "provenance": "deterministic_keyword",
+          "note": "Solver hint is inferred from requirement text; no solver is executed."
+        },
+        {
+          "name": "application_hint",
+          "value": "waveguide",
+          "unit": null,
+          "status": "inferred",
+          "provenance": "deterministic_keyword",
+          "note": null
+        }
+      ],
+      "solver_hints": [
+        "meep"
+      ],
+      "not_confirmed_by_llm": true
+    },
+    "confidence": 0.95
+  },
+  "external_llm_called": false,
+  "upload_performed": false,
+  "tag_or_release_action_performed": false,
+  "optical_correctness_claimed": false,
+  "preview_only": true
+}

@@ -21,7 +21,7 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 
 - Local base URL: `http://127.0.0.1:8000`
 - API contract version: 0.1
-- Package version: 0.9.0rc9.dev0
+- Package version: 0.9.0rc9
 - UI languages: English and 中文
 - Language preference key: `agent-studio-language`
 - API JSON field names and adapter tool names remain untranslated.
@@ -40,6 +40,11 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 | `POST /api/adapter-preview` | Show generated artifact preview. | `examples/api/adapter_preview_gmsh_request.json` | `examples/api/adapter_preview_gmsh_response.json` | Generates preview content only; does not run the solver. |
 | `GET /api/validation-evidence` | Render validation evidence summary. | none | `examples/api/validation_evidence_response.json` | Evidence summary only; no production-grade claim. |
 | `GET /api/readiness` | Render release/readiness status and next steps. | none | `examples/api/readiness_response.json` | Reports PyPI not published and no v1.0.0 release. |
+| `POST /api/requirements/intake` | Draft requirement intake with local lexical grounding. | `examples/api/requirement_intake_request.json` | `examples/api/requirement_intake_response.json` | Preview only; default `external_llm_called=false`, no solver, upload, tag, or release action. |
+| `POST /api/materials/user-library/validate` | Validate user-supplied material records. | `examples/api/user_material_validate_request.json` | `examples/api/user_material_validate_response.json` | User materials are `user_must_verify=true` and not production material database records. |
+| `POST /api/materials/user-library/merge` | Merge builtin and user materials with conflicts. | `examples/api/user_material_merge_request.json` | `examples/api/user_material_merge_response.json` | Builtin materials are not silently overwritten. |
+| `POST /api/rag/search` | Search local lexical grounding context. | `examples/api/rag_search_request.json` | `examples/api/rag_search_response.json` | Local grounding only; not a correctness proof. |
+| `GET /api/llm/providers` | Show provider metadata. | none | `examples/api/llm_providers_response.json` | API keys are never returned; external LLM calls are disabled by default. |
 
 ## Frontend screens mapped to endpoints
 
@@ -49,6 +54,11 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 - Artifact preview -> `POST /api/adapter-preview`
 - Readiness/status -> `GET /api/readiness`
 - Evidence view -> `GET /api/validation-evidence`
+- Requirement intake -> `POST /api/requirements/intake`
+- User materials -> `POST /api/materials/user-library/validate` and
+  `POST /api/materials/user-library/merge`
+- Grounding search -> `POST /api/rag/search`
+- LLM provider settings -> `GET /api/llm/providers`
 
 ## Implemented MVP
 

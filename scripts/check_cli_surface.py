@@ -36,6 +36,10 @@ CORE_COMMANDS = [
     ("workflow-run",),
     ("workflow-replay",),
     ("workflow-report",),
+    ("requirement-intake",),
+    ("material-validate",),
+    ("rag-search",),
+    ("llm-providers",),
 ]
 
 

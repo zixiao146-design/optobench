@@ -1,0 +1,57 @@
+{
+  "external_solver_executed": false,
+  "external_llm_required": false,
+  "proprietary_solver_required": false,
+  "production_grade_validation_claimed": false,
+  "formal_convergence_proof_claimed": false,
+  "api_contract_version": "0.1",
+  "status": "ok",
+  "diagnostics": {
+    "errors": [],
+    "warnings": [
+      "API keys are never returned by this endpoint."
+    ],
+    "missing_fields": [],
+    "assumptions": [],
+    "limitations": [
+      "Provider metadata only; no external LLM call was made."
+    ],
+    "details": {}
+  },
+  "recommended_next_actions": [],
+  "providers": [
+    {
+      "provider": "none",
+      "default": true,
+      "called_by_default": false,
+      "api_key_env": null,
+      "notes": [
+        "No external LLM call is made."
+      ]
+    },
+    {
+      "provider": "openai_compatible",
+      "default": false,
+      "called_by_default": false,
+      "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
+      "requires": [
+        "OSA_ENABLE_EXTERNAL_LLM=1",
+        "provider config",
+        "API key env"
+      ]
+    },
+    {
+      "provider": "qwen_dashscope",
+      "default": false,
+      "called_by_default": false,
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "profile": "openai_compatible",
+      "requires": [
+        "OSA_ENABLE_EXTERNAL_LLM=1",
+        "OSA_LLM_PROVIDER=qwen_dashscope"
+      ]
+    }
+  ],
+  "external_llm_called": false,
+  "api_key_returned": false
+}

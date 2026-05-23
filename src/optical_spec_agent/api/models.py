@@ -44,6 +44,8 @@ from optical_spec_agent.materials.models import (
     MaterialSuitabilityDiagnostic,
     MaterialSummary,
 )
+from optical_spec_agent.requirements.intake import RequirementIntakeRequest, RequirementIntakeResult
+from optical_spec_agent.rag.index import RetrievedContext
 from optical_spec_agent.optical_language import (
     AdapterSourceMonitorMapping,
     ObservableDiagnostic,
@@ -249,6 +251,69 @@ class MaterialDiagnoseResponse(ApiResponseBase):
     catalog_note: str = (
         "Suitability diagnostics are design-assist only; verify material data independently."
     )
+
+
+class RequirementIntakeApiRequest(RequirementIntakeRequest, ApiRequestBase):
+    pass
+
+
+class RequirementIntakeApiResponse(ApiResponseBase):
+    intake: RequirementIntakeResult
+    external_llm_called: bool = False
+    external_solver_executed: bool = False
+    upload_performed: bool = False
+    tag_or_release_action_performed: bool = False
+    optical_correctness_claimed: bool = False
+    preview_only: bool = True
+
+
+class UserMaterialLibraryRequest(ApiRequestBase):
+    payload: Any = Field(..., description="JSON object/list, CSV text, or pasted material text")
+    format: str = Field("auto", description="auto, json, csv, or text")
+
+
+class UserMaterialLibraryValidateResponse(ApiResponseBase):
+    valid: bool
+    records: list[dict[str, Any]] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    errors: list[str] = Field(default_factory=list)
+    preview_only: bool = True
+    user_must_verify: bool = True
+    external_llm_called: bool = False
+    upload_performed: bool = False
+
+
+class UserMaterialLibraryMergeResponse(ApiResponseBase):
+    builtin_count: int
+    user_count: int
+    merged_count: int
+    conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    records: list[dict[str, Any]] = Field(default_factory=list)
+    preview_only: bool = True
+    user_must_verify: bool = True
+    external_llm_called: bool = False
+    upload_performed: bool = False
+
+
+class RagSearchRequest(ApiRequestBase):
+    query: str = Field(..., description="Local lexical RAG query")
+    top_k: int = Field(5, ge=0, le=20)
+
+
+class RagSearchResponse(ApiResponseBase):
+    query: str
+    contexts: list[RetrievedContext] = Field(default_factory=list)
+    retrieval_mode: str = "local_lexical"
+    correctness_proof_claimed: bool = False
+    external_llm_called: bool = False
+    upload_performed: bool = False
+
+
+class LLMProvidersResponse(ApiResponseBase):
+    providers: list[dict[str, Any]] = Field(default_factory=list)
+    external_llm_called: bool = False
+    api_key_returned: bool = False
 
 
 class AgentTraceRequest(ApiRequestBase):

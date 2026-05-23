@@ -27,6 +27,10 @@ Users must verify:
 | Component | Boundary |
 | --- | --- |
 | Materials | Local curated preview catalog; not a production-grade optical constants database. |
+| User material library | User-supplied JSON/CSV/text records are preview/design-assist only, remain `user_must_verify=true`, and do not silently override builtin materials. |
+| Requirement intake | Deterministic draft extraction and recommended questions; fields are proposed/inferred unless independently confirmed. |
+| Local RAG grounding | Lexical local retrieval only; not a factual guarantee, convergence proof, or optical correctness claim. |
+| External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
 | Calculators | Sanity-checked analytic previews; not production-grade physical validation. |
 | Application domains | Benchmarks check deterministic routing and diagnostics, not physical correctness. |
 | Source/monitor models | Preview metadata only; no real solver monitor result is claimed. |

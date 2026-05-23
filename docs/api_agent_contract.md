@@ -10,7 +10,7 @@ solvers, external LLMs, or proprietary tools by default.
 ## Current state
 
 - Current public prerelease: v0.9.0rc8
-- Current main development version: 0.9.0rc9.dev0
+- Current package version: 0.9.0rc9
 - v1.0 public contract freeze: approved
 - API readiness: in progress
 - API status: frontend-readiness / candidate API
@@ -91,6 +91,11 @@ maintainer explicitly approves freezing it.
 - `GET /api/materials/{material_id}`
 - `POST /api/materials/suggest`
 - `POST /api/materials/diagnose`
+- `POST /api/materials/user-library/validate`
+- `POST /api/materials/user-library/merge`
+- `POST /api/requirements/intake`
+- `POST /api/rag/search`
+- `GET /api/llm/providers`
 - `POST /api/agent-trace`
 - `POST /api/agent-session`
 
@@ -98,6 +103,15 @@ The design requirements endpoints expose deterministic natural-language goal
 matching for seven optical design templates. They make the natural language ->
 optical language -> design case -> expected tool calls path explicit without
 calling an external LLM.
+
+The requirement-intake, user-material-library, local-RAG, and LLM-provider
+metadata endpoints are preview surfaces. Requirement intake returns draft
+optical spec fields, missing-input questions, local lexical grounding, and
+safety flags. User material records are `user_must_verify=true` and do not
+silently override builtin material records. Local RAG is lexical grounding, not
+a correctness proof. The LLM provider endpoint returns metadata only and never
+returns API keys. These endpoints do not call external LLMs by default, do not
+run solvers, do not upload packages, and do not create tags or releases.
 
 ## Response shape principles
 

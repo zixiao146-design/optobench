@@ -14,7 +14,7 @@ def test_frontend_handoff_spec_maps_screens_to_endpoints_and_limits_scope():
     text = path.read_text(encoding="utf-8")
     assert "Frontend Handoff Spec" in text
     assert "API contract version: 0.1" in text
-    assert "Package version: 0.9.0rc9.dev0" in text
+    assert "Package version: 0.9.0rc9" in text
     assert "docs/frontend_mvp_product_spec.md" in text
     assert "docs/frontend_information_architecture.md" in text
     assert "docs/frontend_api_mapping.md" in text
@@ -36,6 +36,11 @@ def test_frontend_handoff_spec_maps_screens_to_endpoints_and_limits_scope():
         "POST /api/adapter-preview",
         "GET /api/validation-evidence",
         "GET /api/readiness",
+        "POST /api/requirements/intake",
+        "POST /api/materials/user-library/validate",
+        "POST /api/materials/user-library/merge",
+        "POST /api/rag/search",
+        "GET /api/llm/providers",
     ]:
         assert endpoint in text
     for mapping in [
@@ -45,6 +50,10 @@ def test_frontend_handoff_spec_maps_screens_to_endpoints_and_limits_scope():
         "Artifact preview -> `POST /api/adapter-preview`",
         "Readiness/status -> `GET /api/readiness`",
         "Evidence view -> `GET /api/validation-evidence`",
+        "Requirement intake -> `POST /api/requirements/intake`",
+        "User materials -> `POST /api/materials/user-library/validate`",
+        "Grounding search -> `POST /api/rag/search`",
+        "LLM provider settings -> `GET /api/llm/providers`",
     ]:
         assert mapping in text
     assert "React + Vite + TypeScript frontend app exists under `frontend/`" in text

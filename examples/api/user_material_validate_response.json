@@ -1,0 +1,62 @@
+{
+  "external_solver_executed": false,
+  "external_llm_required": false,
+  "proprietary_solver_required": false,
+  "production_grade_validation_claimed": false,
+  "formal_convergence_proof_claimed": false,
+  "api_contract_version": "0.1",
+  "status": "ok",
+  "diagnostics": {
+    "errors": [],
+    "warnings": [
+      "User material records are preview/design-assist data and must be verified by the user."
+    ],
+    "missing_fields": [],
+    "assumptions": [],
+    "limitations": [
+      "No external material database lookup was performed."
+    ],
+    "details": {}
+  },
+  "recommended_next_actions": [
+    "Review warnings before using user material records in requirement intake.",
+    "Verify wavelength-dependent n/k data against trusted sources."
+  ],
+  "valid": true,
+  "records": [
+    {
+      "name": "UserGlassX",
+      "aliases": [
+        "ugx"
+      ],
+      "wavelength_min_nm": 400.0,
+      "wavelength_max_nm": 900.0,
+      "n": 1.52,
+      "k": 0.0,
+      "source_note": "User pasted lab note",
+      "provenance": "user_uploaded",
+      "user_must_verify": true,
+      "warnings": []
+    },
+    {
+      "name": "SiO2",
+      "aliases": [],
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "n": 1.46,
+      "k": null,
+      "source_note": "User override candidate, must verify",
+      "provenance": "user_uploaded",
+      "user_must_verify": true,
+      "warnings": [
+        "Missing wavelength range; user must verify validity band."
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "preview_only": true,
+  "user_must_verify": true,
+  "external_llm_called": false,
+  "upload_performed": false
+}

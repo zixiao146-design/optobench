@@ -127,6 +127,11 @@ def test_api_frontend_fixture_manifest_points_to_existing_files_and_safe_default
     assert "polarization_waveplate_response.json" in response_files
     assert "agent_session_fiber_coupling_response.json" in response_files
     assert "agent_session_polarization_response.json" in response_files
+    assert "requirement_intake_response.json" in response_files
+    assert "user_material_validate_response.json" in response_files
+    assert "user_material_merge_response.json" in response_files
+    assert "rag_search_response.json" in response_files
+    assert "llm_providers_response.json" in response_files
     assert "parse_request_heuristic.json" in request_files
     assert "material_suggestion_request.json" in request_files
     assert "material_diagnose_ag_plasmonics_request.json" in request_files
@@ -171,6 +176,10 @@ def test_api_frontend_fixture_manifest_points_to_existing_files_and_safe_default
     assert "polarization_waveplate_request.json" in request_files
     assert "agent_session_fiber_coupling_request.json" in request_files
     assert "agent_session_polarization_request.json" in request_files
+    assert "requirement_intake_request.json" in request_files
+    assert "user_material_validate_request.json" in request_files
+    assert "user_material_merge_request.json" in request_files
+    assert "rag_search_request.json" in request_files
     for calculator_response in [
         "thin_film_response.json",
         "thin_film_spectrum_response.json",

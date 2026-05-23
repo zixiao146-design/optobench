@@ -18,6 +18,11 @@
 | System Status | `/api/version` | GET | none | `examples/api/version_response.json` | Shows package version and `api_contract_version`. |
 | Material Library | `/api/materials` | GET | none | `examples/api/materials_response.json` | Local preview material catalog only. |
 | Material Library | `/api/materials/suggest` | POST | `examples/api/material_suggestion_request.json` | `examples/api/material_suggestion_response.json` | Application hints; no external material lookup. |
+| Requirement Intake | `/api/requirements/intake` | POST | `examples/api/requirement_intake_request.json` | `examples/api/requirement_intake_response.json` | Draft extraction and local lexical grounding; `external_llm_called=false` by default. |
+| User Material Library | `/api/materials/user-library/validate` | POST | `examples/api/user_material_validate_request.json` | `examples/api/user_material_validate_response.json` | User materials remain `user_must_verify=true`. |
+| User Material Library | `/api/materials/user-library/merge` | POST | `examples/api/user_material_merge_request.json` | `examples/api/user_material_merge_response.json` | Conflicts are reported; builtin materials are not silently overwritten. |
+| Local RAG | `/api/rag/search` | POST | `examples/api/rag_search_request.json` | `examples/api/rag_search_response.json` | Local lexical grounding only; not a correctness proof. |
+| LLM Providers | `/api/llm/providers` | GET | none | `examples/api/llm_providers_response.json` | Provider metadata only; no API keys and no external call. |
 | Agent Collaboration | `/api/agent-trace` | POST | `examples/api/agent_trace_request_nanoparticle.json` | `examples/api/agent_trace_response_nanoparticle.json` | Deterministic local trace; no external LLM. |
 
 All mapped endpoints are local-first, no-network fixtures for frontend planning.

@@ -1,7 +1,7 @@
 # Backend Capability Report
 
 Current public prerelease: v0.9.0rc8. Current main development version:
-`0.9.0rc9.dev0`.
+`0.9.0rc9`.
 
 The backend capability report is a maintainer-facing proof of what the local
 Agent Studio backend can actually import, call, execute, or block today. It is
@@ -47,6 +47,11 @@ and `v1.0.0` approval remain separate and not granted.
   calculator/tool usage.
 - External solver, external LLM, TestPyPI upload, PyPI publish, git tag, and
   GitHub release actions are blocked or require explicit approval.
+- Requirement intake, user material library validation/merge, local lexical RAG,
+  and external LLM provider metadata are available as rc9+1 preview backend
+  surfaces. They are local-first by default, return
+  `external_llm_called=false`, keep user materials `user_must_verify=true`,
+  and do not run solvers, upload packages, create tags, or create releases.
 
 ## Report Sections
 

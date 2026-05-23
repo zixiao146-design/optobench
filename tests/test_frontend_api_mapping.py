@@ -23,6 +23,11 @@ def test_frontend_api_mapping_covers_endpoints_fixtures_and_safety_notes():
         "/api/adapter-preview",
         "/api/health",
         "/api/version",
+        "/api/requirements/intake",
+        "/api/materials/user-library/validate",
+        "/api/materials/user-library/merge",
+        "/api/rag/search",
+        "/api/llm/providers",
     ]:
         assert endpoint in text
     for fixture in [
@@ -40,6 +45,15 @@ def test_frontend_api_mapping_covers_endpoints_fixtures_and_safety_notes():
         "examples/api/adapter_preview_gmsh_response.json",
         "examples/api/health_response.json",
         "examples/api/version_response.json",
+        "examples/api/requirement_intake_request.json",
+        "examples/api/requirement_intake_response.json",
+        "examples/api/user_material_validate_request.json",
+        "examples/api/user_material_validate_response.json",
+        "examples/api/user_material_merge_request.json",
+        "examples/api/user_material_merge_response.json",
+        "examples/api/rag_search_request.json",
+        "examples/api/rag_search_response.json",
+        "examples/api/llm_providers_response.json",
     ]:
         assert fixture in text
     assert "Safety notes" in text

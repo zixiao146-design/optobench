@@ -1,0 +1,21 @@
+{
+  "format": "json",
+  "payload": [
+    {
+      "name": "UserGlassX",
+      "aliases": [
+        "ugx"
+      ],
+      "wavelength_min_nm": 400,
+      "wavelength_max_nm": 900,
+      "n": 1.52,
+      "k": 0.0,
+      "source_note": "User pasted lab note"
+    },
+    {
+      "name": "SiO2",
+      "n": 1.46,
+      "source_note": "User override candidate, must verify"
+    }
+  ]
+}

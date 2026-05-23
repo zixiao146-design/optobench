@@ -47,11 +47,17 @@ Hardened frontend demo checks are documented in
 | design requirement templates | `GET /api/design-requirements`, `POST /api/design-requirements/match` | API-first | Maps natural-language goals to optical language and expected backend tool calls. |
 | application domain benchmarks | `GET /api/application-domain-benchmarks`, `POST /api/application-domain-benchmarks/{scenario_id}/evaluate`, `GET /api/application-domain-benchmark-results` | API-first | Evaluates positive, ambiguous, underconstrained, unsupported, and unsafe/blocked domain scenarios. |
 | optical calculators | `POST /api/optics/thin-film`, `POST /api/optics/thin-film-spectrum`, `POST /api/optics/quarter-wave-ar`, `POST /api/optics/paraxial-lens`, `POST /api/optics/paraxial-system`, `POST /api/optics/two-lens-relay`, `POST /api/optics/gaussian-beam`, `POST /api/optics/gaussian-beam-series`, `POST /api/optics/gaussian-beam-focus`, `POST /api/optics/waveguide-estimate`, `POST /api/optics/waveguide-sweep`, `POST /api/optics/waveguide-single-mode-range`, `POST /api/optics/fiber-coupling`, `POST /api/optics/polarization-jones` | API-first | Local preview/design-assist calculators with sweeps and case helpers; no production-grade validation claim. |
+| `optical-spec requirement-intake --json` | `POST /api/requirements/intake` | Preview-ready | Deterministic requirement intake with local lexical grounding; default `external_llm_called=false`. |
+| `optical-spec material-validate --json` | `POST /api/materials/user-library/validate`, `POST /api/materials/user-library/merge` | Preview-ready | User materials are `user_must_verify=true` and do not silently override builtin records. |
+| `optical-spec rag-search --json` | `POST /api/rag/search` | Preview-ready | Local lexical grounding only; not a correctness proof. |
+| `optical-spec llm-providers --json` | `GET /api/llm/providers` | Preview-ready | Provider metadata only; no API keys returned and no external LLM call by default. |
 
 ## Shared boundaries
 
 - External solvers are not run by default.
 - External LLM access is not required by default.
+- External LLM calls remain disabled by default; requirement intake returns
+  warnings rather than calling a provider when opt-in gates are missing.
 - Proprietary solvers are not required by default.
 - Production-grade physical validation is not claimed.
 - Formal convergence proof is not claimed.

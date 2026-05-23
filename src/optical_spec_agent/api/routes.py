@@ -45,6 +45,7 @@ from optical_spec_agent.api.models import (
     MaterialSuggestionRequest,
     MaterialSuggestionResponse,
     MaterialsResponse,
+    LLMProvidersResponse,
     OpticalCalculatorResponse,
     OpticalLanguageDiagnoseRequest,
     OpticalLanguageDiagnoseResponse,
@@ -59,7 +60,11 @@ from optical_spec_agent.api.models import (
     ParseRequest as AgentParseRequest,
     ParseResponse as AgentParseResponse,
     ReadinessResponse,
+    RagSearchRequest,
+    RagSearchResponse,
     RequirementMatchResult,
+    RequirementIntakeApiRequest,
+    RequirementIntakeApiResponse,
     SchemaResponse,
     ThinFilmSpectrumRequest,
     ThinFilmCalculatorRequest,
@@ -70,6 +75,9 @@ from optical_spec_agent.api.models import (
     ValidationEvidenceItem,
     ValidationEvidenceResponse,
     VersionResponse,
+    UserMaterialLibraryRequest,
+    UserMaterialLibraryMergeResponse,
+    UserMaterialLibraryValidateResponse,
     GaussianBeamFocusRequest,
     GaussianBeamRequest,
     GaussianBeamSeriesRequest,
@@ -143,6 +151,13 @@ from optical_spec_agent.materials.catalog import (
     list_materials,
     suggest_materials_for_application,
 )
+from optical_spec_agent.materials.user_library import (
+    merge_material_libraries,
+    parse_user_material_csv,
+    parse_user_material_json,
+    parse_user_material_text,
+    validate_user_material_records,
+)
 from optical_spec_agent.models.spec import OpticalSpec
 from optical_spec_agent.optics import (
     analyze_two_lens_relay,
@@ -165,6 +180,8 @@ from optical_spec_agent.optics import (
     suggest_single_mode_thickness_range,
 )
 from optical_spec_agent.services.spec_service import SpecService
+from optical_spec_agent.rag.index import LocalRagIndex, build_default_rag_documents
+from optical_spec_agent.requirements.service import run_requirement_intake
 from optical_spec_agent.validation_maturity import (
     BackendValidationMaturityResponse,
     build_backend_validation_maturity_summary,
@@ -1588,6 +1605,168 @@ def agent_material_diagnose(req: MaterialDiagnoseRequest):
     )
 
 
+@router.post(
+    "/api/requirements/intake",
+    response_model=RequirementIntakeApiResponse,
+    responses=API_ERROR_RESPONSES,
+)
+def agent_requirement_intake(req: RequirementIntakeApiRequest):
+    result = run_requirement_intake(req)
+    warnings = list(result.recommended_questions)
+    return RequirementIntakeApiResponse(
+        intake=result,
+        external_llm_called=result.external_llm_called,
+        external_solver_executed=False,
+        upload_performed=False,
+        tag_or_release_action_performed=False,
+        production_grade_validation_claimed=False,
+        formal_convergence_proof_claimed=False,
+        optical_correctness_claimed=False,
+        diagnostics=ApiDiagnostic(
+            warnings=warnings,
+            missing_fields=result.missing_inputs,
+            limitations=[
+                "Requirement intake is preview/draft only.",
+                "Local RAG grounding is lexical evidence, not a correctness proof.",
+                "External LLM providers are disabled unless explicitly opted in by environment.",
+            ],
+        ),
+        recommended_next_actions=result.recommended_questions,
+    )
+
+
+@router.post(
+    "/api/materials/user-library/validate",
+    response_model=UserMaterialLibraryValidateResponse,
+    responses=API_ERROR_RESPONSES,
+)
+def agent_user_material_validate(req: UserMaterialLibraryRequest):
+    try:
+        records = _parse_user_material_payload(req.payload, req.format)
+        validation = validate_user_material_records(records)
+    except Exception as exc:  # noqa: BLE001
+        return UserMaterialLibraryValidateResponse(
+            status="warning",
+            valid=False,
+            errors=[str(exc)],
+            diagnostics=ApiDiagnostic(errors=[str(exc)]),
+            recommended_next_actions=["Provide JSON, CSV, or simple pasted material text."],
+        )
+    return UserMaterialLibraryValidateResponse(
+        valid=validation.valid,
+        records=[item.model_dump() for item in validation.records],
+        warnings=validation.warnings,
+        errors=validation.errors,
+        diagnostics=ApiDiagnostic(
+            warnings=[
+                *validation.warnings,
+                "User material records are preview/design-assist data and must be verified by the user.",
+            ],
+            limitations=["No external material database lookup was performed."],
+        ),
+        recommended_next_actions=[
+            "Review warnings before using user material records in requirement intake.",
+            "Verify wavelength-dependent n/k data against trusted sources.",
+        ],
+    )
+
+
+@router.post(
+    "/api/materials/user-library/merge",
+    response_model=UserMaterialLibraryMergeResponse,
+    responses=API_ERROR_RESPONSES,
+)
+def agent_user_material_merge(req: UserMaterialLibraryRequest):
+    try:
+        records = _parse_user_material_payload(req.payload, req.format)
+        validation = validate_user_material_records(records)
+        merged = merge_material_libraries(list_materials(), validation.records)
+    except Exception as exc:  # noqa: BLE001
+        return UserMaterialLibraryMergeResponse(
+            status="warning",
+            builtin_count=len(list_materials()),
+            user_count=0,
+            merged_count=len(list_materials()),
+            warnings=[str(exc)],
+            diagnostics=ApiDiagnostic(errors=[str(exc)]),
+            recommended_next_actions=["Provide JSON, CSV, or simple pasted material text."],
+        )
+    warnings = [*validation.warnings, *merged.warnings]
+    return UserMaterialLibraryMergeResponse(
+        builtin_count=merged.builtin_count,
+        user_count=merged.user_count,
+        merged_count=merged.merged_count,
+        conflicts=merged.conflicts,
+        warnings=warnings,
+        records=merged.records,
+        diagnostics=ApiDiagnostic(
+            warnings=warnings,
+            limitations=[
+                "User materials are kept as separate candidates and do not silently override builtins."
+            ],
+        ),
+        recommended_next_actions=[
+            "Resolve any material name conflicts before solver scaffold generation.",
+            "Keep user material records marked user_must_verify=true.",
+        ],
+    )
+
+
+@router.post(
+    "/api/rag/search",
+    response_model=RagSearchResponse,
+    responses=API_ERROR_RESPONSES,
+)
+def agent_rag_search(req: RagSearchRequest):
+    index = LocalRagIndex(build_default_rag_documents())
+    contexts = index.search(req.query, top_k=req.top_k)
+    return RagSearchResponse(
+        query=req.query,
+        contexts=contexts,
+        diagnostics=ApiDiagnostic(
+            limitations=[
+                "RAG search is local lexical grounding only.",
+                "Retrieved context is not a correctness proof.",
+            ]
+        ),
+        recommended_next_actions=["Use retrieved context as review evidence, not as a validation claim."],
+    )
+
+
+@router.get("/api/llm/providers", response_model=LLMProvidersResponse)
+def agent_llm_providers():
+    return LLMProvidersResponse(
+        providers=[
+            {
+                "provider": "none",
+                "default": True,
+                "called_by_default": False,
+                "api_key_env": None,
+                "notes": ["No external LLM call is made."],
+            },
+            {
+                "provider": "openai_compatible",
+                "default": False,
+                "called_by_default": False,
+                "api_key_env": "configured by OSA_LLM_API_KEY_ENV",
+                "requires": ["OSA_ENABLE_EXTERNAL_LLM=1", "provider config", "API key env"],
+            },
+            {
+                "provider": "qwen_dashscope",
+                "default": False,
+                "called_by_default": False,
+                "api_key_env": "DASHSCOPE_API_KEY",
+                "profile": "openai_compatible",
+                "requires": ["OSA_ENABLE_EXTERNAL_LLM=1", "OSA_LLM_PROVIDER=qwen_dashscope"],
+            },
+        ],
+        diagnostics=ApiDiagnostic(
+            warnings=["API keys are never returned by this endpoint."],
+            limitations=["Provider metadata only; no external LLM call was made."],
+        ),
+    )
+
+
 @router.get(
     "/api/materials/{material_id}",
     response_model=MaterialDetailResponse,
@@ -2184,6 +2363,24 @@ def _optical_calculator_response(result: Any) -> OpticalCalculatorResponse:
             "Verify with validated material data and solver studies before physical conclusions.",
         ],
     )
+
+
+def _parse_user_material_payload(payload: Any, format_hint: str):
+    normalized = (format_hint or "auto").strip().lower()
+    if normalized == "json":
+        return parse_user_material_json(payload)
+    if normalized == "csv":
+        return parse_user_material_csv(str(payload))
+    if normalized == "text":
+        return parse_user_material_text(str(payload))
+    if isinstance(payload, str):
+        stripped = payload.strip()
+        if stripped.startswith("{") or stripped.startswith("["):
+            return parse_user_material_json(stripped)
+        if stripped and "," in stripped.splitlines()[0]:
+            return parse_user_material_csv(stripped)
+        return parse_user_material_text(stripped)
+    return parse_user_material_json(payload)
 
 
 class AgentApiError(Exception):
