@@ -5,21 +5,21 @@ This is a deterministic local lexical retrieval baseline. It is retrieval eviden
 ## Summary
 
 - Queries: 26
-- Pass: 25
-- Warn: 1
+- Pass: 26
+- Warn: 0
 - Fail: 0
 - Empty results: 0
 
 ## Metrics
 
-- top1_hit_rate: 0.9615
-- top3_hit_rate: 0.9615
+- top1_hit_rate: 1.0
+- top3_hit_rate: 1.0
 - keyword_hit_rate: 1.0
 - average_top_score: 0.9351
 
 ## Known Gaps
 
-- quality: expected source was not found in top3
+- None recorded.
 
 ## Safety Invariants
 

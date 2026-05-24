@@ -15,7 +15,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="air",
         display_name="Air",
-        aliases=["vacuum", "background"],
+        aliases=["vacuum", "background", "空气"],
         category="ambient",
         common_use=["background medium", "ray optics"],
         optical_role="ambient reference medium",
@@ -27,7 +27,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="water",
         display_name="Water",
-        aliases=["h2o"],
+        aliases=["h2o", "水"],
         category="liquid",
         common_use=["biosensing", "nanoparticle environment"],
         optical_role="dielectric surrounding medium",
@@ -39,7 +39,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="sio2",
         display_name="Silicon dioxide (SiO2)",
-        aliases=["silica", "oxide", "fused_silica"],
+        aliases=["silica", "oxide", "fused_silica", "fused silica", "quartz", "二氧化硅", "氧化硅", "石英", "熔融石英"],
         category="dielectric",
         common_use=["thin film coating", "waveguide cladding", "spacer"],
         optical_role="low-index dielectric",
@@ -51,7 +51,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="si",
         display_name="Silicon (Si)",
-        aliases=["silicon"],
+        aliases=["silicon", "硅"],
         category="semiconductor",
         common_use=["waveguide", "photonic crystal", "metasurface"],
         optical_role="high-index semiconductor",
@@ -63,7 +63,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="si3n4",
         display_name="Silicon nitride (Si3N4)",
-        aliases=["sin", "silicon_nitride"],
+        aliases=["sin", "silicon_nitride", "silicon nitride", "氮化硅"],
         category="dielectric",
         common_use=["waveguide", "metasurface"],
         optical_role="medium-index dielectric",
@@ -75,7 +75,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="tio2",
         display_name="Titanium dioxide (TiO2)",
-        aliases=["titania"],
+        aliases=["titania", "titanium dioxide", "二氧化钛"],
         category="dielectric",
         common_use=["thin film coating", "dielectric metasurface"],
         optical_role="high-index dielectric",
@@ -87,7 +87,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="al2o3",
         display_name="Aluminum oxide (Al2O3)",
-        aliases=["alumina"],
+        aliases=["alumina", "aluminum oxide", "氧化铝"],
         category="dielectric",
         common_use=["thin film coating", "spacer", "passivation"],
         optical_role="medium-index dielectric",
@@ -99,7 +99,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="au",
         display_name="Gold (Au)",
-        aliases=["gold"],
+        aliases=["gold", "金"],
         category="metal",
         common_use=["nanoparticle plasmonics", "film", "antenna"],
         optical_role="plasmonic metal",
@@ -111,7 +111,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="ag",
         display_name="Silver (Ag)",
-        aliases=["silver"],
+        aliases=["silver", "银"],
         category="metal",
         common_use=["nanoparticle plasmonics", "film", "antenna"],
         optical_role="plasmonic metal",
@@ -123,7 +123,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="ito",
         display_name="Indium tin oxide (ITO)",
-        aliases=["indium_tin_oxide"],
+        aliases=["indium_tin_oxide", "indium tin oxide", "氧化铟锡", "透明电极"],
         category="transparent conductor",
         common_use=["transparent electrode", "active photonics"],
         optical_role="conductive optical layer",
@@ -135,7 +135,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="gaas",
         display_name="Gallium arsenide (GaAs)",
-        aliases=["gallium_arsenide"],
+        aliases=["gallium_arsenide", "gallium arsenide", "砷化镓"],
         category="semiconductor",
         common_use=["photonic crystal", "waveguide", "emitter platform"],
         optical_role="high-index III-V semiconductor",
@@ -147,7 +147,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="glass_bk7_preview",
         display_name="BK7 glass preview",
-        aliases=["bk7", "n-bk7"],
+        aliases=["bk7", "n-bk7", "bk7 glass", "borosilicate", "硼硅酸盐"],
         category="glass",
         common_use=["lens/ray optics", "substrate"],
         optical_role="optical glass preview",
@@ -159,7 +159,7 @@ MATERIALS: tuple[MaterialDetail, ...] = (
     MaterialDetail(
         material_id="glass_fused_silica_preview",
         display_name="Fused silica glass preview",
-        aliases=["fused_silica_preview", "uvfs"],
+        aliases=["fused_silica_preview", "uvfs", "fused silica glass", "熔融石英玻璃"],
         category="glass",
         common_use=["lens/ray optics", "substrate", "window"],
         optical_role="low-dispersion glass preview",

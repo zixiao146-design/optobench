@@ -109,6 +109,22 @@ the evaluator contract and limitations. This benchmark is local quality
 evidence only; it is not production validation, not solver validation, and not
 an optical correctness proof.
 
+## rc9+1 Phase 4b Warning Reduction
+
+Phase 4b reduces benchmark warnings through deterministic parser and local RAG
+improvements only. It adds bilingual material aliases, short-symbol boundary
+checks, conservative custom-material mention handling, solver/application
+synonyms, richer missing-input questions, and lexical RAG ranking improvements.
+Custom material names remain `source=unknown` or user-provided records and
+`user_must_verify=true`; they are not silently promoted into builtin material
+records.
+
+The delta record is
+[`../validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`](../validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md).
+Gaussian beam requests are conservatively mapped into the existing lens /
+optics preview path unless a dedicated schema is added later. This is still a
+quality baseline, not production validation or an optical correctness proof.
+
 ## Boundaries
 
 - No production-grade physical validation claim is made.

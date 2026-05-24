@@ -510,6 +510,12 @@ Safety invariants hard fail, while current parsing/RAG quality gaps are
 recorded as warnings and known gaps. These baselines do not call Qwen/DashScope,
 do not run live smoke, do not run solvers, do not upload, and do not create or
 modify tags or releases.
+rc9+1 Phase 4b reduces those benchmark warnings through deterministic parser
+aliases, conservative custom-material handling, missing-question coverage, and
+local lexical RAG ranking improvements. The delta record is tracked in
+[`validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`](validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md).
+Remaining limitations are still documented as known gaps; the benchmark remains
+quality evidence, not production validation or an optical correctness proof.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

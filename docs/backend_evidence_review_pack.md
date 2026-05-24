@@ -132,6 +132,10 @@ approval remain separate and not granted.
   warnings. External LLM calls, solver execution, upload, tag/release actions,
   secret leakage, and version drift are hard failures; parser and retrieval
   quality misses remain warnings / known gaps.
+- rc9+1 Phase 4b warning reduction: parser aliases, short-symbol false-positive
+  guards, conservative custom material handling, solver/application synonyms,
+  missing-question coverage, and lexical RAG ranking improvements reduce the
+  committed benchmark warnings without relaxing safety invariants.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

@@ -133,16 +133,24 @@ def test_requirement_intake_evaluator_writes_deterministic_baseline_report(tmp_p
 def test_committed_requirement_intake_baseline_reports_are_present_and_honest():
     json_report = ROOT / "validation" / "requirement_intake" / "requirement_intake_benchmark_report.json"
     markdown_report = ROOT / "validation" / "requirement_intake" / "requirement_intake_benchmark_report.md"
+    delta_report = ROOT / "validation" / "requirement_intake" / "requirement_intake_benchmark_delta_2026-05-24.md"
     assert json_report.exists()
     assert markdown_report.exists()
+    assert delta_report.exists()
     report = _load_json(json_report)
     assert report["summary"]["case_count"] >= 62
     assert report["summary"]["safety_fail_count"] == 0
+    assert report["summary"]["warn_count"] < 20
     assert report["metrics"]["no_external_llm_call_rate"] == 1.0
     assert report["metrics"]["no_solver_execution_rate"] == 1.0
     assert "known_gaps" in report
     assert "Warnings are not rewritten as pass" not in json.dumps(report)
     assert "Known Gaps" in markdown_report.read_text(encoding="utf-8")
+    delta = delta_report.read_text(encoding="utf-8")
+    assert "previous baseline: 64 cases, 44 pass, 20 warn, 0 fail" in delta
+    assert "new baseline:" in delta
+    assert "warnings reduced:" in delta
+    assert "remaining known gaps" in delta
 
 
 def test_requirement_intake_safety_invariants_are_hard_failures():

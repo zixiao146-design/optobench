@@ -72,6 +72,7 @@ golden coverage and review questions, run
 | `qwen_live_smoke_gate.check` | yes through local checker/tests | yes | Validates the manual-only Qwen/DashScope live-smoke gate without calling Qwen/DashScope. |
 | `requirement_intake_benchmarks.evaluate` | yes through local script/tests | yes | Deterministic benchmark baseline; safety invariant failures hard fail, quality misses remain warnings. |
 | `local_rag_quality.evaluate` | yes through local script/tests | yes | Deterministic lexical RAG quality baseline using current local source IDs only; not a correctness proof. |
+| `requirement_intake_benchmarks.delta` | yes through committed report | yes | rc9+1 Phase 4b warning-reduction evidence; records parser/RAG improvements without relaxing safety invariants. |
 
 ## External Solvers
 

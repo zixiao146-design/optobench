@@ -35,31 +35,92 @@ from .intake import ExtractedConstraint, MaterialReference, RequirementIntakeReq
 
 
 APPLICATION_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("waveguide", ("waveguide", "mode", "波导", "导模")),
-    ("thin_film", ("thin film", "coating", "ar coating", "film stack", "薄膜", "增透膜")),
-    ("fiber_coupling", ("fiber coupling", "mode overlap", "光纤耦合")),
-    ("polarization", ("polarization", "jones", "偏振")),
-    ("plasmonics", ("plasmon", "nanoparticle", "金纳米", "等离激元", "纳米颗粒")),
+    ("waveguide", ("waveguide", "guided mode", "mode solver", "波导", "导模")),
+    (
+        "thin_film",
+        (
+            "thin film",
+            "coating",
+            "ar coating",
+            "anti-reflection",
+            "antireflection",
+            "transparent electrode",
+            "film stack",
+            "薄膜",
+            "增透膜",
+            "抗反射",
+            "透明电极",
+        ),
+    ),
+    (
+        "fiber_coupling",
+        (
+            "fiber coupling",
+            "grating coupler",
+            "mode overlap",
+            "光纤耦合",
+            "光栅耦合器",
+            "模式重叠",
+        ),
+    ),
+    ("polarization", ("polarization", "jones", "retarder", "waveplate", "偏振", "波片")),
+    (
+        "plasmonics",
+        (
+            "plasmon",
+            "plasmonics",
+            "nanoparticle",
+            "nanoantenna",
+            "nanowire",
+            "antenna",
+            "金纳米",
+            "等离激元",
+            "纳米颗粒",
+            "纳米天线",
+            "纳米线",
+        ),
+    ),
     ("photonic_crystal", ("photonic crystal", "band diagram", "mpb", "光子晶体", "能带")),
-    ("lens", ("lens", "ray tracing", "optiland", "透镜", "光线追迹")),
+    (
+        "lens",
+        (
+            "lens",
+            "ray tracing",
+            "optiland",
+            "gaussian beam",
+            "beam focus",
+            "beam waist",
+            "透镜",
+            "光线追迹",
+            "高斯光束",
+            "腰斑",
+            "聚焦",
+        ),
+    ),
     ("metasurface", ("metasurface", "metalens", "超表面", "超透镜")),
 )
 
 SOLVER_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("meep", ("meep", "fdtd")),
-    ("mpb", ("mpb", "band structure", "eigenmode")),
+    ("meep", ("meep", "fdtd", "finite-difference time-domain", "时域有限差分")),
+    ("mpb", ("mpb", "band structure", "band diagram", "eigenmode", "能带")),
     ("gmsh", ("gmsh", "mesh", "网格")),
-    ("elmer", ("elmer", "fem")),
+    ("elmer", ("elmer", "fem", "finite element", "有限元")),
     ("optiland", ("optiland", "ray tracing", "光线追迹")),
 )
 
 MATERIAL_ALIASES: dict[str, tuple[str, ...]] = {
     "Si": ("si", "silicon", "硅"),
-    "SiO2": ("sio2", "silica", "silicon dioxide", "二氧化硅", "氧化硅"),
+    "SiO2": ("sio2", "silica", "silicon dioxide", "fused silica", "quartz", "二氧化硅", "氧化硅", "石英", "熔融石英"),
+    "si3n4": ("si3n4", "silicon nitride", "氮化硅"),
+    "al2o3": ("al2o3", "alumina", "aluminum oxide", "氧化铝"),
+    "ito": ("ito", "indium tin oxide", "氧化铟锡", "透明电极"),
+    "gaas": ("gaas", "gallium arsenide", "砷化镓"),
     "Au": ("au", "gold", "金"),
     "Ag": ("ag", "silver", "银"),
-    "TiO2": ("tio2", "titania", "二氧化钛"),
-    "glass": ("glass", "bk7", "fused silica", "玻璃"),
+    "TiO2": ("tio2", "titania", "titanium dioxide", "二氧化钛"),
+    "glass_bk7_preview": ("bk7", "n-bk7", "bk7 glass", "borosilicate", "硼硅酸盐"),
+    "glass_fused_silica_preview": ("fused silica glass", "uvfs", "熔融石英玻璃"),
+    "glass": ("glass", "玻璃"),
     "air": ("air", "vacuum", "空气"),
     "water": ("water", "h2o", "水"),
 }
@@ -91,7 +152,7 @@ def run_requirement_intake(
     constraints = _extract_constraints(text)
     materials = _extract_materials(text, builtin_materials, user_records)
     application_candidates = _detect_applications(text, request.application_hint)
-    missing_inputs = _missing_inputs(constraints, materials, application_candidates)
+    missing_inputs = _missing_inputs(text, constraints, materials, application_candidates)
     questions = _recommended_questions(missing_inputs, detected_language)
     retrieved_context: list[dict[str, Any]] = []
     if request.use_rag:
@@ -262,6 +323,20 @@ def _extract_materials(
                     )
                 )
                 seen.add(key)
+    for custom_name in _inline_custom_material_names(text):
+        key = custom_name.lower()
+        if key not in seen:
+            references.append(
+                MaterialReference(
+                    name=custom_name,
+                    source="unknown",
+                    status="confirmed",
+                    provenance="deterministic_inline_user_material_phrase",
+                    user_must_verify=True,
+                    note="Inline custom material mention is preview/design-assist only and must be verified by the user.",
+                )
+            )
+            seen.add(key)
     if not references:
         references.append(
             MaterialReference(
@@ -284,6 +359,7 @@ def _detect_applications(text: str, hint: str | None) -> list[str]:
 
 
 def _missing_inputs(
+    text: str,
     constraints: list[ExtractedConstraint],
     materials: list[MaterialReference],
     applications: list[str],
@@ -299,7 +375,17 @@ def _missing_inputs(
         missing.append("application_domain")
     if "monitor_setting" not in {item.name for item in constraints}:
         missing.append("output_observable_or_monitor")
-    return missing
+    if applications and not _contains_any(text, ("width", "thickness", "radius", "diameter", "period", "aperture", "尺寸", "几何", "半径", "周期", "孔径", "厚度")):
+        missing.append("geometry_or_dimensions")
+    if _contains_any(text, ("boundary", "边界")):
+        missing.append("boundary_conditions")
+    if _contains_any(text, ("source", "pulse", "光源", "脉冲")):
+        missing.append("source_type_or_pulse")
+    if _contains_any(text, ("mesh", "resolution", "网格", "分辨率")):
+        missing.append("mesh_or_resolution")
+    if _contains_any(text, ("optical constants", "n,k", "nk", "折射率", "消光系数")):
+        missing.append("material_optical_constants")
+    return _unique(missing)
 
 
 def _recommended_questions(missing_inputs: list[str], language: str) -> list[str]:
@@ -310,6 +396,11 @@ def _recommended_questions(missing_inputs: list[str], language: str) -> list[str
         "solver_or_method": "请确认希望使用的求解方法或软件。" if zh else "Which solver or numerical method should be used?",
         "application_domain": "请确认应用场景，例如波导、薄膜、超表面或透镜。" if zh else "What is the application domain, such as waveguide, thin film, metasurface, or lens?",
         "output_observable_or_monitor": "请说明需要输出的观测量或监视器。" if zh else "Which observables or monitors should be reported?",
+        "geometry_or_dimensions": "请确认关键几何尺寸，例如宽度、厚度、半径、周期或孔径。" if zh else "Which geometry dimensions should be used, such as width, thickness, radius, period, or aperture?",
+        "boundary_conditions": "请确认边界条件或仿真区域设置。" if zh else "Which boundary conditions or simulation-domain settings should be used?",
+        "source_type_or_pulse": "请确认光源类型、脉冲或入射条件。" if zh else "Which source type, pulse, or incidence settings should be used?",
+        "mesh_or_resolution": "请确认网格或分辨率要求。" if zh else "Which mesh or resolution requirements should be used?",
+        "material_optical_constants": "请确认材料光学常数 n/k 及其适用波段。" if zh else "Which material optical constants n/k and validity wavelength band should be used?",
     }
     return [templates[item] for item in missing_inputs if item in templates]
 
@@ -470,6 +561,23 @@ def _parse_user_material_payload(payload: Any | None) -> list[UserMaterialRecord
             return parse_user_material_csv(stripped)
         return parse_user_material_text(stripped)
     return parse_user_material_json(payload)
+
+
+def _inline_custom_material_names(text: str) -> list[str]:
+    """Return explicitly named custom materials without promoting them to builtin data."""
+
+    names: list[str] = []
+    patterns = (
+        r"\b(?:pasted|user|custom)?\s*material\s+(?:called|named)\s+(?P<name>[A-Z][A-Za-z0-9_-]{2,})",
+        r"\bmaterial\s+(?P<name>Custom[A-Za-z0-9_-]{2,})\b",
+        r"(?:用户)?(?:粘贴)?材料(?P<name>[A-Z][A-Za-z0-9_-]{2,})",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            name = match.group("name").strip(".,;:，。；：")
+            if name and not _contains_any(name, [alias for names in MATERIAL_ALIASES.values() for alias in names]):
+                names.append(name)
+    return _unique(names)
 
 
 def _wavelengths_nm(text: str) -> list[tuple[float, str]]:

@@ -231,6 +231,12 @@ Current package version: `0.9.0rc9`.
   execution, no upload, no tag/release action, no secret leakage, and no
   version drift are hard failures; parsing and retrieval quality gaps remain
   visible as warnings / known gaps instead of being rewritten as pass.
+- rc9+1 Phase 4b reduces the initial warning baseline with deterministic
+  parser/material alias, missing-question, and local lexical RAG ranking
+  improvements. The delta record is
+  `../validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`;
+  the reports remain quality baselines, not production validation or optical
+  correctness proof.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)

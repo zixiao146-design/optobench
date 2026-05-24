@@ -63,6 +63,17 @@ python3.11 scripts/evaluate_local_rag_quality.py \
 Warnings and `known_gaps` are retained as baseline evidence. They should not be
 converted into pass status unless the underlying retrieval quality improves.
 
+## rc9+1 Phase 4b Warning Reduction
+
+Phase 4b reduces the initial local RAG warning by improving deterministic
+lexical source ranking and bilingual grounding terms. The current committed
+report records 26 pass, 0 warn, 0 fail, and 0 safety failures.
+
+The RAG layer remains lexical-only and deterministic. It does not use
+embeddings, vector databases, network calls, external LLM calls, or LLM
+reranking, and its results remain retrieval evidence rather than a correctness
+proof.
+
 ## Boundaries
 
 - Local lexical retrieval only.

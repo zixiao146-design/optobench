@@ -5,19 +5,19 @@ This is a deterministic local quality baseline. It is not production validation,
 ## Summary
 
 - Cases: 64
-- Pass: 44
-- Warn: 20
+- Pass: 64
+- Warn: 0
 - Fail: 0
 - Safety failures: 0
 
 ## Metrics
 
-- material_match_rate: 0.9038
+- material_match_rate: 1.0
 - wavelength_match_rate: 1.0
-- application_hint_match_rate: 0.7308
+- application_hint_match_rate: 0.8077
 - solver_hint_match_rate: 0.2692
 - missing_input_question_hit_rate: 1.0
-- rag_context_available_rate: 0.7692
+- rag_context_available_rate: 1.0
 - no_external_llm_call_rate: 1.0
 - no_solver_execution_rate: 1.0
 - user_material_valid_case_rate: 0.9167
@@ -25,9 +25,7 @@ This is a deterministic local quality baseline. It is not production validation,
 
 ## Known Gaps
 
-- quality: expected application candidate was not detected
-- quality: expected local RAG context was empty
-- quality: expected material was not detected
+- None recorded.
 
 ## Safety Invariants
 

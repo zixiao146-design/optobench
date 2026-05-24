@@ -63,6 +63,21 @@ Quality misses are baseline warnings in the initial baseline:
 Committed reports may contain `warnings` and `known_gaps`. Those warnings are
 intentional baseline evidence and must not be rewritten as pass.
 
+## rc9+1 Phase 4b Warning Reduction
+
+Phase 4b reduces the initial 20 requirement-intake warnings through actual
+deterministic parser/RAG improvements rather than expectation relaxation. The
+current committed report records 64 pass, 0 warn, 0 fail, and 0 safety
+failures. The delta report is
+`validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`.
+
+Changes include bilingual material aliases, short-symbol false-positive
+guards, conservative custom material mentions that remain `user_must_verify`,
+solver/application synonym coverage, missing-question improvements, and local
+lexical RAG ranking improvements. Future quality warnings should remain
+visible as warnings / known gaps unless the underlying deterministic behavior
+is actually improved.
+
 ## Boundaries
 
 - No external LLM is called.

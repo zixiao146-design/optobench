@@ -110,8 +110,11 @@ def test_committed_local_rag_quality_reports_are_present_and_honest():
     report = _load_json(json_report)
     assert report["summary"]["query_count"] >= 25
     assert report["summary"]["safety_fail_count"] == 0
+    assert report["summary"]["warn_count"] == 0
     assert report["query_results"]
     assert "known_gaps" in report
+    preview_query = next(item for item in report["query_results"] if item["id"] == "rag-material-preview-note")
+    assert preview_query["retrieved_source_ids"][:3] == ["material:si", "material:sio2", "material:au"]
     markdown = markdown_report.read_text(encoding="utf-8")
     assert "Known Gaps" in markdown
     assert "NO EXTERNAL LLM CALLED" in markdown

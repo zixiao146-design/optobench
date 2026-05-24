@@ -69,6 +69,10 @@ and `v1.0.0` approval remain separate and not granted.
   intake, user material parsing/merge behavior, and local lexical RAG. Safety
   invariants hard fail; parser/RAG quality gaps remain warnings / known gaps
   rather than being rewritten as pass.
+- rc9+1 Phase 4b reduces the initial warning baseline through deterministic
+  aliases, synonym coverage, missing-question prompts, and lexical RAG ranking
+  improvements. The benchmark remains quality evidence only, not production
+  validation or an optical correctness proof.
 
 ## Report Sections
 

@@ -449,6 +449,12 @@ intake、用户材料解析/合并、missing-input questions 和 lexical RAG gro
 fail；解析/RAG 质量不足先保留为 warnings 与 known gaps，不伪造成 pass。该
 baseline 不调用 Qwen/DashScope、不运行 live smoke、不运行 solver、不上传，也不
 创建或修改 tag/release。
+rc9+1 Phase 4b 通过 deterministic parser aliases、保守的 custom material
+处理、missing-question 覆盖和 local lexical RAG ranking 改进来减少这些
+benchmark warnings。delta 记录见
+`validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`。
+剩余限制仍按 known gaps 记录；benchmark 仍只是 quality evidence，不是
+production validation 或 optical correctness proof。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

@@ -56,6 +56,14 @@ report contract. The report is retrieval quality evidence only; it is not a
 correctness proof and does not call an external LLM, network service, embedding
 service, or solver.
 
+## rc9+1 Phase 4b RAG Warning Reduction
+
+Phase 4b adds bilingual lexical grounding terms, material aliases, and stable
+source ranking so the committed local RAG quality report now has 26 pass, 0
+warn, 0 fail, and 0 safety failures. This is still local lexical retrieval
+only; no embeddings, vector database, network call, external LLM call, or LLM
+reranking is introduced.
+
 ## Boundaries
 
 - RAG retrieval is local grounding, not a correctness proof.

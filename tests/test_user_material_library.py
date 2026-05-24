@@ -57,4 +57,7 @@ def test_user_material_merge_records_builtin_conflict_without_override():
     assert merged.user_count == 1
     assert merged.conflicts
     assert merged.conflicts[0]["resolution"] == "kept_as_separate_user_candidate; builtin_not_overwritten"
-    assert any(item.get("source") == "user_uploaded" for item in merged.records)
+    user_items = [item for item in merged.records if item.get("source") == "user_uploaded"]
+    assert user_items
+    assert all(item.get("user_must_verify") is True for item in user_items)
+    assert all(item.get("source") != "builtin" for item in user_items)

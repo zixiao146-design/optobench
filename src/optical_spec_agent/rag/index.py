@@ -11,6 +11,47 @@ from pydantic import BaseModel, Field
 from optical_spec_agent.materials.catalog import list_materials
 
 
+KNOWN_PHRASES: tuple[str, ...] = (
+    "光纤耦合",
+    "光栅耦合器",
+    "模式重叠",
+    "波导",
+    "偏振",
+    "波片",
+    "等离激元",
+    "纳米颗粒",
+    "纳米天线",
+    "超表面",
+    "超透镜",
+    "光子晶体",
+    "光线追迹",
+    "高斯光束",
+    "熔融石英",
+    "二氧化硅",
+    "氮化硅",
+    "氧化铝",
+    "氧化铟锡",
+    "砷化镓",
+    "材料预览",
+    "用户需验证",
+    "本地依据",
+    "正确性证明",
+    "生产级验证",
+)
+
+SOURCE_PRIORITY: dict[str, int] = {
+    "preview-boundary": 0,
+    "requirement-intake": 1,
+    "external-llm-policy": 2,
+    "material:si": 10,
+    "material:sio2": 11,
+    "material:au": 12,
+    "material:ag": 13,
+    "material:air": 14,
+    "material:water": 15,
+}
+
+
 class RagDocument(BaseModel):
     source_id: str
     title: str
@@ -69,7 +110,7 @@ class LocalRagIndex:
                     metadata=doc.metadata,
                 )
             )
-        results.sort(key=lambda item: (-item.score, item.source_id))
+        results.sort(key=lambda item: (-item.score, SOURCE_PRIORITY.get(item.source_id, 100), item.source_id))
         return results[:top_k]
 
 
@@ -81,7 +122,10 @@ def build_default_rag_documents() -> list[RagDocument]:
             text=(
                 "optical-spec-agent provides local design-assist previews. "
                 "RAG grounding, calculators, and generated solver scaffolds are not "
-                "production-grade physical validation, formal convergence proof, or optical correctness."
+                "production-grade physical validation, formal convergence proof, or optical correctness. "
+                "Material preview values are not a trusted material database and must be verified by the user "
+                "before measurement, fabrication, or physical conclusions. "
+                "本地预览不是生产级验证、形式化收敛证明或光学正确性证明；材料预览值需要用户自行验证。"
             ),
             metadata={"kind": "policy"},
         ),
@@ -90,7 +134,13 @@ def build_default_rag_documents() -> list[RagDocument]:
             title="Requirement intake preview",
             text=(
                 "Requirement intake extracts draft constraints, materials, solver hints, "
-                "missing inputs, and review questions from optical design text."
+                "missing inputs, and review questions from optical design text. "
+                "It recognizes preview domains such as waveguides, thin films, AR coatings, "
+                "fiber coupling, grating couplers, Jones polarization, plasmonics, nanoparticles, "
+                "metasurfaces, metalenses, photonic crystals, Gaussian beam focus, and lens ray tracing. "
+                "需求输入会提取草案约束、材料、求解器提示和缺失问题，覆盖波导、薄膜、增透膜、"
+                "光纤耦合、光栅耦合器、偏振、等离激元、纳米颗粒、超表面、超透镜、光子晶体、"
+                "高斯光束和透镜光线追迹等本地预览场景。"
             ),
             metadata={"kind": "feature"},
         ),
@@ -149,7 +199,12 @@ def _tokens(text: str) -> list[str]:
     lowered = text.lower()
     latin = re.findall(r"[a-z0-9]+(?:\.[a-z0-9]+)?", lowered)
     cjk = re.findall(r"[\u4e00-\u9fff]", lowered)
-    return latin + cjk
+    phrases = [_phrase_token(phrase) for phrase in KNOWN_PHRASES if phrase.lower() in lowered]
+    return latin + cjk + phrases
+
+
+def _phrase_token(phrase: str) -> str:
+    return re.sub(r"\s+", "_", phrase.lower())
 
 
 def _snippet(text: str, query_tokens: Counter[str]) -> str:

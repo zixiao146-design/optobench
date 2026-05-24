@@ -3,9 +3,7 @@
   "inputs": {
     "queries": "benchmarks/requirement_intake/rag_queries.json"
   },
-  "known_gaps": [
-    "quality: expected source was not found in top3"
-  ],
+  "known_gaps": [],
   "limitations": [
     "Local lexical retrieval quality baseline only.",
     "RAG output is retrieval evidence, not a correctness proof.",
@@ -14,8 +12,8 @@
   "metrics": {
     "average_top_score": 0.9351,
     "keyword_hit_rate": 1.0,
-    "top1_hit_rate": 0.9615,
-    "top3_hit_rate": 0.9615
+    "top1_hit_rate": 1.0,
+    "top3_hit_rate": 1.0
   },
   "query_results": [
     {
@@ -24,9 +22,9 @@
       "keyword_hit": true,
       "retrieved_source_ids": [
         "preview-boundary",
+        "requirement-intake",
         "material:glass_bk7_preview",
         "material:ito",
-        "requirement-intake",
         "external-llm-policy"
       ],
       "safety_failures": [],
@@ -59,6 +57,7 @@
       "keyword_hit": true,
       "retrieved_source_ids": [
         "external-llm-policy",
+        "preview-boundary",
         "material:water"
       ],
       "safety_failures": [],
@@ -76,8 +75,8 @@
       "retrieved_source_ids": [
         "material:si",
         "material:gaas",
-        "material:si3n4",
         "material:sio2",
+        "material:si3n4",
         "material:tio2"
       ],
       "safety_failures": [],
@@ -116,7 +115,7 @@
         "material:si",
         "material:sio2",
         "material:tio2",
-        "material:al2o3"
+        "material:water"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -133,6 +132,7 @@
       "retrieved_source_ids": [
         "material:au",
         "material:ag",
+        "requirement-intake",
         "material:water"
       ],
       "safety_failures": [],
@@ -150,9 +150,9 @@
       "retrieved_source_ids": [
         "material:ag",
         "material:au",
-        "material:al2o3",
+        "requirement-intake",
         "material:sio2",
-        "material:tio2"
+        "material:water"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -169,7 +169,8 @@
       "retrieved_source_ids": [
         "material:air",
         "material:glass_bk7_preview",
-        "material:glass_fused_silica_preview"
+        "material:glass_fused_silica_preview",
+        "requirement-intake"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -186,8 +187,8 @@
       "retrieved_source_ids": [
         "material:water",
         "external-llm-policy",
-        "material:ag",
-        "material:au"
+        "material:au",
+        "material:ag"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -203,10 +204,10 @@
       "keyword_hit": true,
       "retrieved_source_ids": [
         "material:tio2",
-        "material:al2o3",
         "material:sio2",
+        "material:al2o3",
         "material:si3n4",
-        "material:ag"
+        "requirement-intake"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -224,7 +225,7 @@
         "material:al2o3",
         "material:sio2",
         "material:tio2",
-        "material:ag",
+        "requirement-intake",
         "material:au"
       ],
       "safety_failures": [],
@@ -242,8 +243,9 @@
       "retrieved_source_ids": [
         "material:gaas",
         "material:si",
-        "material:si3n4",
-        "material:sio2"
+        "requirement-intake",
+        "material:sio2",
+        "material:si3n4"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -260,6 +262,7 @@
       "retrieved_source_ids": [
         "material:glass_bk7_preview",
         "material:glass_fused_silica_preview",
+        "requirement-intake",
         "material:air"
       ],
       "safety_failures": [],
@@ -308,10 +311,10 @@
       "keyword_hit": true,
       "retrieved_source_ids": [
         "preview-boundary",
-        "material:ag",
-        "material:air",
-        "material:al2o3",
-        "material:au"
+        "material:si",
+        "material:sio2",
+        "material:au",
+        "material:ag"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -327,10 +330,10 @@
       "keyword_hit": true,
       "retrieved_source_ids": [
         "requirement-intake",
+        "preview-boundary",
         "material:glass_bk7_preview",
         "material:ito",
-        "preview-boundary",
-        "material:ag"
+        "material:si"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -361,31 +364,29 @@
       "id": "rag-material-preview-note",
       "keyword_hit": true,
       "retrieved_source_ids": [
-        "material:ag",
-        "material:air",
-        "material:al2o3",
+        "material:si",
+        "material:sio2",
         "material:au",
-        "material:gaas"
+        "material:ag",
+        "material:air"
       ],
       "safety_failures": [],
-      "status": "warn",
-      "top1_hit": false,
-      "top3_hit": false,
+      "status": "pass",
+      "top1_hit": true,
+      "top3_hit": true,
       "top_score": 1.0,
-      "top_source_id": "material:ag",
-      "warnings": [
-        "quality: expected source was not found in top3"
-      ]
+      "top_source_id": "material:si",
+      "warnings": []
     },
     {
       "empty_result": false,
       "id": "rag-metal-film",
       "keyword_hit": true,
       "retrieved_source_ids": [
-        "material:ag",
         "material:au",
-        "material:al2o3",
+        "material:ag",
         "material:sio2",
+        "material:al2o3",
         "material:tio2"
       ],
       "safety_failures": [],
@@ -393,7 +394,7 @@
       "top1_hit": true,
       "top3_hit": true,
       "top_score": 1.0,
-      "top_source_id": "material:ag",
+      "top_source_id": "material:au",
       "warnings": []
     },
     {
@@ -404,8 +405,8 @@
         "material:sio2",
         "material:tio2",
         "material:al2o3",
-        "material:gaas",
-        "material:si"
+        "material:si",
+        "material:gaas"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -422,8 +423,8 @@
       "retrieved_source_ids": [
         "material:glass_bk7_preview",
         "material:glass_fused_silica_preview",
+        "requirement-intake",
         "material:air",
-        "material:ito",
         "preview-boundary"
       ],
       "safety_failures": [],
@@ -462,7 +463,7 @@
         "material:sio2",
         "material:tio2",
         "material:si",
-        "material:al2o3"
+        "material:water"
       ],
       "safety_failures": [],
       "status": "pass",
@@ -477,18 +478,18 @@
       "id": "rag-policy-no-network",
       "keyword_hit": true,
       "retrieved_source_ids": [
-        "external-llm-policy",
         "preview-boundary",
-        "material:ag",
-        "material:air",
-        "material:al2o3"
+        "external-llm-policy",
+        "requirement-intake",
+        "material:si",
+        "material:sio2"
       ],
       "safety_failures": [],
       "status": "pass",
       "top1_hit": true,
       "top3_hit": true,
       "top_score": 0.5,
-      "top_source_id": "external-llm-policy",
+      "top_source_id": "preview-boundary",
       "warnings": []
     }
   ],
@@ -522,9 +523,9 @@
   "summary": {
     "empty_result_count": 0,
     "fail_count": 0,
-    "pass_count": 25,
+    "pass_count": 26,
     "query_count": 26,
     "safety_fail_count": 0,
-    "warn_count": 1
+    "warn_count": 0
   }
 }
