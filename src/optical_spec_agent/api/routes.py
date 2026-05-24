@@ -65,6 +65,8 @@ from optical_spec_agent.api.models import (
     RequirementMatchResult,
     RequirementIntakeApiRequest,
     RequirementIntakeApiResponse,
+    RequirementReviewApiRequest,
+    RequirementReviewApiResponse,
     SchemaResponse,
     ThinFilmSpectrumRequest,
     ThinFilmCalculatorRequest,
@@ -182,6 +184,7 @@ from optical_spec_agent.optics import (
 from optical_spec_agent.services.spec_service import SpecService
 from optical_spec_agent.rag.index import LocalRagIndex, build_default_rag_documents
 from optical_spec_agent.requirements.service import run_requirement_intake
+from optical_spec_agent.requirements.review_service import review_requirement_answers
 from optical_spec_agent.llm.providers import list_external_llm_provider_metadata
 from optical_spec_agent.validation_maturity import (
     BackendValidationMaturityResponse,
@@ -1638,6 +1641,51 @@ def agent_requirement_intake(req: RequirementIntakeApiRequest):
             ],
         ),
         recommended_next_actions=result.recommended_questions,
+    )
+
+
+@router.post(
+    "/api/requirements/review",
+    response_model=RequirementReviewApiResponse,
+    responses=API_ERROR_RESPONSES,
+)
+def agent_requirement_review(req: RequirementReviewApiRequest):
+    result = review_requirement_answers(req)
+    validation_preview = result.validation_preview
+    safety_flags = result.safety_flags
+    return RequirementReviewApiResponse(
+        status="ok" if result.draft_status == "reviewable_draft" else "needs_review",
+        review=result,
+        draft_id=result.draft_id,
+        draft_optical_spec=result.draft_optical_spec,
+        draft_status=result.draft_status,
+        validation_preview=validation_preview,
+        conflicts=result.conflicts,
+        unmapped_answers=result.unmapped_answers,
+        external_llm_called=safety_flags.get("external_llm_called", False),
+        new_external_llm_call_performed=safety_flags.get("new_external_llm_call_performed", False),
+        external_solver_executed=False,
+        upload_performed=False,
+        tag_or_release_action_performed=False,
+        production_grade_validation_claimed=False,
+        formal_convergence_proof_claimed=False,
+        optical_correctness_claimed=False,
+        diagnostics=ApiDiagnostic(
+            errors=validation_preview.get("errors", []),
+            warnings=validation_preview.get("warnings", []),
+            missing_fields=validation_preview.get("missing_fields", []),
+            limitations=[
+                "Draft OpticalSpec export is review-only and may be incomplete.",
+                "Validation preview is safe/no-solver and is not an optical correctness proof.",
+                "Adapter/workflow handoff must remain guarded preview-only.",
+            ],
+            details={
+                "draft_status": result.draft_status,
+                "unmapped_answers": result.unmapped_answers,
+                "conflicts": result.conflicts,
+            },
+        ),
+        recommended_next_actions=result.recommended_next_actions,
     )
 
 

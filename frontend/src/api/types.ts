@@ -255,6 +255,55 @@ export interface RequirementIntakeResponse extends ApiResponseBase {
   preview_only: boolean;
 }
 
+export interface RequirementAnswer {
+  question_id: string;
+  field_name: string;
+  value?: string | number | boolean | unknown[] | Record<string, unknown> | null;
+  unit?: string | null;
+  status: "user_confirmed" | "user_provided" | "skipped" | "unknown";
+  provenance?: string;
+  note?: string | null;
+}
+
+export interface RequirementReviewRequest {
+  intake_result: RequirementIntakeResult | RequirementIntakeResponse | Record<string, unknown>;
+  answers: RequirementAnswer[];
+  target_adapter?: string | null;
+  draft_id?: string | null;
+  include_unanswered?: boolean;
+}
+
+export interface RequirementReviewResult {
+  draft_id: string;
+  merged_constraints: Record<string, unknown>[];
+  unanswered_questions: Record<string, unknown>[];
+  applied_answers: Record<string, unknown>[];
+  unmapped_answers: Record<string, unknown>[];
+  conflicts: Record<string, unknown>[];
+  draft_optical_spec: Record<string, unknown>;
+  draft_status: string;
+  validation_preview: Record<string, unknown>;
+  safety_flags: Record<string, boolean>;
+  provenance_summary: Record<string, unknown>;
+  recommended_next_actions: string[];
+}
+
+export interface RequirementReviewResponse extends ApiResponseBase {
+  review: RequirementReviewResult;
+  draft_id: string;
+  draft_optical_spec: Record<string, unknown>;
+  draft_status: string;
+  validation_preview: Record<string, unknown>;
+  conflicts: Record<string, unknown>[];
+  unmapped_answers: Record<string, unknown>[];
+  external_llm_called: boolean;
+  new_external_llm_call_performed: boolean;
+  upload_performed: boolean;
+  tag_or_release_action_performed: boolean;
+  optical_correctness_claimed: boolean;
+  preview_only: boolean;
+}
+
 export interface UserMaterialLibraryRequest {
   payload: unknown;
   format?: UserMaterialFormat;

@@ -1111,6 +1111,19 @@
       "proprietary_solver_required": false
     },
     {
+      "name": "requirement-review",
+      "endpoint": "/api/requirements/review",
+      "method": "POST",
+      "request_file": "requirement_review_request.json",
+      "response_file": "requirement_review_response.json",
+      "no_network": true,
+      "external_solver_executed": false,
+      "external_llm_required": false,
+      "production_grade_validation_claimed": false,
+      "formal_convergence_proof_claimed": false,
+      "proprietary_solver_required": false
+    },
+    {
       "name": "user-material-validate",
       "endpoint": "/api/materials/user-library/validate",
       "method": "POST",

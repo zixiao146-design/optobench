@@ -13,6 +13,7 @@ import type {
   RagSearchResponse,
   ReadinessResponse,
   RequirementIntakeResponse,
+  RequirementReviewResponse,
   SchemaResponse,
   UserMaterialLibraryMergeResponse,
   UserMaterialLibraryValidateResponse,
@@ -458,6 +459,169 @@ export const demoRequirementIntakeResponse: RequirementIntakeResponse = {
   redacted_prompt_preview: null,
   llm_suggestions: [],
   conflicts: [],
+  upload_performed: false,
+  tag_or_release_action_performed: false,
+  optical_correctness_claimed: false,
+  preview_only: true,
+};
+
+export const demoRequirementReviewResponse: RequirementReviewResponse = {
+  ...base,
+  status: "needs_review",
+  diagnostics: {
+    ...base.diagnostics,
+    errors: ["Missing required field: simulation.monitor_setting"],
+    warnings: [
+      "Draft OpticalSpec is review-only and may be incomplete.",
+      "Validation preview is safe/no-solver and is not an optical correctness proof.",
+    ],
+    missing_fields: ["simulation.monitor_setting", "output.output_observables"],
+    limitations: [
+      "Draft OpticalSpec export is review-only and not production-ready.",
+      "Adapter/workflow handoff must remain guarded preview-only.",
+    ],
+  },
+  recommended_next_actions: [
+    "Answer remaining missing-input questions.",
+    "Use /api/validate before adapter preview.",
+    "Keep solver execution disabled until explicit solver approval is granted.",
+  ],
+  review: {
+    draft_id: "draft-demo-review",
+    merged_constraints: [
+      {
+        name: "wavelength",
+        value: 1550,
+        unit: "nm",
+        status: "confirmed",
+        provenance: "deterministic_regex:nm",
+        needs_review: false,
+      },
+      {
+        name: "geometry_material.geometry_definition",
+        value: "core width 500 nm, height 220 nm",
+        status: "user_provided",
+        provenance: "user_answer",
+        needs_review: false,
+      },
+    ],
+    unanswered_questions: [
+      {
+        question_id: "missing:output_observable_or_monitor",
+        field_name: "output_observable_or_monitor",
+        status: "unanswered",
+      },
+    ],
+    applied_answers: [
+      {
+        question_id: "missing:geometry_or_dimensions",
+        field_name: "geometry_or_dimensions",
+        value: "core width 500 nm, height 220 nm",
+        status: "user_provided",
+        mapped_path: "geometry_material.geometry_definition",
+        applied_to_draft_spec: true,
+      },
+    ],
+    unmapped_answers: [],
+    conflicts: [],
+    draft_optical_spec: {
+      task: {
+        research_goal: {
+          value: demoRequirementIntakeResponse.intake.original_text,
+          status: "confirmed",
+          note: "Original requirement text captured by deterministic intake.",
+        },
+      },
+      simulation: {
+        source_setting: {
+          value: { wavelength: 1550, unit: "nm" },
+          status: "confirmed",
+          note: "Partial source setting; review required.",
+        },
+        monitor_setting: { value: null, status: "missing", note: "" },
+      },
+      _draft_metadata: {
+        review_only: true,
+        not_production_ready: true,
+        not_solver_ready: true,
+        provenance: {
+          deterministic_regex: [{ field: "simulation.source_setting" }],
+          user_answer: [{ field: "geometry_material.geometry_definition" }],
+          local_rag: [{ source_id: "material:sio2", status: "retrieval_evidence_only" }],
+          llm_proposed: [],
+        },
+      },
+    },
+    draft_status: "needs_review",
+    validation_preview: {
+      status: "needs_review",
+      schema_validation_passed: false,
+      is_complete: false,
+      production_ready: false,
+      solver_ready: false,
+      errors: ["Missing required field: simulation.monitor_setting"],
+      warnings: ["Draft remains incomplete and review-only."],
+      missing_fields: ["simulation.monitor_setting", "output.output_observables"],
+      note: "Validation preview is safe/no-solver and does not prove optical correctness.",
+    },
+    safety_flags: {
+      external_llm_called: false,
+      new_external_llm_call_performed: false,
+      external_solver_executed: false,
+      upload_performed: false,
+      tag_or_release_action_performed: false,
+      production_grade_validation_claimed: false,
+      formal_convergence_proof_claimed: false,
+      optical_correctness_claimed: false,
+    },
+    provenance_summary: {
+      sources: {
+        deterministic_regex: 1,
+        user_answer: 1,
+        local_rag: 1,
+        user_material: 0,
+        llm_proposed: 0,
+      },
+      review_policy: "draft_only_no_confirmed_override",
+    },
+    recommended_next_actions: [
+      "Answer remaining missing-input questions.",
+      "Use /api/adapter-preview only after resolving incomplete draft warnings.",
+    ],
+  },
+  draft_id: "draft-demo-review",
+  draft_optical_spec: {
+    task: {
+      research_goal: {
+        value: demoRequirementIntakeResponse.intake.original_text,
+        status: "confirmed",
+        note: "Original requirement text captured by deterministic intake.",
+      },
+    },
+    simulation: {
+      monitor_setting: { value: null, status: "missing", note: "" },
+    },
+    _draft_metadata: {
+      review_only: true,
+      not_production_ready: true,
+      not_solver_ready: true,
+    },
+  },
+  draft_status: "needs_review",
+  validation_preview: {
+    status: "needs_review",
+    schema_validation_passed: false,
+    is_complete: false,
+    production_ready: false,
+    solver_ready: false,
+    errors: ["Missing required field: simulation.monitor_setting"],
+    warnings: ["Draft remains incomplete and review-only."],
+    missing_fields: ["simulation.monitor_setting", "output.output_observables"],
+  },
+  conflicts: [],
+  unmapped_answers: [],
+  external_llm_called: false,
+  new_external_llm_call_performed: false,
   upload_performed: false,
   tag_or_release_action_performed: false,
   optical_correctness_claimed: false,

@@ -901,6 +901,62 @@ def requirement_intake(
             console.print(f"  - {question}")
 
 
+@app.command("requirement-review")
+def requirement_review(
+    intake_file: Path = typer.Option(..., "--intake-file", help="JSON file containing a requirement intake result"),
+    answers_file: Path = typer.Option(..., "--answers-file", help="JSON file containing answers or {'answers': [...]}"),
+    target_adapter: str | None = typer.Option(None, "--target-adapter", help="Optional adapter name for guarded preview handoff metadata"),
+    output: Path | None = typer.Option(None, "--output", help="Write draft_optical_spec JSON to a file"),
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Merge intake answers into a review-only draft OpticalSpec export."""
+
+    from optical_spec_agent.requirements import (
+        RequirementAnswer,
+        RequirementReviewRequest,
+        review_requirement_answers,
+    )
+
+    try:
+        intake_payload = json.loads(intake_file.read_text(encoding="utf-8"))
+        answers_payload = json.loads(answers_file.read_text(encoding="utf-8"))
+        raw_answers = answers_payload.get("answers", answers_payload) if isinstance(answers_payload, dict) else answers_payload
+        answers = [RequirementAnswer.model_validate(item) for item in raw_answers]
+        result = review_requirement_answers(
+            RequirementReviewRequest(
+                intake_result=intake_payload,
+                answers=answers,
+                target_adapter=target_adapter,
+            )
+        )
+    except Exception as exc:  # noqa: BLE001 - CLI returns stable JSON error when requested.
+        if json_output:
+            typer.echo(json.dumps({"status": "error", "errors": [str(exc)]}, indent=2, ensure_ascii=False))
+        else:
+            console.print(f"[red]Requirement review error:[/red] {exc}")
+        raise typer.Exit(1)
+
+    payload = result.model_dump(mode="json")
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
+            json.dumps(result.draft_optical_spec, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+    if json_output:
+        typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+    console.print(f"[green]Draft ID:[/green] {result.draft_id}")
+    console.print(f"[green]Draft status:[/green] {result.draft_status}")
+    console.print("[yellow]Review-only draft: no solver, upload, tag, or release action was performed.[/yellow]")
+    if result.validation_preview.get("warnings"):
+        console.print("[yellow]Validation preview warnings:[/yellow]")
+        for warning in result.validation_preview["warnings"]:
+            console.print(f"  - {warning}")
+    if output:
+        console.print(f"[dim]Draft OpticalSpec JSON written to {output}[/dim]")
+
+
 @app.command("material-validate")
 def material_validate(
     file: Path = typer.Option(..., "--file", help="JSON, CSV, or pasted-text material file"),

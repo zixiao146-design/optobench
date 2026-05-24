@@ -16,7 +16,8 @@
     "workflow-plan",
     "workflow-run",
     "workflow-replay",
-    "workflow-report"
+    "workflow-report",
+    "requirement-review"
   ],
   "preview_endpoints_included": false
 }

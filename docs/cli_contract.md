@@ -32,6 +32,7 @@ optical-spec = "optical_spec_agent.cli.main:app"
 | `workflow-replay` | Replay an existing workflow run with deterministic local settings. | Preview workflow |
 | `workflow-report` | Render workflow artifacts as Markdown or JSON. | Preview workflow |
 | `requirement-intake` | Parse optical design requirements into draft fields, questions, and local grounding. | Preview intake |
+| `requirement-review` | Merge user answers into a review-only draft `OpticalSpec` JSON export. | Preview draft review |
 | `material-validate` | Validate user-supplied material JSON/CSV/text as user-must-verify data. | Preview material intake |
 | `rag-search` | Search the local lexical grounding index. | Preview local RAG |
 | `llm-providers` | List external LLM provider scaffold metadata without returning secrets. | Preview provider metadata |
@@ -54,6 +55,8 @@ optical-spec = "optical_spec_agent.cli.main:app"
 - `requirement-intake --text TEXT` supports `--language-hint`,
   `--material-source-mode`, `--application-hint`, `--top-k-context`,
   `--use-external-llm`, `--no-rag`, and `--json`.
+- `requirement-review --intake-file PATH --answers-file PATH` supports
+  `--target-adapter`, `--output`, and `--json`.
 - `material-validate --file PATH` supports `--format` and `--json`.
 - `rag-search --query TEXT` supports `--top-k` and `--json`.
 - `llm-providers` supports `--json`.
@@ -70,6 +73,10 @@ assert stable fragments rather than full rich-formatted help snapshots.
 - `workflow-plan --json` returns a `workflow_plan.v0.9` compatible object.
 - `requirement-intake --json` returns draft intake fields, safety flags, local
   context, and optional warnings; `external_llm_called=false` by default.
+- `requirement-review --json` returns a review-only draft `OpticalSpec`,
+  validation preview warnings, provenance, conflicts, unmapped answers, and
+  safety flags. It does not run solvers, call external LLMs, upload, or create
+  tag/release actions.
 - `material-validate --json` returns user-material validation records,
   warnings, and `user_must_verify=true`.
 - `rag-search --json` returns local lexical contexts; it is not a correctness

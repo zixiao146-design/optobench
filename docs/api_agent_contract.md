@@ -94,6 +94,7 @@ maintainer explicitly approves freezing it.
 - `POST /api/materials/user-library/validate`
 - `POST /api/materials/user-library/merge`
 - `POST /api/requirements/intake`
+- `POST /api/requirements/review`
 - `POST /api/rag/search`
 - `GET /api/llm/providers`
 - `POST /api/agent-trace`
@@ -112,6 +113,10 @@ silently override builtin material records. Local RAG is lexical grounding, not
 a correctness proof. The LLM provider endpoint returns metadata only and never
 returns API keys. These endpoints do not call external LLMs by default, do not
 run solvers, do not upload packages, and do not create tags or releases.
+Requirement review merges user answers into a review-only draft `OpticalSpec`.
+It keeps incomplete-draft validation warnings, preserves unknown fields in
+`unmapped_answers`, records deterministic/user conflicts, and exposes explicit
+no-solver/no-upload/no-tag-release safety flags.
 
 rc9+1 Phase 3a extends requirement intake with `prompt_policy_version`,
 `llm_call_audit`, `redacted_prompt_preview`, proposed `llm_suggestions`, and
@@ -157,6 +162,12 @@ local RAG contexts, draft optical spec fields, user-material validation and
 merge results, and external LLM provider metadata. It defaults to
 `use_external_llm=false`, does not show API key values, and does not run
 solvers, upload packages, create tags, or create releases.
+
+rc9+1 Phase 5 extends that workspace with a missing-question answer form,
+draft `OpticalSpec` JSON preview, provenance summary, conflict panel,
+unmapped-answer warnings, and guarded validate/adapter/workflow preview
+handoff. Copy/download JSON controls are browser-side only and do not write to
+the repository or backend by default.
 
 ## Handoff readiness
 

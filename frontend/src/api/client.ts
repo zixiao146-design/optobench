@@ -23,6 +23,8 @@ import type {
   ReadinessResponse,
   RequirementIntakeRequest,
   RequirementIntakeResponse,
+  RequirementReviewRequest,
+  RequirementReviewResponse,
   SchemaResponse,
   UserMaterialLibraryMergeResponse,
   UserMaterialLibraryRequest,
@@ -125,6 +127,8 @@ export const agentApi = {
     post<MaterialSuggestionResponse, MaterialSuggestionRequest>("/api/materials/suggest", body),
   requirementIntake: (body: RequirementIntakeRequest) =>
     post<RequirementIntakeResponse, RequirementIntakeRequest>("/api/requirements/intake", body),
+  requirementReview: (body: RequirementReviewRequest) =>
+    post<RequirementReviewResponse, RequirementReviewRequest>("/api/requirements/review", body),
   validateUserMaterialLibrary: (body: UserMaterialLibraryRequest) =>
     post<UserMaterialLibraryValidateResponse, UserMaterialLibraryRequest>(
       "/api/materials/user-library/validate",

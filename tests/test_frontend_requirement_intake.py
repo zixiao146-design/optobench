@@ -36,6 +36,13 @@ def test_requirement_intake_frontend_files_exist():
         FRONTEND / "components" / "RagSearchPanel.tsx",
         FRONTEND / "components" / "RagSearchResults.tsx",
         FRONTEND / "components" / "LlmProviderStatusPanel.tsx",
+        FRONTEND / "components" / "MissingQuestionAnswerForm.tsx",
+        FRONTEND / "components" / "DraftSpecReviewPanel.tsx",
+        FRONTEND / "components" / "DraftSpecJsonPreview.tsx",
+        FRONTEND / "components" / "ProvenanceSummary.tsx",
+        FRONTEND / "components" / "ReviewConflictsPanel.tsx",
+        FRONTEND / "components" / "ReviewSafetyFlags.tsx",
+        FRONTEND / "components" / "SendToPreviewActions.tsx",
     ]:
         assert path.exists()
 
@@ -55,12 +62,16 @@ def test_requirement_intake_page_registered_and_localized():
     assert "External LLM is opt-in and disabled unless explicitly enabled by environment gates." in source
     assert "Redacted prompt preview" in source
     assert "LLM Prompt Audit" in source
+    assert "Reviewable draft OpticalSpec export" in source
+    assert "Apply answers to draft spec" in source
+    assert "Copy draft JSON" in source
 
 
 def test_requirement_intake_api_client_methods_are_local_api_only():
     client = _read(FRONTEND / "api" / "client.ts")
     for path in [
         '"/api/requirements/intake"',
+        '"/api/requirements/review"',
         '"/api/materials/user-library/validate"',
         '"/api/materials/user-library/merge"',
         '"/api/rag/search"',
@@ -86,6 +97,7 @@ def test_requirement_intake_demo_fixtures_keep_safety_boundaries():
     demo = _read(FRONTEND / "fixtures" / "demoData.ts")
     for phrase in [
         "demoRequirementIntakeResponse",
+        "demoRequirementReviewResponse",
         "demoUserMaterialValidateResponse",
         "demoUserMaterialMergeResponse",
         "demoRagSearchResponse",
@@ -98,6 +110,8 @@ def test_requirement_intake_demo_fixtures_keep_safety_boundaries():
         "user_must_verify: true",
         "api_key_returned: false",
         "DASHSCOPE_API_KEY",
+        "new_external_llm_call_performed: false",
+        "tag_or_release_action_performed: false",
     ]:
         assert phrase in demo
     assert "sk-" not in demo
@@ -126,3 +140,7 @@ def test_requirement_intake_frontend_has_no_dangerous_controls():
     assert "external_llm_called" in source
     assert "LLM output is proposed only and is not confirmed." in source
     assert "Deterministic constraints are not overwritten by LLM suggestions." in source
+    assert "Confirmed deterministic fields are not overwritten" in source
+    assert "Copy draft JSON" in source
+    assert "Download draft JSON" in source
+    assert "Send to Validate Preview" in source

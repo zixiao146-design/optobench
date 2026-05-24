@@ -70,6 +70,7 @@ def test_optical_spec_help_lists_public_commands():
         "workflow-replay",
         "workflow-report",
         "requirement-intake",
+        "requirement-review",
         "material-validate",
         "rag-search",
         "llm-providers",
@@ -94,6 +95,7 @@ def test_documented_help_fragments_remain_available():
         ("adapter-list", "--help"): ["--json"],
         ("workflow-plan", "--help"): ["--parser", "--llm-provider", "--tool", "--json"],
         ("requirement-intake", "--help"): ["--text", "--use-external-llm", "--json"],
+        ("requirement-review", "--help"): ["--intake-file", "--answers-file", "--output", "--json"],
         ("material-validate", "--help"): ["--file", "--format", "--json"],
         ("rag-search", "--help"): ["--query", "--top-k", "--json"],
         ("llm-providers", "--help"): ["--json"],
@@ -161,6 +163,42 @@ def test_offline_json_commands_have_stable_top_level_shape(tmp_path):
     intake_data = json.loads(intake.stdout)
     assert {"original_text", "safety_flags", "external_llm_called"} <= set(intake_data)
     assert intake_data["safety_flags"]["external_llm_called"] is False
+
+    intake_file = tmp_path / "intake.json"
+    answers_file = tmp_path / "answers.json"
+    draft_file = tmp_path / "draft_spec.json"
+    intake_file.write_text(json.dumps(intake_data), encoding="utf-8")
+    answers_file.write_text(
+        json.dumps(
+            [
+                {
+                    "question_id": "missing:geometry_or_dimensions",
+                    "field_name": "geometry_or_dimensions",
+                    "value": "core width 500 nm, height 220 nm",
+                    "status": "user_provided",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    review = _run_cli(
+        "requirement-review",
+        "--intake-file",
+        str(intake_file),
+        "--answers-file",
+        str(answers_file),
+        "--output",
+        str(draft_file),
+        "--json",
+    )
+    assert review.returncode == 0, review.stdout + review.stderr
+    review_data = json.loads(review.stdout)
+    assert set(manifest["cli"]["json_top_level_shapes"]["requirement-review"]) <= set(review_data)
+    assert review_data["safety_flags"]["external_solver_executed"] is False
+    assert review_data["safety_flags"]["upload_performed"] is False
+    assert review_data["safety_flags"]["tag_or_release_action_performed"] is False
+    assert review_data["draft_optical_spec"]["_draft_metadata"]["review_only"] is True
+    assert draft_file.exists()
 
     rag = _run_cli("rag-search", "--query", "Si waveguide 1550 nm", "--json")
     assert rag.returncode == 0, rag.stdout + rag.stderr

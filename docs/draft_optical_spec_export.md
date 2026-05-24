@@ -1,0 +1,49 @@
+# Draft OpticalSpec Export
+
+The draft `OpticalSpec` export is a review artifact. It captures deterministic
+requirement-intake fields, user answers, local RAG provenance, user-material
+references, and proposed LLM metadata when present. It is not a
+production-ready simulation specification.
+
+## What The Export Contains
+
+- `task`, `physics`, `geometry_material`, `simulation`, and `output` sections
+  using the existing `OpticalSpec` status-field structure where possible.
+- `_draft_metadata` with draft ID, review status, provenance, conflicts,
+  unmapped answers, safety flags, and review-only markers.
+- Field status values such as `confirmed`, `inferred`, `user_provided`,
+  `user_confirmed`, `ambiguous`, or `missing`.
+- Provenance sources including deterministic intake, deterministic keywords,
+  local RAG, user answers, user materials, and `llm_proposed` suggestions.
+
+## What The Export Does Not Do
+
+- It does not fill fake geometry, simulation, material, or output values just
+  to satisfy validation.
+- It does not mark LLM suggestions as confirmed.
+- It does not run solvers.
+- It does not call Qwen/DashScope or any external LLM provider.
+- It does not upload to TestPyPI/PyPI.
+- It does not create, move, delete, or push tags.
+- It does not create or modify GitHub Releases.
+- It does not claim production-grade physical validation, formal convergence
+  proof, or optical correctness.
+
+## Incomplete Drafts
+
+Incomplete drafts are expected in Phase 5. The review response keeps
+`draft_status=needs_review`, includes validation-preview warnings and missing
+fields, and recommends reviewing unanswered inputs before adapter or workflow
+preview handoff.
+
+Adapter-preview and workflow-plan handoff are guarded preview actions. If a
+draft is incomplete or incompatible, callers should show the warnings and keep
+the draft in review rather than forcing generation.
+
+## Example Surfaces
+
+- Request fixture: `examples/api/requirement_review_request.json`
+- Response fixture: `examples/api/requirement_review_response.json`
+- API endpoint: `POST /api/requirements/review`
+- CLI command: `optical-spec requirement-review --intake-file intake.json
+  --answers-file answers.json --json`

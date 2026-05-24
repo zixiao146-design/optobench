@@ -425,6 +425,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "local_rag_grounding.md",
         "requirement_intake_benchmarks.md",
         "local_rag_quality_report.md",
+        "requirement_review_workflow.md",
+        "draft_optical_spec_export.md",
         "qwen_dashscope_provider.md",
         "qwen_live_smoke_gate.md",
         "qwen_live_smoke_manual_packet.md",

@@ -136,6 +136,18 @@
 - UI state: show lexical retrieval evidence.
 - Safety boundary copy: "Local RAG grounding is retrieval evidence, not a
   correctness proof."
+- User action: answer missing-input questions and click "Apply answers to
+  draft spec".
+- API call: `POST /api/requirements/review`.
+- Expected response: applied answers, remaining unanswered questions, merged
+  constraints, conflicts, unmapped answers, draft `OpticalSpec` JSON,
+  validation-preview warnings, provenance summary, recommended next actions,
+  and explicit safety flags.
+- UI state: show a review-only draft JSON preview, provenance, conflicts,
+  incomplete-draft warnings, browser-side copy/download controls, and guarded
+  validate/adapter/workflow preview actions.
+- Safety boundary copy: "Draft OpticalSpec export is review-only; no solver
+  execution, upload, tag, release, or new external LLM call is performed."
 - User action: inspect LLM provider status.
 - API call: `GET /api/llm/providers`.
 - Expected response: provider names, enabled flags, model names if configured,

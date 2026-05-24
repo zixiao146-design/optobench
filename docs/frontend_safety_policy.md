@@ -51,6 +51,11 @@
 - rc9+1 Phase 3b Qwen/DashScope live smoke remains manual-only and is not a
   frontend action. Agent Studio must not expose a live-smoke run button, API key
   input, tag/release control, upload control, or solver execution control.
+- rc9+1 Phase 5 requirement review is draft-only. Agent Studio may show
+  missing-question answer forms, draft JSON preview, provenance, conflicts, and
+  browser-side copy/download controls, but it must not write draft files into
+  the repository/backend by default or force validate/adapter/workflow preview
+  when the draft is incomplete.
 - The frontend must not display API key values.
 - The Requirement Intake workspace has no solver, upload, tag, or release controls.
 - Local RAG grounding is retrieval evidence, not a correctness proof.

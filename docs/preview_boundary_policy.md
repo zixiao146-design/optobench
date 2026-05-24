@@ -33,6 +33,7 @@ Users must verify:
 | Requirement intake benchmarks | Local deterministic quality baselines; safety invariants hard fail, parsing/question gaps remain warnings and are not production validation. |
 | Requirement intake warning reduction | rc9+1 Phase 4b reduces warning counts through deterministic parser/RAG improvements only; quality evidence is still not production validation. |
 | Local RAG quality report | Local retrieval quality baseline over current source IDs; source/keyword hits are retrieval evidence only, not a correctness proof. |
+| Requirement review and draft export | Review-only merge of user answers into draft `OpticalSpec` JSON; incomplete drafts keep warnings and are not solver-ready or production-ready. |
 | External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
 | Requirement Intake frontend workspace | Agent Studio preview UI for intake, user materials, local RAG, and provider metadata; defaults to `use_external_llm=false`, displays `user_must_verify=true`, and has no solver/upload/tag/release controls. |
 | LLM prompt audit hardening | Redacted prompt preview, audit metadata, and local mock suggestions only; not real external LLM access, not confirmation, and not a correctness proof. |

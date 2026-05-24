@@ -150,6 +150,7 @@
       "/api/optical-language/observables/diagnose",
       "/api/optical-language/adapter-mapping",
       "/api/requirements/intake",
+      "/api/requirements/review",
       "/api/materials/user-library/validate",
       "/api/materials/user-library/merge",
       "/api/rag/search",
@@ -281,7 +282,8 @@
       "workflow-plan",
       "workflow-run",
       "workflow-replay",
-      "workflow-report"
+      "workflow-report",
+      "requirement-review"
     ],
     "json_top_level_shapes": {
       "adapter-list": [
@@ -298,6 +300,14 @@
         "risk_flags",
         "limitations",
         "warnings"
+      ],
+      "requirement-review": [
+        "draft_id",
+        "draft_status",
+        "draft_optical_spec",
+        "validation_preview",
+        "safety_flags",
+        "recommended_next_actions"
       ]
     }
   },

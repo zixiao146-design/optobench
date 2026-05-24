@@ -73,6 +73,7 @@ golden coverage and review questions, run
 | `requirement_intake_benchmarks.evaluate` | yes through local script/tests | yes | Deterministic benchmark baseline; safety invariant failures hard fail, quality misses remain warnings. |
 | `local_rag_quality.evaluate` | yes through local script/tests | yes | Deterministic lexical RAG quality baseline using current local source IDs only; not a correctness proof. |
 | `requirement_intake_benchmarks.delta` | yes through committed report | yes | rc9+1 Phase 4b warning-reduction evidence; records parser/RAG improvements without relaxing safety invariants. |
+| `requirement_review.review_requirement_answers` | yes through API/CLI/frontend | yes | Merges user answers into a review-only draft `OpticalSpec`; no solver, external LLM, upload, tag, or release action. |
 
 ## External Solvers
 

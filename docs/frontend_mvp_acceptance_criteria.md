@@ -12,6 +12,10 @@
 - Can render extracted constraints, material references, missing questions,
   recommended questions, local RAG contexts, draft optical spec fields,
   confidence, conflicts, safety flags, and raw JSON.
+- Can answer missing questions and call `POST /api/requirements/review` to
+  render a review-only draft `OpticalSpec`, validation-preview warnings,
+  provenance, conflicts, unmapped answers, and browser-side copy/download JSON
+  controls.
 - Can validate and merge user material libraries through
   `POST /api/materials/user-library/validate` and
   `POST /api/materials/user-library/merge`.

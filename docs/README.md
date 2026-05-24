@@ -208,6 +208,8 @@ Current package version: `0.9.0rc9`.
 - [Local RAG grounding](local_rag_grounding.md)
 - [Requirement intake benchmarks](requirement_intake_benchmarks.md)
 - [Local RAG quality report](local_rag_quality_report.md)
+- [Requirement review workflow](requirement_review_workflow.md)
+- [Draft OpticalSpec export](draft_optical_spec_export.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
 - [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
@@ -237,6 +239,12 @@ Current package version: `0.9.0rc9`.
   `../validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`;
   the reports remain quality baselines, not production validation or optical
   correctness proof.
+- rc9+1 Phase 5 adds a local requirement-review workflow and draft
+  `OpticalSpec` export. User answers can fill missing-input prompts, but
+  incomplete drafts keep validation-preview warnings, unknown fields remain in
+  `unmapped_answers`, conflicts preserve both values, and preview handoff
+  remains guarded. No solver, external LLM, upload, tag, or release action is
+  performed.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)

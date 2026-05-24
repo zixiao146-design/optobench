@@ -73,6 +73,11 @@ and `v1.0.0` approval remain separate and not granted.
   aliases, synonym coverage, missing-question prompts, and lexical RAG ranking
   improvements. The benchmark remains quality evidence only, not production
   validation or an optical correctness proof.
+- rc9+1 Phase 5 adds local requirement review and draft `OpticalSpec` export.
+  It merges user answers into review-only drafts, preserves provenance,
+  conflicts, and unmapped answers, and reports validation-preview warnings
+  without running solvers, calling external LLMs, uploading, or creating
+  tag/release actions.
 
 ## Report Sections
 
@@ -112,7 +117,9 @@ and `v1.0.0` approval remain separate and not granted.
     solver micro-benchmark plan; default solver execution remains false.
 12. `requirement_intake_quality_baselines`: deterministic local benchmark and
    RAG quality reports that separate safety failures from quality warnings.
-13. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
+13. `requirement_review_draft_export`: review-only draft `OpticalSpec` export
+   with safe/no-solver validation preview and guarded preview handoff metadata.
+14. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
    release actions that remain unexecuted.
 
 ## How To Generate

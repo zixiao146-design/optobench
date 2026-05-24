@@ -455,6 +455,14 @@ benchmark warnings。delta 记录见
 `validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`。
 剩余限制仍按 known gaps 记录；benchmark 仍只是 quality evidence，不是
 production validation 或 optical correctness proof。
+rc9+1 Phase 5 新增本地 requirement review 和 draft `OpticalSpec` export
+工作流，文档见 `docs/requirement_review_workflow.md` 和
+`docs/draft_optical_spec_export.md`。用户可以回答 missing-input questions，把
+答案合并到 review-only draft，并通过 `POST /api/requirements/review` 或
+`optical-spec requirement-review --json` 导出 JSON。不完整 draft 会保留
+validation-preview warnings；未知 `field_name` 会保存在 `unmapped_answers`；
+冲突会同时保留 deterministic 值和用户答案。该流程不调用 external LLM、不运行
+solver、不上传，也不创建或修改 tag/release。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

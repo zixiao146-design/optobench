@@ -2,19 +2,25 @@ import { useEffect, useMemo, useState } from "react";
 import { agentApi } from "../api/client";
 import { stateFromPayload, type RemoteState } from "../api/state";
 import type {
+  AdapterPreviewResponse,
   LlmProvidersResponse,
   RagSearchResponse,
+  RequirementAnswer,
   RequirementIntakeRequest,
   RequirementIntakeResponse,
+  RequirementReviewResponse,
   UserMaterialLibraryMergeResponse,
   UserMaterialLibraryRequest,
   UserMaterialLibraryValidateResponse,
+  ValidateResponse,
+  WorkflowPlanResponse,
 } from "../api/types";
 import { ApiDisconnectedNotice } from "../components/ApiDisconnectedNotice";
 import { BoundaryBadge } from "../components/BoundaryBadge";
 import { ConstraintTable } from "../components/ConstraintTable";
 import { DiagnosticsPanel } from "../components/DiagnosticsPanel";
 import { DraftSpecPreview } from "../components/DraftSpecPreview";
+import { DraftSpecReviewPanel } from "../components/DraftSpecReviewPanel";
 import { ErrorState } from "../components/ErrorState";
 import { IntakeSafetyFlags } from "../components/IntakeSafetyFlags";
 import { JsonPanel } from "../components/JsonPanel";
@@ -23,18 +29,24 @@ import { LlmConflictPanel } from "../components/LlmConflictPanel";
 import { LlmProviderStatusPanel } from "../components/LlmProviderStatusPanel";
 import { LoadingState } from "../components/LoadingState";
 import { MaterialReferenceList } from "../components/MaterialReferenceList";
+import { MissingQuestionAnswerForm } from "../components/MissingQuestionAnswerForm";
 import { MissingInputQuestions } from "../components/MissingInputQuestions";
 import { RagContextList } from "../components/RagContextList";
 import { RagSearchPanel } from "../components/RagSearchPanel";
 import { RecommendedActions } from "../components/RecommendedActions";
 import { RequirementIntakePanel } from "../components/RequirementIntakePanel";
+import { SendToPreviewActions } from "../components/SendToPreviewActions";
 import { UserMaterialLibraryPanel } from "../components/UserMaterialLibraryPanel";
 import {
+  demoAdapterPreview,
   demoLlmProvidersResponse,
   demoRagSearchResponse,
   demoRequirementIntakeResponse,
+  demoRequirementReviewResponse,
   demoUserMaterialMergeResponse,
   demoUserMaterialValidateResponse,
+  demoValidateResponse,
+  demoWorkflowPlan,
 } from "../fixtures/demoData";
 import { useI18n } from "../i18n/useI18n";
 
@@ -53,6 +65,10 @@ export function RequirementIntakePage() {
   });
   const [ragSearch, setRagSearch] = useState<RemoteState<RagSearchResponse>>({ status: "idle" });
   const [providers, setProviders] = useState<RemoteState<LlmProvidersResponse>>({ status: "loading" });
+  const [review, setReview] = useState<RemoteState<RequirementReviewResponse>>({ status: "idle" });
+  const [validatePreview, setValidatePreview] = useState<RemoteState<ValidateResponse>>({ status: "idle" });
+  const [adapterPreview, setAdapterPreview] = useState<RemoteState<AdapterPreviewResponse>>({ status: "idle" });
+  const [workflowPreview, setWorkflowPreview] = useState<RemoteState<WorkflowPlanResponse>>({ status: "idle" });
 
   useEffect(() => {
     let active = true;
@@ -69,6 +85,14 @@ export function RequirementIntakePage() {
   const exampleText = language === "zh-CN" ? CHINESE_EXAMPLE : ENGLISH_EXAMPLE;
   const isBusy = [intake.status, materialValidate.status, materialMerge.status, ragSearch.status].includes("loading");
   const intakeResult = intake.data?.intake;
+  const draftSpec = review.data?.draft_optical_spec;
+  const validationPreview = review.data?.validation_preview as
+    | { is_complete?: boolean; missing_fields?: unknown[] }
+    | undefined;
+  const draftIncomplete =
+    Boolean(review.data) &&
+    (validationPreview?.is_complete === false ||
+      (Array.isArray(validationPreview?.missing_fields) && validationPreview.missing_fields.length > 0));
   const combinedActions = useMemo(
     () =>
       intake.data?.recommended_next_actions ||
@@ -105,6 +129,39 @@ export function RequirementIntakePage() {
     setRagSearch({ status: "loading", message: t("intake.ragSearch.searching") });
     const payload = await agentApi.ragSearch(request);
     setRagSearch(stateFromPayload(payload, demoRagSearchResponse, t("intake.ragSearch.demo")));
+  }
+
+  async function applyReview(payload: { answers: RequirementAnswer[]; target_adapter?: string | null }) {
+    if (!intakeResult) return;
+    setReview({ status: "loading", message: t("intake.review.loading") });
+    const response = await agentApi.requirementReview({
+      intake_result: intakeResult,
+      answers: payload.answers,
+      target_adapter: payload.target_adapter,
+      include_unanswered: true,
+    });
+    setReview(stateFromPayload(response, demoRequirementReviewResponse, t("intake.review.demo")));
+  }
+
+  async function sendValidatePreview() {
+    if (!draftSpec) return;
+    setValidatePreview({ status: "loading", message: t("intake.review.validateLoading") });
+    const payload = await agentApi.validateSpec({ spec: draftSpec });
+    setValidatePreview(stateFromPayload(payload, demoValidateResponse, t("intake.review.previewDemo")));
+  }
+
+  async function sendAdapterPreview(tool: string) {
+    if (!draftSpec || draftIncomplete) return;
+    setAdapterPreview({ status: "loading", message: t("intake.review.adapterLoading") });
+    const payload = await agentApi.getAdapterPreview({ spec: draftSpec, tool });
+    setAdapterPreview(stateFromPayload(payload, demoAdapterPreview, t("intake.review.previewDemo")));
+  }
+
+  async function sendWorkflowPlan() {
+    if (!draftSpec || draftIncomplete) return;
+    setWorkflowPreview({ status: "loading", message: t("intake.review.workflowLoading") });
+    const payload = await agentApi.getWorkflowPlan({ spec: draftSpec, tool: "auto" });
+    setWorkflowPreview(stateFromPayload(payload, demoWorkflowPlan, t("intake.review.previewDemo")));
   }
 
   return (
@@ -171,6 +228,33 @@ export function RequirementIntakePage() {
         />
       </section>
 
+      <section className="page-panel wide">
+        <h3>{t("intake.review.title")}</h3>
+        <MissingQuestionAnswerForm intake={intakeResult} onSubmit={applyReview} loading={review.status === "loading"} />
+      </section>
+
+      {review.status === "loading" ? <LoadingState label={t("intake.review.loading")} /> : null}
+      {review.status === "demo" ? <ApiDisconnectedNotice message={review.message} /> : null}
+      {review.status === "error" && review.error ? (
+        <ErrorState message={review.error.message} actions={review.error.recommended_next_actions} />
+      ) : null}
+
+      <section className="page-panel wide">
+        <h3>{t("intake.review.draftTitle")}</h3>
+        <DraftSpecReviewPanel response={review.data} />
+      </section>
+
+      <section className="page-panel wide">
+        <h3>{t("intake.review.previewActions")}</h3>
+        <SendToPreviewActions
+          disabled={!draftSpec}
+          previewDisabled={draftIncomplete}
+          onValidate={sendValidatePreview}
+          onAdapterPreview={sendAdapterPreview}
+          onWorkflowPlan={sendWorkflowPlan}
+        />
+      </section>
+
       <section className="page-panel">
         <h3>{t("intake.rag.title")}</h3>
         <p className="inline-boundary">{t("intake.rag.boundary")}</p>
@@ -229,6 +313,10 @@ export function RequirementIntakePage() {
       <DiagnosticsPanel diagnostics={intake.data?.diagnostics || intake.error?.diagnostics} title={t("intake.diagnostics")} />
       <RecommendedActions actions={combinedActions} title={t("intake.actions")} />
       <JsonPanel title={t("intake.rawJson")} value={intake.data || intake.error || { status: intake.status }} />
+      <JsonPanel title={t("intake.review.rawJson")} value={review.data || review.error || { status: review.status }} />
+      <JsonPanel title={t("intake.review.validateJson")} value={validatePreview.data || validatePreview.error || { status: validatePreview.status }} />
+      <JsonPanel title={t("intake.review.adapterJson")} value={adapterPreview.data || adapterPreview.error || { status: adapterPreview.status }} />
+      <JsonPanel title={t("intake.review.workflowJson")} value={workflowPreview.data || workflowPreview.error || { status: workflowPreview.status }} />
       <JsonPanel title={t("intake.materialJson")} value={materialMerge.data || materialValidate.data || { status: materialValidate.status }} />
       <JsonPanel title={t("intake.ragJson")} value={ragSearch.data || { status: ragSearch.status }} />
       <JsonPanel title={t("intake.llmJson")} value={providers.data || providers.error || { status: providers.status }} />

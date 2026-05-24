@@ -125,6 +125,21 @@ Gaussian beam requests are conservatively mapped into the existing lens /
 optics preview path unless a dedicated schema is added later. This is still a
 quality baseline, not production validation or an optical correctness proof.
 
+## rc9+1 Phase 5 Requirement Review
+
+Phase 5 adds `POST /api/requirements/review` and
+`optical-spec requirement-review --json`. The review step lets users answer
+missing-input questions and merge those answers into a draft/review-only
+`OpticalSpec` export. It preserves status and provenance for deterministic
+fields, local RAG, user materials, user answers, and `llm_proposed` suggestions
+when present.
+
+Incomplete drafts keep `validation_preview.warnings` and
+`validation_preview.missing_fields`. Unknown answer fields remain in
+`unmapped_answers`; deterministic/user conflicts preserve both values and mark
+the affected field ambiguous for review. The review workflow does not call an
+external LLM, run a solver, upload, or create/modify tags or releases.
+
 ## Boundaries
 
 - No production-grade physical validation claim is made.

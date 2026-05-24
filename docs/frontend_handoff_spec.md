@@ -41,6 +41,7 @@ diagnostics panels, recommended action panels, and collapsible JSON payloads.
 | `GET /api/validation-evidence` | Render validation evidence summary. | none | `examples/api/validation_evidence_response.json` | Evidence summary only; no production-grade claim. |
 | `GET /api/readiness` | Render release/readiness status and next steps. | none | `examples/api/readiness_response.json` | Reports PyPI not published and no v1.0.0 release. |
 | `POST /api/requirements/intake` | Draft requirement intake with local lexical grounding. | `examples/api/requirement_intake_request.json` | `examples/api/requirement_intake_response.json` | Preview only; default `external_llm_called=false`, no solver, upload, tag, or release action. |
+| `POST /api/requirements/review` | Merge user answers into a review-only draft `OpticalSpec`. | `examples/api/requirement_review_request.json` | `examples/api/requirement_review_response.json` | Incomplete drafts keep warnings; no solver, upload, tag, release, or new LLM call. |
 | `POST /api/materials/user-library/validate` | Validate user-supplied material records. | `examples/api/user_material_validate_request.json` | `examples/api/user_material_validate_response.json` | User materials are `user_must_verify=true` and not production material database records. |
 | `POST /api/materials/user-library/merge` | Merge builtin and user materials with conflicts. | `examples/api/user_material_merge_request.json` | `examples/api/user_material_merge_response.json` | Builtin materials are not silently overwritten. |
 | `POST /api/rag/search` | Search local lexical grounding context. | `examples/api/rag_search_request.json` | `examples/api/rag_search_response.json` | Local grounding only; not a correctness proof. |
@@ -60,6 +61,7 @@ network call, and does not contain API key values.
 - Readiness/status -> `GET /api/readiness`
 - Evidence view -> `GET /api/validation-evidence`
 - Requirement intake -> `POST /api/requirements/intake`
+- Requirement review -> `POST /api/requirements/review`
 - User materials -> `POST /api/materials/user-library/validate` and
   `POST /api/materials/user-library/merge`
 - Grounding search -> `POST /api/rag/search`
@@ -91,6 +93,11 @@ network call, and does not contain API key values.
 - rc9+1 Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate outside
   the frontend. Agent Studio may continue to display provider metadata, but it
   must not expose a live-smoke execution control or API key entry field.
+- rc9+1 Phase 5 adds a review workflow after intake: users can answer missing
+  questions, apply answers to a review-only draft `OpticalSpec`, inspect
+  validation-preview warnings, provenance, conflicts, and unmapped answers, and
+  use browser-side copy/download JSON controls. Validate, adapter-preview, and
+  workflow-plan handoff remain guarded preview actions.
 - Local RAG grounding is retrieval evidence, not a correctness proof.
 - Provider metadata does not expose API keys.
 - It includes shared `LoadingState`, `EmptyState`, `ErrorState`,

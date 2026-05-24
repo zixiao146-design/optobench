@@ -516,6 +516,17 @@ local lexical RAG ranking improvements. The delta record is tracked in
 [`validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md`](validation/requirement_intake/requirement_intake_benchmark_delta_2026-05-24.md).
 Remaining limitations are still documented as known gaps; the benchmark remains
 quality evidence, not production validation or an optical correctness proof.
+rc9+1 Phase 5 adds a local requirement-review and draft `OpticalSpec` export
+workflow:
+[`docs/requirement_review_workflow.md`](docs/requirement_review_workflow.md)
+and [`docs/draft_optical_spec_export.md`](docs/draft_optical_spec_export.md).
+Users can answer missing-input questions, merge those answers into a
+review-only draft, and export JSON via `POST /api/requirements/review` or
+`optical-spec requirement-review --json`. Incomplete drafts keep
+validation-preview warnings; unknown answer fields remain in
+`unmapped_answers`; conflicts preserve both deterministic and user-provided
+values. The workflow does not call external LLMs, run solvers, upload, or
+create/modify tags or releases.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

@@ -220,6 +220,8 @@ def test_docs_index_exists_and_links_major_docs():
         "local_rag_grounding.md",
         "requirement_intake_benchmarks.md",
         "local_rag_quality_report.md",
+        "requirement_review_workflow.md",
+        "draft_optical_spec_export.md",
         "external_llm_policy.md",
         "qwen_dashscope_provider.md",
         "qwen_live_smoke_gate.md",

@@ -76,6 +76,7 @@ def test_agent_api_openapi_includes_agent_endpoints():
         "/api/optics/waveguide-sweep",
         "/api/optics/waveguide-single-mode-range",
         "/api/requirements/intake",
+        "/api/requirements/review",
         "/api/rag/search",
         "/api/llm/providers",
     ]:
@@ -147,6 +148,7 @@ def test_agent_api_openapi_uses_response_models_and_excludes_publish_or_run_api(
         "/api/optics/waveguide-sweep",
         "/api/optics/waveguide-single-mode-range",
         "/api/requirements/intake",
+        "/api/requirements/review",
         "/api/rag/search",
         "/api/llm/providers",
     ]:
@@ -186,6 +188,7 @@ def test_agent_api_openapi_uses_response_models_and_excludes_publish_or_run_api(
         "/api/optics/waveguide-sweep",
         "/api/optics/waveguide-single-mode-range",
         "/api/requirements/intake",
+        "/api/requirements/review",
         "/api/rag/search",
     ]:
         operation = paths[path]["post"]

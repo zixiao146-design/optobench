@@ -45,6 +45,7 @@ from optical_spec_agent.materials.models import (
     MaterialSummary,
 )
 from optical_spec_agent.requirements.intake import RequirementIntakeRequest, RequirementIntakeResult
+from optical_spec_agent.requirements.review import RequirementReviewRequest, RequirementReviewResult
 from optical_spec_agent.rag.index import RetrievedContext
 from optical_spec_agent.optical_language import (
     AdapterSourceMonitorMapping,
@@ -265,6 +266,27 @@ class RequirementIntakeApiResponse(ApiResponseBase):
     redacted_prompt_preview: str | None = None
     llm_suggestions: list[dict[str, Any]] = Field(default_factory=list)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    external_solver_executed: bool = False
+    upload_performed: bool = False
+    tag_or_release_action_performed: bool = False
+    optical_correctness_claimed: bool = False
+    preview_only: bool = True
+
+
+class RequirementReviewApiRequest(RequirementReviewRequest, ApiRequestBase):
+    pass
+
+
+class RequirementReviewApiResponse(ApiResponseBase):
+    review: RequirementReviewResult
+    draft_id: str
+    draft_optical_spec: dict[str, Any]
+    draft_status: str = "needs_review"
+    validation_preview: dict[str, Any] = Field(default_factory=dict)
+    conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    unmapped_answers: list[dict[str, Any]] = Field(default_factory=list)
+    external_llm_called: bool = False
+    new_external_llm_call_performed: bool = False
     external_solver_executed: bool = False
     upload_performed: bool = False
     tag_or_release_action_performed: bool = False

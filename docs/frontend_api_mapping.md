@@ -19,6 +19,7 @@
 | Material Library | `/api/materials` | GET | none | `examples/api/materials_response.json` | Local preview material catalog only. |
 | Material Library | `/api/materials/suggest` | POST | `examples/api/material_suggestion_request.json` | `examples/api/material_suggestion_response.json` | Application hints; no external material lookup. |
 | Requirement Intake | `/api/requirements/intake` | POST | `examples/api/requirement_intake_request.json` | `examples/api/requirement_intake_response.json` | Draft extraction and local lexical grounding; `external_llm_called=false` by default. |
+| Requirement Review | `/api/requirements/review` | POST | `examples/api/requirement_review_request.json` | `examples/api/requirement_review_response.json` | Review-only draft `OpticalSpec` export; incomplete drafts keep validation warnings and no solver/upload/tag/release action is performed. |
 | User Material Library | `/api/materials/user-library/validate` | POST | `examples/api/user_material_validate_request.json` | `examples/api/user_material_validate_response.json` | User materials remain `user_must_verify=true`. |
 | User Material Library | `/api/materials/user-library/merge` | POST | `examples/api/user_material_merge_request.json` | `examples/api/user_material_merge_response.json` | Conflicts are reported; builtin materials are not silently overwritten. |
 | Local RAG | `/api/rag/search` | POST | `examples/api/rag_search_request.json` | `examples/api/rag_search_response.json` | Local lexical grounding only; not a correctness proof. |

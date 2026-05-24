@@ -1,0 +1,208 @@
+{
+  "intake_result": {
+    "original_text": "Design a Si waveguide at 1550 nm with SiO2 cladding and ask missing simulation questions.",
+    "detected_language": "en",
+    "application_domain_candidates": [
+      "waveguide"
+    ],
+    "extracted_constraints": [
+      {
+        "name": "wavelength",
+        "value": 1550.0,
+        "unit": "nm",
+        "status": "confirmed",
+        "provenance": "deterministic_regex:nm",
+        "note": null
+      },
+      {
+        "name": "application_hint",
+        "value": "waveguide",
+        "unit": null,
+        "status": "inferred",
+        "provenance": "deterministic_keyword",
+        "note": null
+      }
+    ],
+    "material_references": [
+      {
+        "name": "Silicon dioxide (SiO2)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "SiO2",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Silicon (Si)",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      },
+      {
+        "name": "Si",
+        "source": "builtin",
+        "status": "confirmed",
+        "provenance": "deterministic_material_keyword",
+        "user_must_verify": true,
+        "note": "Builtin material catalog is preview/design-assist; verify optical constants."
+      }
+    ],
+    "missing_inputs": [
+      "solver_or_method",
+      "output_observable_or_monitor",
+      "geometry_or_dimensions"
+    ],
+    "recommended_questions": [
+      "Which solver or numerical method should be used?",
+      "Which observables or monitors should be reported?",
+      "Which geometry dimensions should be used, such as width, thickness, radius, period, or aperture?"
+    ],
+    "retrieved_context": [
+      {
+        "source_id": "requirement-intake",
+        "title": "Requirement intake preview",
+        "snippet": "Requirement intake extracts draft constraints, materials, solver hints, missing inputs, and review questions from optical design text. It recognizes preview domains such as waveguides, thin films, AR coatings, fiber coup",
+        "score": 0.2667,
+        "provenance": "local_lexical_overlap:requirement-intake",
+        "metadata": {
+          "kind": "feature"
+        }
+      },
+      {
+        "source_id": "material:sio2",
+        "title": "Silicon dioxide (SiO2)",
+        "snippet": "Silicon dioxide (SiO2) silica oxide fused_silica fused silica quartz 二氧化硅 氧化硅 石英 熔融石英 dielectric low-index dielectric thin film coating waveguide cladding spacer Curated local preview value for examples only; verify agai",
+        "score": 0.2667,
+        "provenance": "local_lexical_overlap:material:sio2",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "preview-boundary",
+        "title": "Preview boundary policy",
+        "snippet": "optical-spec-agent provides local design-assist previews. RAG grounding, calculators, and generated solver scaffolds are not production-grade physical validation, formal convergence proof, or optical correctness. Materia",
+        "score": 0.2,
+        "provenance": "local_lexical_overlap:preview-boundary",
+        "metadata": {
+          "kind": "policy"
+        }
+      },
+      {
+        "source_id": "material:si",
+        "title": "Silicon (Si)",
+        "snippet": "Silicon (Si) silicon 硅 semiconductor high-index semiconductor waveguide photonic crystal metasurface Curated local preview value for examples only; verify against a trusted material database or measurement before drawing",
+        "score": 0.2,
+        "provenance": "local_lexical_overlap:material:si",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      },
+      {
+        "source_id": "material:gaas",
+        "title": "Gallium arsenide (GaAs)",
+        "snippet": "Gallium arsenide (GaAs) gallium_arsenide gallium arsenide 砷化镓 semiconductor high-index III-V semiconductor photonic crystal waveguide emitter platform Curated local preview value for examples only; verify against a trust",
+        "score": 0.1333,
+        "provenance": "local_lexical_overlap:material:gaas",
+        "metadata": {
+          "kind": "material",
+          "user_must_verify": true
+        }
+      }
+    ],
+    "llm_used": false,
+    "external_llm_called": false,
+    "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+    "llm_call_audit": {
+      "provider": "none",
+      "model": null,
+      "enabled_requested": false,
+      "environment_gate_enabled": false,
+      "api_key_env_present": false,
+      "called": false,
+      "blocked_reason": "not_requested",
+      "prompt_policy_version": "requirement_intake_llm_prompt.v0.1",
+      "redacted_prompt_preview": null,
+      "retrieved_context_sources": [],
+      "user_material_details_included": false,
+      "warnings": [],
+      "output_status": "not_called",
+      "network_call_performed": false
+    },
+    "redacted_prompt_preview": null,
+    "llm_suggestions": [],
+    "conflicts": [],
+    "safety_flags": {
+      "external_llm_called": false,
+      "network_call_performed": false,
+      "external_solver_executed": false,
+      "upload_performed": false,
+      "tag_or_release_action_performed": false,
+      "production_grade_validation_claimed": false,
+      "formal_convergence_proof_claimed": false,
+      "optical_correctness_claimed": false
+    },
+    "draft_optical_spec_fields": {
+      "draft_status": "proposed",
+      "application_domain_candidates": [
+        "waveguide"
+      ],
+      "materials": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "constraints": [
+        {
+          "name": "wavelength",
+          "value": 1550.0,
+          "unit": "nm",
+          "status": "confirmed",
+          "provenance": "deterministic_regex:nm",
+          "note": null
+        },
+        {
+          "name": "application_hint",
+          "value": "waveguide",
+          "unit": null,
+          "status": "inferred",
+          "provenance": "deterministic_keyword",
+          "note": null
+        }
+      ],
+      "solver_hints": [],
+      "not_confirmed_by_llm": true
+    },
+    "confidence": 0.8
+  },
+  "answers": [
+    {
+      "question_id": "missing:geometry_or_dimensions",
+      "field_name": "geometry_or_dimensions",
+      "value": "core width 500 nm, height 220 nm",
+      "status": "user_provided",
+      "note": "Initial user draft dimensions."
+    },
+    {
+      "question_id": "question:review-note",
+      "field_name": "freeform_review_note",
+      "value": "Prefer a compact local preview before solver setup.",
+      "status": "user_provided"
+    }
+  ],
+  "target_adapter": "meep",
+  "include_unanswered": true
+}

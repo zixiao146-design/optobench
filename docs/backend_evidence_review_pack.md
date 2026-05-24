@@ -136,6 +136,11 @@ approval remain separate and not granted.
   guards, conservative custom material handling, solver/application synonyms,
   missing-question coverage, and lexical RAG ranking improvements reduce the
   committed benchmark warnings without relaxing safety invariants.
+- rc9+1 Phase 5 review workflow: user answers can be merged into a
+  review-only draft `OpticalSpec` export with provenance, conflicts,
+  unmapped-answer warnings, and safe/no-solver validation-preview diagnostics.
+  Incomplete drafts remain `needs_review` and are not production-ready or
+  solver-ready.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 
