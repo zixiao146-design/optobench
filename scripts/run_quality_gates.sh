@@ -34,6 +34,8 @@ RUNTIME_ENVIRONMENT_STATUS="pending"
 CI_WORKFLOW_AUDIT_STATUS="pending"
 CI_COVERAGE_STATUS="pending"
 RC9_APPROVAL_STATUS="pending"
+REQUIREMENT_INTAKE_BENCHMARK_STATUS="pending"
+LOCAL_RAG_QUALITY_STATUS="pending"
 
 run_step() {
   local title="$1"
@@ -95,6 +97,16 @@ CI_COVERAGE_STATUS="passed"
 
 run_step "rc9 release approval status check" python scripts/check_rc9_release_approval_status.py
 RC9_APPROVAL_STATUS="passed"
+
+run_step "Requirement intake benchmark baseline" python scripts/evaluate_requirement_intake_benchmarks.py \
+  --json-out "${OSA_QUALITY_PREFIX}-requirement-intake-benchmark.json" \
+  --markdown-out "${OSA_QUALITY_PREFIX}-requirement-intake-benchmark.md"
+REQUIREMENT_INTAKE_BENCHMARK_STATUS="passed"
+
+run_step "Local RAG quality baseline" python scripts/evaluate_local_rag_quality.py \
+  --json-out "${OSA_QUALITY_PREFIX}-local-rag-quality.json" \
+  --markdown-out "${OSA_QUALITY_PREFIX}-local-rag-quality.md"
+LOCAL_RAG_QUALITY_STATUS="passed"
 
 if [[ "${OSA_SKIP_PREFLIGHT}" != "1" ]]; then
   run_step "TestPyPI no-upload preflight" env \
@@ -196,6 +208,8 @@ echo "- runtime environment audit: ${RUNTIME_ENVIRONMENT_STATUS}"
 echo "- CI workflow audit: ${CI_WORKFLOW_AUDIT_STATUS}"
 echo "- CI coverage status check: ${CI_COVERAGE_STATUS}"
 echo "- rc9 release approval status check: ${RC9_APPROVAL_STATUS}"
+echo "- requirement intake benchmark baseline: ${REQUIREMENT_INTAKE_BENCHMARK_STATUS}"
+echo "- local RAG quality baseline: ${LOCAL_RAG_QUALITY_STATUS}"
 echo "- TestPyPI no-upload preflight: ${PREFLIGHT_STATUS}"
 echo "- open-source solver preflight: ${SOLVER_PREFLIGHT_STATUS}"
 echo "- Gmsh optional validation default preflight: ${GMSH_PREFLIGHT_STATUS}"
@@ -223,6 +237,8 @@ echo "- RUNTIME ENVIRONMENT AUDIT PASSED"
 echo "- CI WORKFLOW AUDIT PASSED"
 echo "- CI COVERAGE STATUS CHECK PASSED"
 echo "- RC9 RELEASE APPROVAL STATUS CHECK PASSED"
+echo "- REQUIREMENT INTAKE BENCHMARK BASELINE PASSED"
+echo "- LOCAL RAG QUALITY BASELINE PASSED"
 echo "NO UPLOAD PERFORMED"
 echo "NO GMSH EXECUTION PERFORMED"
 echo "NO MEEP EXECUTION PERFORMED"
@@ -237,3 +253,5 @@ echo "RUNTIME ENVIRONMENT AUDIT PASSED"
 echo "CI WORKFLOW AUDIT PASSED"
 echo "CI COVERAGE STATUS CHECK PASSED"
 echo "RC9 RELEASE APPROVAL STATUS CHECK PASSED"
+echo "REQUIREMENT INTAKE BENCHMARK BASELINE PASSED"
+echo "LOCAL RAG QUALITY BASELINE PASSED"

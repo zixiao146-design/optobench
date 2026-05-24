@@ -93,6 +93,22 @@ must remain redacted where needed and marked `user_must_verify=true`. Any live
 smoke output is provider connectivity / response-format evidence only; it is
 not a correctness proof or optical validation result.
 
+## rc9+1 Phase 4 Benchmark Baseline
+
+Phase 4 adds a deterministic local benchmark suite for requirement intake,
+user material parsing/merge behavior, missing-input questions, and draft field
+coverage. The suite separates safety invariants from quality metrics:
+external LLM calls, solver execution, upload, tag/release actions, secret
+leakage, and version drift are hard failures, while parser and question-quality
+gaps are recorded as warnings / known gaps.
+
+The committed baseline report is
+[`../validation/requirement_intake/requirement_intake_benchmark_report.md`](../validation/requirement_intake/requirement_intake_benchmark_report.md).
+See [`requirement_intake_benchmarks.md`](requirement_intake_benchmarks.md) for
+the evaluator contract and limitations. This benchmark is local quality
+evidence only; it is not production validation, not solver validation, and not
+an optical correctness proof.
+
 ## Boundaries
 
 - No production-grade physical validation claim is made.

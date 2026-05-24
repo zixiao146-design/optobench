@@ -498,6 +498,18 @@ The live smoke remains not approved by default; Codex/automation, CI, pytest,
 manual run must use temporary environment variables, redacted evidence only,
 and is provider connectivity / response-format smoke evidence, not optical
 correctness or validation evidence.
+rc9+1 Phase 4 adds deterministic local quality baselines for requirement
+intake, user material handling, missing-input questions, and lexical RAG
+grounding. The reports are tracked in
+[`docs/requirement_intake_benchmarks.md`](docs/requirement_intake_benchmarks.md),
+[`docs/local_rag_quality_report.md`](docs/local_rag_quality_report.md),
+[`validation/requirement_intake/requirement_intake_benchmark_report.md`](validation/requirement_intake/requirement_intake_benchmark_report.md),
+and
+[`validation/requirement_intake/local_rag_quality_report.md`](validation/requirement_intake/local_rag_quality_report.md).
+Safety invariants hard fail, while current parsing/RAG quality gaps are
+recorded as warnings and known gaps. These baselines do not call Qwen/DashScope,
+do not run live smoke, do not run solvers, do not upload, and do not create or
+modify tags or releases.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

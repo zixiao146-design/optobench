@@ -65,6 +65,10 @@ and `v1.0.0` approval remain separate and not granted.
   checker. The gate remains not approved by default, is not wired into CI or
   readiness execution, and is provider connectivity / response-format smoke
   preparation only.
+- rc9+1 Phase 4 records deterministic local quality baselines for requirement
+  intake, user material parsing/merge behavior, and local lexical RAG. Safety
+  invariants hard fail; parser/RAG quality gaps remain warnings / known gaps
+  rather than being rewritten as pass.
 
 ## Report Sections
 
@@ -102,7 +106,9 @@ and `v1.0.0` approval remain separate and not granted.
    coverage.
 11. `optional_solver_micro_benchmarks`: manifest-backed, explicit opt-in-only
     solver micro-benchmark plan; default solver execution remains false.
-12. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
+12. `requirement_intake_quality_baselines`: deterministic local benchmark and
+   RAG quality reports that separate safety failures from quality warnings.
+13. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
    release actions that remain unexecuted.
 
 ## How To Generate
@@ -138,6 +144,13 @@ Application-domain benchmark scenarios can also be checked directly:
 
 ```bash
 python scripts/evaluate_application_domain_benchmarks.py
+```
+
+Requirement-intake and local RAG quality baselines can be checked directly:
+
+```bash
+python scripts/evaluate_requirement_intake_benchmarks.py
+python scripts/evaluate_local_rag_quality.py
 ```
 
 Optional solver-backed micro-benchmark planning can be checked without running

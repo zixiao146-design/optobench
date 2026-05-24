@@ -30,6 +30,8 @@ Users must verify:
 | User material library | User-supplied JSON/CSV/text records are preview/design-assist only, remain `user_must_verify=true`, and do not silently override builtin materials. |
 | Requirement intake | Deterministic draft extraction and recommended questions; fields are proposed/inferred unless independently confirmed. |
 | Local RAG grounding | Lexical local retrieval only; not a factual guarantee, convergence proof, or optical correctness claim. |
+| Requirement intake benchmarks | Local deterministic quality baselines; safety invariants hard fail, parsing/question gaps remain warnings and are not production validation. |
+| Local RAG quality report | Local retrieval quality baseline over current source IDs; source/keyword hits are retrieval evidence only, not a correctness proof. |
 | External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
 | Requirement Intake frontend workspace | Agent Studio preview UI for intake, user materials, local RAG, and provider metadata; defaults to `use_external_llm=false`, displays `user_must_verify=true`, and has no solver/upload/tag/release controls. |
 | LLM prompt audit hardening | Redacted prompt preview, audit metadata, and local mock suggestions only; not real external LLM access, not confirmation, and not a correctness proof. |

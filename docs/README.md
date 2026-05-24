@@ -206,6 +206,8 @@ Current package version: `0.9.0rc9`.
 - [Requirement intake](requirement_intake.md)
 - [User material library](user_material_library.md)
 - [Local RAG grounding](local_rag_grounding.md)
+- [Requirement intake benchmarks](requirement_intake_benchmarks.md)
+- [Local RAG quality report](local_rag_quality_report.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
 - [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
@@ -224,6 +226,11 @@ Current package version: `0.9.0rc9`.
   gates, `make check`, or the readiness suite. It is connectivity /
   response-format smoke preparation only, not optical correctness or validation
   evidence.
+- rc9+1 Phase 4 adds deterministic local requirement-intake and RAG quality
+  baselines. Safety invariants such as no external LLM call, no solver
+  execution, no upload, no tag/release action, no secret leakage, and no
+  version drift are hard failures; parsing and retrieval quality gaps remain
+  visible as warnings / known gaps instead of being rewritten as pass.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
@@ -281,6 +288,8 @@ manual-only and must not publish or create tags/releases from default CI.
 
 - [Quality gates](quality_gates.md)
 - [CI and quality gate parity](ci_quality_gate_parity.md)
+- Requirement-intake benchmark evaluator: `../scripts/evaluate_requirement_intake_benchmarks.py`
+- Local RAG quality evaluator: `../scripts/evaluate_local_rag_quality.py`
 - [CI and platform compatibility matrix](ci_platform_compatibility_matrix.md)
 - [CI and platform compatibility matrix zh-CN](ci_platform_compatibility_matrix.zh-CN.md)
 - [Local vs CI verification coverage](local_vs_ci_verification_coverage.md)

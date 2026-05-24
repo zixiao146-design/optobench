@@ -440,6 +440,15 @@ Codex/automation、CI、pytest、`make check` 和 readiness suite 都不得调�
 Qwen/DashScope。未来如果 maintainer 手动执行，也必须只使用临时环境变量、只保存
 redacted evidence；结果只代表 provider connectivity / response-format smoke，
 不是 optical correctness 或 validation evidence。
+rc9+1 Phase 4 新增 deterministic local quality baseline，用于记录 requirement
+intake、用户材料解析/合并、missing-input questions 和 lexical RAG grounding 的
+当前能力。文档和报告见 `docs/requirement_intake_benchmarks.md`、
+`docs/local_rag_quality_report.md`、
+`validation/requirement_intake/requirement_intake_benchmark_report.md` 和
+`validation/requirement_intake/local_rag_quality_report.md`。安全红线 hard
+fail；解析/RAG 质量不足先保留为 warnings 与 known gaps，不伪造成 pass。该
+baseline 不调用 Qwen/DashScope、不运行 live smoke、不运行 solver、不上传，也不
+创建或修改 tag/release。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

@@ -127,6 +127,11 @@ approval remain separate and not granted.
   preview and `llm_call_audit` metadata, and the local
   `mock_openai_compatible` provider can return proposed suggestions without
   network access. Real external LLM calls remain blocked by default.
+- rc9+1 Phase 4 quality baselines: deterministic local requirement-intake,
+  user material, and lexical RAG reports separate safety failures from quality
+  warnings. External LLM calls, solver execution, upload, tag/release actions,
+  secret leakage, and version drift are hard failures; parser and retrieval
+  quality misses remain warnings / known gaps.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 
@@ -148,6 +153,8 @@ means a local evidence check did not match the expected contract.
   micro-benchmark used that profile support, but default checks still do not
   execute Meep or MPB.
 - No external LLM is called by default.
+- Requirement-intake and local RAG benchmark reports are local quality
+  evidence only, not production validation and not optical correctness proof.
 - No TestPyPI/PyPI upload is performed.
 - No Git tag or GitHub release is created.
 - Adapter-native monitor metadata is preview-only and is not a real solver

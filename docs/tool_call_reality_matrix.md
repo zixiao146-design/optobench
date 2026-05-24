@@ -70,6 +70,8 @@ golden coverage and review questions, run
 | `local_rag.search` | yes through API/CLI | yes | Local lexical retrieval only; not a correctness proof. |
 | `llm_providers.metadata` | yes through API/CLI | yes | Reports provider scaffold metadata without returning API keys or calling providers. |
 | `qwen_live_smoke_gate.check` | yes through local checker/tests | yes | Validates the manual-only Qwen/DashScope live-smoke gate without calling Qwen/DashScope. |
+| `requirement_intake_benchmarks.evaluate` | yes through local script/tests | yes | Deterministic benchmark baseline; safety invariant failures hard fail, quality misses remain warnings. |
+| `local_rag_quality.evaluate` | yes through local script/tests | yes | Deterministic lexical RAG quality baseline using current local source IDs only; not a correctness proof. |
 
 ## External Solvers
 
@@ -102,6 +104,9 @@ The following are not exposed as backend Agent Studio actions:
 - No external LLM is called by default.
 - Qwen/DashScope live smoke is not run by CI, pytest, `make check`, or the
   readiness suite.
+- Requirement intake and local RAG benchmark evaluators are local quality
+  baselines. They do not call external LLMs, run live smoke, execute solvers,
+  upload packages, or create/modify tags or releases.
 - No upload is performed.
 - No tag is created.
 - No release is created.

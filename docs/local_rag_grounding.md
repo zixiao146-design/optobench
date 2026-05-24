@@ -41,6 +41,21 @@ network.
 The endpoint and CLI command are local-only. They do not call external LLMs,
 run solvers, upload packages, create tags, or create releases.
 
+## rc9+1 Phase 4 Quality Baseline
+
+Phase 4 adds a deterministic local RAG quality report over a fixed query set
+whose expected source IDs are drawn from the current `LocalRagIndex` source
+IDs. The evaluator records top-1/top-3 source hits, keyword hits, empty
+results, and average top score. Unknown source IDs are safety failures; source
+or keyword misses are quality warnings / known gaps.
+
+The committed report is
+[`../validation/requirement_intake/local_rag_quality_report.md`](../validation/requirement_intake/local_rag_quality_report.md).
+See [`local_rag_quality_report.md`](local_rag_quality_report.md) for the
+report contract. The report is retrieval quality evidence only; it is not a
+correctness proof and does not call an external LLM, network service, embedding
+service, or solver.
+
 ## Boundaries
 
 - RAG retrieval is local grounding, not a correctness proof.

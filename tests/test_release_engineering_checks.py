@@ -423,6 +423,8 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "requirement_intake.md",
         "user_material_library.md",
         "local_rag_grounding.md",
+        "requirement_intake_benchmarks.md",
+        "local_rag_quality_report.md",
         "qwen_dashscope_provider.md",
         "qwen_live_smoke_gate.md",
         "qwen_live_smoke_manual_packet.md",
@@ -499,8 +501,22 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "check_rc9_release_approval_status.py").exists()
     assert (ROOT / "scripts" / "check_qwen_live_smoke_gate.py").exists()
     assert (ROOT / "scripts" / "run_qwen_live_smoke.py").exists()
+    assert (ROOT / "scripts" / "evaluate_requirement_intake_benchmarks.py").exists()
+    assert (ROOT / "scripts" / "evaluate_local_rag_quality.py").exists()
     assert (ROOT / "validation" / "rc9_release_approval_status.json").exists()
     assert (ROOT / "validation" / "llm" / "qwen_live_smoke_gate.json").exists()
+    assert (
+        ROOT
+        / "validation"
+        / "requirement_intake"
+        / "requirement_intake_benchmark_report.json"
+    ).exists()
+    assert (
+        ROOT
+        / "validation"
+        / "requirement_intake"
+        / "local_rag_quality_report.json"
+    ).exists()
     assert (
         ROOT
         / "validation"
@@ -885,6 +901,31 @@ def test_external_llm_policy_keeps_network_llm_optional_and_tokens_safe():
         "CI, pytest, `make check`, quality gates, and the readiness suite must not "
         "call Qwen/DashScope"
     ) in text
+
+
+def test_requirement_intake_quality_baselines_are_local_and_non_release_actions():
+    gate = (ROOT / "scripts" / "run_quality_gates.sh").read_text(encoding="utf-8")
+    assert "scripts/evaluate_requirement_intake_benchmarks.py" in gate
+    assert "scripts/evaluate_local_rag_quality.py" in gate
+    assert "--fail-on-quality" not in gate
+
+    docs = "\n".join(
+        [
+            (ROOT / "docs" / "requirement_intake_benchmarks.md").read_text(encoding="utf-8"),
+            (ROOT / "docs" / "local_rag_quality_report.md").read_text(encoding="utf-8"),
+            (ROOT / "docs" / "preview_boundary_policy.md").read_text(encoding="utf-8"),
+            (ROOT / "docs" / "tool_call_reality_matrix.md").read_text(encoding="utf-8"),
+        ]
+    )
+    assert "Safety invariant failures are hard failures" in docs
+    assert "Quality misses are baseline warnings" in docs
+    assert "No external LLM is called" in docs
+    assert "No Qwen/DashScope live smoke is run" in docs
+    assert "No solver is executed" in docs
+    assert "No upload is performed" in docs
+    assert "No tag or release action is performed" in docs
+    assert "not production validation" in docs
+    assert "not an optical correctness proof" in docs
 
 
 def test_bilingual_readme_contract_present():
