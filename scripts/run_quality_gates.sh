@@ -36,6 +36,7 @@ CI_COVERAGE_STATUS="pending"
 RC9_APPROVAL_STATUS="pending"
 REQUIREMENT_INTAKE_BENCHMARK_STATUS="pending"
 LOCAL_RAG_QUALITY_STATUS="pending"
+REQUIREMENT_REVIEW_HANDOFF_STATUS="pending"
 
 run_step() {
   local title="$1"
@@ -107,6 +108,13 @@ run_step "Local RAG quality baseline" python scripts/evaluate_local_rag_quality.
   --json-out "${OSA_QUALITY_PREFIX}-local-rag-quality.json" \
   --markdown-out "${OSA_QUALITY_PREFIX}-local-rag-quality.md"
 LOCAL_RAG_QUALITY_STATUS="passed"
+
+run_step "Requirement review handoff matrix" python scripts/evaluate_requirement_review_handoff.py \
+  --json-out "${OSA_QUALITY_PREFIX}-requirement-review-handoff.json" \
+  --markdown-out "${OSA_QUALITY_PREFIX}-requirement-review-handoff.md" \
+  --fail-on-safety \
+  --fail-on-unexpected-error
+REQUIREMENT_REVIEW_HANDOFF_STATUS="passed"
 
 if [[ "${OSA_SKIP_PREFLIGHT}" != "1" ]]; then
   run_step "TestPyPI no-upload preflight" env \
@@ -210,6 +218,7 @@ echo "- CI coverage status check: ${CI_COVERAGE_STATUS}"
 echo "- rc9 release approval status check: ${RC9_APPROVAL_STATUS}"
 echo "- requirement intake benchmark baseline: ${REQUIREMENT_INTAKE_BENCHMARK_STATUS}"
 echo "- local RAG quality baseline: ${LOCAL_RAG_QUALITY_STATUS}"
+echo "- requirement review handoff matrix: ${REQUIREMENT_REVIEW_HANDOFF_STATUS}"
 echo "- TestPyPI no-upload preflight: ${PREFLIGHT_STATUS}"
 echo "- open-source solver preflight: ${SOLVER_PREFLIGHT_STATUS}"
 echo "- Gmsh optional validation default preflight: ${GMSH_PREFLIGHT_STATUS}"
@@ -239,6 +248,7 @@ echo "- CI COVERAGE STATUS CHECK PASSED"
 echo "- RC9 RELEASE APPROVAL STATUS CHECK PASSED"
 echo "- REQUIREMENT INTAKE BENCHMARK BASELINE PASSED"
 echo "- LOCAL RAG QUALITY BASELINE PASSED"
+echo "- REQUIREMENT REVIEW HANDOFF MATRIX PASSED"
 echo "NO UPLOAD PERFORMED"
 echo "NO GMSH EXECUTION PERFORMED"
 echo "NO MEEP EXECUTION PERFORMED"
@@ -255,3 +265,4 @@ echo "CI COVERAGE STATUS CHECK PASSED"
 echo "RC9 RELEASE APPROVAL STATUS CHECK PASSED"
 echo "REQUIREMENT INTAKE BENCHMARK BASELINE PASSED"
 echo "LOCAL RAG QUALITY BASELINE PASSED"
+echo "REQUIREMENT REVIEW HANDOFF MATRIX PASSED"

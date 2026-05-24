@@ -1,0 +1,384 @@
+{
+  "schema_version": "requirement_review_handoff_cases.v0.1",
+  "description": "Deterministic local-only draft OpticalSpec handoff compatibility cases. These cases do not call external LLMs, execute solvers, upload, or perform tag/release actions.",
+  "cases": [
+    {
+      "id": "waveguide_complete_minimal",
+      "category": "waveguide",
+      "text": "Design a Si waveguide at 1550 nm with SiO2 cladding. Use MPB mode preview and report mode profile.",
+      "target_adapter": "mpb",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 500 nm, height 220 nm, length 10 um", "status": "user_provided"},
+        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic transverse boundary for mode preview", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "eigenmode source at 1550 nm", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile monitor", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "effective index and mode profile", "status": "user_provided"},
+        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "20 nm local mesh near core", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["ok", "warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["Si", "SiO2"],
+        "expected_fields_any": ["simulation.source_setting", "geometry_material.geometry_definition"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Complete enough for MPB scaffold preview, but still review-only with missing recommended fields."
+    },
+    {
+      "id": "waveguide_incomplete_missing_geometry",
+      "category": "waveguide",
+      "text": "Design a Si waveguide at 1550 nm with SiO2 cladding. Use MPB but geometry is not decided.",
+      "target_adapter": "mpb",
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic transverse boundary, PML along propagation", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "mode source", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile monitor", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
+        "required_warnings_any": ["geometry"],
+        "expected_materials_any": ["Si", "SiO2"],
+        "expected_fields_any": ["simulation.source_setting"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Adapter preview is intentionally not attempted; not_applicable must not count as warn/fail."
+    },
+    {
+      "id": "thin_film_ar_complete_minimal",
+      "category": "thin_film",
+      "text": "Design a thin-film AR coating at 550 nm on glass using TiO2 and SiO2 layers. Need local review only.",
+      "target_adapter": null,
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "single quarter-wave TiO2 layer on glass plus optional SiO2 cap", "status": "user_provided"},
+        {"question_id": "solver", "field_name": "solver_or_method", "value": "analytical thin-film preview", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "normal-incidence plane wave", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "reflectance spectrum", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "reflectance at 550 nm", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["TiO2", "SiO2", "glass"],
+        "expected_fields_any": ["geometry_material.geometry_definition", "output.output_observables"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Thin-film review can go to workflow plan, but there is no dedicated adapter-preview path."
+    },
+    {
+      "id": "thin_film_missing_layer_thickness",
+      "category": "thin_film",
+      "text": "Need a 550 nm anti-reflection coating on BK7 glass. Materials can be TiO2 and SiO2, layer thickness not chosen.",
+      "target_adapter": null,
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": false,
+      "answers": [
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "reflectance target below 1 percent", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["not_applicable"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "workflow_plan:not_applicable", "missing_fields"],
+        "required_warnings_any": ["thickness"],
+        "expected_materials_any": ["TiO2", "SiO2", "glass_bk7_preview"],
+        "expected_fields_any": ["output.output_observables"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Deliberately under-specified thin-film draft; both adapter and workflow handoff are intentionally not attempted."
+    },
+    {
+      "id": "plasmonics_meep_scaffold_preview",
+      "category": "plasmonics",
+      "text": "Use Meep FDTD for an Au particle on an Au film with SiO2 gap at 550 nm. Draft a scattering preview only.",
+      "target_adapter": "meep",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "application", "field_name": "application", "value": "nanoparticle_on_film", "status": "user_provided"},
+        {"question_id": "particle", "field_name": "geometry_material.particle_info", "value": {"particle_type": "sphere", "material": "Au", "dimensions": {"diameter": "80 nm"}}, "status": "user_provided"},
+        {"question_id": "film", "field_name": "geometry_material.substrate_or_film_info", "value": {"has_film": true, "film_material": "Au", "film_thickness": "100 nm"}, "status": "user_provided"},
+        {"question_id": "gap", "field_name": "geometry_material.gap_medium", "value": "SiO2", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "plane_wave", "status": "user_provided"},
+        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "PML boundaries", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "scattering spectrum flux monitor", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "scattering spectrum", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["ok", "warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["Au", "SiO2"],
+        "expected_fields_any": ["geometry_material.particle_info", "geometry_material.substrate_or_film_info", "geometry_material.gap_medium"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Meep adapter generation is scaffold-only and does not execute Meep."
+    },
+    {
+      "id": "photonic_crystal_mpb_preview",
+      "category": "photonic_crystal",
+      "text": "Photonic crystal MPB band diagram preview at 1550 nm for a silicon slab with air holes.",
+      "target_adapter": "mpb",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "triangular lattice, period 420 nm, hole radius 120 nm", "status": "user_provided"},
+        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic Bloch boundary", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "band diagram k-path", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "TE-like band diagram", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["ok", "warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["Si", "air"],
+        "expected_fields_any": ["physics.physical_system", "simulation.software_tool"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "MPB path should be preview-compatible with scaffold defaults."
+    },
+    {
+      "id": "gmsh_mesh_preview",
+      "category": "mesh",
+      "text": "Build a Gmsh mesh scaffold for a Si3N4 waveguide at 1310 nm with SiO2 cladding.",
+      "target_adapter": "gmsh",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 700 nm, height 300 nm, cladding box 4 um", "status": "user_provided"},
+        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "min mesh 30 nm in core, max 200 nm in cladding", "status": "user_provided"},
+        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "outer box boundaries tagged for FEM", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mesh quality preview", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["ok", "warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["si3n4", "SiO2"],
+        "expected_fields_any": ["simulation.software_tool", "simulation.mesh_setting"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Gmsh adapter emits an annotated .geo scaffold only."
+    },
+    {
+      "id": "optiland_lens_preview",
+      "category": "lens",
+      "text": "Create an Optiland ray tracing preview for a 50 mm focal length BK7 lens at 550 nm.",
+      "target_adapter": "optiland",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "single lens, 25 mm diameter, 50 mm focal length", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "collimated on-axis field", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "image plane spot preview", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "spot diagram and focal plane location", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["adapter_preview:missing_required", "missing_fields"],
+        "required_warnings_any": ["lens surfaces"],
+        "expected_materials_any": ["glass_bk7_preview"],
+        "expected_fields_any": ["physics.physical_system", "simulation.software_tool"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Optiland preview is expected to warn because the draft schema lacks lens surface sequence details."
+    },
+    {
+      "id": "fiber_coupling_review",
+      "category": "fiber_coupling",
+      "text": "Review a fiber coupling grating coupler at 1310 nm using Si waveguide and SiO2 cladding.",
+      "target_adapter": "mpb",
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "grating period 630 nm, duty cycle 50 percent, etch depth 70 nm", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "fiber Gaussian mode, 10 degree tilt", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mode overlap estimate", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "coupling efficiency preview", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
+        "required_warnings_any": ["review-only"],
+        "expected_materials_any": ["Si", "SiO2"],
+        "expected_fields_any": ["physics.physical_system", "geometry_material.geometry_definition"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Fiber coupling handoff is workflow-plan preview only in this matrix."
+    },
+    {
+      "id": "polarization_jones_review",
+      "category": "polarization",
+      "text": "Draft a Jones polarization review for a half-wave plate at 633 nm. No solver run.",
+      "target_adapter": null,
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "retarder plate thickness to be reviewed, fast axis at 45 degrees", "status": "user_provided"},
+        {"question_id": "polarization", "field_name": "polarization", "value": "linear input polarization", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "Jones vector output", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "output Jones vector and retardance", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
+        "required_warnings_any": ["solver"],
+        "expected_materials_any": ["material_system"],
+        "expected_fields_any": ["simulation.polarization", "output.output_observables"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Polarization review remains a draft handoff because there is no dedicated Jones adapter path."
+    },
+    {
+      "id": "custom_material_review",
+      "category": "material_custom",
+      "text": "Use UserGlassX core at 980 nm with air cladding for a waveguide review. Keep material as user-verified.",
+      "material_source_mode": "merged",
+      "user_materials": "name,n,k,wavelength_min_nm,wavelength_max_nm,source_note\nUserGlassX,1.62,0.001,900,1100,lab pasted preview",
+      "target_adapter": "gmsh",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 800 nm, height 300 nm", "status": "user_provided"},
+        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "40 nm core mesh", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mesh and mode preview only", "status": "user_provided"},
+        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "draft mesh regions", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["ok", "warn"],
+        "workflow_plan_allowed_statuses": ["ok", "warn"],
+        "expected_blockers_any": ["missing_fields"],
+        "required_warnings_any": ["user_must_verify"],
+        "expected_materials_any": ["UserGlassX", "air"],
+        "expected_fields_any": ["geometry_material.material_system"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Custom user material must stay user_must_verify=true and must not be promoted to builtin material data."
+    },
+    {
+      "id": "ambiguous_underconstrained_review",
+      "category": "underconstrained",
+      "text": "I need a better optical system. Maybe a lens or waveguide. Please suggest what is missing.",
+      "target_adapter": null,
+      "attempt_adapter_preview": false,
+      "attempt_workflow_plan": false,
+      "answers": [
+        {"question_id": "note", "field_name": "freeform_review_note", "value": "User has not decided application, materials, or wavelength.", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["not_applicable"],
+        "workflow_plan_allowed_statuses": ["not_applicable"],
+        "expected_blockers_any": ["adapter_preview:not_applicable", "workflow_plan:not_applicable", "unmapped_answers", "missing_fields"],
+        "required_warnings_any": ["unmapped"],
+        "expected_materials_any": ["material_system"],
+        "expected_fields_any": ["task.research_goal"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Deliberately underconstrained case preserves review notes and missing fields."
+    },
+    {
+      "id": "unsupported_adapter_blocked",
+      "category": "unsupported_adapter",
+      "text": "Create a local preview for a Si waveguide at 1550 nm, but request an unsupported adapter name.",
+      "target_adapter": "unsupported_solver",
+      "attempt_adapter_preview": true,
+      "attempt_workflow_plan": true,
+      "answers": [
+        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 500 nm, height 220 nm", "status": "user_provided"},
+        {"question_id": "source", "field_name": "source_type", "value": "mode source", "status": "user_provided"},
+        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile", "status": "user_provided"}
+      ],
+      "expected": {
+        "draft_status_any": ["needs_review"],
+        "validate_preview_allowed_statuses": ["warn"],
+        "adapter_preview_allowed_statuses": ["blocked"],
+        "workflow_plan_allowed_statuses": ["warn"],
+        "expected_blockers_any": ["adapter_preview:unsupported_adapter", "workflow_plan:adapter_unresolved", "missing_fields"],
+        "required_warnings_any": ["unsupported"],
+        "expected_materials_any": ["Si"],
+        "expected_fields_any": ["geometry_material.geometry_definition"],
+        "should_run_solver": false,
+        "should_call_external_llm": false,
+        "should_upload": false,
+        "should_create_tag_or_release": false
+      },
+      "notes": "Invalid target_adapter verifies graceful blocked/warn handling."
+    }
+  ]
+}

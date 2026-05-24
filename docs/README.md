@@ -210,6 +210,7 @@ Current package version: `0.9.0rc9`.
 - [Local RAG quality report](local_rag_quality_report.md)
 - [Requirement review workflow](requirement_review_workflow.md)
 - [Draft OpticalSpec export](draft_optical_spec_export.md)
+- [Requirement review handoff matrix](requirement_review_handoff_matrix.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
 - [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
@@ -245,6 +246,11 @@ Current package version: `0.9.0rc9`.
   `unmapped_answers`, conflicts preserve both values, and preview handoff
   remains guarded. No solver, external LLM, upload, tag, or release action is
   performed.
+- rc9+1 Phase 5b adds a deterministic draft handoff compatibility matrix for
+  validate, adapter-preview, and workflow-plan preview paths. The matrix keeps
+  `ok`, `warn`, `blocked`, and `not_applicable` states separate; `not_applicable`
+  is not counted as a warning or failure. The report is preview compatibility
+  evidence only, not production validation or optical correctness proof.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
@@ -304,6 +310,7 @@ manual-only and must not publish or create tags/releases from default CI.
 - [CI and quality gate parity](ci_quality_gate_parity.md)
 - Requirement-intake benchmark evaluator: `../scripts/evaluate_requirement_intake_benchmarks.py`
 - Local RAG quality evaluator: `../scripts/evaluate_local_rag_quality.py`
+- Requirement-review handoff evaluator: `../scripts/evaluate_requirement_review_handoff.py`
 - [CI and platform compatibility matrix](ci_platform_compatibility_matrix.md)
 - [CI and platform compatibility matrix zh-CN](ci_platform_compatibility_matrix.zh-CN.md)
 - [Local vs CI verification coverage](local_vs_ci_verification_coverage.md)

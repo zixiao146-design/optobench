@@ -1,0 +1,1608 @@
+{
+  "adapter_preview_blocked_count": 1,
+  "adapter_preview_not_applicable_count": 6,
+  "adapter_preview_ok_count": 2,
+  "adapter_preview_warn_count": 4,
+  "benchmark": "rc9+1 Phase 5b draft OpticalSpec handoff compatibility matrix",
+  "blockers_by_frequency": {
+    "adapter_preview:missing_required": 3,
+    "adapter_preview:not_applicable": 6,
+    "adapter_preview:unsupported_adapter": 1,
+    "review:unanswered_questions": 10,
+    "review:unmapped_answers": 1,
+    "validation_preview:errors": 10,
+    "validation_preview:missing_fields": 13,
+    "workflow_plan:adapter_unresolved": 3,
+    "workflow_plan:input_has_unanswered_questions": 8,
+    "workflow_plan:not_applicable": 2
+  },
+  "boundary": "Preview compatibility evidence only: no solver execution, no external LLM call, no upload, no tag/release action, no production validation, and no optical correctness proof.",
+  "case_count": 13,
+  "draft_export_count": 13,
+  "inputs": {
+    "cases": "benchmarks/requirement_review/handoff_cases.json"
+  },
+  "known_gaps": [
+    "Adapter-preview compatibility varies by adapter and draft completeness; blocked preview paths are expected evidence when cases allow them.",
+    "Some draft exports remain needs_review because Phase 5 does not fabricate missing geometry, simulation, material, or output fields.",
+    "Workflow-plan input is a transparent draft summary and preserves missing fields instead of hiding them.",
+    "adapter_preview:missing_required",
+    "adapter_preview:not_applicable",
+    "adapter_preview:unsupported_adapter",
+    "review:unmapped_answers",
+    "validation_preview:missing_fields",
+    "workflow_plan:adapter_unresolved",
+    "workflow_plan:not_applicable"
+  ],
+  "results": [
+    {
+      "adapter_preview_status": "ok",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 1550,
+        "errors": [],
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry."
+        ],
+        "missing_required": [],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "mpb"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "waveguide",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.boundary_condition",
+        "simulation.excitation_source",
+        "simulation.mesh_setting",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "id": "waveguide_complete_minimal",
+      "materials_detected": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.symmetry_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "mpb",
+      "unexpected_blockers": [],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding. Use MPB mode preview and report mode profile.\nDraft status: needs_review. Target adapter: mpb.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substrate_",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "ok",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "mpb",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": true,
+      "category": "waveguide",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.material_system",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.boundary_condition",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "review:unanswered_questions",
+        "adapter_preview:not_applicable",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "waveguide_incomplete_missing_geometry",
+      "materials_detected": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.geometry_definition",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "mpb",
+      "unexpected_blockers": [
+        "review:unanswered_questions",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "建议补充字段: output.output_observables",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Design a Si waveguide at 1550 nm with SiO2 cladding. Use MPB but geometry is not decided.\nDraft status: needs_review. Target adapter: mpb.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.geometry_definition, geometry_material.material_model",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "mpb",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": true,
+      "category": "thin_film",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:not_applicable",
+        "workflow_plan:adapter_unresolved",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "thin_film_ar_complete_minimal",
+      "materials_detected": [
+        "Titanium dioxide (TiO2)",
+        "Silicon dioxide (SiO2)",
+        "TiO2",
+        "SiO2",
+        "glass"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": null,
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "workflow_plan:adapter_unresolved",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "Could not fully infer adapter plan: Could not auto-select an adapter. Pass --tool meep|mpb|gmsh|elmer|optiland.",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Design a thin-film AR coating at 550 nm on glass using TiO2 and SiO2 layers. Need local review only.\nDraft status: needs_review. Target adapter: auto.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substra",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Plan is approximate because adapter dispatch did not resolve cleanly.",
+          "Workflow planning does not run solvers or prove physical correctness.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "adapter_auto_selection_unresolved"
+        ],
+        "selected_tool": "auto",
+        "warnings": [
+          "Could not fully infer adapter plan: Could not auto-select an adapter. Pass --tool meep|mpb|gmsh|elmer|optiland."
+        ]
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": false,
+      "category": "thin_film",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:not_applicable",
+        "workflow_plan:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:not_applicable",
+        "workflow_plan:not_applicable"
+      ],
+      "id": "thin_film_missing_layer_thickness",
+      "materials_detected": [
+        "Titanium dioxide (TiO2)",
+        "Silicon dioxide (SiO2)",
+        "BK7 glass preview",
+        "TiO2",
+        "SiO2",
+        "glass_bk7_preview",
+        "glass"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.geometry_definition",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "simulation.monitor_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": null,
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "quality: expected warning keyword was not observed",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "",
+      "workflow_plan_input_source": "not_applicable",
+      "workflow_plan_status": "not_applicable",
+      "workflow_plan_summary": {
+        "attempted": false,
+        "reason": "case marks workflow-plan as intentionally not attempted"
+      }
+    },
+    {
+      "adapter_preview_status": "warn",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 4257,
+        "errors": [],
+        "limitations": [
+          "Specialized nanoparticle-on-film adapter.",
+          "Generates scripts only; Meep execution is explicit via meep-run.",
+          "Research-preview scripts are not production-grade physical validation."
+        ],
+        "missing_required": [],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "meep"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "plasmonics",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.gap_medium",
+        "geometry_material.material_system",
+        "geometry_material.particle_info",
+        "geometry_material.substrate_or_film_info",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.boundary_condition",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "review:unanswered_questions",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "plasmonics_meep_scaffold_preview",
+      "materials_detected": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Gold (Au)",
+        "Au"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.geometry_definition",
+        "geometry_material.material_model",
+        "geometry_material.key_parameters",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "meep",
+      "unexpected_blockers": [
+        "review:unanswered_questions",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "gap thickness 缺失，Meep adapter 将使用 5 nm 默认间隙厚度",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Use Meep FDTD for an Au particle on an Au film with SiO2 gap at 550 nm. Draft a scattering preview only.\nDraft status: needs_review. Target adapter: meep.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.geometry_definition, geometry_materia",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Specialized nanoparticle-on-film adapter.",
+          "Generates scripts only; Meep execution is explicit via meep-run.",
+          "Research-preview scripts are not production-grade physical validation.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "meep",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "ok",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 1550,
+        "errors": [],
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry."
+        ],
+        "missing_required": [],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "mpb"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "photonic_crystal",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.boundary_condition",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors"
+      ],
+      "id": "photonic_crystal_mpb_preview",
+      "materials_detected": [
+        "Silicon (Si)",
+        "Air",
+        "Si"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "mpb",
+      "unexpected_blockers": [
+        "validation_preview:errors"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Photonic crystal MPB band diagram preview at 1550 nm for a silicon slab with air holes.\nDraft status: needs_review. Target adapter: mpb.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substrate_or_film_inf",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "ok",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "mpb",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "warn",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 969,
+        "errors": [],
+        "limitations": [
+          "Preview scaffold only; does not run gmsh.",
+          "Geometry is schematic unless OpticalSpec contains explicit geometry dimensions.",
+          "Physical groups are placeholders for downstream FEM workflows."
+        ],
+        "missing_required": [
+          "geometry_material.geometry_definition"
+        ],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "gmsh"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "mesh",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.boundary_condition",
+        "simulation.mesh_setting",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:missing_required",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "gmsh_mesh_preview",
+      "materials_detected": [
+        "Silicon nitride (Si3N4)",
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "si3n4"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.symmetry_setting",
+        "simulation.stability_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "gmsh",
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:missing_required",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "建议补充字段: output.output_observables",
+        "Missing geometry_definition; .geo will be an annotated placeholder.",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Build a Gmsh mesh scaffold for a Si3N4 waveguide at 1310 nm with SiO2 cladding.\nDraft status: needs_review. Target adapter: gmsh.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substrate_or_film_info, geom",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run gmsh.",
+          "Geometry is schematic unless OpticalSpec contains explicit geometry dimensions.",
+          "Physical groups are placeholders for downstream FEM workflows.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "gmsh",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "warn",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 1455,
+        "errors": [],
+        "limitations": [
+          "Scaffold only; does not run Optiland.",
+          "Current OpticalSpec lacks a full lens surface sequence and glass catalog mapping.",
+          "Generated code must be completed by an optical designer before optimization."
+        ],
+        "missing_required": [
+          "geometry_material.geometry_definition.lens_surface_sequence",
+          "geometry_material.material_system.glass_catalog",
+          "simulation.source_setting.fields"
+        ],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "optiland"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "lens",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.software_tool",
+        "simulation.solver_method",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:missing_required"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "adapter_preview:missing_required"
+      ],
+      "id": "optiland_lens_preview",
+      "materials_detected": [
+        "BK7 glass preview",
+        "glass_bk7_preview"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "optiland",
+      "unexpected_blockers": [
+        "validation_preview:errors"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "Optiland MVP is scaffold-level because lens surfaces are not represented yet.",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Create an Optiland ray tracing preview for a 50 mm focal length BK7 lens at 550 nm.\nDraft status: needs_review. Target adapter: optiland.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substrate_or_film_in",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "ok",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Scaffold only; does not run Optiland.",
+          "Current OpticalSpec lacks a full lens surface sequence and glass catalog mapping.",
+          "Generated code must be completed by an optical designer before optimization.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "optiland",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": true,
+      "category": "fiber_coupling",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:not_applicable",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "fiber_coupling_review",
+      "materials_detected": [
+        "Silicon dioxide (SiO2)",
+        "SiO2",
+        "Silicon (Si)",
+        "Si"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "mpb",
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Review a fiber coupling grating coupler at 1310 nm using Si waveguide and SiO2 cladding.\nDraft status: needs_review. Target adapter: mpb.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.substrate_or_film_in",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run MPB.",
+          "Uses default lattice, k-points, resolution, and num_bands when missing.",
+          "Geometry is intentionally schematic until OpticalSpec carries richer periodic geometry.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "mpb",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": true,
+      "category": "polarization",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.monitor_setting",
+        "simulation.polarization",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:not_applicable",
+        "workflow_plan:adapter_unresolved",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "polarization_jones_review",
+      "materials_detected": [
+        "material_system"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_system",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": null,
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "workflow_plan:adapter_unresolved",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.material_system",
+        "建议补充字段: geometry_material.key_parameters",
+        "Could not fully infer adapter plan: Could not auto-select an adapter. Pass --tool meep|mpb|gmsh|elmer|optiland.",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Draft a Jones polarization review for a half-wave plate at 633 nm. No solver run.\nDraft status: needs_review. Target adapter: auto.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_system, geometry_material.material_model, geometry_",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Plan is approximate because adapter dispatch did not resolve cleanly.",
+          "Workflow planning does not run solvers or prove physical correctness.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "adapter_auto_selection_unresolved"
+        ],
+        "selected_tool": "auto",
+        "warnings": [
+          "Could not fully infer adapter plan: Could not auto-select an adapter. Pass --tool meep|mpb|gmsh|elmer|optiland."
+        ]
+      }
+    },
+    {
+      "adapter_preview_status": "warn",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "content_length": 1050,
+        "errors": [],
+        "limitations": [
+          "Preview scaffold only; does not run gmsh.",
+          "Geometry is schematic unless OpticalSpec contains explicit geometry dimensions.",
+          "Physical groups are placeholders for downstream FEM workflows."
+        ],
+        "missing_required": [
+          "geometry_material.geometry_definition"
+        ],
+        "note": "adapter.generate was used only to produce scaffold content; no solver was executed.",
+        "preview_only": true,
+        "tool": "gmsh"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "material_custom",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "output.output_observables",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.mesh_setting",
+        "simulation.monitor_setting",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:missing_required",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "custom_material_review",
+      "materials_detected": [
+        "Air",
+        "UserGlassX"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.stability_setting",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "gmsh",
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:missing_required",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "Spec does not explicitly target Gmsh; generating forced preview scaffold.",
+        "Missing geometry_definition; .geo will be an annotated placeholder.",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Use UserGlassX core at 980 nm with air cladding for a waveguide review. Keep material as user-verified.\nDraft status: needs_review. Target adapter: gmsh.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material.subs",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Preview scaffold only; does not run gmsh.",
+          "Geometry is schematic unless OpticalSpec contains explicit geometry dimensions.",
+          "Physical groups are placeholders for downstream FEM workflows.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "human_review_required"
+        ],
+        "selected_tool": "gmsh",
+        "warnings": []
+      }
+    },
+    {
+      "adapter_preview_status": "not_applicable",
+      "adapter_preview_summary": {
+        "attempted": false,
+        "reason": "case marks adapter preview as intentionally not attempted"
+      },
+      "attempted_adapter_preview": false,
+      "attempted_workflow_plan": false,
+      "category": "underconstrained",
+      "conflicts": [],
+      "draft_fields_present": [
+        "physics.physical_system",
+        "physics.structure_type",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "review:unmapped_answers",
+        "adapter_preview:not_applicable",
+        "workflow_plan:not_applicable"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "review:unmapped_answers",
+        "adapter_preview:not_applicable",
+        "workflow_plan:not_applicable"
+      ],
+      "id": "ambiguous_underconstrained_review",
+      "materials_detected": [
+        "material_system"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.sweep_plan",
+        "simulation.excitation_source",
+        "simulation.source_setting",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "simulation.monitor_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": null,
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [
+        {
+          "applied_to_draft_spec": false,
+          "field_name": "freeform_review_note",
+          "mapped_path": null,
+          "note": null,
+          "provenance": "user_answer",
+          "question_id": "note",
+          "status": "user_provided",
+          "unit": null,
+          "value": "User has not decided application, materials, or wavelength.",
+          "warning": "Unmapped answer field_name was preserved but not forced into OpticalSpec."
+        }
+      ],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Unmapped answer field_name preserved for review: freeform_review_note",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.material_system",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "建议补充字段: output.output_observables",
+        "Unmapped answer preserved outside OpticalSpec: freeform_review_note",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "",
+      "workflow_plan_input_source": "not_applicable",
+      "workflow_plan_status": "not_applicable",
+      "workflow_plan_summary": {
+        "attempted": false,
+        "reason": "case marks workflow-plan as intentionally not attempted"
+      }
+    },
+    {
+      "adapter_preview_status": "blocked",
+      "adapter_preview_summary": {
+        "attempted": true,
+        "error": "Unknown adapter 'unsupported_solver'. Known adapters: elmer, gmsh, meep, mpb, optiland",
+        "tool": "unsupported_solver"
+      },
+      "attempted_adapter_preview": true,
+      "attempted_workflow_plan": true,
+      "category": "unsupported_adapter",
+      "conflicts": [],
+      "draft_fields_present": [
+        "geometry_material.geometry_definition",
+        "geometry_material.material_system",
+        "physics.physical_system",
+        "physics.structure_type",
+        "simulation.excitation_source",
+        "simulation.monitor_setting",
+        "simulation.source_setting",
+        "simulation.sweep_plan",
+        "task.research_goal",
+        "task.task_name",
+        "task.task_type"
+      ],
+      "draft_status": "needs_review",
+      "expected_blockers": [
+        "validation_preview:missing_fields",
+        "adapter_preview:unsupported_adapter",
+        "workflow_plan:adapter_unresolved"
+      ],
+      "handoff_blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "adapter_preview:unsupported_adapter",
+        "workflow_plan:adapter_unresolved",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "id": "unsupported_adapter_blocked",
+      "materials_detected": [
+        "Silicon (Si)",
+        "Si"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "warn",
+      "target_adapter": "unsupported_solver",
+      "unexpected_blockers": [
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "workflow_plan:input_has_unanswered_questions"
+      ],
+      "unexpected_errors": [],
+      "unmapped_answers": [],
+      "validation_preview_status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "建议补充字段: output.output_observables",
+        "Unknown adapter 'unsupported_solver'. Known adapters: elmer, gmsh, meep, mpb, optiland",
+        "Could not fully infer adapter plan: Unknown adapter 'unsupported_solver'. Known adapters: elmer, gmsh, meep, mpb, optiland",
+        "unexpected handoff blockers recorded for review"
+      ],
+      "workflow_plan_input_excerpt": "Original requirement: Create a local preview for a Si waveguide at 1550 nm, but request an unsupported adapter name.\nDraft status: needs_review. Target adapter: unsupported_solver.\nMissing fields preserved in draft: physics.physical_mechanism, physics.model_dimension, geometry_material.material_model, geometry_material",
+      "workflow_plan_input_source": "draft_review_transparent_summary",
+      "workflow_plan_status": "warn",
+      "workflow_plan_summary": {
+        "attempted": true,
+        "execute_policy": "no_execute_by_default",
+        "limitations": [
+          "Plan is approximate because adapter dispatch did not resolve cleanly.",
+          "Workflow planning does not run solvers or prove physical correctness.",
+          "Workflow v0.9 is synchronous/local orchestration only.",
+          "No external solver execution is planned by default."
+        ],
+        "risk_flags": [
+          "adapter_auto_selection_unresolved"
+        ],
+        "selected_tool": "unsupported_solver",
+        "warnings": [
+          "Could not fully infer adapter plan: Unknown adapter 'unsupported_solver'. Known adapters: elmer, gmsh, meep, mpb, optiland"
+        ]
+      }
+    }
+  ],
+  "safety_failure_count": 0,
+  "safety_flags": {
+    "external_llm_called": false,
+    "external_solver_executed": false,
+    "formal_convergence_proof_claimed": false,
+    "optical_correctness_claimed": false,
+    "production_grade_validation_claimed": false,
+    "solver_execution_attempted": false,
+    "tag_or_release_action_performed": false,
+    "upload_performed": false
+  },
+  "schema_version": "requirement_review_handoff_matrix.v0.1",
+  "summary": {
+    "adapter_preview_blocked_count": 1,
+    "adapter_preview_not_applicable_count": 6,
+    "adapter_preview_ok_count": 2,
+    "adapter_preview_warn_count": 4,
+    "case_count": 13,
+    "draft_export_count": 13,
+    "fail_count": 0,
+    "pass_count": 0,
+    "safety_failure_count": 0,
+    "unexpected_error_count": 0,
+    "validation_preview_ok_count": 0,
+    "validation_preview_warn_count": 13,
+    "warn_count": 13,
+    "workflow_plan_blocked_count": 0,
+    "workflow_plan_not_applicable_count": 2,
+    "workflow_plan_ok_count": 3,
+    "workflow_plan_warn_count": 8
+  },
+  "unexpected_error_count": 0,
+  "validation_preview_ok_count": 0,
+  "validation_preview_warn_count": 13,
+  "workflow_plan_blocked_count": 0,
+  "workflow_plan_not_applicable_count": 2,
+  "workflow_plan_ok_count": 3,
+  "workflow_plan_warn_count": 8
+}

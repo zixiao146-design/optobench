@@ -74,6 +74,7 @@ golden coverage and review questions, run
 | `local_rag_quality.evaluate` | yes through local script/tests | yes | Deterministic lexical RAG quality baseline using current local source IDs only; not a correctness proof. |
 | `requirement_intake_benchmarks.delta` | yes through committed report | yes | rc9+1 Phase 4b warning-reduction evidence; records parser/RAG improvements without relaxing safety invariants. |
 | `requirement_review.review_requirement_answers` | yes through API/CLI/frontend | yes | Merges user answers into a review-only draft `OpticalSpec`; no solver, external LLM, upload, tag, or release action. |
+| `requirement_review_handoff.evaluate` | yes through local script/tests | yes | Deterministic draft handoff matrix for validate, adapter-preview, and workflow-plan preview paths; `not_applicable` paths are not warnings or failures. |
 
 ## External Solvers
 

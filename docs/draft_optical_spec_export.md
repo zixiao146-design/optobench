@@ -40,6 +40,14 @@ Adapter-preview and workflow-plan handoff are guarded preview actions. If a
 draft is incomplete or incompatible, callers should show the warnings and keep
 the draft in review rather than forcing generation.
 
+rc9+1 Phase 5b tracks these guarded handoffs in
+`validation/requirement_review/requirement_review_handoff_matrix.md`. The
+matrix distinguishes preview paths that are `ok`, `warn`, `blocked`, or
+`not_applicable`; `not_applicable` means the path was intentionally skipped and
+is not a warning or failure. This report is preview compatibility evidence only,
+not production validation, not solver readiness, and not an optical correctness
+proof.
+
 ## Example Surfaces
 
 - Request fixture: `examples/api/requirement_review_request.json`

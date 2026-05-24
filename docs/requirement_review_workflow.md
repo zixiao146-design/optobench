@@ -65,3 +65,17 @@ not write into the repository or backend by default.
 Validate, adapter-preview, and workflow-plan actions remain preview-only. If the
 draft is incomplete or incompatible, Agent Studio shows warnings instead of
 forcing preview generation.
+
+## Handoff Compatibility Matrix
+
+rc9+1 Phase 5b adds
+`docs/requirement_review_handoff_matrix.md` and
+`validation/requirement_review/requirement_review_handoff_matrix.md` to record
+how representative draft exports behave when they enter validate,
+adapter-preview, and workflow-plan preview paths.
+
+The matrix keeps `ok`, `warn`, `blocked`, and `not_applicable` states separate.
+`not_applicable` means a path was intentionally not attempted and is not counted
+as a warning or failure. Blocked and warning paths are valid preview evidence;
+they are not rewritten as pass. The evaluator does not run solvers, call
+external LLMs, upload, or perform tag/release actions.

@@ -463,6 +463,15 @@ rc9+1 Phase 5 新增本地 requirement review 和 draft `OpticalSpec` export
 validation-preview warnings；未知 `field_name` 会保存在 `unmapped_answers`；
 冲突会同时保留 deterministic 值和用户答案。该流程不调用 external LLM、不运行
 solver、不上传，也不创建或修改 tag/release。
+rc9+1 Phase 5b 新增 deterministic draft handoff compatibility matrix，文档和
+报告见 `docs/requirement_review_handoff_matrix.md`、
+`validation/requirement_review/requirement_review_handoff_matrix.md` 和
+`benchmarks/requirement_review/handoff_cases.json`。它记录 review-only draft
+进入 validate、adapter-preview、workflow-plan preview 路径时的 `ok`、`warn`、
+`blocked`、`not_applicable` 状态；`not_applicable` 表示该路径本来就不尝试，不算
+warning 或 failure。blocked/warn 会诚实保留为 evidence。该 matrix 不运行
+solver、不调用 external LLM、不上传、不创建或修改 tag/release，也不是
+production validation 或 optical correctness proof。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

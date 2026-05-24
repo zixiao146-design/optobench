@@ -527,6 +527,17 @@ validation-preview warnings; unknown answer fields remain in
 `unmapped_answers`; conflicts preserve both deterministic and user-provided
 values. The workflow does not call external LLMs, run solvers, upload, or
 create/modify tags or releases.
+rc9+1 Phase 5b adds a deterministic draft handoff compatibility matrix:
+[`docs/requirement_review_handoff_matrix.md`](docs/requirement_review_handoff_matrix.md),
+[`validation/requirement_review/requirement_review_handoff_matrix.md`](validation/requirement_review/requirement_review_handoff_matrix.md),
+and
+[`benchmarks/requirement_review/handoff_cases.json`](benchmarks/requirement_review/handoff_cases.json).
+It records which review-only drafts can enter validate, adapter-preview, and
+workflow-plan preview paths. `not_applicable` paths are intentionally skipped
+and are not warnings or failures; blocked/warn paths remain honest evidence.
+The matrix does not run solvers, call external LLMs, upload, or create/modify
+tags or releases, and it is not production validation or an optical correctness
+proof.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

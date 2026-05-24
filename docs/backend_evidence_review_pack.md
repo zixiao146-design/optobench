@@ -141,6 +141,11 @@ approval remain separate and not granted.
   unmapped-answer warnings, and safe/no-solver validation-preview diagnostics.
   Incomplete drafts remain `needs_review` and are not production-ready or
   solver-ready.
+- rc9+1 Phase 5b handoff matrix: representative draft exports are checked
+  against validate, adapter-preview, and workflow-plan preview paths. The
+  matrix records `ok`, `warn`, `blocked`, and `not_applicable` states without
+  hiding missing fields or incompatible adapters; it does not run solvers,
+  call external LLMs, upload, or perform tag/release actions.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 
@@ -164,6 +169,9 @@ means a local evidence check did not match the expected contract.
 - No external LLM is called by default.
 - Requirement-intake and local RAG benchmark reports are local quality
   evidence only, not production validation and not optical correctness proof.
+- Requirement-review handoff matrix reports are preview compatibility evidence
+  only; blocked and warning paths remain honest evidence, not production
+  validation.
 - No TestPyPI/PyPI upload is performed.
 - No Git tag or GitHub release is created.
 - Adapter-native monitor metadata is preview-only and is not a real solver

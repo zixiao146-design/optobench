@@ -119,7 +119,11 @@ and `v1.0.0` approval remain separate and not granted.
    RAG quality reports that separate safety failures from quality warnings.
 13. `requirement_review_draft_export`: review-only draft `OpticalSpec` export
    with safe/no-solver validation preview and guarded preview handoff metadata.
-14. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
+14. `requirement_review_handoff_matrix`: deterministic draft handoff
+    compatibility evidence for validate, adapter-preview, and workflow-plan
+    preview paths. `not_applicable` handoff paths are intentionally skipped and
+    do not count as warnings or failures.
+15. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
    release actions that remain unexecuted.
 
 ## How To Generate
@@ -162,6 +166,12 @@ Requirement-intake and local RAG quality baselines can be checked directly:
 ```bash
 python scripts/evaluate_requirement_intake_benchmarks.py
 python scripts/evaluate_local_rag_quality.py
+```
+
+Requirement-review draft handoff compatibility can be checked directly:
+
+```bash
+python scripts/evaluate_requirement_review_handoff.py
 ```
 
 Optional solver-backed micro-benchmark planning can be checked without running
