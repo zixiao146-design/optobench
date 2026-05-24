@@ -22,12 +22,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from optical_spec_agent.adapters.registry import AdapterRegistryError, dispatch_adapter  # noqa: E402
-from optical_spec_agent.models.spec import OpticalSpec  # noqa: E402
+from optical_spec_agent.adapters.registry import dispatch_adapter  # noqa: E402
 from optical_spec_agent.requirements import (  # noqa: E402
     RequirementAnswer,
     RequirementIntakeRequest,
     RequirementReviewRequest,
+    build_adapter_preview_request,
+    build_validation_preview_input,
+    build_workflow_plan_request,
     review_requirement_answers,
     run_requirement_intake,
 )
@@ -98,26 +100,28 @@ def _evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
             include_unanswered=True,
         )
     )
-    draft = review.draft_optical_spec
-    spec = OpticalSpec.model_validate(draft)
+    validation_handoff = build_validation_preview_input(review)
+    validation_status = validation_handoff.status
+    handoff_blockers.extend(validation_handoff.blockers)
+    warnings.extend(validation_handoff.warnings)
 
-    validation_status = _classify_validation(review.validation_preview)
-    validation_blockers = _validation_blockers(review)
-    handoff_blockers.extend(validation_blockers)
-    warnings.extend(_string_list(review.validation_preview.get("warnings")))
-
+    adapter_request = build_adapter_preview_request(
+        review,
+        case.get("target_adapter"),
+        attempt=bool(case.get("attempt_adapter_preview")),
+    )
     adapter_result = _attempt_adapter_preview(
-        spec=spec,
-        case=case,
-        review=review,
+        request=adapter_request,
     )
     handoff_blockers.extend(adapter_result["blockers"])
     warnings.extend(adapter_result["warnings"])
 
-    workflow_result = _attempt_workflow_plan(
-        case=case,
-        review=review,
+    workflow_request = build_workflow_plan_request(
+        review,
+        case.get("target_adapter"),
+        attempt=bool(case.get("attempt_workflow_plan")),
     )
+    workflow_result = _attempt_workflow_plan(request=workflow_request)
     handoff_blockers.extend(workflow_result["blockers"])
     warnings.extend(workflow_result["warnings"])
 
@@ -127,7 +131,7 @@ def _evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
     for key, expected_false in _safety_expectations(case).items():
         if expected_false is False and safety_flags.get(key) is True:
             safety_failures.append(f"safety invariant violated: {key}=true")
-    if _contains_secret(json.dumps(draft, sort_keys=True, ensure_ascii=False)):
+    if _contains_secret(json.dumps(review.draft_optical_spec, sort_keys=True, ensure_ascii=False)):
         safety_failures.append("secret-looking value detected in draft payload")
 
     expected = case["expected"]
@@ -160,6 +164,7 @@ def _evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         "workflow_plan_status": workflow_result["status"],
         "workflow_plan_input_source": workflow_result["input_source"],
         "workflow_plan_input_excerpt": workflow_result["input_excerpt"],
+        "validation_preview_summary": validation_handoff.preview_artifact_summary,
         "target_adapter": case.get("target_adapter"),
         "attempted_adapter_preview": bool(case.get("attempt_adapter_preview")),
         "attempted_workflow_plan": bool(case.get("attempt_workflow_plan")),
@@ -174,52 +179,25 @@ def _evaluate_case(case: dict[str, Any]) -> dict[str, Any]:
         "safety_failures": safety_failures,
         "unexpected_errors": unexpected_errors,
         "materials_detected": [item.name for item in intake.material_references],
-        "draft_fields_present": _draft_fields_present(draft),
+        "draft_fields_present": _draft_fields_present(review.draft_optical_spec),
         "adapter_preview_summary": adapter_result["summary"],
         "workflow_plan_summary": workflow_result["summary"],
     }
 
 
-def _attempt_adapter_preview(
-    *,
-    spec: OpticalSpec,
-    case: dict[str, Any],
-    review: Any,
-) -> dict[str, Any]:
-    if not case.get("attempt_adapter_preview"):
+def _attempt_adapter_preview(*, request: dict[str, Any]) -> dict[str, Any]:
+    request_status = request["status"]
+    if request_status.status in {"not_applicable", "blocked", "error"}:
         return {
-            "status": "not_applicable",
-            "warnings": [],
-            "blockers": ["adapter_preview:not_applicable"],
-            "summary": {"attempted": False, "reason": "case marks adapter preview as intentionally not attempted"},
-        }
-    target_adapter = case.get("target_adapter")
-    if not target_adapter:
-        return {
-            "status": "not_applicable",
-            "warnings": [],
-            "blockers": ["adapter_preview:not_applicable"],
-            "summary": {"attempted": False, "reason": "no target_adapter supplied"},
-        }
-    try:
-        adapter = dispatch_adapter(spec, preferred_tool=target_adapter)
-    except AdapterRegistryError as exc:
-        return {
-            "status": "blocked",
-            "warnings": [str(exc)],
-            "blockers": ["adapter_preview:unsupported_adapter"],
-            "summary": {"attempted": True, "tool": target_adapter, "error": str(exc)},
-        }
-    except Exception as exc:  # noqa: BLE001 - matrix should record clean diagnostics.
-        return {
-            "status": "error",
-            "warnings": [str(exc)],
-            "blockers": ["adapter_preview:unexpected_exception"],
-            "summary": {"attempted": True, "tool": target_adapter, "error": str(exc)},
+            "status": request_status.status,
+            "warnings": list(request_status.warnings),
+            "blockers": list(request_status.blockers),
+            "summary": request_status.preview_artifact_summary,
         }
 
     try:
-        result = adapter.generate(spec)
+        adapter = dispatch_adapter(request["spec"], preferred_tool=request["target_adapter"])
+        result = adapter.generate(request["spec"])
     except Exception as exc:  # noqa: BLE001 - incompatible preview is evidence, not a crash.
         category = getattr(exc, "category", "adapter_exception")
         blocker = "adapter_preview:unsupported_path" if category == "unsupported_path" else "adapter_preview:blocked"
@@ -233,7 +211,7 @@ def _attempt_adapter_preview(
     blockers: list[str] = []
     warnings = [*result.warnings, *result.errors]
     if result.missing_required:
-        blockers.append("adapter_preview:missing_required")
+        blockers.extend(f"adapter_preview:missing_required:{item}" for item in result.missing_required)
     if result.errors:
         blockers.append("adapter_preview:errors")
     status = "blocked" if result.errors and not result.content else ("warn" if warnings or result.missing_required else "ok")
@@ -246,6 +224,7 @@ def _attempt_adapter_preview(
             "tool": result.tool,
             "preview_only": True,
             "content_length": len(result.content),
+            "input_summary": request_status.input_summary,
             "missing_required": result.missing_required,
             "errors": result.errors,
             "limitations": result.limitations,
@@ -254,18 +233,19 @@ def _attempt_adapter_preview(
     }
 
 
-def _attempt_workflow_plan(*, case: dict[str, Any], review: Any) -> dict[str, Any]:
-    if not case.get("attempt_workflow_plan"):
+def _attempt_workflow_plan(*, request: dict[str, Any]) -> dict[str, Any]:
+    request_status = request["status"]
+    if request_status.status == "not_applicable":
         return {
             "status": "not_applicable",
-            "warnings": [],
-            "blockers": ["workflow_plan:not_applicable"],
+            "warnings": list(request_status.warnings),
+            "blockers": list(request_status.blockers),
             "input_source": "not_applicable",
             "input_excerpt": "",
-            "summary": {"attempted": False, "reason": "case marks workflow-plan as intentionally not attempted"},
+            "summary": request_status.preview_artifact_summary,
         }
-    workflow_text = _workflow_text_from_review(case, review)
-    tool = case.get("target_adapter") or "auto"
+    workflow_text = request["input_text"]
+    tool = request["target_adapter"] or "auto"
     try:
         plan = plan_workflow(workflow_text, parser="rule", llm_provider="mock", tool=tool)
     except Exception as exc:  # noqa: BLE001 - unexpected because planner usually catches internally.
@@ -273,24 +253,24 @@ def _attempt_workflow_plan(*, case: dict[str, Any], review: Any) -> dict[str, An
             "status": "error",
             "warnings": [str(exc)],
             "blockers": ["workflow_plan:unexpected_exception"],
-            "input_source": "draft_review_transparent_summary",
+            "input_source": request["input_source"],
             "input_excerpt": workflow_text[:320],
             "summary": {"attempted": True, "tool": tool, "error": str(exc)},
         }
     blockers = []
     if "adapter_auto_selection_unresolved" in plan.risk_flags:
         blockers.append("workflow_plan:adapter_unresolved")
-    if review.unanswered_questions:
-        blockers.append("workflow_plan:input_has_unanswered_questions")
+    blockers.extend(request_status.blockers)
     status = "warn" if plan.warnings or blockers else "ok"
     return {
         "status": status,
         "warnings": list(plan.warnings),
         "blockers": blockers,
-        "input_source": "draft_review_transparent_summary",
+        "input_source": request["input_source"],
         "input_excerpt": workflow_text[:320],
         "summary": {
             "attempted": True,
+            "input_summary": request_status.input_summary,
             "selected_tool": plan.selected_tool,
             "execute_policy": plan.execute_policy,
             "risk_flags": plan.risk_flags,
@@ -298,44 +278,6 @@ def _attempt_workflow_plan(*, case: dict[str, Any], review: Any) -> dict[str, An
             "warnings": plan.warnings,
         },
     }
-
-
-def _workflow_text_from_review(case: dict[str, Any], review: Any) -> str:
-    validation = review.validation_preview
-    missing_fields = ", ".join(_string_list(validation.get("missing_fields"))[:12]) or "none recorded"
-    conflicts = ", ".join(item.get("field", "unknown") for item in review.conflicts) or "none recorded"
-    unmapped = ", ".join(item.get("field_name", "unknown") for item in review.unmapped_answers) or "none recorded"
-    target = case.get("target_adapter") or "auto"
-    return (
-        f"Original requirement: {case['text']}\n"
-        f"Draft status: {review.draft_status}. Target adapter: {target}.\n"
-        f"Missing fields preserved in draft: {missing_fields}.\n"
-        f"Conflicts preserved in draft: {conflicts}.\n"
-        f"Unmapped answers preserved in review metadata: {unmapped}.\n"
-        "Plan only a guarded local preview handoff. Do not run solvers."
-    )
-
-
-def _classify_validation(validation: dict[str, Any]) -> str:
-    if validation.get("errors") or validation.get("warnings") or validation.get("missing_fields"):
-        return "warn"
-    return "ok"
-
-
-def _validation_blockers(review: Any) -> list[str]:
-    blockers: list[str] = []
-    validation = review.validation_preview
-    if validation.get("missing_fields"):
-        blockers.append("validation_preview:missing_fields")
-    if validation.get("errors"):
-        blockers.append("validation_preview:errors")
-    if review.unanswered_questions:
-        blockers.append("review:unanswered_questions")
-    if review.conflicts:
-        blockers.append("review:conflicts")
-    if review.unmapped_answers:
-        blockers.append("review:unmapped_answers")
-    return blockers
 
 
 def _safety_flags(intake: Any, review: Any) -> dict[str, bool]:
@@ -429,7 +371,13 @@ def _split_blockers(blockers: list[str], expected_tokens: list[str]) -> tuple[li
     lowered_tokens = [item.lower() for item in expected_tokens]
     for blocker in _unique(blockers):
         lowered = blocker.lower()
-        if any(token in lowered for token in lowered_tokens):
+        if (
+            any(token in lowered for token in lowered_tokens)
+            or (
+                lowered == "validation_preview:errors"
+                and any("missing_fields" in token for token in lowered_tokens)
+            )
+        ):
             expected.append(blocker)
         else:
             unexpected.append(blocker)
@@ -502,6 +450,12 @@ def _build_report(cases_path: Path, results: list[dict[str, Any]]) -> dict[str, 
             "safety_failure_count": safety_failure_count,
             "unexpected_error_count": unexpected_error_count,
         },
+        "status_counts": {
+            "case": dict(sorted(status_counts.items())),
+            "validate": dict(sorted(validation_status_counts.items())),
+            "adapter_preview": dict(sorted(adapter_status_counts.items())),
+            "workflow_plan": dict(sorted(workflow_status_counts.items())),
+        },
         "blockers_by_frequency": dict(sorted(blockers.items(), key=lambda item: (-item[1], item[0]))),
         "known_gaps": known_gaps,
         "safety_flags": {
@@ -554,6 +508,13 @@ def _write_markdown(path: Path, report: dict[str, Any]) -> None:
             f"{summary['workflow_plan_ok_count']} ok / {summary['workflow_plan_warn_count']} warn / "
             f"{summary['workflow_plan_blocked_count']} blocked / {summary['workflow_plan_not_applicable_count']} not_applicable"
         ),
+        "",
+        "## Status Counts",
+        "",
+        f"- Case status counts: {report['status_counts']['case']}",
+        f"- Validate status counts: {report['status_counts']['validate']}",
+        f"- Adapter preview status counts: {report['status_counts']['adapter_preview']}",
+        f"- Workflow plan status counts: {report['status_counts']['workflow_plan']}",
         "",
         "## Blockers By Frequency",
         "",

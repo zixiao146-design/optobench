@@ -87,6 +87,8 @@ def test_handoff_evaluator_runs_to_deterministic_tmp_report(tmp_path: Path):
     assert report["summary"]["case_count"] == report["case_count"]
     assert report["summary"]["safety_failure_count"] == 0
     assert report["summary"]["unexpected_error_count"] == 0
+    assert report["status_counts"]["adapter_preview"]["not_applicable"] >= 1
+    assert report["status_counts"]["workflow_plan"]["not_applicable"] >= 1
     assert report["adapter_preview_not_applicable_count"] >= 1
     assert report["workflow_plan_not_applicable_count"] >= 1
     assert report["adapter_preview_warn_count"] + report["adapter_preview_ok_count"] >= 1
@@ -111,7 +113,8 @@ def test_handoff_report_preserves_safety_and_expected_blocker_evidence():
     assert report["safety_flags"]["production_grade_validation_claimed"] is False
     assert report["safety_flags"]["formal_convergence_proof_claimed"] is False
     assert report["safety_flags"]["optical_correctness_claimed"] is False
-    assert "adapter_preview:not_applicable" in report["blockers_by_frequency"]
+    assert "adapter_preview:not_applicable" not in report["blockers_by_frequency"]
+    assert "workflow_plan:not_applicable" not in report["blockers_by_frequency"]
     assert any(item["validation_preview_status"] == "warn" for item in report["results"])
     assert any(item["adapter_preview_status"] == "blocked" for item in report["results"])
     assert any(item["adapter_preview_status"] == "not_applicable" for item in report["results"])
@@ -124,7 +127,7 @@ def test_handoff_report_preserves_safety_and_expected_blocker_evidence():
         assert flags["upload_performed"] is False
         assert flags["tag_or_release_action_performed"] is False
         assert item["workflow_plan_input_source"] in {
-            "draft_review_transparent_summary",
+            "draft_review_result",
             "not_applicable",
         }
         if item["adapter_preview_status"] == "not_applicable":

@@ -536,6 +536,12 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (
         ROOT
         / "validation"
+        / "requirement_review"
+        / "requirement_review_handoff_delta_2026-05-24.md"
+    ).exists()
+    assert (
+        ROOT
+        / "validation"
         / "readiness"
         / "rc9_v1_readiness_suite_with_approval_gate_2026-05-22.json"
     ).exists()
@@ -938,6 +944,8 @@ def test_requirement_intake_quality_baselines_are_local_and_non_release_actions(
     assert "Safety invariant failures are hard failures" in docs
     assert "Quality misses are baseline warnings" in docs
     assert "rc9+1 Phase 4b" in docs
+    assert "rc9+1 Phase 5c" in docs
+    assert "draft_review_result" in docs
     assert "No external LLM is called" in docs
     assert "No Qwen/DashScope live smoke is run" in docs
     assert "No solver is executed" in docs

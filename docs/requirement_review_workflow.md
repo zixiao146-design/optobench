@@ -78,4 +78,9 @@ The matrix keeps `ok`, `warn`, `blocked`, and `not_applicable` states separate.
 `not_applicable` means a path was intentionally not attempted and is not counted
 as a warning or failure. Blocked and warning paths are valid preview evidence;
 they are not rewritten as pass. The evaluator does not run solvers, call
-external LLMs, upload, or perform tag/release actions.
+external LLMs, upload, or create tag/release actions.
+
+rc9+1 Phase 5c adds `src/optical_spec_agent/requirements/handoff.py` to keep
+handoff diagnostics reusable. The helper structures existing draft values for
+preview adapters, records workflow-plan input as `draft_review_result`, and
+keeps incomplete drafts as `needs_review` with visible blockers.

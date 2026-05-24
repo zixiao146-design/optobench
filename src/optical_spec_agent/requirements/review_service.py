@@ -699,11 +699,15 @@ def _unanswered_questions(
     answers: list[RequirementAnswer],
 ) -> list[dict[str, Any]]:
     answered_ids = {answer.question_id for answer in answers if answer.status not in {"skipped", "unknown"}}
-    answered_fields = {_slug(answer.field_name) for answer in answers if answer.status not in {"skipped", "unknown"}}
+    answered_fields: set[str] = set()
+    for answer in answers:
+        if answer.status in {"skipped", "unknown"}:
+            continue
+        answered_fields.update(_answer_field_keys(answer.field_name))
     rows: list[dict[str, Any]] = []
     for missing_input in intake.missing_inputs:
         question_id = f"missing:{_slug(missing_input)}"
-        if question_id in answered_ids or _slug(missing_input) in answered_fields:
+        if question_id in answered_ids or _answer_field_keys(missing_input) & answered_fields:
             continue
         rows.append(
             {
@@ -734,6 +738,10 @@ def _field_from_question(question: str) -> str:
     lowered = question.lower()
     if any(token in lowered for token in ("geometry", "dimension", "尺寸", "几何")):
         return "geometry_or_dimensions"
+    if any(token in lowered for token in ("application", "domain", "应用")):
+        return "application_domain"
+    if any(token in lowered for token in ("solver", "numerical method", "method", "求解器", "方法")):
+        return "solver_or_method"
     if any(token in lowered for token in ("boundary", "边界")):
         return "boundary_conditions"
     if any(token in lowered for token in ("source", "光源")):
@@ -747,6 +755,47 @@ def _field_from_question(question: str) -> str:
     if any(token in lowered for token in ("material", "材料", "n/k", "refractive")):
         return "material_system"
     return "review_notes"
+
+
+def _answer_field_keys(field_name: str) -> set[str]:
+    """Return equivalence keys for answering missing-input review prompts."""
+
+    keys = {_slug(field_name)}
+    mapped = _map_answer_field(field_name)
+    if mapped:
+        keys.add(_slug(mapped))
+    aliases = {
+        "application": {"application", "application_domain", "application_hint", "physics_physical_system"},
+        "application_domain": {"application", "application_domain", "application_hint", "physics_physical_system"},
+        "application_hint": {"application", "application_domain", "application_hint", "physics_physical_system"},
+        "solver": {"solver", "solver_or_method", "solver_method", "simulation_software_tool", "simulation_solver_method"},
+        "solver_or_method": {"solver", "solver_or_method", "solver_method", "simulation_software_tool", "simulation_solver_method"},
+        "solver_method": {"solver", "solver_or_method", "solver_method", "simulation_solver_method"},
+        "monitor": {"monitor", "monitor_setting", "output_observable_or_monitor", "output_observables", "simulation_monitor_setting"},
+        "monitor_setting": {"monitor", "monitor_setting", "output_observable_or_monitor", "output_observables", "simulation_monitor_setting"},
+        "observable": {"observable", "observables", "output", "output_observable_or_monitor", "output_observables"},
+        "observables": {"observable", "observables", "output", "output_observable_or_monitor", "output_observables"},
+        "output": {"observable", "observables", "output", "output_observable_or_monitor", "output_observables"},
+        "output_observable_or_monitor": {
+            "monitor",
+            "monitor_setting",
+            "observable",
+            "observables",
+            "output",
+            "output_observable_or_monitor",
+            "output_observables",
+        },
+        "mesh": {"mesh", "mesh_or_resolution", "mesh_resolution", "resolution", "simulation_mesh_setting"},
+        "mesh_resolution": {"mesh", "mesh_or_resolution", "mesh_resolution", "resolution", "simulation_mesh_setting"},
+        "resolution": {"mesh", "mesh_or_resolution", "mesh_resolution", "resolution", "simulation_mesh_setting"},
+        "material": {"material", "materials", "material_system", "geometry_material_material_system"},
+        "materials": {"material", "materials", "material_system", "geometry_material_material_system"},
+        "material_system": {"material", "materials", "material_system", "geometry_material_material_system"},
+    }
+    expanded = set(keys)
+    for key in list(keys):
+        expanded.update(aliases.get(key, set()))
+    return expanded
 
 
 def _validation_preview(

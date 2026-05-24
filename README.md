@@ -538,6 +538,13 @@ and are not warnings or failures; blocked/warn paths remain honest evidence.
 The matrix does not run solvers, call external LLMs, upload, or create/modify
 tags or releases, and it is not production validation or an optical correctness
 proof.
+rc9+1 Phase 5c triages the Phase 5b warning/blocker evidence with a small
+draft-to-preview bridge helper. It structures already-present draft geometry,
+materials, source, sweep, particle, and film fields for scaffold previews
+without fabricating missing values, records workflow-plan input as
+`draft_review_result`, and keeps `not_applicable` out of warning/failure
+counts. The delta is recorded in
+[`validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`](validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md).
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

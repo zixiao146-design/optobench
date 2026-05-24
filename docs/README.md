@@ -251,6 +251,10 @@ Current package version: `0.9.0rc9`.
   `ok`, `warn`, `blocked`, and `not_applicable` states separate; `not_applicable`
   is not counted as a warning or failure. The report is preview compatibility
   evidence only, not production validation or optical correctness proof.
+- rc9+1 Phase 5c adds warning/blocker triage and a draft-to-preview helper for
+  low-risk bridge improvements. The helper structures existing draft values for
+  scaffold previews, records workflow-plan input as `draft_review_result`, and
+  keeps blocked/warn paths as evidence rather than forcing pass.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
@@ -311,6 +315,8 @@ manual-only and must not publish or create tags/releases from default CI.
 - Requirement-intake benchmark evaluator: `../scripts/evaluate_requirement_intake_benchmarks.py`
 - Local RAG quality evaluator: `../scripts/evaluate_local_rag_quality.py`
 - Requirement-review handoff evaluator: `../scripts/evaluate_requirement_review_handoff.py`
+- Requirement-review handoff Phase 5c delta:
+  `../validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`
 - [CI and platform compatibility matrix](ci_platform_compatibility_matrix.md)
 - [CI and platform compatibility matrix zh-CN](ci_platform_compatibility_matrix.zh-CN.md)
 - [Local vs CI verification coverage](local_vs_ci_verification_coverage.md)

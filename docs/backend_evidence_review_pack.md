@@ -146,6 +146,10 @@ approval remain separate and not granted.
   matrix records `ok`, `warn`, `blocked`, and `not_applicable` states without
   hiding missing fields or incompatible adapters; it does not run solvers,
   call external LLMs, upload, or perform tag/release actions.
+- rc9+1 Phase 5c handoff triage: draft-to-preview bridge diagnostics now
+  structure already-present draft values for scaffold previews and make
+  workflow-plan input provenance explicit as `draft_review_result`. The delta
+  report preserves remaining warnings/blockers as evidence.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

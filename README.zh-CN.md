@@ -472,6 +472,12 @@ rc9+1 Phase 5b 新增 deterministic draft handoff compatibility matrix，文档�
 warning 或 failure。blocked/warn 会诚实保留为 evidence。该 matrix 不运行
 solver、不调用 external LLM、不上传、不创建或修改 tag/release，也不是
 production validation 或 optical correctness proof。
+rc9+1 Phase 5c 对 Phase 5b 的 warning/blocker evidence 做小范围 triage：
+新增 draft-to-preview bridge helper，只把 draft 中已经存在的 geometry、
+materials、source、sweep、particle、film 信息结构化给 scaffold preview 使用，
+不会补造缺失字段；workflow-plan input 明确记录为 `draft_review_result`；
+`not_applicable` 不计入 warning/failure。delta 记录在
+`validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

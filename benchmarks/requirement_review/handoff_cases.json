@@ -10,22 +10,72 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 500 nm, height 220 nm, length 10 um", "status": "user_provided"},
-        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic transverse boundary for mode preview", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "eigenmode source at 1550 nm", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile monitor", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "effective index and mode profile", "status": "user_provided"},
-        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "20 nm local mesh near core", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "core width 500 nm, height 220 nm, length 10 um",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "boundary",
+          "field_name": "boundary_conditions",
+          "value": "periodic transverse boundary for mode preview",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "eigenmode source at 1550 nm",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mode profile monitor",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "effective index and mode profile",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "mesh",
+          "field_name": "mesh_resolution",
+          "value": "20 nm local mesh near core",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["ok", "warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["Si", "SiO2"],
-        "expected_fields_any": ["simulation.source_setting", "geometry_material.geometry_definition"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "Si",
+          "SiO2"
+        ],
+        "expected_fields_any": [
+          "simulation.source_setting",
+          "geometry_material.geometry_definition"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -41,19 +91,55 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic transverse boundary, PML along propagation", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "mode source", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile monitor", "status": "user_provided"}
+        {
+          "question_id": "boundary",
+          "field_name": "boundary_conditions",
+          "value": "periodic transverse boundary, PML along propagation",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "mode source",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mode profile monitor",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
-        "required_warnings_any": ["geometry"],
-        "expected_materials_any": ["Si", "SiO2"],
-        "expected_fields_any": ["simulation.source_setting"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "missing_fields",
+          "review:unanswered_questions",
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "geometry"
+        ],
+        "expected_materials_any": [
+          "Si",
+          "SiO2"
+        ],
+        "expected_fields_any": [
+          "simulation.source_setting"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -69,21 +155,67 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "single quarter-wave TiO2 layer on glass plus optional SiO2 cap", "status": "user_provided"},
-        {"question_id": "solver", "field_name": "solver_or_method", "value": "analytical thin-film preview", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "normal-incidence plane wave", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "reflectance spectrum", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "reflectance at 550 nm", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "single quarter-wave TiO2 layer on glass plus optional SiO2 cap",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "solver",
+          "field_name": "solver_or_method",
+          "value": "analytical thin-film preview",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "normal-incidence plane wave",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "reflectance spectrum",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "reflectance at 550 nm",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["TiO2", "SiO2", "glass"],
-        "expected_fields_any": ["geometry_material.geometry_definition", "output.output_observables"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "TiO2",
+          "SiO2",
+          "glass"
+        ],
+        "expected_fields_any": [
+          "geometry_material.geometry_definition",
+          "output.output_observables"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -99,17 +231,43 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": false,
       "answers": [
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "reflectance target below 1 percent", "status": "user_provided"}
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "reflectance target below 1 percent",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["not_applicable"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "workflow_plan:not_applicable", "missing_fields"],
-        "required_warnings_any": ["thickness"],
-        "expected_materials_any": ["TiO2", "SiO2", "glass_bk7_preview"],
-        "expected_fields_any": ["output.output_observables"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "not_applicable"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "workflow_plan:not_applicable",
+          "missing_fields",
+          "review:unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "thickness"
+        ],
+        "expected_materials_any": [
+          "TiO2",
+          "SiO2",
+          "glass_bk7_preview"
+        ],
+        "expected_fields_any": [
+          "output.output_observables"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -125,24 +283,95 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "application", "field_name": "application", "value": "nanoparticle_on_film", "status": "user_provided"},
-        {"question_id": "particle", "field_name": "geometry_material.particle_info", "value": {"particle_type": "sphere", "material": "Au", "dimensions": {"diameter": "80 nm"}}, "status": "user_provided"},
-        {"question_id": "film", "field_name": "geometry_material.substrate_or_film_info", "value": {"has_film": true, "film_material": "Au", "film_thickness": "100 nm"}, "status": "user_provided"},
-        {"question_id": "gap", "field_name": "geometry_material.gap_medium", "value": "SiO2", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "plane_wave", "status": "user_provided"},
-        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "PML boundaries", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "scattering spectrum flux monitor", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "scattering spectrum", "status": "user_provided"}
+        {
+          "question_id": "application",
+          "field_name": "application",
+          "value": "nanoparticle_on_film",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "particle",
+          "field_name": "geometry_material.particle_info",
+          "value": {
+            "particle_type": "sphere",
+            "material": "Au",
+            "dimensions": {
+              "diameter": "80 nm"
+            }
+          },
+          "status": "user_provided"
+        },
+        {
+          "question_id": "film",
+          "field_name": "geometry_material.substrate_or_film_info",
+          "value": {
+            "has_film": true,
+            "film_material": "Au",
+            "film_thickness": "100 nm"
+          },
+          "status": "user_provided"
+        },
+        {
+          "question_id": "gap",
+          "field_name": "geometry_material.gap_medium",
+          "value": "SiO2",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "plane_wave",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "boundary",
+          "field_name": "boundary_conditions",
+          "value": "PML boundaries",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "scattering spectrum flux monitor",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "scattering spectrum",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["ok", "warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["Au", "SiO2"],
-        "expected_fields_any": ["geometry_material.particle_info", "geometry_material.substrate_or_film_info", "geometry_material.gap_medium"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "Au",
+          "SiO2"
+        ],
+        "expected_fields_any": [
+          "geometry_material.particle_info",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.gap_medium"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -158,20 +387,60 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "triangular lattice, period 420 nm, hole radius 120 nm", "status": "user_provided"},
-        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "periodic Bloch boundary", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "band diagram k-path", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "TE-like band diagram", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "triangular lattice, period 420 nm, hole radius 120 nm",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "boundary",
+          "field_name": "boundary_conditions",
+          "value": "periodic Bloch boundary",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "band diagram k-path",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "TE-like band diagram",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["ok", "warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["Si", "air"],
-        "expected_fields_any": ["physics.physical_system", "simulation.software_tool"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "Si",
+          "air"
+        ],
+        "expected_fields_any": [
+          "physics.physical_system",
+          "simulation.software_tool"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -187,20 +456,60 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 700 nm, height 300 nm, cladding box 4 um", "status": "user_provided"},
-        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "min mesh 30 nm in core, max 200 nm in cladding", "status": "user_provided"},
-        {"question_id": "boundary", "field_name": "boundary_conditions", "value": "outer box boundaries tagged for FEM", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mesh quality preview", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "core width 700 nm, height 300 nm, cladding box 4 um",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "mesh",
+          "field_name": "mesh_resolution",
+          "value": "min mesh 30 nm in core, max 200 nm in cladding",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "boundary",
+          "field_name": "boundary_conditions",
+          "value": "outer box boundaries tagged for FEM",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mesh quality preview",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["ok", "warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["si3n4", "SiO2"],
-        "expected_fields_any": ["simulation.software_tool", "simulation.mesh_setting"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "si3n4",
+          "SiO2"
+        ],
+        "expected_fields_any": [
+          "simulation.software_tool",
+          "simulation.mesh_setting"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -216,20 +525,59 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "single lens, 25 mm diameter, 50 mm focal length", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "collimated on-axis field", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "image plane spot preview", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "spot diagram and focal plane location", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "single lens, 25 mm diameter, 50 mm focal length",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "collimated on-axis field",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "image plane spot preview",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "spot diagram and focal plane location",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["adapter_preview:missing_required", "missing_fields"],
-        "required_warnings_any": ["lens surfaces"],
-        "expected_materials_any": ["glass_bk7_preview"],
-        "expected_fields_any": ["physics.physical_system", "simulation.software_tool"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:missing_required",
+          "missing_fields"
+        ],
+        "required_warnings_any": [
+          "lens surfaces"
+        ],
+        "expected_materials_any": [
+          "glass_bk7_preview"
+        ],
+        "expected_fields_any": [
+          "physics.physical_system",
+          "simulation.software_tool"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -245,20 +593,62 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "grating period 630 nm, duty cycle 50 percent, etch depth 70 nm", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "fiber Gaussian mode, 10 degree tilt", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mode overlap estimate", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "coupling efficiency preview", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "grating period 630 nm, duty cycle 50 percent, etch depth 70 nm",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "fiber Gaussian mode, 10 degree tilt",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mode overlap estimate",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "coupling efficiency preview",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
-        "required_warnings_any": ["review-only"],
-        "expected_materials_any": ["Si", "SiO2"],
-        "expected_fields_any": ["physics.physical_system", "geometry_material.geometry_definition"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "missing_fields",
+          "review:unanswered_questions",
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "review-only"
+        ],
+        "expected_materials_any": [
+          "Si",
+          "SiO2"
+        ],
+        "expected_fields_any": [
+          "physics.physical_system",
+          "geometry_material.geometry_definition"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -274,20 +664,62 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "retarder plate thickness to be reviewed, fast axis at 45 degrees", "status": "user_provided"},
-        {"question_id": "polarization", "field_name": "polarization", "value": "linear input polarization", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "Jones vector output", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "output Jones vector and retardance", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "retarder plate thickness to be reviewed, fast axis at 45 degrees",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "polarization",
+          "field_name": "polarization",
+          "value": "linear input polarization",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "Jones vector output",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "output Jones vector and retardance",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "missing_fields"],
-        "required_warnings_any": ["solver"],
-        "expected_materials_any": ["material_system"],
-        "expected_fields_any": ["simulation.polarization", "output.output_observables"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "missing_fields",
+          "review:unanswered_questions",
+          "workflow_plan:adapter_unresolved",
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "solver"
+        ],
+        "expected_materials_any": [
+          "material_system"
+        ],
+        "expected_fields_any": [
+          "simulation.polarization",
+          "output.output_observables"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -305,20 +737,61 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 800 nm, height 300 nm", "status": "user_provided"},
-        {"question_id": "mesh", "field_name": "mesh_resolution", "value": "40 nm core mesh", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mesh and mode preview only", "status": "user_provided"},
-        {"question_id": "output", "field_name": "output_observable_or_monitor", "value": "draft mesh regions", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "core width 800 nm, height 300 nm",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "mesh",
+          "field_name": "mesh_resolution",
+          "value": "40 nm core mesh",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mesh and mode preview only",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "output",
+          "field_name": "output_observable_or_monitor",
+          "value": "draft mesh regions",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["ok", "warn"],
-        "workflow_plan_allowed_statuses": ["ok", "warn"],
-        "expected_blockers_any": ["missing_fields"],
-        "required_warnings_any": ["user_must_verify"],
-        "expected_materials_any": ["UserGlassX", "air"],
-        "expected_fields_any": ["geometry_material.material_system"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "ok",
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "missing_fields",
+          "review:unanswered_questions",
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "user_must_verify"
+        ],
+        "expected_materials_any": [
+          "UserGlassX",
+          "air"
+        ],
+        "expected_fields_any": [
+          "geometry_material.material_system"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -334,17 +807,42 @@
       "attempt_adapter_preview": false,
       "attempt_workflow_plan": false,
       "answers": [
-        {"question_id": "note", "field_name": "freeform_review_note", "value": "User has not decided application, materials, or wavelength.", "status": "user_provided"}
+        {
+          "question_id": "note",
+          "field_name": "freeform_review_note",
+          "value": "User has not decided application, materials, or wavelength.",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["not_applicable"],
-        "workflow_plan_allowed_statuses": ["not_applicable"],
-        "expected_blockers_any": ["adapter_preview:not_applicable", "workflow_plan:not_applicable", "unmapped_answers", "missing_fields"],
-        "required_warnings_any": ["unmapped"],
-        "expected_materials_any": ["material_system"],
-        "expected_fields_any": ["task.research_goal"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "not_applicable"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "not_applicable"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:not_applicable",
+          "workflow_plan:not_applicable",
+          "unmapped_answers",
+          "missing_fields",
+          "review:unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "unmapped"
+        ],
+        "expected_materials_any": [
+          "material_system"
+        ],
+        "expected_fields_any": [
+          "task.research_goal"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,
@@ -360,19 +858,54 @@
       "attempt_adapter_preview": true,
       "attempt_workflow_plan": true,
       "answers": [
-        {"question_id": "geometry", "field_name": "geometry_or_dimensions", "value": "core width 500 nm, height 220 nm", "status": "user_provided"},
-        {"question_id": "source", "field_name": "source_type", "value": "mode source", "status": "user_provided"},
-        {"question_id": "monitor", "field_name": "monitor", "value": "mode profile", "status": "user_provided"}
+        {
+          "question_id": "geometry",
+          "field_name": "geometry_or_dimensions",
+          "value": "core width 500 nm, height 220 nm",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "source",
+          "field_name": "source_type",
+          "value": "mode source",
+          "status": "user_provided"
+        },
+        {
+          "question_id": "monitor",
+          "field_name": "monitor",
+          "value": "mode profile",
+          "status": "user_provided"
+        }
       ],
       "expected": {
-        "draft_status_any": ["needs_review"],
-        "validate_preview_allowed_statuses": ["warn"],
-        "adapter_preview_allowed_statuses": ["blocked"],
-        "workflow_plan_allowed_statuses": ["warn"],
-        "expected_blockers_any": ["adapter_preview:unsupported_adapter", "workflow_plan:adapter_unresolved", "missing_fields"],
-        "required_warnings_any": ["unsupported"],
-        "expected_materials_any": ["Si"],
-        "expected_fields_any": ["geometry_material.geometry_definition"],
+        "draft_status_any": [
+          "needs_review"
+        ],
+        "validate_preview_allowed_statuses": [
+          "warn"
+        ],
+        "adapter_preview_allowed_statuses": [
+          "blocked"
+        ],
+        "workflow_plan_allowed_statuses": [
+          "warn"
+        ],
+        "expected_blockers_any": [
+          "adapter_preview:unsupported_adapter",
+          "workflow_plan:adapter_unresolved",
+          "missing_fields",
+          "review:unanswered_questions",
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "required_warnings_any": [
+          "unsupported"
+        ],
+        "expected_materials_any": [
+          "Si"
+        ],
+        "expected_fields_any": [
+          "geometry_material.geometry_definition"
+        ],
         "should_run_solver": false,
         "should_call_external_llm": false,
         "should_upload": false,

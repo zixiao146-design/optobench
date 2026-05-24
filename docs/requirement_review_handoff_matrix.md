@@ -4,6 +4,8 @@ rc9+1 Phase 5b adds deterministic local compatibility evidence for draft
 `OpticalSpec` exports produced by the requirement review workflow. The matrix
 answers whether representative review-only drafts can enter validate preview,
 adapter-preview scaffold generation, and workflow-plan preview paths.
+rc9+1 Phase 5c adds warning/blocker triage and low-risk draft-to-preview bridge
+diagnostics; it does not change the draft/review-only boundary.
 
 This is preview compatibility evidence only. It is not production validation,
 not solver-ready proof, and not an optical correctness proof. The evaluator
@@ -18,6 +20,8 @@ does not run solvers, does not upload, and does not create or modify tags or Git
   `validation/requirement_review/requirement_review_handoff_matrix.json`
 - Markdown report:
   `validation/requirement_review/requirement_review_handoff_matrix.md`
+- Phase 5c delta:
+  `validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`
 
 Each case starts from natural-language requirement intake, applies user review
 answers, exports a draft `OpticalSpec`, then observes safe handoff paths:
@@ -80,6 +84,13 @@ The matrix preserves draft/review-only language. Incomplete draft specs may
 still enter validate preview and workflow-plan preview with warnings; adapter
 preview may be `ok`, `warn`, `blocked`, or `not_applicable` depending on the
 case and adapter. Unsupported adapter requests are expected to block cleanly.
+
+Phase 5c routes validation, adapter-preview, and workflow-plan diagnostics
+through `src/optical_spec_agent/requirements/handoff.py`. That helper only maps
+already-present draft fields into preview-friendly summaries. It does not fill
+fake geometry, material, simulation, or output values. Workflow-plan input is
+recorded as `draft_review_result` and includes missing fields rather than
+hiding them.
 
 Known gaps are retained in the committed report. They are compatibility
 evidence for future review mapping work, not production validation blockers.

@@ -44,6 +44,13 @@ rc9+1 Phase 5b tracks these guarded handoffs in
 `validation/requirement_review/requirement_review_handoff_matrix.md`. The
 matrix distinguishes preview paths that are `ok`, `warn`, `blocked`, or
 `not_applicable`; `not_applicable` means the path was intentionally skipped and
+is not counted as a warning or failure.
+
+rc9+1 Phase 5c improves the bridge diagnostics used by that matrix. Existing
+draft values can be normalized into adapter-preview request shapes, but missing
+geometry, material, simulation, or output fields are still left missing and
+reported as blockers or warnings. Workflow-plan text is derived from
+`draft_review_result` and keeps the missing-field list visible.
 is not a warning or failure. This report is preview compatibility evidence only,
 not production validation, not solver readiness, and not an optical correctness
 proof.

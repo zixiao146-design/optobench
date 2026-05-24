@@ -174,6 +174,12 @@ Requirement-review draft handoff compatibility can be checked directly:
 python scripts/evaluate_requirement_review_handoff.py
 ```
 
+rc9+1 Phase 5c adds the reusable handoff helper in
+`src/optical_spec_agent/requirements/handoff.py`. It improves adapter-preview
+request shaping and workflow-plan input transparency while preserving
+warnings/blockers as evidence. The delta is recorded in
+`validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`.
+
 Optional solver-backed micro-benchmark planning can be checked without running
 solvers:
 
