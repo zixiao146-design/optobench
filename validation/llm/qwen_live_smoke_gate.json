@@ -1,0 +1,42 @@
+{
+  "schema_version": "qwen_live_smoke_gate.v0.1",
+  "package_version": "0.9.0rc9",
+  "provider": "qwen_dashscope",
+  "profile": "openai_compatible",
+  "gate_status": "not_approved",
+  "execution_mode": "manual_only",
+  "required_approval_phrase": "I approve running the Qwen/DashScope live smoke for optical-spec-agent requirement intake.",
+  "required_environment": {
+    "OSA_ENABLE_EXTERNAL_LLM": "1",
+    "OSA_LLM_PROVIDER": "qwen_dashscope",
+    "OSA_LLM_MODEL": "<model-name>",
+    "OSA_LLM_BASE_URL": "<openai-compatible-base-url>",
+    "OSA_LLM_API_KEY_ENV": "DASHSCOPE_API_KEY",
+    "DASHSCOPE_API_KEY": "<secret-from-environment>"
+  },
+  "safety_boundaries": {
+    "codex_automation_must_not_run_live_smoke": true,
+    "ci_must_not_run_live_smoke": true,
+    "pytest_must_not_run_live_smoke_by_default": true,
+    "readiness_suite_must_not_call_qwen_dashscope": true,
+    "default_external_llm_called": false,
+    "api_key_must_come_from_environment_only": true,
+    "api_key_must_not_be_committed_printed_logged_returned_or_stored": true,
+    "default_user_material_details_excluded": true,
+    "no_solver_execution": true,
+    "no_upload": true,
+    "no_tag_or_release_action": true,
+    "no_production_grade_physical_validation_claim": true,
+    "no_production_grade_solver_validation_claim": true,
+    "no_formal_convergence_proof_claim": true,
+    "no_optical_correctness_claim": true
+  },
+  "evidence_files": {
+    "gate_doc": "docs/qwen_live_smoke_gate.md",
+    "manual_packet": "docs/qwen_live_smoke_manual_packet.md",
+    "verification_template": "docs/qwen_live_smoke_verification_template.md",
+    "live_smoke_script": "scripts/run_qwen_live_smoke.py",
+    "gate_checker": "scripts/check_qwen_live_smoke_gate.py"
+  },
+  "result_scope": "Future live smoke evidence is provider connectivity and response-format evidence only; it is not physical validation, solver validation, formal convergence proof, or optical correctness evidence."
+}

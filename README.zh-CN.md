@@ -432,6 +432,14 @@ prompt preview、`llm_call_audit`、Qwen/DashScope OpenAI-compatible metadata，
 以及仅用于测试和 fixture 的本地 `mock_openai_compatible` provider。这不是真实
 外部 LLM 接入：默认不访问网络、不返回 API key、用户材料详情默认不进入 prompt，
 LLM 建议只能是 proposed / not confirmed。
+rc9+1 Phase 3b 只准备 manual-only 的 Qwen/DashScope live-smoke gate，并不
+运行真实调用。gate、maintainer 手动命令包和未来 verification template 见
+`docs/qwen_live_smoke_gate.md`、`docs/qwen_live_smoke_manual_packet.md` 和
+`docs/qwen_live_smoke_verification_template.md`。该 live smoke 默认未批准；
+Codex/automation、CI、pytest、`make check` 和 readiness suite 都不得调用
+Qwen/DashScope。未来如果 maintainer 手动执行，也必须只使用临时环境变量、只保存
+redacted evidence；结果只代表 provider connectivity / response-format smoke，
+不是 optical correctness 或 validation evidence。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

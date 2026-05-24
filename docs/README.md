@@ -208,6 +208,9 @@ Current package version: `0.9.0rc9`.
 - [Local RAG grounding](local_rag_grounding.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
+- [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
+- [Qwen / DashScope live smoke manual packet](qwen_live_smoke_manual_packet.md)
+- [Qwen / DashScope live smoke verification template](qwen_live_smoke_verification_template.md)
 - rc9+1 Phase 2 Agent Studio integration: Requirement Intake / 需求输入 now
   connects these preview APIs in the frontend with `use_external_llm=false` by
   default, `user_must_verify=true` material displays, local RAG retrieval
@@ -216,6 +219,11 @@ Current package version: `0.9.0rc9`.
   opt-in path. It introduces redacted prompt preview, `llm_call_audit`, local
   mock provider suggestions, and Qwen/DashScope metadata without real network
   calls or API key exposure.
+- rc9+1 Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate. The
+  gate remains not approved by default and is not part of CI, pytest, quality
+  gates, `make check`, or the readiness suite. It is connectivity /
+  response-format smoke preparation only, not optical correctness or validation
+  evidence.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
@@ -461,6 +469,7 @@ manual-only and must not publish or create tags/releases from default CI.
 - [Proprietary solver policy](proprietary_solver_policy.md)
 - [External solver policy](external_solver_policy.md)
 - [External LLM policy](external_llm_policy.md)
+- [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
 
 ## Examples
 
@@ -470,6 +479,7 @@ manual-only and must not publish or create tags/releases from default CI.
 - [Local Agent API frontend fixture manifest](../examples/api/frontend_fixture_manifest.json)
 - API smoke script: `../scripts/smoke_agent_api.sh`
 - API fixture consistency script: `../scripts/check_api_fixtures.py`
+- Qwen live-smoke gate checker: `../scripts/check_qwen_live_smoke_gate.py`
 - Frontend MVP smoke script: `../scripts/smoke_frontend_mvp.sh`
 - Frontend Playwright visual smoke script: `../scripts/smoke_frontend_visual.sh`
 - Agent Studio local demo script: `../scripts/demo_agent_studio.sh`

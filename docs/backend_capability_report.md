@@ -61,6 +61,10 @@ and `v1.0.0` approval remain separate and not granted.
   `llm_call_audit`, local mock OpenAI-compatible suggestions, and
   Qwen/DashScope metadata. It does not perform real network LLM calls or return
   API key values.
+- rc9+1 Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate and
+  checker. The gate remains not approved by default, is not wired into CI or
+  readiness execution, and is provider connectivity / response-format smoke
+  preparation only.
 
 ## Report Sections
 

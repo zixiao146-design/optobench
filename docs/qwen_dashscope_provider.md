@@ -50,6 +50,22 @@ without network access. Real Qwen/DashScope calls remain blocked unless a
 future approved integration supplies a transport, `OSA_ENABLE_EXTERNAL_LLM=1`,
 provider configuration, and an API key environment variable.
 
+## rc9+1 Phase 3b Manual Live Smoke Gate
+
+Phase 3b adds a manual-only live-smoke gate for a future maintainer-run
+Qwen/DashScope connectivity check. The gate is
+[`qwen_live_smoke_gate.md`](qwen_live_smoke_gate.md), the maintainer command
+packet is [`qwen_live_smoke_manual_packet.md`](qwen_live_smoke_manual_packet.md),
+and the future redacted evidence template is
+[`qwen_live_smoke_verification_template.md`](qwen_live_smoke_verification_template.md).
+
+The live smoke remains not approved by default and is not wired into CI,
+pytest, `make check`, the readiness suite, Agent Studio, or default API/CLI
+flows. Codex / automation must not run it. Any future maintainer run must use
+the exact approval phrase, temporary environment variables, and redacted
+evidence only. The result scope is provider connectivity / response-format
+smoke evidence, not optical correctness or validation evidence.
+
 ## Boundaries
 
 - External LLM access is opt-in and disabled by default.

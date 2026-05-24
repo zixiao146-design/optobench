@@ -486,6 +486,18 @@ local `mock_openai_compatible` provider for tests and fixtures. This is not
 real external LLM integration: no network call is made by default, API keys are
 never returned, user material details are excluded from prompts unless
 explicitly opted in, and LLM suggestions remain proposed / not confirmed.
+rc9+1 Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate without
+running it. The gate, maintainer command packet, and future verification
+template are documented in
+[`docs/qwen_live_smoke_gate.md`](docs/qwen_live_smoke_gate.md),
+[`docs/qwen_live_smoke_manual_packet.md`](docs/qwen_live_smoke_manual_packet.md),
+and
+[`docs/qwen_live_smoke_verification_template.md`](docs/qwen_live_smoke_verification_template.md).
+The live smoke remains not approved by default; Codex/automation, CI, pytest,
+`make check`, and the readiness suite must not call Qwen/DashScope. Any future
+manual run must use temporary environment variables, redacted evidence only,
+and is provider connectivity / response-format smoke evidence, not optical
+correctness or validation evidence.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

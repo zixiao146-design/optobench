@@ -88,6 +88,9 @@ network call, and does not contain API key values.
   confirmation copy, a default-off user-material-details prompt checkbox,
   LLM audit metadata, redacted prompt preview, proposed suggestions, and
   conflict display. It still does not call external LLMs by default.
+- rc9+1 Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate outside
+  the frontend. Agent Studio may continue to display provider metadata, but it
+  must not expose a live-smoke execution control or API key entry field.
 - Local RAG grounding is retrieval evidence, not a correctness proof.
 - Provider metadata does not expose API keys.
 - It includes shared `LoadingState`, `EmptyState`, `ErrorState`,

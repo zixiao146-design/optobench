@@ -48,6 +48,9 @@
   LLM checkbox remains default-off, the user-material-details prompt checkbox
   remains default-off, redacted prompt previews must not expose secrets, and
   LLM suggestions must be labelled proposed / not confirmed.
+- rc9+1 Phase 3b Qwen/DashScope live smoke remains manual-only and is not a
+  frontend action. Agent Studio must not expose a live-smoke run button, API key
+  input, tag/release control, upload control, or solver execution control.
 - The frontend must not display API key values.
 - The Requirement Intake workspace has no solver, upload, tag, or release controls.
 - Local RAG grounding is retrieval evidence, not a correctness proof.

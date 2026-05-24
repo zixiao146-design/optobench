@@ -79,6 +79,20 @@ proposed suggestions for tests and fixtures without network access. LLM
 suggestions are labelled proposed / not confirmed, and deterministic
 constraints remain authoritative when conflicts are detected.
 
+## rc9+1 Phase 3b Manual Live Smoke Preparation
+
+Phase 3b reuses the requirement-intake prompt bundle, redaction, and audit
+models to prepare a manual-only Qwen/DashScope live-smoke path. The default
+intake flow still does not call an external LLM. The live-smoke gate is not
+approved by default, is not part of CI or the readiness suite, and must not be
+run by Codex / automation.
+
+The default live-smoke prompt excludes user material details. If a future
+maintainer explicitly opts into including user material details, those details
+must remain redacted where needed and marked `user_must_verify=true`. Any live
+smoke output is provider connectivity / response-format evidence only; it is
+not a correctness proof or optical validation result.
+
 ## Boundaries
 
 - No production-grade physical validation claim is made.

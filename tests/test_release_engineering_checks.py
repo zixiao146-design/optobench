@@ -424,6 +424,9 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
         "user_material_library.md",
         "local_rag_grounding.md",
         "qwen_dashscope_provider.md",
+        "qwen_live_smoke_gate.md",
+        "qwen_live_smoke_manual_packet.md",
+        "qwen_live_smoke_verification_template.md",
         "sub_agent_architecture.md",
         "sub_agent_architecture.zh-CN.md",
         "open_source_optical_design_ecosystem.md",
@@ -494,7 +497,10 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert (ROOT / "scripts" / "audit_package_contents.py").exists()
     assert (ROOT / "scripts" / "run_rc9_v1_readiness_suite.sh").exists()
     assert (ROOT / "scripts" / "check_rc9_release_approval_status.py").exists()
+    assert (ROOT / "scripts" / "check_qwen_live_smoke_gate.py").exists()
+    assert (ROOT / "scripts" / "run_qwen_live_smoke.py").exists()
     assert (ROOT / "validation" / "rc9_release_approval_status.json").exists()
+    assert (ROOT / "validation" / "llm" / "qwen_live_smoke_gate.json").exists()
     assert (
         ROOT
         / "validation"
@@ -608,6 +614,7 @@ def test_validation_and_packaging_gate_docs_exist_and_bound_claims():
     assert "examples/api/" in combined
     assert "scripts/smoke_agent_api.sh" in combined
     assert "scripts/check_api_fixtures.py" in combined
+    assert "scripts/check_qwen_live_smoke_gate.py" in combined
     assert "scripts/smoke_frontend_mvp.sh" in combined
     assert "scripts/smoke_frontend_visual.sh" in combined
     assert "Backend Capability Report" in combined
@@ -872,6 +879,12 @@ def test_external_llm_policy_keeps_network_llm_optional_and_tokens_safe():
     assert "External LLM access is not required by default" in text
     assert "Default tests must not require network LLM calls" in text
     assert "Do not print, commit, or store provider tokens" in text
+    assert "Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate" in text
+    assert "The live smoke is not approved by default" in text
+    assert (
+        "CI, pytest, `make check`, quality gates, and the readiness suite must not "
+        "call Qwen/DashScope"
+    ) in text
 
 
 def test_bilingual_readme_contract_present():

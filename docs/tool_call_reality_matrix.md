@@ -69,6 +69,7 @@ golden coverage and review questions, run
 | `user_material_library.merge` | yes through API | yes | Records conflicts with builtin materials without silently overwriting them. |
 | `local_rag.search` | yes through API/CLI | yes | Local lexical retrieval only; not a correctness proof. |
 | `llm_providers.metadata` | yes through API/CLI | yes | Reports provider scaffold metadata without returning API keys or calling providers. |
+| `qwen_live_smoke_gate.check` | yes through local checker/tests | yes | Validates the manual-only Qwen/DashScope live-smoke gate without calling Qwen/DashScope. |
 
 ## External Solvers
 
@@ -92,12 +93,15 @@ The following are not exposed as backend Agent Studio actions:
 - git tag creation
 - GitHub release creation
 - external LLM calls
+- Qwen/DashScope live smoke without maintainer approval
 - external solver execution
 
 ## Safety Contract
 
 - No solver is executed by default.
 - No external LLM is called by default.
+- Qwen/DashScope live smoke is not run by CI, pytest, `make check`, or the
+  readiness suite.
 - No upload is performed.
 - No tag is created.
 - No release is created.

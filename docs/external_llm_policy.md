@@ -67,6 +67,25 @@ LLM prompt by default and may appear only after explicit opt-in, still marked
 `user_must_verify=true`. LLM suggestions are proposed / not confirmed and
 cannot overwrite deterministic constraints.
 
+## rc9+1 Phase 3b Manual Qwen Live Smoke Gate
+
+Phase 3b prepares a manual-only Qwen/DashScope live-smoke gate for future
+maintainer use. The gate is documented in
+[`qwen_live_smoke_gate.md`](qwen_live_smoke_gate.md), the maintainer command
+packet is [`qwen_live_smoke_manual_packet.md`](qwen_live_smoke_manual_packet.md),
+and the future evidence template is
+[`qwen_live_smoke_verification_template.md`](qwen_live_smoke_verification_template.md).
+
+The live smoke is not approved by default. Codex / automation must not run it,
+and CI, pytest, `make check`, quality gates, and the readiness suite must not
+call Qwen/DashScope. A future maintainer run requires the exact approval phrase
+recorded in the gate document plus temporary environment variables. API key
+values must never be committed, printed, logged, returned, stored, or included
+in fixtures. A successful live smoke would be provider connectivity /
+response-format evidence only; it is not physical validation, solver
+validation, optical correctness, or a formal convergence proof.
+CI, pytest, `make check`, quality gates, and the readiness suite must not call Qwen/DashScope.
+
 ## Token and log safety
 
 - Do not print, commit, or store provider tokens.

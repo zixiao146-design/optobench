@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from optical_spec_agent.llm.prompting import LLMPromptContext, build_requirement_intake_prompt_bundle
 from optical_spec_agent.llm.providers import (
     ExternalLLMConfig,
@@ -7,6 +9,9 @@ from optical_spec_agent.llm.providers import (
 )
 from optical_spec_agent.llm.redaction import redact_secrets
 from optical_spec_agent.requirements import RequirementIntakeRequest, run_requirement_intake
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_redaction_removes_secret_values_but_keeps_env_names():
@@ -151,3 +156,17 @@ def test_provider_metadata_never_returns_key_values(monkeypatch):
     assert "mock_openai_compatible" in dumped
     assert "DASHSCOPE_API_KEY" in dumped
     assert "sk-real-secret-value" not in dumped
+
+
+def test_phase3b_live_smoke_gate_is_manual_only_documented():
+    policy = (ROOT / "docs" / "external_llm_policy.md").read_text(encoding="utf-8")
+    provider = (ROOT / "docs" / "qwen_dashscope_provider.md").read_text(encoding="utf-8")
+    gate = (ROOT / "docs" / "qwen_live_smoke_gate.md").read_text(encoding="utf-8")
+
+    combined = "\n".join([policy, provider, gate])
+    assert "manual-only Qwen/DashScope live-smoke gate" in combined
+    assert "The live smoke is not approved by default" in combined
+    assert "Codex / automation must not run it" in combined
+    assert "readiness suite must not call Qwen/DashScope" in combined
+    assert "provider connectivity / response-format" in combined
+    assert "not optical correctness" in combined
