@@ -553,6 +553,16 @@ actions without reclassifying the draft. Preview buttons remain manual guarded
 actions and demo fixtures display stored readiness only. Handoff readiness is
 preview guidance, not solver execution, production validation, or an optical
 correctness proof.
+rc9+1 Phase 6A adds a local Agent Studio Product Acceptance Pack for the same
+requirement-intake to handoff-readiness workflow:
+[`docs/agent_studio_acceptance_checklist.md`](docs/agent_studio_acceptance_checklist.md),
+[`docs/agent_studio_local_demo_runbook.md`](docs/agent_studio_local_demo_runbook.md),
+[`docs/agent_studio_known_limitations.md`](docs/agent_studio_known_limitations.md),
+and
+[`validation/product_acceptance/agent_studio_acceptance_report.md`](validation/product_acceptance/agent_studio_acceptance_report.md).
+The pack is deterministic product acceptance / manual QA evidence only. It does
+not run solvers, call external LLMs, upload, or create/modify tags or releases;
+it is not production validation and not an optical correctness proof.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

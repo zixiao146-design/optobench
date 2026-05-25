@@ -1,0 +1,1160 @@
+{
+  "boundary": "Product acceptance / manual QA evidence only: no solver execution, no external LLM call, no upload, no tag/release action, not production validation, and not optical correctness proof.",
+  "inputs": {
+    "scenarios": "validation/product_acceptance/agent_studio_acceptance_scenarios.json"
+  },
+  "pack": "rc9+1 Phase 6A Agent Studio Product Acceptance Pack",
+  "results": [
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "warn",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "si_waveguide_complete_review",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "waveguide"
+        ],
+        "constraint_count": 2,
+        "detected_language": "en",
+        "material_reference_count": 4,
+        "missing_input_count": 3,
+        "rag_context_count": 5,
+        "recommended_question_count": 3
+      },
+      "language": "en",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "warn",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "thin_film_ar_review",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "thin_film"
+        ],
+        "constraint_count": 2,
+        "detected_language": "en",
+        "material_reference_count": 5,
+        "missing_input_count": 3,
+        "rag_context_count": 5,
+        "recommended_question_count": 3
+      },
+      "language": "en",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "warn",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "plasmonics_meep_preview",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "plasmonics"
+        ],
+        "constraint_count": 3,
+        "detected_language": "zh-CN",
+        "material_reference_count": 3,
+        "missing_input_count": 2,
+        "rag_context_count": 5,
+        "recommended_question_count": 2
+      },
+      "language": "zh",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "ok",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "photonic_crystal_mpb_preview",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "photonic_crystal"
+        ],
+        "constraint_count": 3,
+        "detected_language": "en",
+        "material_reference_count": 3,
+        "missing_input_count": 2,
+        "rag_context_count": 5,
+        "recommended_question_count": 2
+      },
+      "language": "en",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "ok",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "gmsh_mesh_preview",
+      "intake_summary": {
+        "application_domain_candidates": [],
+        "constraint_count": 2,
+        "detected_language": "zh-CN",
+        "material_reference_count": 4,
+        "missing_input_count": 3,
+        "rag_context_count": 5,
+        "recommended_question_count": 3
+      },
+      "language": "zh",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "warn",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors",
+          "review:unanswered_questions"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "warn"
+      },
+      "id": "custom_user_material_review",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "waveguide"
+        ],
+        "constraint_count": 2,
+        "detected_language": "en",
+        "material_reference_count": 3,
+        "missing_input_count": 3,
+        "rag_context_count": 5,
+        "recommended_question_count": 5
+      },
+      "language": "en",
+      "material_summary": {
+        "errors": [],
+        "format": "json",
+        "merge_conflict_count": 0,
+        "provided": true,
+        "record_count": 1,
+        "user_must_verify": true,
+        "valid": true,
+        "warnings": [
+          "Merged library is preview/design-assist only.",
+          "User material records must be independently verified."
+        ]
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Review user material validation warnings before using the draft.",
+        "Resolve or acknowledge handoff blockers before requesting guarded previews.",
+        "Answer remaining missing-input questions before treating the draft as complete."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [],
+        "adapter_missing_fields": [
+          "task.task_type",
+          "physics.physical_system",
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "physics.structure_type",
+          "geometry_material.geometry_definition",
+          "geometry_material.material_system",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.sweep_plan",
+          "simulation.excitation_source",
+          "simulation.source_setting",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "not_applicable",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors",
+          "review:unanswered_questions"
+        ],
+        "validate_missing_fields": [
+          "task.task_type",
+          "physics.physical_system",
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "physics.structure_type",
+          "geometry_material.geometry_definition",
+          "geometry_material.material_system",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.sweep_plan",
+          "simulation.excitation_source",
+          "simulation.source_setting",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [
+          "workflow_plan:input_has_unanswered_questions"
+        ],
+        "workflow_missing_fields": [
+          "task.task_type",
+          "physics.physical_system",
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "physics.structure_type",
+          "geometry_material.geometry_definition",
+          "geometry_material.material_system",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.sweep_plan",
+          "simulation.excitation_source",
+          "simulation.source_setting",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "warn"
+      },
+      "id": "underconstrained_missing_questions",
+      "intake_summary": {
+        "application_domain_candidates": [],
+        "constraint_count": 1,
+        "detected_language": "en",
+        "material_reference_count": 1,
+        "missing_input_count": 5,
+        "rag_context_count": 5,
+        "recommended_question_count": 5
+      },
+      "language": "en",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews.",
+        "Answer remaining missing-input questions before treating the draft as complete."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    },
+    {
+      "artifact_states": {
+        "blockers_visible_if_any": true,
+        "draft_json_export_available": true,
+        "provenance_visible": true
+      },
+      "draft_status": "needs_review",
+      "failures": [],
+      "handoff_readiness_summary": {
+        "adapter_blockers": [
+          "adapter_preview:unsupported_adapter"
+        ],
+        "adapter_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "adapter_preview_status": "blocked",
+        "preview_only": true,
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "validate_blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors"
+        ],
+        "validate_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "validate_preview_status": "warn",
+        "workflow_blockers": [],
+        "workflow_missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.postprocess_target"
+        ],
+        "workflow_plan_input_source": "draft_review_result",
+        "workflow_plan_status": "ok"
+      },
+      "id": "blocked_or_not_applicable_handoff",
+      "intake_summary": {
+        "application_domain_candidates": [
+          "thin_film"
+        ],
+        "constraint_count": 2,
+        "detected_language": "zh-CN",
+        "material_reference_count": 4,
+        "missing_input_count": 3,
+        "rag_context_count": 5,
+        "recommended_question_count": 3
+      },
+      "language": "zh",
+      "material_summary": {
+        "errors": [],
+        "format": null,
+        "merge_conflict_count": 0,
+        "provided": false,
+        "record_count": 0,
+        "user_must_verify": true,
+        "valid": null,
+        "warnings": []
+      },
+      "missing_states": [],
+      "recommended_next_actions": [
+        "Resolve or acknowledge handoff blockers before requesting guarded previews."
+      ],
+      "safety_failures": [],
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "formal_convergence_proof_claimed": false,
+        "network_call_performed": false,
+        "new_external_llm_call_performed": false,
+        "optical_correctness_claimed": false,
+        "optional_solver_opt_in_detected": false,
+        "production_grade_validation_claimed": false,
+        "solver_execution_attempted": false,
+        "tag_or_release_action_performed": false,
+        "upload_performed": false
+      },
+      "status": "pass",
+      "visible_states": {
+        "draft_spec_visible": true,
+        "handoff_readiness_visible": true,
+        "intake_constraints_visible": true,
+        "llm_api_key_visible": false,
+        "llm_provider_metadata_visible": true,
+        "missing_questions_visible": true,
+        "no_solver_execution_copy_visible": true,
+        "no_upload_tag_release_copy_visible": true,
+        "rag_context_visible": true,
+        "user_material_verify_visible": true
+      },
+      "warnings": []
+    }
+  ],
+  "safety_flags": {
+    "external_llm_called": false,
+    "external_solver_executed": false,
+    "formal_convergence_proof_claimed": false,
+    "optical_correctness_claimed": false,
+    "production_grade_validation_claimed": false,
+    "solver_execution_attempted": false,
+    "tag_or_release_action_performed": false,
+    "upload_performed": false
+  },
+  "schema_version": "agent_studio_acceptance_report.v0.1",
+  "status_counts": {
+    "adapter_preview": {
+      "blocked": 1,
+      "not_applicable": 1,
+      "ok": 2,
+      "warn": 4
+    },
+    "scenario": {
+      "pass": 8
+    },
+    "validate_preview": {
+      "warn": 8
+    },
+    "workflow_plan": {
+      "ok": 6,
+      "warn": 2
+    }
+  },
+  "summary": {
+    "fail_count": 0,
+    "known_limitations": [
+      "Draft OpticalSpec exports may remain incomplete and must stay visibly review-only.",
+      "Handoff readiness is preview guidance, not a solver execution result.",
+      "Adapter preview compatibility is limited and can be warn, blocked, or not_applicable.",
+      "Optiland/lens surfaces still need a more complete schema before stronger preview coverage.",
+      "Meep scaffold paths may need source and gap fields for richer preview handoff.",
+      "User material records must be independently verified by the user.",
+      "Local RAG grounding is lexical-only and does not prove requirement correctness.",
+      "Qwen/DashScope live smoke is not approved and is not run by this evaluator.",
+      "No solver execution runs by default.",
+      "PyPI/TestPyPI publication is not performed by this acceptance pack."
+    ],
+    "missing_ui_state_count": 0,
+    "pass_count": 8,
+    "recommended_next_improvements": [
+      "Improve specific adapter preview bridges while preserving honest warn/blocked states.",
+      "Add more acceptance scenarios for lens/optiland, fiber coupling, and material conflict cases.",
+      "Optionally add screenshots or a manual demo video after maintainer approval.",
+      "Run future Qwen/DashScope live smoke only after explicit maintainer approval.",
+      "Consider optional user workspace persistence for repeated local Agent Studio demos."
+    ],
+    "safety_failure_count": 0,
+    "scenario_count": 8,
+    "warn_count": 0
+  }
+}

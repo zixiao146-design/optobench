@@ -142,6 +142,14 @@ readiness suite JSON 为
 已由 maintainer 手动创建并验证；Codex / automation 没有创建、push 或修改
 tag/GitHub Release。TestPyPI upload、PyPI publication、solver execution 和
 `v1.0.0` 仍未批准。
+rc9+1 Phase 6A 新增 Agent Studio Product Acceptance Pack：
+`docs/agent_studio_acceptance_checklist.md`、
+`docs/agent_studio_local_demo_runbook.md`、
+`docs/agent_studio_known_limitations.md` 和
+`validation/product_acceptance/agent_studio_acceptance_report.md`。该 pack 只作为
+本地 product acceptance / manual QA evidence；不是 production validation，也不是
+optical correctness proof；不运行 solver、不调用外部 LLM、不上传、不创建或修改
+tag/release。
 v0.9.0rc9 release notes draft（`docs/release_notes_v0.9.0rc9.md`）、
 GitHub release draft text（`docs/github_release_draft_v0.9.0rc9.md`）和
 rc9 release draft decision packet（`docs/rc9_release_draft_decision_packet.md`）

@@ -211,6 +211,10 @@ Current package version: `0.9.0rc9`.
 - [Requirement review workflow](requirement_review_workflow.md)
 - [Draft OpticalSpec export](draft_optical_spec_export.md)
 - [Requirement review handoff matrix](requirement_review_handoff_matrix.md)
+- [Agent Studio acceptance checklist](agent_studio_acceptance_checklist.md)
+- [Agent Studio local demo runbook](agent_studio_local_demo_runbook.md)
+- [Agent Studio known limitations](agent_studio_known_limitations.md)
+- [Agent Studio acceptance report](../validation/product_acceptance/agent_studio_acceptance_report.md)
 - [External LLM policy](external_llm_policy.md)
 - [Qwen / DashScope provider scaffold](qwen_dashscope_provider.md)
 - [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
@@ -260,6 +264,13 @@ Current package version: `0.9.0rc9`.
   missing fields, and next actions for validate, adapter-preview, and
   workflow-plan handoff without reclassifying the draft. The readiness display
   is preview guidance only; buttons remain manual guarded preview actions.
+- rc9+1 Phase 6A adds a local Agent Studio Product Acceptance Pack for the
+  requirement-intake to handoff-readiness workflow. It includes deterministic
+  acceptance scenarios, a local evaluator, committed baseline reports, a manual
+  QA checklist, a local demo runbook, and known limitations. This is product
+  acceptance evidence only: no solver execution, no external LLM call, no
+  upload, no tag/release action, not production validation, and not an optical
+  correctness proof.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
