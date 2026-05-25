@@ -55,6 +55,7 @@ from optical_spec_agent.optical_language import (
     OpticalSourceModel,
     SourceMonitorInference as SourceMonitorInference,
 )
+from optical_spec_agent.solvers.runtime import SolverRuntimeInfo
 
 
 API_CONTRACT_VERSION = "0.1"
@@ -515,6 +516,20 @@ class ToolCapabilitiesResponse(ApiResponseBase):
     internal_tools: list[ToolCapabilityItem] = Field(default_factory=list)
     external_solvers: list[ToolCapabilityItem] = Field(default_factory=list)
     publication_release_controls: list[ToolCapabilityItem] = Field(default_factory=list)
+
+
+class SolverRuntimeResponse(ApiResponseBase):
+    solvers: list[SolverRuntimeInfo] = Field(default_factory=list)
+    default_solver_execution_enabled: bool = False
+    optional_solver_execution_required: bool = True
+    safety_flags: dict[str, bool] = Field(default_factory=dict)
+
+
+class GmshSmokeResponse(ApiResponseBase):
+    mode: str
+    gate_status: str
+    solver_execution_performed: bool = False
+    evidence: dict[str, Any] = Field(default_factory=dict)
 
 
 class ThinFilmCalculatorRequest(ApiRequestBase):

@@ -78,6 +78,12 @@ and `v1.0.0` approval remain separate and not granted.
   conflicts, and unmapped answers, and reports validation-preview warnings
   without running solvers, calling external LLMs, uploading, or creating
   tag/release actions.
+- rc9+1 Phase 7A adds local open-source solver runtime detection for Gmsh,
+  Meep, MPB, and Elmer plus a Gmsh smoke gate. Default backend surfaces detect
+  availability, produce dry-run `.geo` previews, or return mock mesh stats
+  only. Live Gmsh is a manual CLI-only opt-in path guarded by env gates and an
+  acknowledgement flag; it is not exposed as an API endpoint and is not part of
+  CI, pytest, `make check`, or readiness defaults.
 
 ## Report Sections
 
@@ -125,6 +131,9 @@ and `v1.0.0` approval remain separate and not granted.
     do not count as warnings or failures.
 15. `blocked_external_actions`: solver, LLM, upload, publication, tag, and
    release actions that remain unexecuted.
+16. `local_solver_runtime_detection`: runtime availability detection and Gmsh
+   dry-run/mock smoke evidence boundaries. These records are local smoke
+   evidence only, not production validation or optical correctness proof.
 
 ## How To Generate
 

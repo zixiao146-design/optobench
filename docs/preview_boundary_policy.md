@@ -46,6 +46,8 @@ Users must verify:
 | Adapter mappings | Adapter-native semantic previews; real results require explicit solver execution. |
 | Optional solver micro-benchmarks | Manual, explicit opt-in only; default tests, smoke, quality gates, and release gates do not run solvers. |
 | Optional solver readiness | Profile-aware availability detection, approval matrix, and execution approval packet only; no solver execution, PyPI/TestPyPI upload, tag, or release authorization. |
+| Local solver runtime detection | Gmsh, Meep, MPB, and Elmer runtime/version detection only; unavailable runtimes are diagnostics, not failures. |
+| Gmsh smoke gate | Dry-run/mock by default; live Gmsh requires explicit env gates and a CLI acknowledgement, is not exposed through the API, and is local mesh path smoke only. |
 | Sub-agents | Deterministic backend roles; not independent autonomous services. |
 | Frontend | UI/demo surface; not validation evidence. |
 
@@ -67,6 +69,10 @@ solver convergence, and material-data verification.
   authorize publication or release actions.
 - Optional solver execution approval packets and pending records prepare future
   review only; they do not authorize solver execution by themselves.
+- Phase 7A Gmsh smoke dry-run/mock paths do not run Gmsh. A future live run
+  requires `OSA_ENABLE_LOCAL_SOLVER_EXECUTION=1`, `OSA_ENABLE_GMSH_SMOKE=1`,
+  `--live`, and `--i-understand-this-runs-local-solver`; it remains local smoke
+  evidence only.
 - The approved Gmsh-only 2026-05-20 micro-benchmark is recorded as optional
   manual mesh generation smoke evidence, not optical correctness evidence; the
   review decision does not approve Optiland, Meep, MPB, Elmer, or any future

@@ -77,6 +77,9 @@ golden coverage and review questions, run
 | `requirement_review_handoff.evaluate` | yes through local script/tests | yes | Deterministic draft handoff matrix for validate, adapter-preview, and workflow-plan preview paths; `not_applicable` paths are not warnings or failures. |
 | `requirement_handoff_helpers` | yes through local script/tests | yes | Draft-to-preview bridge helpers normalize already-present draft values, report blockers, and derive workflow-plan input from `draft_review_result`; no solver execution or field fabrication. |
 | `requirement_review.handoff_readiness` | yes through local API/tests | yes | Backend source-of-truth readiness metadata rendered by Agent Studio; preview guidance only, no auto-run preview, no solver, no external LLM, no upload, no tag/release. |
+| `solver_runtime.detect_all` | yes through API/CLI/tests | yes | Detects Gmsh, Meep, MPB, and Elmer runtimes with version checks only; no solver simulation is run. |
+| `gmsh_smoke.dry_run` | yes through API/CLI/tests | yes | Writes a minimal `.geo` preview and evidence metadata without running Gmsh. |
+| `gmsh_smoke.mock` | yes through API/CLI/tests | yes | Returns deterministic mocked mesh stats without running Gmsh. |
 
 ## External Solvers
 
@@ -86,10 +89,17 @@ default.
 | Tool | Availability detection | Executed by default? |
 | --- | --- | --- |
 | Meep | Python import detection only | no |
-| Gmsh | Python import / executable detection only | no |
+| Gmsh | runtime registry plus Python import / executable detection only | no |
 | MPB | executable detection only | no |
 | ElmerSolver | executable detection only | no |
 | Optiland | Python import detection only | no |
+
+Phase 7A adds `GET /api/solvers/runtime`,
+`POST /api/solvers/gmsh-smoke/dry-run`,
+`POST /api/solvers/gmsh-smoke/mock`, `optical-spec solver-runtime`, and
+`optical-spec gmsh-smoke`. API Gmsh smoke endpoints are dry-run/mock only; live
+Gmsh is CLI/script-only and requires explicit env gates plus
+`--i-understand-this-runs-local-solver`.
 
 ## Blocked Controls
 
@@ -106,6 +116,9 @@ The following are not exposed as backend Agent Studio actions:
 ## Safety Contract
 
 - No solver is executed by default.
+- Gmsh dry-run/mock smoke does not run Gmsh.
+- Gmsh live smoke is not exposed through the API and is not part of default CI,
+  pytest, `make check`, or readiness.
 - No external LLM is called by default.
 - Qwen/DashScope live smoke is not run by CI, pytest, `make check`, or the
   readiness suite.

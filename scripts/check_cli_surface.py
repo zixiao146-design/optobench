@@ -36,6 +36,8 @@ CORE_COMMANDS = [
     ("workflow-run",),
     ("workflow-replay",),
     ("workflow-report",),
+    ("solver-runtime",),
+    ("gmsh-smoke",),
     ("requirement-intake",),
     ("requirement-review",),
     ("material-validate",),

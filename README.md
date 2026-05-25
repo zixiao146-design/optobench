@@ -312,6 +312,17 @@ Readiness is environment-aware: the default profile uses the current Python and
 current `PATH`, while `OSA_SOLVER_PYTHON` can probe a dedicated solver Python
 such as `osa-solvers` for PyMeep and `meep.mpb`; see
 [`optional solver environment profiles`](docs/optional_solver_environment_profiles.md).
+rc9+1 Phase 7A adds local open-source solver runtime detection and a Gmsh mesh
+smoke gate; see [`local solver runtime detection`](docs/local_solver_runtime_detection.md),
+[`local solver execution policy`](docs/local_solver_execution_policy.md),
+[`Gmsh smoke gate`](docs/gmsh_smoke_gate.md), and
+[`Gmsh smoke runbook`](docs/gmsh_smoke_runbook.md). These surfaces detect Gmsh,
+Meep, MPB, and Elmer runtimes without running solver jobs. Gmsh dry-run/mock
+paths are default-safe; live Gmsh requires explicit env gates and
+`--i-understand-this-runs-local-solver`. CI, pytest, `make check`, and the
+readiness suite must not run live solver smoke by default. Gmsh smoke evidence
+is local solver smoke evidence only, not production validation, formal
+convergence proof, or optical correctness proof.
 The evidence pack can be generated with
 `python scripts/generate_backend_evidence_pack.py --json-out /tmp/osa-backend-evidence-pack.json --markdown-out /tmp/osa-backend-evidence-pack.md`
 or smoke-checked with `./scripts/smoke_backend_evidence_pack.sh`; it is a
@@ -1019,6 +1030,9 @@ optical-spec meep-generate spec.json -o smoke.py --mode smoke
 # Generic v0.7 adapter registry and scaffold generation
 optical-spec adapter-list
 optical-spec adapter-list --json
+optical-spec solver-runtime --json
+optical-spec gmsh-smoke --dry-run --json --output-dir /tmp/osa-gmsh-dry-run
+optical-spec gmsh-smoke --mock --json --output-dir /tmp/osa-gmsh-mock
 
 optical-spec adapter-generate spec.json --tool auto --output outputs/generated_input.py
 optical-spec adapter-generate spec.json --tool mpb --output outputs/mpb_band.py

@@ -31,6 +31,8 @@ optical-spec = "optical_spec_agent.cli.main:app"
 | `workflow-run` | Run a synchronous local workflow and write `workflow_run.json`. | Preview workflow |
 | `workflow-replay` | Replay an existing workflow run with deterministic local settings. | Preview workflow |
 | `workflow-report` | Render workflow artifacts as Markdown or JSON. | Preview workflow |
+| `solver-runtime` | Detect local solver runtimes without running solver jobs. | Preview runtime detection |
+| `gmsh-smoke` | Run Gmsh smoke dry-run/mock, or a gated manual live smoke. | Manual/local smoke gate |
 | `requirement-intake` | Parse optical design requirements into draft fields, questions, and local grounding. | Preview intake |
 | `requirement-review` | Merge user answers into a review-only draft `OpticalSpec` JSON export. | Preview draft review |
 | `material-validate` | Validate user-supplied material JSON/CSV/text as user-must-verify data. | Preview material intake |
@@ -52,6 +54,9 @@ optical-spec = "optical_spec_agent.cli.main:app"
 - `workflow-run TEXT` supports parser/tool selection, `--output-dir`,
   `--no-execute`, `--execute-meep`, diagnostics flags, strictness flags, and
   `--json`.
+- `solver-runtime` supports `--json`.
+- `gmsh-smoke` supports `--dry-run`, `--mock`, `--live`,
+  `--i-understand-this-runs-local-solver`, `--output-dir`, and `--json`.
 - `requirement-intake --text TEXT` supports `--language-hint`,
   `--material-source-mode`, `--application-hint`, `--top-k-context`,
   `--use-external-llm`, `--no-rag`, and `--json`.
@@ -77,6 +82,12 @@ assert stable fragments rather than full rich-formatted help snapshots.
   validation preview warnings, provenance, conflicts, unmapped answers, and
   safety flags. It does not run solvers, call external LLMs, upload, or create
   tag/release actions.
+- `solver-runtime --json` returns local Gmsh, Meep, MPB, and Elmer detection
+  metadata with `default_solver_execution_enabled=false`.
+- `gmsh-smoke --dry-run --json` writes a minimal `.geo` preview and evidence
+  metadata without running Gmsh. `gmsh-smoke --mock --json` returns mocked mesh
+  stats without running Gmsh. Live mode requires explicit env gates and
+  `--i-understand-this-runs-local-solver`.
 - `material-validate --json` returns user-material validation records,
   warnings, and `user_must_verify=true`.
 - `rag-search --json` returns local lexical contexts; it is not a correctness
@@ -119,3 +130,5 @@ optical-spec llm-providers --json
 The JSON example fixtures are documented in `examples/README.md` and tested by
 `tests/test_documented_examples.py`. They do not require network access,
 external solvers, or external LLM providers.
+Gmsh smoke evidence is local solver smoke evidence only, not production
+validation, formal convergence proof, or optical correctness proof.

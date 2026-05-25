@@ -79,6 +79,9 @@ def test_agent_api_openapi_includes_agent_endpoints():
         "/api/requirements/review",
         "/api/rag/search",
         "/api/llm/providers",
+        "/api/solvers/runtime",
+        "/api/solvers/gmsh-smoke/dry-run",
+        "/api/solvers/gmsh-smoke/mock",
     ]:
         assert path in paths
 
@@ -151,6 +154,9 @@ def test_agent_api_openapi_uses_response_models_and_excludes_publish_or_run_api(
         "/api/requirements/review",
         "/api/rag/search",
         "/api/llm/providers",
+        "/api/solvers/runtime",
+        "/api/solvers/gmsh-smoke/dry-run",
+        "/api/solvers/gmsh-smoke/mock",
     ]:
         operation = paths[path]["get"] if "get" in paths[path] else paths[path]["post"]
         schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
@@ -213,6 +219,8 @@ def test_agent_api_openapi_uses_response_models_and_excludes_publish_or_run_api(
         "/api/publish",
         "/api/testpypi-upload",
         "/api/pypi-upload",
+        "/api/solvers/gmsh-smoke/live",
+        "/api/solvers/gmsh-smoke/run",
     }
     assert forbidden_api_paths.isdisjoint(paths)
 

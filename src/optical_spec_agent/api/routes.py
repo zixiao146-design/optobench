@@ -46,6 +46,7 @@ from optical_spec_agent.api.models import (
     MaterialSuggestionResponse,
     MaterialsResponse,
     LLMProvidersResponse,
+    GmshSmokeResponse,
     OpticalCalculatorResponse,
     OpticalLanguageDiagnoseRequest,
     OpticalLanguageDiagnoseResponse,
@@ -72,6 +73,7 @@ from optical_spec_agent.api.models import (
     ThinFilmCalculatorRequest,
     ToolCapabilitiesResponse,
     ToolCapabilityItem,
+    SolverRuntimeResponse,
     ValidateRequest as AgentSpecRequest,
     ValidateResponse as AgentValidateResponse,
     ValidationEvidenceItem,
@@ -186,6 +188,7 @@ from optical_spec_agent.rag.index import LocalRagIndex, build_default_rag_docume
 from optical_spec_agent.requirements.service import run_requirement_intake
 from optical_spec_agent.requirements.review_service import review_requirement_answers
 from optical_spec_agent.llm.providers import list_external_llm_provider_metadata
+from optical_spec_agent.solvers import get_solver_runtime_registry, run_gmsh_smoke
 from optical_spec_agent.validation_maturity import (
     BackendValidationMaturityResponse,
     build_backend_validation_maturity_summary,
@@ -958,6 +961,54 @@ def agent_tool_capabilities():
             "Run scripts/audit_sub_agents.py for installed/callable/executed status.",
         ],
     )
+
+
+@router.get("/api/solvers/runtime", response_model=SolverRuntimeResponse)
+def local_solver_runtime_registry():
+    """Detect local solver runtimes without running solver jobs."""
+
+    registry = get_solver_runtime_registry()
+    return SolverRuntimeResponse(
+        solvers=registry.solvers,
+        default_solver_execution_enabled=registry.default_solver_execution_enabled,
+        optional_solver_execution_required=registry.optional_solver_execution_required,
+        safety_flags=registry.safety_flags,
+        diagnostics=ApiDiagnostic(
+            warnings=[
+                "Runtime detection may call version commands but does not run solver simulations."
+            ],
+            limitations=[
+                "Availability does not imply production validation or optical correctness.",
+                "Gmsh live smoke is not exposed through the API.",
+            ],
+        ),
+        recommended_next_actions=[
+            "Use POST /api/solvers/gmsh-smoke/dry-run for a no-execute .geo preview.",
+            "Use POST /api/solvers/gmsh-smoke/mock for mocked mesh stats.",
+        ],
+    )
+
+
+@router.post("/api/solvers/gmsh-smoke/dry-run", response_model=GmshSmokeResponse)
+def local_gmsh_smoke_dry_run():
+    """Generate a Gmsh .geo smoke preview without running Gmsh."""
+
+    evidence = run_gmsh_smoke(
+        mode="dry_run",
+        output_dir=Path("/tmp/osa-api-gmsh-smoke-dry-run"),
+    )
+    return _gmsh_smoke_response(evidence)
+
+
+@router.post("/api/solvers/gmsh-smoke/mock", response_model=GmshSmokeResponse)
+def local_gmsh_smoke_mock():
+    """Return mocked Gmsh mesh-smoke evidence without running Gmsh."""
+
+    evidence = run_gmsh_smoke(
+        mode="mock",
+        output_dir=Path("/tmp/osa-api-gmsh-smoke-mock"),
+    )
+    return _gmsh_smoke_response(evidence)
 
 
 @router.get("/api/backend-capability-report", response_model=BackendCapabilityReport)
@@ -2338,6 +2389,27 @@ def _agent_session_response(session: Any) -> AgentTaskSessionResponse:
             ],
         ),
         recommended_next_actions=session.recommended_next_actions,
+    )
+
+
+def _gmsh_smoke_response(evidence: dict[str, Any]) -> GmshSmokeResponse:
+    return GmshSmokeResponse(
+        mode=evidence["mode"],
+        gate_status=evidence["gate_status"],
+        solver_execution_performed=bool(
+            evidence.get("safety_flags", {}).get("solver_execution_performed", False)
+        ),
+        evidence=evidence,
+        diagnostics=ApiDiagnostic(
+            warnings=[
+                "API Gmsh smoke endpoints are dry-run/mock only; no live solver execution endpoint is exposed."
+            ],
+            limitations=evidence.get("non_claims", []),
+        ),
+        recommended_next_actions=[
+            "Review generated_files and mesh_stats as smoke evidence only.",
+            "Use scripts/run_gmsh_smoke.py for future manual live opt-in after approval.",
+        ],
     )
 
 

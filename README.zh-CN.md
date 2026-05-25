@@ -254,6 +254,14 @@ correctness。
 readiness 现在是 environment-aware：默认 profile 使用当前 Python 和当前 `PATH`；
 `OSA_SOLVER_PYTHON` 可以探测 `osa-solvers` 等专用 solver Python 中的 PyMeep 和
 `meep.mpb`。见 `docs/optional_solver_environment_profiles.zh-CN.md`。
+rc9+1 Phase 7A 新增本地开源 solver runtime detection 和 Gmsh mesh smoke gate：
+`docs/local_solver_runtime_detection.md`、`docs/local_solver_execution_policy.md`、
+`docs/gmsh_smoke_gate.md` 和 `docs/gmsh_smoke_runbook.md`。新增 API/CLI 只检测
+Gmsh、Meep、MPB、Elmer runtime；dry-run/mock 默认不运行 Gmsh。live Gmsh 只允许在
+显式 env gate 和 `--i-understand-this-runs-local-solver` 下手动运行。CI、pytest、
+`make check` 和 readiness suite 默认不得运行真实 solver。Gmsh smoke 只是本地
+solver smoke evidence，不是 production validation、formal convergence proof 或
+optical correctness proof。
 证据审查包可以通过
 `python scripts/generate_backend_evidence_pack.py --json-out /tmp/osa-backend-evidence-pack.json --markdown-out /tmp/osa-backend-evidence-pack.md`
 生成，也可以用 `./scripts/smoke_backend_evidence_pack.sh` 冒烟检查；它只是维护者审查产物，
@@ -783,6 +791,9 @@ optical-spec diagnose outputs/my_spec.json \
 ```bash
 optical-spec adapter-list
 optical-spec adapter-list --json
+optical-spec solver-runtime --json
+optical-spec gmsh-smoke --dry-run --json --output-dir /tmp/osa-gmsh-dry-run
+optical-spec gmsh-smoke --mock --json --output-dir /tmp/osa-gmsh-mock
 
 optical-spec adapter-generate outputs/my_spec.json \
   --tool auto \

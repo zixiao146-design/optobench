@@ -1028,6 +1028,84 @@ def llm_providers(
     console.print_json(json.dumps(payload, ensure_ascii=False))
 
 
+@app.command("solver-runtime")
+def solver_runtime(
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Detect local solver runtimes without running solver jobs."""
+
+    from optical_spec_agent.solvers import get_solver_runtime_registry
+
+    result = get_solver_runtime_registry()
+    payload = result.model_dump(mode="json")
+    if json_output:
+        typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        return
+    console.print("[bold]Local solver runtime detection[/bold]")
+    console.print(f"Default solver execution enabled: {result.default_solver_execution_enabled}")
+    for solver in result.solvers:
+        status_style = "green" if solver.available else "yellow"
+        console.print(
+            f"[{status_style}]{solver.name}[/{status_style}] "
+            f"available={solver.available} status={solver.detection_status}"
+        )
+        if solver.version:
+            console.print(f"  version: {solver.version}")
+        if solver.executable:
+            console.print(f"  executable: {solver.executable}")
+        for warning in solver.warnings:
+            console.print(f"  [yellow]warning:[/yellow] {warning}")
+
+
+@app.command("gmsh-smoke")
+def gmsh_smoke(
+    dry_run: bool = typer.Option(False, "--dry-run", help="Generate .geo preview only; do not run gmsh."),
+    mock: bool = typer.Option(False, "--mock", help="Return mocked mesh stats; do not run gmsh."),
+    live: bool = typer.Option(False, "--live", help="Attempt gated local gmsh execution."),
+    understand: bool = typer.Option(
+        False,
+        "--i-understand-this-runs-local-solver",
+        help="Required acknowledgement for --live mode.",
+    ),
+    output_dir: Path = typer.Option(Path("/tmp/osa-gmsh-smoke"), "--output-dir", help="Evidence output directory."),
+    json_output: bool = typer.Option(False, "--json", help="Print structured JSON output"),
+):
+    """Run Gmsh smoke dry-run/mock, or a gated manual live smoke."""
+
+    from optical_spec_agent.solvers import run_gmsh_smoke, write_gmsh_smoke_evidence
+
+    selected = [flag for flag, enabled in (("dry_run", dry_run), ("mock", mock), ("live", live)) if enabled]
+    if len(selected) > 1:
+        payload = {"status": "error", "errors": ["Choose only one of --dry-run, --mock, or --live."]}
+        if json_output:
+            typer.echo(json.dumps(payload, indent=2, ensure_ascii=False))
+        else:
+            console.print("[red]Choose only one of --dry-run, --mock, or --live.[/red]")
+        raise typer.Exit(2)
+    mode = selected[0] if selected else "unspecified"
+    evidence = run_gmsh_smoke(
+        mode=mode,
+        output_dir=output_dir,
+        understand_this_runs_local_solver=understand,
+    )
+    files = write_gmsh_smoke_evidence(evidence, output_dir=output_dir)
+    evidence["evidence_files"] = {key: path.name for key, path in files.items()}
+
+    if json_output:
+        typer.echo(json.dumps(evidence, indent=2, ensure_ascii=False))
+    else:
+        style = "green" if evidence["status"] == "pass" else "red"
+        console.print(f"[{style}]Gmsh smoke status: {evidence['status']}[/{style}]")
+        console.print(f"Mode: {evidence['mode']}")
+        console.print(f"Solver execution performed: {evidence['safety_flags']['solver_execution_performed']}")
+        console.print(f"Evidence JSON: {files['json']}")
+        console.print(f"Evidence Markdown: {files['markdown']}")
+        for failure in evidence.get("failures", []):
+            console.print(f"[red]ERROR:[/red] {failure}")
+    if evidence["status"] not in {"pass", "warn"}:
+        raise typer.Exit(2)
+
+
 def _print_workflow_run_summary(payload: dict) -> None:
     status_style = {"success": "green", "warning": "yellow", "error": "red"}.get(
         payload["status"],

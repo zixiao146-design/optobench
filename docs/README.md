@@ -220,6 +220,10 @@ Current package version: `0.9.0rc9`.
 - [Qwen / DashScope live smoke gate](qwen_live_smoke_gate.md)
 - [Qwen / DashScope live smoke manual packet](qwen_live_smoke_manual_packet.md)
 - [Qwen / DashScope live smoke verification template](qwen_live_smoke_verification_template.md)
+- [Local solver runtime detection](local_solver_runtime_detection.md)
+- [Local solver execution policy](local_solver_execution_policy.md)
+- [Gmsh smoke gate](gmsh_smoke_gate.md)
+- [Gmsh smoke runbook](gmsh_smoke_runbook.md)
 - rc9+1 Phase 2 Agent Studio integration: Requirement Intake / 需求输入 now
   connects these preview APIs in the frontend with `use_external_llm=false` by
   default, `user_must_verify=true` material displays, local RAG retrieval
@@ -271,6 +275,13 @@ Current package version: `0.9.0rc9`.
   acceptance evidence only: no solver execution, no external LLM call, no
   upload, no tag/release action, not production validation, and not an optical
   correctness proof.
+- rc9+1 Phase 7A adds local solver runtime detection for Gmsh, Meep, MPB, and
+  Elmer plus a Gmsh smoke gate. API and CLI default paths detect runtimes,
+  generate dry-run `.geo` previews, or return mock mesh stats only. Live Gmsh
+  requires explicit env gates and a CLI acknowledgement, is not exposed through
+  the API, and is not part of CI, pytest, `make check`, or readiness defaults.
+  Gmsh smoke evidence is local path smoke only, not production validation or
+  optical correctness proof.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)

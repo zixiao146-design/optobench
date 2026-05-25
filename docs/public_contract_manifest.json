@@ -154,7 +154,10 @@
       "/api/materials/user-library/validate",
       "/api/materials/user-library/merge",
       "/api/rag/search",
-      "/api/llm/providers"
+      "/api/llm/providers",
+      "/api/solvers/runtime",
+      "/api/solvers/gmsh-smoke/dry-run",
+      "/api/solvers/gmsh-smoke/mock"
     ]
   },
   "maintainer_governance_surface": {
@@ -198,7 +201,9 @@
       "/api/upload",
       "/api/publish",
       "/api/testpypi-upload",
-      "/api/pypi-upload"
+      "/api/pypi-upload",
+      "/api/solvers/gmsh-smoke/live",
+      "/api/solvers/gmsh-smoke/run"
     ]
   },
   "cli": {
