@@ -37,6 +37,12 @@ def test_requirement_review_merges_user_answers_without_faking_missing_fields():
     assert geometry["value"] == "core width 500 nm, height 220 nm"
     assert geometry["status"] == "user_provided"
     assert result.draft_optical_spec["simulation"]["monitor_setting"]["status"] == "missing"
+    readiness = result.handoff_readiness
+    assert set(readiness) >= {"validate_preview", "adapter_preview", "workflow_plan", "safety_flags"}
+    assert readiness["adapter_preview"]["status"] == "not_applicable"
+    assert readiness["workflow_plan"]["workflow_plan_input_source"] == "draft_review_result"
+    assert readiness["safety_flags"]["external_solver_executed"] is False
+    assert readiness["safety_flags"]["new_external_llm_call_performed"] is False
 
 
 def test_requirement_review_preserves_unmapped_answers_outside_optical_spec():

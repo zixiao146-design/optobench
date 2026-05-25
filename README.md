@@ -545,6 +545,14 @@ without fabricating missing values, records workflow-plan input as
 `draft_review_result`, and keeps `not_applicable` out of warning/failure
 counts. The delta is recorded in
 [`validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`](validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md).
+rc9+1 Phase 5d surfaces backend `handoff_readiness` in Agent Studio so users
+can see Validate Preview, Adapter Preview, and Workflow Plan readiness as
+`ok`, `warn`, `blocked`, or `not_applicable`. The backend response is the source
+of truth; the frontend renders blockers, missing fields, and recommended next
+actions without reclassifying the draft. Preview buttons remain manual guarded
+actions and demo fixtures display stored readiness only. Handoff readiness is
+preview guidance, not solver execution, production validation, or an optical
+correctness proof.
 API response models are defined in
 [`src/optical_spec_agent/api/models.py`](src/optical_spec_agent/api/models.py),
 stable error behavior is documented in

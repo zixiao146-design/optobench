@@ -465,6 +465,74 @@ export const demoRequirementIntakeResponse: RequirementIntakeResponse = {
   preview_only: true,
 };
 
+const demoHandoffReadiness = {
+  schema_version: "requirement_review_handoff_readiness.v0.1",
+  source_of_truth: "backend:requirements.review_service",
+  preview_only: true,
+  status_legend: {
+    ok: "Preview path is available, while still review-only.",
+    warn: "Preview path is available with warnings that must remain visible.",
+    blocked: "Preview path is disabled until blockers are addressed.",
+    not_applicable: "Preview path was intentionally not evaluated and is not a failure.",
+  },
+  status_examples: [
+    { status: "ok" as const, label: "Workflow Plan readiness can be available." },
+    { status: "warn" as const, label: "Validate Preview readiness can remain available with warnings." },
+    { status: "blocked" as const, label: "Adapter Preview readiness can be blocked by required fields." },
+    { status: "not_applicable" as const, label: "Adapter Preview readiness is neutral when no target adapter is selected." },
+  ],
+  validate_preview: {
+    status: "warn" as const,
+    warnings: ["Draft remains incomplete and review-only."],
+    blockers: ["validation_preview:missing_fields"],
+    missing_fields: ["simulation.monitor_setting", "output.output_observables"],
+    recommended_next_actions: ["Answer missing fields before treating the draft as complete."],
+    preview_only: true,
+    safety_flags: {
+      external_solver_executed: false,
+      new_external_llm_call_performed: false,
+      upload_performed: false,
+      tag_or_release_action_performed: false,
+    },
+  },
+  adapter_preview: {
+    status: "blocked" as const,
+    target_adapter: "meep",
+    warnings: [],
+    blockers: ["adapter_preview:missing_required:simulation.monitor_setting"],
+    missing_fields: ["simulation.monitor_setting"],
+    recommended_next_actions: ["Provide fields required by meep before adapter preview."],
+    preview_only: true,
+    safety_flags: {
+      external_solver_executed: false,
+      new_external_llm_call_performed: false,
+      upload_performed: false,
+      tag_or_release_action_performed: false,
+    },
+  },
+  workflow_plan: {
+    status: "ok" as const,
+    warnings: [],
+    blockers: [],
+    missing_fields: [],
+    workflow_plan_input_source: "draft_review_result",
+    recommended_next_actions: ["Review workflow-plan input before using preview output."],
+    preview_only: true,
+    safety_flags: {
+      external_solver_executed: false,
+      new_external_llm_call_performed: false,
+      upload_performed: false,
+      tag_or_release_action_performed: false,
+    },
+  },
+  safety_flags: {
+    external_solver_executed: false,
+    new_external_llm_call_performed: false,
+    upload_performed: false,
+    tag_or_release_action_performed: false,
+  },
+};
+
 export const demoRequirementReviewResponse: RequirementReviewResponse = {
   ...base,
   status: "needs_review",
@@ -564,6 +632,7 @@ export const demoRequirementReviewResponse: RequirementReviewResponse = {
       missing_fields: ["simulation.monitor_setting", "output.output_observables"],
       note: "Validation preview is safe/no-solver and does not prove optical correctness.",
     },
+    handoff_readiness: demoHandoffReadiness,
     safety_flags: {
       external_llm_called: false,
       new_external_llm_call_performed: false,
@@ -618,6 +687,7 @@ export const demoRequirementReviewResponse: RequirementReviewResponse = {
     warnings: ["Draft remains incomplete and review-only."],
     missing_fields: ["simulation.monitor_setting", "output.output_observables"],
   },
+  handoff_readiness: demoHandoffReadiness,
   conflicts: [],
   unmapped_answers: [],
   external_llm_called: false,

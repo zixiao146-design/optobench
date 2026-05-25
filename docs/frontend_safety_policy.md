@@ -56,6 +56,10 @@
   browser-side copy/download controls, but it must not write draft files into
   the repository/backend by default or force validate/adapter/workflow preview
   when the draft is incomplete.
+- rc9+1 Phase 5d handoff readiness UI must use backend `handoff_readiness` as
+  its source of truth. It may show `ok`, `warn`, `blocked`, and
+  `not_applicable`, but `not_applicable` must not be presented as failure.
+  Disabled preview buttons must show backend blocker reasons and next actions.
 - The frontend must not display API key values.
 - The Requirement Intake workspace has no solver, upload, tag, or release controls.
 - Local RAG grounding is retrieval evidence, not a correctness proof.

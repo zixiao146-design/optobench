@@ -98,6 +98,11 @@ network call, and does not contain API key values.
   validation-preview warnings, provenance, conflicts, and unmapped answers, and
   use browser-side copy/download JSON controls. Validate, adapter-preview, and
   workflow-plan handoff remain guarded preview actions.
+- rc9+1 Phase 5d adds handoff readiness cards to the review flow. The frontend
+  renders backend `handoff_readiness` directly, including `ok`, `warn`,
+  `blocked`, and neutral `not_applicable` states, blocker reasons, missing
+  fields, and recommended next actions. Fixture mode may display stored
+  readiness but must not auto-run validate, adapter-preview, or workflow-plan.
 - Local RAG grounding is retrieval evidence, not a correctness proof.
 - Provider metadata does not expose API keys.
 - It includes shared `LoadingState`, `EmptyState`, `ErrorState`,

@@ -98,6 +98,10 @@
 - Status and error regions use `aria-live`.
 - JSON panels are labeled, scrollable, and can be collapsed for scan-friendly
   local demos.
+- Requirement review shows backend `handoff_readiness` as the source of truth
+  for validate, adapter-preview, and workflow-plan readiness. `not_applicable`
+  is neutral, `blocked` controls are disabled with reasons, and demo mode does
+  not auto-run preview endpoints.
 - Playwright visual smoke is documented in `docs/frontend_visual_smoke_plan.md`
   and `docs/frontend_visual_smoke_runbook.md`.
 - Optional Playwright visual smoke can be run with

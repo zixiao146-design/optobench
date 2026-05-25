@@ -283,6 +283,7 @@ class RequirementReviewApiResponse(ApiResponseBase):
     draft_optical_spec: dict[str, Any]
     draft_status: str = "needs_review"
     validation_preview: dict[str, Any] = Field(default_factory=dict)
+    handoff_readiness: dict[str, Any] = Field(default_factory=dict)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
     unmapped_answers: list[dict[str, Any]] = Field(default_factory=list)
     external_llm_called: bool = False

@@ -273,6 +273,32 @@ export interface RequirementReviewRequest {
   include_unanswered?: boolean;
 }
 
+export type HandoffReadinessStatus = "ok" | "warn" | "blocked" | "not_applicable" | "error";
+
+export interface HandoffReadinessPath {
+  status: HandoffReadinessStatus;
+  warnings: string[];
+  blockers: string[];
+  missing_fields: string[];
+  recommended_next_actions: string[];
+  preview_only?: boolean;
+  safety_flags?: Record<string, boolean>;
+  target_adapter?: string | null;
+  workflow_plan_input_source?: string;
+}
+
+export interface HandoffReadiness {
+  schema_version?: string;
+  source_of_truth?: string;
+  preview_only?: boolean;
+  status_legend?: Record<string, string>;
+  status_examples?: Array<{ status: HandoffReadinessStatus; label?: string; meaning?: string }>;
+  validate_preview: HandoffReadinessPath;
+  adapter_preview: HandoffReadinessPath;
+  workflow_plan: HandoffReadinessPath;
+  safety_flags: Record<string, boolean>;
+}
+
 export interface RequirementReviewResult {
   draft_id: string;
   merged_constraints: Record<string, unknown>[];
@@ -283,6 +309,7 @@ export interface RequirementReviewResult {
   draft_optical_spec: Record<string, unknown>;
   draft_status: string;
   validation_preview: Record<string, unknown>;
+  handoff_readiness: HandoffReadiness;
   safety_flags: Record<string, boolean>;
   provenance_summary: Record<string, unknown>;
   recommended_next_actions: string[];
@@ -294,6 +321,7 @@ export interface RequirementReviewResponse extends ApiResponseBase {
   draft_optical_spec: Record<string, unknown>;
   draft_status: string;
   validation_preview: Record<string, unknown>;
+  handoff_readiness: HandoffReadiness;
   conflicts: Record<string, unknown>[];
   unmapped_answers: Record<string, unknown>[];
   external_llm_called: boolean;

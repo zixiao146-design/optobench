@@ -127,7 +127,7 @@
       },
       {
         "question_id": "question:0:f2e98a38",
-        "field_name": "review_notes",
+        "field_name": "solver_or_method",
         "question": "Which solver or numerical method should be used?",
         "source": "recommended_questions",
         "status": "unanswered"
@@ -744,6 +744,190 @@
       "validator": "SpecValidator",
       "note": "Validation preview is safe/no-solver and does not prove optical correctness."
     },
+    "handoff_readiness": {
+      "schema_version": "requirement_review_handoff_readiness.v0.1",
+      "source_of_truth": "backend:requirements.review_service",
+      "preview_only": true,
+      "status_legend": {
+        "ok": "Preview path is available, while still review-only.",
+        "warn": "Preview path is available with warnings that must remain visible.",
+        "blocked": "Preview path is disabled until blockers are addressed.",
+        "not_applicable": "Preview path was intentionally not evaluated and is not a failure."
+      },
+      "status_examples": [
+        {
+          "status": "ok",
+          "meaning": "Preview path is available, while still review-only."
+        },
+        {
+          "status": "warn",
+          "meaning": "Preview path is available with visible warnings."
+        },
+        {
+          "status": "blocked",
+          "meaning": "Preview path is disabled until blockers are resolved."
+        },
+        {
+          "status": "not_applicable",
+          "meaning": "Preview path was intentionally not evaluated and is not a failure."
+        }
+      ],
+      "validate_preview": {
+        "status": "warn",
+        "warnings": [
+          "Draft OpticalSpec is review-only and may be incomplete.",
+          "No solver execution, upload, tag, or release action was performed.",
+          "Material references remain user_must_verify=true and are not production material data.",
+          "Unmapped answer field_name preserved for review: freeform_review_note",
+          "建议补充字段: physics.physical_mechanism",
+          "建议补充字段: geometry_material.key_parameters",
+          "建议补充字段: simulation.polarization",
+          "建议补充字段: output.output_observables",
+          "Unmapped answer preserved outside OpticalSpec: freeform_review_note"
+        ],
+        "blockers": [
+          "validation_preview:missing_fields",
+          "validation_preview:errors",
+          "review:unanswered_questions",
+          "review:unmapped_answers"
+        ],
+        "missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "recommended_next_actions": [
+          "Review validation warnings before preview handoff.",
+          "Answer missing fields before treating the draft as complete."
+        ],
+        "preview_only": true,
+        "safety_flags": {
+          "external_llm_called": false,
+          "external_solver_executed": false,
+          "solver_execution_attempted": false,
+          "new_external_llm_call_performed": false,
+          "upload_performed": false,
+          "tag_or_release_action_performed": false,
+          "production_grade_validation_claimed": false,
+          "formal_convergence_proof_claimed": false,
+          "optical_correctness_claimed": false
+        }
+      },
+      "adapter_preview": {
+        "status": "warn",
+        "warnings": [
+          "simulation.excitation_source 缺失，Meep adapter 将按 plane_wave 生成脚本",
+          "gap_medium 缺失，Meep adapter 将使用 SiO2 默认间隙介质",
+          "gap thickness 缺失，Meep adapter 将使用 5 nm 默认间隙厚度"
+        ],
+        "blockers": [],
+        "missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "recommended_next_actions": [
+          "Review adapter-preview warnings before requesting preview."
+        ],
+        "preview_only": true,
+        "safety_flags": {
+          "external_llm_called": false,
+          "external_solver_executed": false,
+          "solver_execution_attempted": false,
+          "new_external_llm_call_performed": false,
+          "upload_performed": false,
+          "tag_or_release_action_performed": false,
+          "production_grade_validation_claimed": false,
+          "formal_convergence_proof_claimed": false,
+          "optical_correctness_claimed": false
+        },
+        "target_adapter": "meep"
+      },
+      "workflow_plan": {
+        "status": "warn",
+        "warnings": [],
+        "blockers": [
+          "workflow_plan:input_has_unanswered_questions",
+          "workflow_plan:input_has_unmapped_answers"
+        ],
+        "missing_fields": [
+          "physics.physical_mechanism",
+          "physics.model_dimension",
+          "geometry_material.material_model",
+          "geometry_material.substrate_or_film_info",
+          "geometry_material.particle_info",
+          "geometry_material.gap_medium",
+          "geometry_material.key_parameters",
+          "simulation.solver_method",
+          "simulation.software_tool",
+          "simulation.excitation_source",
+          "simulation.polarization",
+          "simulation.incident_direction",
+          "simulation.boundary_condition",
+          "simulation.symmetry_setting",
+          "simulation.mesh_setting",
+          "simulation.stability_setting",
+          "simulation.monitor_setting",
+          "output.output_observables",
+          "output.postprocess_target"
+        ],
+        "recommended_next_actions": [
+          "Review workflow-plan input before using preview output.",
+          "Missing fields remain visible in the workflow-plan prompt."
+        ],
+        "preview_only": true,
+        "safety_flags": {
+          "external_llm_called": false,
+          "external_solver_executed": false,
+          "solver_execution_attempted": false,
+          "new_external_llm_call_performed": false,
+          "upload_performed": false,
+          "tag_or_release_action_performed": false,
+          "production_grade_validation_claimed": false,
+          "formal_convergence_proof_claimed": false,
+          "optical_correctness_claimed": false
+        },
+        "workflow_plan_input_source": "draft_review_result"
+      },
+      "safety_flags": {
+        "external_solver_executed": false,
+        "new_external_llm_call_performed": false,
+        "upload_performed": false,
+        "tag_or_release_action_performed": false
+      }
+    },
     "safety_flags": {
       "external_llm_called": false,
       "new_external_llm_call_performed": false,
@@ -1358,6 +1542,190 @@
     ],
     "validator": "SpecValidator",
     "note": "Validation preview is safe/no-solver and does not prove optical correctness."
+  },
+  "handoff_readiness": {
+    "schema_version": "requirement_review_handoff_readiness.v0.1",
+    "source_of_truth": "backend:requirements.review_service",
+    "preview_only": true,
+    "status_legend": {
+      "ok": "Preview path is available, while still review-only.",
+      "warn": "Preview path is available with warnings that must remain visible.",
+      "blocked": "Preview path is disabled until blockers are addressed.",
+      "not_applicable": "Preview path was intentionally not evaluated and is not a failure."
+    },
+    "status_examples": [
+      {
+        "status": "ok",
+        "meaning": "Preview path is available, while still review-only."
+      },
+      {
+        "status": "warn",
+        "meaning": "Preview path is available with visible warnings."
+      },
+      {
+        "status": "blocked",
+        "meaning": "Preview path is disabled until blockers are resolved."
+      },
+      {
+        "status": "not_applicable",
+        "meaning": "Preview path was intentionally not evaluated and is not a failure."
+      }
+    ],
+    "validate_preview": {
+      "status": "warn",
+      "warnings": [
+        "Draft OpticalSpec is review-only and may be incomplete.",
+        "No solver execution, upload, tag, or release action was performed.",
+        "Material references remain user_must_verify=true and are not production material data.",
+        "Unmapped answer field_name preserved for review: freeform_review_note",
+        "建议补充字段: physics.physical_mechanism",
+        "建议补充字段: geometry_material.key_parameters",
+        "建议补充字段: simulation.polarization",
+        "建议补充字段: output.output_observables",
+        "Unmapped answer preserved outside OpticalSpec: freeform_review_note"
+      ],
+      "blockers": [
+        "validation_preview:missing_fields",
+        "validation_preview:errors",
+        "review:unanswered_questions",
+        "review:unmapped_answers"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "simulation.monitor_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "recommended_next_actions": [
+        "Review validation warnings before preview handoff.",
+        "Answer missing fields before treating the draft as complete."
+      ],
+      "preview_only": true,
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "solver_execution_attempted": false,
+        "new_external_llm_call_performed": false,
+        "upload_performed": false,
+        "tag_or_release_action_performed": false,
+        "production_grade_validation_claimed": false,
+        "formal_convergence_proof_claimed": false,
+        "optical_correctness_claimed": false
+      }
+    },
+    "adapter_preview": {
+      "status": "warn",
+      "warnings": [
+        "simulation.excitation_source 缺失，Meep adapter 将按 plane_wave 生成脚本",
+        "gap_medium 缺失，Meep adapter 将使用 SiO2 默认间隙介质",
+        "gap thickness 缺失，Meep adapter 将使用 5 nm 默认间隙厚度"
+      ],
+      "blockers": [],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "simulation.monitor_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "recommended_next_actions": [
+        "Review adapter-preview warnings before requesting preview."
+      ],
+      "preview_only": true,
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "solver_execution_attempted": false,
+        "new_external_llm_call_performed": false,
+        "upload_performed": false,
+        "tag_or_release_action_performed": false,
+        "production_grade_validation_claimed": false,
+        "formal_convergence_proof_claimed": false,
+        "optical_correctness_claimed": false
+      },
+      "target_adapter": "meep"
+    },
+    "workflow_plan": {
+      "status": "warn",
+      "warnings": [],
+      "blockers": [
+        "workflow_plan:input_has_unanswered_questions",
+        "workflow_plan:input_has_unmapped_answers"
+      ],
+      "missing_fields": [
+        "physics.physical_mechanism",
+        "physics.model_dimension",
+        "geometry_material.material_model",
+        "geometry_material.substrate_or_film_info",
+        "geometry_material.particle_info",
+        "geometry_material.gap_medium",
+        "geometry_material.key_parameters",
+        "simulation.solver_method",
+        "simulation.software_tool",
+        "simulation.excitation_source",
+        "simulation.polarization",
+        "simulation.incident_direction",
+        "simulation.boundary_condition",
+        "simulation.symmetry_setting",
+        "simulation.mesh_setting",
+        "simulation.stability_setting",
+        "simulation.monitor_setting",
+        "output.output_observables",
+        "output.postprocess_target"
+      ],
+      "recommended_next_actions": [
+        "Review workflow-plan input before using preview output.",
+        "Missing fields remain visible in the workflow-plan prompt."
+      ],
+      "preview_only": true,
+      "safety_flags": {
+        "external_llm_called": false,
+        "external_solver_executed": false,
+        "solver_execution_attempted": false,
+        "new_external_llm_call_performed": false,
+        "upload_performed": false,
+        "tag_or_release_action_performed": false,
+        "production_grade_validation_claimed": false,
+        "formal_convergence_proof_claimed": false,
+        "optical_correctness_claimed": false
+      },
+      "workflow_plan_input_source": "draft_review_result"
+    },
+    "safety_flags": {
+      "external_solver_executed": false,
+      "new_external_llm_call_performed": false,
+      "upload_performed": false,
+      "tag_or_release_action_performed": false
+    }
   },
   "conflicts": [],
   "unmapped_answers": [

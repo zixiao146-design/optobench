@@ -76,6 +76,7 @@ golden coverage and review questions, run
 | `requirement_review.review_requirement_answers` | yes through API/CLI/frontend | yes | Merges user answers into a review-only draft `OpticalSpec`; no solver, external LLM, upload, tag, or release action. |
 | `requirement_review_handoff.evaluate` | yes through local script/tests | yes | Deterministic draft handoff matrix for validate, adapter-preview, and workflow-plan preview paths; `not_applicable` paths are not warnings or failures. |
 | `requirement_handoff_helpers` | yes through local script/tests | yes | Draft-to-preview bridge helpers normalize already-present draft values, report blockers, and derive workflow-plan input from `draft_review_result`; no solver execution or field fabrication. |
+| `requirement_review.handoff_readiness` | yes through local API/tests | yes | Backend source-of-truth readiness metadata rendered by Agent Studio; preview guidance only, no auto-run preview, no solver, no external LLM, no upload, no tag/release. |
 
 ## External Solvers
 

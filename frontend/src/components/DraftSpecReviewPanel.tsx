@@ -1,6 +1,7 @@
 import type { RequirementReviewResponse } from "../api/types";
 import { useI18n } from "../i18n/useI18n";
 import { DraftSpecJsonPreview } from "./DraftSpecJsonPreview";
+import { HandoffReadinessSummary } from "./HandoffReadinessSummary";
 import { ProvenanceSummary } from "./ProvenanceSummary";
 import { ReviewConflictsPanel } from "./ReviewConflictsPanel";
 import { ReviewSafetyFlags } from "./ReviewSafetyFlags";
@@ -33,6 +34,7 @@ export function DraftSpecReviewPanel({ response }: DraftSpecReviewPanelProps) {
       </div>
       <ReviewSafetyFlags flags={response.review.safety_flags} />
       <ReviewConflictsPanel conflicts={response.conflicts} unmappedAnswers={response.unmapped_answers} />
+      <HandoffReadinessSummary readiness={response.handoff_readiness || response.review.handoff_readiness} />
       <details>
         <summary className="panel-heading">
           <h3>{t("intake.review.validationPreview")}</h3>

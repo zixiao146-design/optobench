@@ -19,6 +19,12 @@ from optical_spec_agent.requirements.intake import (
 )
 from optical_spec_agent.validators.spec_validator import SpecValidator
 
+from .handoff import (
+    DraftHandoffStatus,
+    build_adapter_preview_request,
+    build_validation_preview_input,
+    build_workflow_plan_request,
+)
 from .review import RequirementAnswer, RequirementReviewRequest, RequirementReviewResult
 
 
@@ -287,7 +293,7 @@ def review_requirement_answers(request: RequirementReviewRequest) -> Requirement
             "note": "Recorded for guarded preview handoff only; no adapter generation or solver execution was performed by review.",
         }
 
-    return RequirementReviewResult(
+    result = RequirementReviewResult(
         draft_id=draft_id,
         merged_constraints=merged_constraints,
         unanswered_questions=unanswered_questions,
@@ -306,6 +312,8 @@ def review_requirement_answers(request: RequirementReviewRequest) -> Requirement
             target_adapter=request.target_adapter,
         ),
     )
+    result.handoff_readiness = _handoff_readiness(result, request.target_adapter)
+    return result
 
 
 def _coerce_intake(value: RequirementIntakeResult | dict[str, Any]) -> RequirementIntakeResult:
@@ -881,6 +889,105 @@ def _recommended_next_actions(
     if draft_status == "reviewable_draft":
         actions.append("Draft is reviewable but remains non-production and not solver-ready.")
     return actions
+
+
+def _handoff_readiness(result: RequirementReviewResult, target_adapter: str | None) -> dict[str, Any]:
+    validation = build_validation_preview_input(result)
+    adapter_request = build_adapter_preview_request(result, target_adapter, attempt=bool(target_adapter))
+    workflow_request = build_workflow_plan_request(result, target_adapter, attempt=True)
+    adapter_status = adapter_request["status"]
+    workflow_status = workflow_request["status"]
+    return {
+        "schema_version": "requirement_review_handoff_readiness.v0.1",
+        "source_of_truth": "backend:requirements.review_service",
+        "preview_only": True,
+        "status_legend": {
+            "ok": "Preview path is available, while still review-only.",
+            "warn": "Preview path is available with warnings that must remain visible.",
+            "blocked": "Preview path is disabled until blockers are addressed.",
+            "not_applicable": "Preview path was intentionally not evaluated and is not a failure.",
+        },
+        "status_examples": [
+            {"status": "ok", "meaning": "Preview path is available, while still review-only."},
+            {"status": "warn", "meaning": "Preview path is available with visible warnings."},
+            {"status": "blocked", "meaning": "Preview path is disabled until blockers are resolved."},
+            {"status": "not_applicable", "meaning": "Preview path was intentionally not evaluated and is not a failure."},
+        ],
+        "validate_preview": _handoff_entry(
+            validation,
+            recommended_next_actions=[
+                "Review validation warnings before preview handoff.",
+                "Answer missing fields before treating the draft as complete.",
+            ],
+        ),
+        "adapter_preview": _handoff_entry(
+            adapter_status,
+            target_adapter=adapter_request.get("target_adapter") or target_adapter,
+            missing_fields=[
+                *_string_list(adapter_status.input_summary.get("missing_fields")),
+                *_string_list(adapter_status.preview_artifact_summary.get("missing_required")),
+            ],
+            recommended_next_actions=_adapter_readiness_actions(adapter_status, target_adapter),
+        ),
+        "workflow_plan": _handoff_entry(
+            workflow_status,
+            workflow_plan_input_source=workflow_request.get("input_source", "draft_review_result"),
+            recommended_next_actions=[
+                "Review workflow-plan input before using preview output.",
+                "Missing fields remain visible in the workflow-plan prompt.",
+            ],
+        ),
+        "safety_flags": {
+            "external_solver_executed": False,
+            "new_external_llm_call_performed": False,
+            "upload_performed": False,
+            "tag_or_release_action_performed": False,
+        },
+    }
+
+
+def _handoff_entry(
+    status: DraftHandoffStatus,
+    *,
+    target_adapter: str | None = None,
+    workflow_plan_input_source: str | None = None,
+    missing_fields: list[str] | None = None,
+    recommended_next_actions: list[str] | None = None,
+) -> dict[str, Any]:
+    entry = {
+        "status": status.status,
+        "warnings": _unique(_string_list(status.warnings)),
+        "blockers": _unique(_string_list(status.blockers)),
+        "missing_fields": _unique(missing_fields or _string_list(status.input_summary.get("missing_fields"))),
+        "recommended_next_actions": _unique(recommended_next_actions or []),
+        "preview_only": True,
+        "safety_flags": status.safety_flags,
+    }
+    if target_adapter is not None:
+        entry["target_adapter"] = target_adapter
+    if workflow_plan_input_source is not None:
+        entry["workflow_plan_input_source"] = workflow_plan_input_source
+    return entry
+
+
+def _adapter_readiness_actions(status: DraftHandoffStatus, target_adapter: str | None) -> list[str]:
+    if status.status == "not_applicable":
+        return ["Select a target adapter to evaluate adapter-preview readiness."]
+    if "adapter_preview:unsupported_adapter" in status.blockers:
+        return ["Choose a supported adapter before requesting adapter preview."]
+    if status.blockers:
+        return [f"Provide fields required by {target_adapter or 'the selected adapter'} before adapter preview."]
+    if status.warnings:
+        return ["Review adapter-preview warnings before requesting preview."]
+    return ["Adapter-preview can be requested manually as a guarded preview action."]
+
+
+def _string_list(value: Any) -> list[str]:
+    if not value:
+        return []
+    if isinstance(value, list):
+        return [str(item) for item in value if item is not None]
+    return [str(value)]
 
 
 def _normalize_value(value: Any) -> str:

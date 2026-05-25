@@ -45,6 +45,15 @@ def test_requirement_review_api_returns_incomplete_draft_with_warnings():
     assert payload["validation_preview"]["production_ready"] is False
     assert payload["validation_preview"]["solver_ready"] is False
     assert payload["draft_optical_spec"]["_draft_metadata"]["review_only"] is True
+    readiness = payload["handoff_readiness"]
+    assert set(readiness) >= {"validate_preview", "adapter_preview", "workflow_plan", "safety_flags"}
+    assert readiness["validate_preview"]["status"] in {"ok", "warn", "blocked", "not_applicable"}
+    assert readiness["adapter_preview"]["target_adapter"] == "meep"
+    assert readiness["workflow_plan"]["workflow_plan_input_source"] == "draft_review_result"
+    assert readiness["safety_flags"]["external_solver_executed"] is False
+    assert readiness["safety_flags"]["new_external_llm_call_performed"] is False
+    assert readiness["safety_flags"]["upload_performed"] is False
+    assert readiness["safety_flags"]["tag_or_release_action_performed"] is False
 
 
 def test_requirement_review_api_preserves_unmapped_and_conflict_records():
@@ -89,6 +98,11 @@ def test_requirement_review_fixture_contains_incomplete_warning_evidence():
     assert fixture["draft_status"] == "needs_review"
     assert fixture["validation_preview"]["warnings"]
     assert fixture["validation_preview"]["missing_fields"]
+    readiness = fixture["handoff_readiness"]
+    assert readiness["schema_version"] == "requirement_review_handoff_readiness.v0.1"
+    assert {"ok", "warn", "blocked", "not_applicable"}.issubset(set(readiness["status_legend"]))
+    assert {item["status"] for item in readiness["status_examples"]} == {"ok", "warn", "blocked", "not_applicable"}
+    assert readiness["workflow_plan"]["workflow_plan_input_source"] == "draft_review_result"
     assert fixture["external_solver_executed"] is False
     assert fixture["upload_performed"] is False
     assert fixture["tag_or_release_action_performed"] is False

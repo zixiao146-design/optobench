@@ -92,5 +92,11 @@ fake geometry, material, simulation, or output values. Workflow-plan input is
 recorded as `draft_review_result` and includes missing fields rather than
 hiding them.
 
+Phase 5d uses the same backend readiness metadata in Agent Studio. The frontend
+treats API `handoff_readiness` as the source of truth, displays
+`not_applicable` neutrally, and keeps preview buttons as manual guarded actions.
+The UI does not auto-run validate, adapter-preview, or workflow-plan in demo
+mode.
+
 Known gaps are retained in the committed report. They are compatibility
 evidence for future review mapping work, not production validation blockers.

@@ -84,3 +84,10 @@ rc9+1 Phase 5c adds `src/optical_spec_agent/requirements/handoff.py` to keep
 handoff diagnostics reusable. The helper structures existing draft values for
 preview adapters, records workflow-plan input as `draft_review_result`, and
 keeps incomplete drafts as `needs_review` with visible blockers.
+
+rc9+1 Phase 5d exposes the helper diagnostics as API `handoff_readiness` and
+renders them in Agent Studio. Backend readiness is the source of truth for the
+UI. Agent Studio shows `ok`, `warn`, `blocked`, and `not_applicable` separately,
+displays missing fields and blocker reasons, and keeps preview actions manual.
+Fixture mode may display stored readiness but does not auto-run validate,
+adapter-preview, or workflow-plan.

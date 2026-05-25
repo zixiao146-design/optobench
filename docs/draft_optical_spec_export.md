@@ -51,9 +51,12 @@ draft values can be normalized into adapter-preview request shapes, but missing
 geometry, material, simulation, or output fields are still left missing and
 reported as blockers or warnings. Workflow-plan text is derived from
 `draft_review_result` and keeps the missing-field list visible.
-is not a warning or failure. This report is preview compatibility evidence only,
-not production validation, not solver readiness, and not an optical correctness
-proof.
+
+rc9+1 Phase 5d adds `handoff_readiness` metadata to the review API response and
+Agent Studio review panel. It is preview guidance only: not solver execution,
+not production validation, and not an optical correctness proof. Disabled
+preview buttons show blocker reasons and next actions from the backend
+readiness payload.
 
 ## Example Surfaces
 

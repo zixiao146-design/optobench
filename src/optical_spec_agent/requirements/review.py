@@ -46,6 +46,7 @@ class RequirementReviewResult(BaseModel):
     draft_optical_spec: dict[str, Any] = Field(default_factory=dict)
     draft_status: str = "needs_review"
     validation_preview: dict[str, Any] = Field(default_factory=dict)
+    handoff_readiness: dict[str, Any] = Field(default_factory=dict)
     safety_flags: dict[str, bool] = Field(default_factory=dict)
     provenance_summary: dict[str, Any] = Field(default_factory=dict)
     recommended_next_actions: list[str] = Field(default_factory=list)

@@ -43,6 +43,7 @@ def test_requirement_intake_frontend_files_exist():
         FRONTEND / "components" / "ReviewConflictsPanel.tsx",
         FRONTEND / "components" / "ReviewSafetyFlags.tsx",
         FRONTEND / "components" / "SendToPreviewActions.tsx",
+        FRONTEND / "components" / "HandoffReadinessSummary.tsx",
     ]:
         assert path.exists()
 
@@ -65,6 +66,13 @@ def test_requirement_intake_page_registered_and_localized():
     assert "Reviewable draft OpticalSpec export" in source
     assert "Apply answers to draft spec" in source
     assert "Copy draft JSON" in source
+    assert "Handoff readiness summary" in source
+    assert "Validate Preview readiness" in source
+    assert "Adapter Preview readiness" in source
+    assert "Workflow Plan readiness" in source
+    assert "Not applicable" in source
+    assert "交接就绪状态" in source
+    assert "不适用" in source
 
 
 def test_requirement_intake_api_client_methods_are_local_api_only():
@@ -112,6 +120,14 @@ def test_requirement_intake_demo_fixtures_keep_safety_boundaries():
         "DASHSCOPE_API_KEY",
         "new_external_llm_call_performed: false",
         "tag_or_release_action_performed: false",
+        "demoHandoffReadiness",
+        "source_of_truth: \"backend:requirements.review_service\"",
+        "status: \"blocked\"",
+        "status: \"warn\"",
+        "status: \"ok\"",
+        "not_applicable",
+        "status_examples",
+        "workflow_plan_input_source: \"draft_review_result\"",
     ]:
         assert phrase in demo
     assert "sk-" not in demo
@@ -131,6 +147,9 @@ def test_requirement_intake_frontend_has_no_dangerous_controls():
         "Create release",
         "Run solver",
         "Execute solver",
+        "Run Qwen live smoke",
+        "DASHSCOPE API key",
+        "API key input",
     ]
     for phrase in forbidden:
         assert phrase not in source
@@ -144,3 +163,6 @@ def test_requirement_intake_frontend_has_no_dangerous_controls():
     assert "Copy draft JSON" in source
     assert "Download draft JSON" in source
     assert "Send to Validate Preview" in source
+    assert "handoff_readiness" in source
+    assert "is_complete === false" not in source
+    assert "missing_fields.length" not in source

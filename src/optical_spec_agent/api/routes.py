@@ -1660,6 +1660,7 @@ def agent_requirement_review(req: RequirementReviewApiRequest):
         draft_optical_spec=result.draft_optical_spec,
         draft_status=result.draft_status,
         validation_preview=validation_preview,
+        handoff_readiness=result.handoff_readiness,
         conflicts=result.conflicts,
         unmapped_answers=result.unmapped_answers,
         external_llm_called=safety_flags.get("external_llm_called", False),

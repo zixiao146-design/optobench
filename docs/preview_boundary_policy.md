@@ -36,6 +36,7 @@ Users must verify:
 | Requirement review and draft export | Review-only merge of user answers into draft `OpticalSpec` JSON; incomplete drafts keep warnings and are not solver-ready or production-ready. |
 | Requirement review handoff matrix | Local preview compatibility evidence for validate, adapter-preview, and workflow-plan paths; `not_applicable` paths are intentionally skipped and blocked/warn states are preserved. |
 | Requirement handoff helper | Draft-to-preview request shaping only; structures existing draft values, preserves missing fields, and never runs solvers or fabricates complete specs. |
+| Requirement handoff readiness UI | Agent Studio display of backend `handoff_readiness`; source-of-truth preview guidance only, with manual guarded preview buttons and no automatic solver/LLM/upload/tag/release action. |
 | External LLM provider scaffold | Disabled by default; opt-in provider metadata and mocked tests only unless future gates are explicitly enabled. |
 | Requirement Intake frontend workspace | Agent Studio preview UI for intake, user materials, local RAG, and provider metadata; defaults to `use_external_llm=false`, displays `user_must_verify=true`, and has no solver/upload/tag/release controls. |
 | LLM prompt audit hardening | Redacted prompt preview, audit metadata, and local mock suggestions only; not real external LLM access, not confirmation, and not a correctness proof. |

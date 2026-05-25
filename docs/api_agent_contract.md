@@ -169,6 +169,13 @@ unmapped-answer warnings, and guarded validate/adapter/workflow preview
 handoff. Copy/download JSON controls are browser-side only and do not write to
 the repository or backend by default.
 
+rc9+1 Phase 5d adds `handoff_readiness` to `POST /api/requirements/review`.
+This field is the source of truth for Agent Studio handoff cards and button
+guards. It reports validate, adapter-preview, and workflow-plan readiness as
+`ok`, `warn`, `blocked`, or `not_applicable` with blockers, missing fields, and
+next actions. It is preview guidance only and does not run solvers, call
+external LLMs, upload, or perform tag/release actions.
+
 ## Handoff readiness
 
 The local launch guide, frontend handoff spec, curl examples, API smoke script,

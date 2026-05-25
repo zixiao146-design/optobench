@@ -86,13 +86,7 @@ export function RequirementIntakePage() {
   const isBusy = [intake.status, materialValidate.status, materialMerge.status, ragSearch.status].includes("loading");
   const intakeResult = intake.data?.intake;
   const draftSpec = review.data?.draft_optical_spec;
-  const validationPreview = review.data?.validation_preview as
-    | { is_complete?: boolean; missing_fields?: unknown[] }
-    | undefined;
-  const draftIncomplete =
-    Boolean(review.data) &&
-    (validationPreview?.is_complete === false ||
-      (Array.isArray(validationPreview?.missing_fields) && validationPreview.missing_fields.length > 0));
+  const handoffReadiness = review.data?.handoff_readiness || review.data?.review.handoff_readiness;
   const combinedActions = useMemo(
     () =>
       intake.data?.recommended_next_actions ||
@@ -144,21 +138,21 @@ export function RequirementIntakePage() {
   }
 
   async function sendValidatePreview() {
-    if (!draftSpec) return;
+    if (!draftSpec || !allowsManualPreview(handoffReadiness?.validate_preview?.status)) return;
     setValidatePreview({ status: "loading", message: t("intake.review.validateLoading") });
     const payload = await agentApi.validateSpec({ spec: draftSpec });
     setValidatePreview(stateFromPayload(payload, demoValidateResponse, t("intake.review.previewDemo")));
   }
 
   async function sendAdapterPreview(tool: string) {
-    if (!draftSpec || draftIncomplete) return;
+    if (!draftSpec || !allowsManualPreview(handoffReadiness?.adapter_preview?.status)) return;
     setAdapterPreview({ status: "loading", message: t("intake.review.adapterLoading") });
     const payload = await agentApi.getAdapterPreview({ spec: draftSpec, tool });
     setAdapterPreview(stateFromPayload(payload, demoAdapterPreview, t("intake.review.previewDemo")));
   }
 
   async function sendWorkflowPlan() {
-    if (!draftSpec || draftIncomplete) return;
+    if (!draftSpec || !allowsManualPreview(handoffReadiness?.workflow_plan?.status)) return;
     setWorkflowPreview({ status: "loading", message: t("intake.review.workflowLoading") });
     const payload = await agentApi.getWorkflowPlan({ spec: draftSpec, tool: "auto" });
     setWorkflowPreview(stateFromPayload(payload, demoWorkflowPlan, t("intake.review.previewDemo")));
@@ -248,7 +242,7 @@ export function RequirementIntakePage() {
         <h3>{t("intake.review.previewActions")}</h3>
         <SendToPreviewActions
           disabled={!draftSpec}
-          previewDisabled={draftIncomplete}
+          readiness={handoffReadiness}
           onValidate={sendValidatePreview}
           onAdapterPreview={sendAdapterPreview}
           onWorkflowPlan={sendWorkflowPlan}
@@ -322,4 +316,8 @@ export function RequirementIntakePage() {
       <JsonPanel title={t("intake.llmJson")} value={providers.data || providers.error || { status: providers.status }} />
     </div>
   );
+}
+
+function allowsManualPreview(status?: string) {
+  return status === "ok" || status === "warn";
 }

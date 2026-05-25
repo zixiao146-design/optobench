@@ -478,6 +478,13 @@ materials、source、sweep、particle、film 信息结构化给 scaffold preview
 不会补造缺失字段；workflow-plan input 明确记录为 `draft_review_result`；
 `not_applicable` 不计入 warning/failure。delta 记录在
 `validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`。
+rc9+1 Phase 5d 将后端 `handoff_readiness` 接入 Agent Studio，让用户看到
+Validate Preview、Adapter Preview、Workflow Plan 的 `ok`、`warn`、`blocked`、
+`not_applicable` 状态。后端 response 是唯一 source of truth；前端只渲染
+blockers、缺失字段和下一步建议，不重新推断就绪状态。Preview 按钮仍是用户
+手动触发的 guarded actions，demo fixture 只显示已存储的 readiness。Handoff
+readiness 只是预览指引，不是 solver execution、production validation 或
+optical correctness proof。
 API response models 定义在 `src/optical_spec_agent/api/models.py`，稳定错误模型
 见 `docs/api_error_model.md`，API versioning 见
 `docs/api_versioning_policy.md`，request validation contract 见

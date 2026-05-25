@@ -179,6 +179,9 @@ rc9+1 Phase 5c adds the reusable handoff helper in
 request shaping and workflow-plan input transparency while preserving
 warnings/blockers as evidence. The delta is recorded in
 `validation/requirement_review/requirement_review_handoff_delta_2026-05-24.md`.
+rc9+1 Phase 5d exposes the same helper diagnostics through API
+`handoff_readiness` for Agent Studio. The metadata remains preview guidance and
+does not execute solvers, call external LLMs, upload, or modify tags/releases.
 
 Optional solver-backed micro-benchmark planning can be checked without running
 solvers:

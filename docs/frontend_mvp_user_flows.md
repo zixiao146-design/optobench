@@ -146,6 +146,10 @@
 - UI state: show a review-only draft JSON preview, provenance, conflicts,
   incomplete-draft warnings, browser-side copy/download controls, and guarded
   validate/adapter/workflow preview actions.
+- rc9+1 Phase 5d UI state: show backend `handoff_readiness` cards for Validate
+  Preview, Adapter Preview, and Workflow Plan. The UI distinguishes `ok`,
+  `warn`, `blocked`, and neutral `not_applicable`, and disabled preview buttons
+  show blocker reasons and backend recommended next actions.
 - Safety boundary copy: "Draft OpticalSpec export is review-only; no solver
   execution, upload, tag, release, or new external LLM call is performed."
 - User action: inspect LLM provider status.

@@ -150,6 +150,10 @@ approval remain separate and not granted.
   structure already-present draft values for scaffold previews and make
   workflow-plan input provenance explicit as `draft_review_result`. The delta
   report preserves remaining warnings/blockers as evidence.
+- rc9+1 Phase 5d handoff readiness UI: the review API exposes
+  `handoff_readiness` for Agent Studio to render as source-of-truth preview
+  guidance. It is not solver execution, production validation, or an optical
+  correctness proof.
 - Maintainer review questions: prompts for deciding what to review or deepen
   next.
 

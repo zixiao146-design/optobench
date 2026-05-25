@@ -255,6 +255,11 @@ Current package version: `0.9.0rc9`.
   low-risk bridge improvements. The helper structures existing draft values for
   scaffold previews, records workflow-plan input as `draft_review_result`, and
   keeps blocked/warn paths as evidence rather than forcing pass.
+- rc9+1 Phase 5d adds Agent Studio handoff readiness UI backed by the API
+  `handoff_readiness` field. The frontend renders backend statuses, blockers,
+  missing fields, and next actions for validate, adapter-preview, and
+  workflow-plan handoff without reclassifying the draft. The readiness display
+  is preview guidance only; buttons remain manual guarded preview actions.
 - [Sub-agent architecture](sub_agent_architecture.md)
 - [Sub-agent architecture zh-CN](sub_agent_architecture.zh-CN.md)
 - [Open-source optical design ecosystem](open_source_optical_design_ecosystem.md)
