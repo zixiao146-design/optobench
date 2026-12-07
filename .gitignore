@@ -8,3 +8,7 @@ dist/
 .env
 .optobench-runs/
 .optobench-private/
+
+# Local v0.2 raw data, environments and judge records
+.optobench-v02/
+.venv-v02/
