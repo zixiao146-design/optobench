@@ -1,0 +1,67 @@
+{
+  "protocol": "optobench.microring/0.2",
+  "budgets": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "groups_per_cell": {
+    "development": 32,
+    "sealed": 64,
+    "smoke": 2
+  },
+  "development_seed": 25110713,
+  "bootstrap_seed": 20260717,
+  "bootstrap_draws": 2000,
+  "block_guard_rad": 0.01,
+  "holdout_blocks_rad": [
+    [
+      -0.064,
+      -0.04
+    ],
+    [
+      0.038,
+      0.062
+    ],
+    [
+      0.146,
+      0.17
+    ]
+  ],
+  "actions": {
+    "power_detail": {
+      "cost": 1,
+      "channel": "power"
+    },
+    "phase_near": {
+      "cost": 2,
+      "channel": "phase"
+    },
+    "phase_wing": {
+      "cost": 2,
+      "channel": "phase"
+    },
+    "reference": {
+      "cost": 1,
+      "channel": "reference"
+    }
+  },
+  "oracle_separation": 3.29,
+  "verdict_probability": 0.95,
+  "split_probability": 0.85,
+  "relative_rmse_cutoff": 0.25,
+  "field_noise_floor_multiplier": 2.0,
+  "field_scale_minimum": 0.05,
+  "cases_per_shard": 12,
+  "expert_gate": 0.95,
+  "external_model": {
+    "tag": "qwen4:35b-a3b-q4_K_M",
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "quantization": "Q4_K_M",
+    "temperature": 0,
+    "seed": 1107,
+    "timeout_s": 36,
+    "subset": "one case from each mechanism-difficulty cell, cyclic budgets"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "A": {
+    "record": "10803802",
+    "revision": 4,
+    "dataset_doi": "10.5281/zenodo.10803802",
+    "title": "A wideband, high-resolution vector spectrum analyzer for integrated photonics",
+    "creators": [
+      "Luo, Yi-Han",
+      "Shi, Baoqi",
+      "Sun, Wei",
+      "Chen, Ruiyang",
+      "Huang, Sanli",
+      "Wang, Zhongkai",
+      "Long, Jinbao",
+      "Shen, Chen",
+      "Ye, Zhichao",
+      "Guo, Hairun",
+      "Liu, Junqiu"
+    ],
+    "license": "CC BY 4.0",
+    "files": {
+      "README.txt": {
+        "source": "https://zenodo.org/api/records/10803802/files/README.txt/content",
+        "bytes": 1055,
+        "md5": "2b1fdd3920e8c2b91dc1ad9556c37e48",
+        "sha256": "c7a2dad25964c1e9879dd0fcb18613ca4a851b3db883543a23dc1cb122cc371e"
+      },
+      "Figure.zip": {
+        "source": "https://zenodo.org/api/records/10803802/files/Figure.zip/content",
+        "bytes": 254038930,
+        "md5": "25e33d6726b75477d183237c4b0107a6",
+        "sha256": "beaa2664a5a874a6e7b311c158ec3e0bae777b29fbd235029a8a809c48e7f06c"
+      }
+    },
+    "paper": "https://doi.org/10.1038/s41377-024-01435-z"
+  },
+  "B": {
+    "record": "15773181",
+    "revision": 6,
+    "dataset_doi": "10.5281/zenodo.15773181",
+    "title": "Dataset for: A hyperfine-transition-referenced vector spectrum analyzer for visible-light integrated photonics",
+    "creators": [
+      "Shi, Baoqi",
+      "Zheng, Ming-Yang",
+      "Hu, Yue",
+      "Zhao, Yunkai",
+      "Shang, Zhenyuan",
+      "Zhong, Zeying",
+      "Chen, Zhen",
+      "Luo, Yi-Han",
+      "Long, Jinbao",
+      "Sun, Wei",
+      "Ma, Wenbo",
+      "Xie, Xiu-Ping",
+      "Gao, Lan",
+      "Shen, Chen",
+      "Wang, Anting",
+      "Liang, Wei",
+      "Zhang, Qiang",
+      "Liu, Junqiu"
+    ],
+    "license": "CC BY 4.0",
+    "files": {
+      "Rawdata_of_780nm_microresonator.zip": {
+        "source": "https://zenodo.org/api/records/15773181/files/Rawdata_of_780nm_microresonator.zip/content",
+        "bytes": 1641126959,
+        "md5": "fb35128c994b0f0b40a4b986395b2dc0",
+        "sha256": "aedeec535ee72c929225fb5b88c1900a486f3d814173448104d72702da54b937"
+      },
+      "FigureCode.zip": {
+        "source": "https://zenodo.org/api/records/15773181/files/FigureCode.zip/content",
+        "bytes": 116691767,
+        "md5": "985a874a172eed4beadac5d2f7c50343",
+        "sha256": "56e8cf5c0d53fbdfae6dd42dbe49f0b090075a0f9357ac91c168322869fdb18e"
+      }
+    },
+    "paper": "https://doi.org/10.1038/s41467-025-61970-0"
+  }
+}
