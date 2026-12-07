@@ -1,0 +1,17 @@
+{
+  "abstained": false,
+  "brier": 0.0,
+  "budget": 1,
+  "candidate_pair_pass": null,
+  "case_capable": true,
+  "case_id": "5c8d73b3694c471b9bb64a15124432ff",
+  "condition": "C",
+  "cost": 1,
+  "diagnostic_correct": true,
+  "joint_success": true,
+  "neutral_without_evidence": false,
+  "prediction_pass": true,
+  "resolving_evidence": true,
+  "termination": "budget_exhausted",
+  "unsupported_unique": false
+}

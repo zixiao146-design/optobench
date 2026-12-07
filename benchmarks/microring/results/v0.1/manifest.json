@@ -1,0 +1,52 @@
+{
+  "data": {
+    "case_count": 512,
+    "conditions": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dataset_sha256": "c16b4d17b41503d10625aae7d7d9a1dce13bea2074c493748539c06539f02249",
+    "freeze_sha256": "177a8d951c274b20c114609f09df9431719409eeb4794f338fe40870d1ba64c3",
+    "pairs_per_condition": 64,
+    "protocol": "optobench.microring/0.1",
+    "split": "sealed"
+  },
+  "expert_gates": {
+    "B2_joint": {
+      "denominator": 128,
+      "numerator": 128,
+      "pass": true
+    },
+    "C1_joint": {
+      "denominator": 128,
+      "numerator": 128,
+      "pass": true
+    },
+    "D0_joint": {
+      "denominator": 128,
+      "numerator": 128,
+      "pass": true
+    },
+    "D_zero_extra_cost": {
+      "denominator": 384,
+      "pass": true,
+      "violations": 0
+    },
+    "unidentifiable_neutral": {
+      "denominator": 768,
+      "pass": true,
+      "violations": 0
+    }
+  },
+  "physics_regression": {
+    "h0_over": -0.33783783783783783,
+    "h0_under": 0.33783783783783783,
+    "points": 2001,
+    "reference_field_max_error": 5.817611023806097e-14,
+    "reference_power_max_error": 5.997979890537408e-14,
+    "swapped_power_max_error": 1.4016565685892601e-15,
+    "t0": 0.11413440467494522
+  }
+}
