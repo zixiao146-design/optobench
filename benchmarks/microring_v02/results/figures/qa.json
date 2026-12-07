@@ -1,0 +1,46 @@
+{
+  "01-measured-replay": {
+    "pdf_sha256": "65fc6121f2c7efe1fef071e4ba65a5e3f2662a75a248f5cf28d5b51d3da3e39a",
+    "minimum_text_pt": 7.0,
+    "collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "aligned": "passed render-time 1.5 pt gate"
+  },
+  "02-budget-performance": {
+    "pdf_sha256": "64bc6a8b547c8c7c8fbe7819b697ad4d4201399674c02b697cc218b688ab72b9",
+    "minimum_text_pt": 6.0,
+    "collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "aligned": "passed render-time 1.5 pt gate"
+  },
+  "03-difficulty-and-failures": {
+    "pdf_sha256": "b844cda6cca03cf34e63d89e19326dac901d245c115ce82a45739875cc257b58",
+    "minimum_text_pt": 6.0,
+    "collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 4,
+      "contained_image_overlays": 0
+    },
+    "aligned": "passed render-time 1.5 pt gate"
+  },
+  "04-measured-coverage": {
+    "pdf_sha256": "a605c0ad74124617232be79731858e48d722c024fa41ecc1cbba4d924675b45c",
+    "minimum_text_pt": 6.0,
+    "collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "aligned": "passed render-time 1.5 pt gate"
+  }
+}

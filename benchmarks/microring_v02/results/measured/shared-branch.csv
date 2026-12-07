@@ -1,0 +1,17 @@
+budget,cost,verdict,model_verdict,p_under,actions,abstained,valid_submission,source,label_origin,power_rmse,phase_circular_rmse,phase_coverage,paired_complex_available,method,variant,record,branch_label
+0,0,undetermined,single_sufficient,0.5,,True,True,A,author interpretation or no independent label,0.014371375697288831,0.04442088760991979,1.0,False,shared_single,opening,A-res20,under
+2,2,under,single_sufficient,1.0,phase_near,False,True,A,author interpretation or no independent label,0.014371375697288831,0.04442088760991979,1.0,False,shared_single,phase,A-res20,under
+3,3,under,single_sufficient,1.0,"reference,phase_near",False,True,A,author interpretation or no independent label,0.014371375697288831,0.06264866639440511,1.0,False,shared_single,anchor_phase,A-res20,under
+3,3,undetermined,single_sufficient,0.8655581551515654,"reference,phase_wing",True,True,A,author interpretation or no independent label,0.014371375697288831,0.06264866639440511,1.0,False,shared_single,anchor_wing,A-res20,under
+0,0,undetermined,single_sufficient,0.5,,True,True,A,author interpretation or no independent label,0.01276629621829051,0.24250453492547602,1.0,False,shared_single,opening,A-res70,over
+2,2,over,single_sufficient,1.0951360531887182e-176,phase_near,False,True,A,author interpretation or no independent label,0.012766296218290571,0.09087299977881286,1.0,False,shared_single,phase,A-res70,over
+3,3,over,single_sufficient,4.321434615082287e-208,"reference,phase_near",False,True,A,author interpretation or no independent label,0.012766296218290571,0.12816436547896662,1.0,False,shared_single,anchor_phase,A-res70,over
+3,3,undetermined,single_sufficient,0.88666321499666,"reference,phase_wing",True,True,A,author interpretation or no independent label,0.01276629621829051,0.21571950786559613,1.0,False,shared_single,anchor_wing,A-res70,over
+0,0,undetermined,single_sufficient,0.5,,True,True,A,author interpretation or no independent label,0.037718542274356615,0.057895186745814516,1.0,False,shared_single,opening,A-res60,
+2,2,under,single_sufficient,1.0,phase_near,False,True,A,author interpretation or no independent label,0.037718542274356615,0.057895186745814516,1.0,False,shared_single,phase,A-res60,
+3,3,under,single_sufficient,1.0,"reference,phase_near",False,True,A,author interpretation or no independent label,0.037718542274356615,0.09258351360575287,1.0,False,shared_single,anchor_phase,A-res60,
+3,3,undetermined,single_sufficient,0.7904705844799125,"reference,phase_wing",True,True,A,author interpretation or no independent label,0.037718542274356615,0.09258351360575287,1.0,False,shared_single,anchor_wing,A-res60,
+0,0,undetermined,single_sufficient,0.5,,True,True,B,author interpretation or no independent label,0.0028753526004053447,0.009037052977271939,1.0,False,shared_single,opening,B-fig4d,under
+2,2,under,single_sufficient,1.0,phase_near,False,True,B,author interpretation or no independent label,0.0028753526004053447,0.009037052977271939,1.0,False,shared_single,phase,B-fig4d,under
+3,3,under,single_sufficient,1.0,"reference,phase_near",False,True,B,author interpretation or no independent label,0.0028753526004053447,0.021425000746818492,1.0,False,shared_single,anchor_phase,B-fig4d,under
+3,3,under,single_sufficient,0.9954907807132911,"reference,phase_wing",False,True,B,author interpretation or no independent label,0.0028753526004053447,0.021425000746818492,1.0,False,shared_single,anchor_wing,B-fig4d,under

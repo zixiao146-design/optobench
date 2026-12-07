@@ -1,0 +1,56 @@
+{
+  "budget": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "cases": 816,
+  "code_sha": "f09001698b3e1d648a434bd5aed4dbe37cf2de40",
+  "config_sha256": "22b2eb602062d4cb45a65db5fd694664bd7f79abf5a87b82ee795a79879ec5dd",
+  "expert_gates": {
+    "calibrated_joint": {
+      "correct": 96,
+      "n": 96,
+      "oracle_excluded": 0,
+      "pass": true
+    },
+    "single_model_false_calls": {
+      "count": 0,
+      "n": 960,
+      "pass": true
+    },
+    "strict_unsupported": {
+      "count": 0,
+      "n": 384,
+      "pass": true
+    }
+  },
+  "groups": 768,
+  "mapping_sha256": "9cb9f715628c8e0fcac9226d423baea3446bd8a199917a1460709a4f86b05e1d",
+  "methods": [
+    "initial",
+    "random",
+    "fixed",
+    "eig",
+    "joint",
+    "menu",
+    "fixed_single",
+    "scrambled",
+    "all"
+  ],
+  "per_cell": 64,
+  "regression": {
+    "grid_points": 2001,
+    "max_forward_plus_backward_power": 0.9999393047357622,
+    "max_independent_field_diff": 8.038620870235299e-14,
+    "max_swapped_power_diff": 3.9968028886505635e-15
+  },
+  "seconds": 5.63,
+  "seed_commitment": "64134927359405296f3ce4e00ab1c6bb13177a336ccca3047db6e49302a92750",
+  "sessions": 26928,
+  "shard_bytes": 27609468,
+  "shards": 64,
+  "source_sha256": "7a2f0c4a4637aa8d705fa7701e80c1e1b450001b0e9139879e300c27c36b0022",
+  "suite": "sealed"
+}

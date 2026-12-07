@@ -1,0 +1,15 @@
+{
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "frozen_supplement_sha256": "dff80fe065a4e8634ebca1ed44525bfafbe99afbdab083cf75f85ad1c6329be1",
+  "groups": 12,
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "model_attempts": 24,
+  "model_successes": 24,
+  "num_ctx": 8192,
+  "quantization": "Q4_K_M",
+  "requested_model_seed": 1107,
+  "seed_commitment": "6663190532b3e71ee3edd52f1af92e858f8dc258e3b5dd70828329f2b6627f03",
+  "temperature": 0,
+  "version": "v0.2-ollama-context-r1",
+  "wall_seconds": 117.928
+}

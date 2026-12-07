@@ -1,0 +1,15 @@
+{
+  "coacquired_absolute_complex": 0,
+  "eligible": 1628,
+  "raw_b_included": true,
+  "raw_relative_pair_records": 587,
+  "records": 1730,
+  "release": "Published reproduction and same-source power only",
+  "sessions": 36552,
+  "source_role": "overlapping teams; independence not established",
+  "sources": [
+    "A",
+    "B"
+  ],
+  "with_phase": 591
+}

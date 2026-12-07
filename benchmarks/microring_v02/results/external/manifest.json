@@ -1,0 +1,15 @@
+{
+  "attempted_model_sessions": 24,
+  "completed_model_sessions": 18,
+  "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "finished_units": 12,
+  "quantization": "Q4_K_M",
+  "requested_seed": 1107,
+  "scaffold": "Identical public numerical fit for forecast arrays. The model chooses action and final probabilities.",
+  "sealed_mapping_sha256": "9cb9f715628c8e0fcac9226d423baea3446bd8a199917a1460709a4f86b05e1d",
+  "seed_note": "Ollama option set; backend determinism unverified",
+  "tag": "qwen4:35b-a3b-q4_K_M",
+  "target_model_sessions": 24,
+  "temperature": 0,
+  "timeout_s": 36
+}
