@@ -1,0 +1,8 @@
+{
+  "version": "v0.2-ollama-context-r1",
+  "trigger": "First run retained in results/external. Six fixed-observation requests failed HTTP 400. Reproduced in a development case as input larger than 4096-token context.",
+  "single_execution_change": "Increase Ollama num_ctx from 4096 to 8192; original model digest, generation options, terminal scaffold and benchmark score definition are reused.",
+  "test_split": "New random seed drawn after committing this manifest. Twelve independent groups, one per mechanism-difficulty cell, cyclic budgets 0/1/2/4.",
+  "comparisons": ["local_fixed", "local_active", "initial", "fixed", "eig", "joint", "menu"],
+  "analysis": "Record coverage, format failures, held-out field and joint success with denominators. This separate sample does not replace the first run."
+}
