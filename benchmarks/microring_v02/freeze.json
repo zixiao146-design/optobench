@@ -1,0 +1,111 @@
+{
+  "analysis": {
+    "interval": "2000 percentile paired cluster bootstrap draws, 95%",
+    "primary": "eig minus menu, common terminal fit, paired within independent parameter group, separately by budget",
+    "primary_outcomes": [
+      "field_rmse",
+      "cost"
+    ],
+    "secondary": [
+      "joint success",
+      "unsupported unique",
+      "abstention",
+      "Brier",
+      "split recall",
+      "no-split false positive"
+    ]
+  },
+  "code_sha": "6c415b6bc92205f98ba4adc990467ff2a1e6717a",
+  "config": {
+    "actions": {
+      "phase_near": {
+        "channel": "phase",
+        "cost": 2
+      },
+      "phase_wing": {
+        "channel": "phase",
+        "cost": 2
+      },
+      "power_detail": {
+        "channel": "power",
+        "cost": 1
+      },
+      "reference": {
+        "channel": "reference",
+        "cost": 1
+      }
+    },
+    "block_guard_rad": 0.01,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20260717,
+    "budgets": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "cases_per_shard": 12,
+    "development_seed": 25110713,
+    "expert_gate": 0.95,
+    "external_model": {
+      "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "quantization": "Q4_K_M",
+      "seed": 1107,
+      "subset": "one case from each mechanism-difficulty cell, cyclic budgets",
+      "tag": "qwen4:35b-a3b-q4_K_M",
+      "temperature": 0,
+      "timeout_s": 36
+    },
+    "field_noise_floor_multiplier": 2.0,
+    "field_scale_minimum": 0.05,
+    "groups_per_cell": {
+      "development": 32,
+      "sealed": 64,
+      "smoke": 2
+    },
+    "holdout_blocks_rad": [
+      [
+        -0.064,
+        -0.04
+      ],
+      [
+        0.038,
+        0.062
+      ],
+      [
+        0.146,
+        0.17
+      ]
+    ],
+    "oracle_separation": 3.29,
+    "protocol": "optobench.microring/0.2",
+    "relative_rmse_cutoff": 0.25,
+    "split_probability": 0.85,
+    "verdict_probability": 0.95
+  },
+  "independence": "Twelve cells, independent ordinal groups, exchanged devices never split; measured units acquisition and device if identified.",
+  "protocol": "optobench.microring/0.2",
+  "roles": "Fixed continuous holdout blocks plus guard; public cases disclose neither simulation cell nor group.",
+  "sealed": "draw high-entropy local seed after freeze; public run manifest commits mapping and seed",
+  "source_sha256": {
+    "benchmarks/microring_v02/__init__.py": "fbd5eeb2eff31deb574093ad0753b91a93a93915003c01749f791f5e7be99c3e",
+    "benchmarks/microring_v02/__main__.py": "18ea5744baa2cefc80804f27fa5d081cfde527952de65c33b4e7af798a650c40",
+    "benchmarks/microring_v02/common.py": "d3792ba8de64aff648c149a7c626d0763d4d28226b6a1ad137acbaec25c18c27",
+    "benchmarks/microring_v02/external.py": "a30bf82ff8248617c04214a23e133b79bbe3b5a41210d4c7ac9edb15c33e4a4a",
+    "benchmarks/microring_v02/grade.py": "1346c21102fdd83159cd26ef4f5bd8dc20af74d2b0fd0e60c2b1aa136be70337",
+    "benchmarks/microring_v02/measurements.py": "57e44ce3d5222d2262b3ba604ed58ce82c5d7365d49b8f88a1680d249b6681eb",
+    "benchmarks/microring_v02/methods.py": "a22d6df328860d5283ca3a6c5eb65b46f8ae435f3af87c6911d35af9e9e1688a",
+    "benchmarks/microring_v02/physics.py": "00581162d8cde34b5faf873f8ef04f0cbc52f739595578bf92703b802d32b3c7",
+    "benchmarks/microring_v02/protocol.py": "5967e3b7889f56ef2bb15c96ab19584539106b61b5e5e062482c6753c2b4a287",
+    "benchmarks/microring_v02/report.py": "711c9787943d2df943396cfcb8008920ae5b4ce172aca29fe6ec6b350907ca0e",
+    "benchmarks/microring_v02/requirements.txt": "95d9495340d9d603f35715b982c055997a7b5d10f074446cf99091deb2e565cb",
+    "benchmarks/microring_v02/runner.py": "a7f0bf133a2e200480f61fcb555f4c85ddb0e9aec38d48307bf2e737b1c0b8f4",
+    "benchmarks/microring_v02/setup.json": "95b7f2577e547896b71af25fa16f1be7b1f8fbe0457aa9b704addd6364241159",
+    "benchmarks/microring_v02/simulate.py": "c08f4f22897ad557c815425cd150e6a7f5b9f28583e74ecbaeb4b32eb616d5c8",
+    "benchmarks/microring_v02/sources.json": "f44ed30b56663b2d284f65bdd99beaa5a2cc383a7a58c65537b0e67dfeefd3c9",
+    "benchmarks/microring_v02/submit.py": "58400e446920e2b4bbcc1ebb07f6fdcd494dcb7f2faed73c1342afb990b1f290",
+    "docs/v0.2/data-card.md": "b64702024b2317bf2e13572db973a296645274bd2397b8f19b00988e10dd4e84",
+    "docs/v0.2/protocol.md": "322c1cfe37bdfc08d3601809eaa74f19eff711890c2c773f477c6a0cc88fd773",
+    "examples/microring_v02.py": "a7e1d30b57c05ade20e5b3af83bd48d9d61bb9ac229541562203ea7c52852cc9"
+  }
+}
