@@ -19,7 +19,7 @@ python -m benchmarks.microring_v02 verify --suite sealed --workers 4
 python -m benchmarks.microring_v02 plots
 ```
 
-开发、封存、实测和可导出图件位于 [v0.2 结果目录](benchmarks/microring_v02/results/)。下载的校验缓存与裁判分片默认位于 `.optobench-v02/`，可通过 `OPTOBENCH_V02_STATE` 指定。新本地裁判首次运行封存矩阵时生成自己的密封参数组。
+开发、封存、实测和可导出图件位于 [v0.2 结果目录](benchmarks/microring_v02/results/)。下载的校验缓存与裁判分片默认位于 `.optobench-v02/`，可通过 `OPTOBENCH_V02_STATE` 指定。新本地裁判首次运行封存矩阵时生成自己的密封参数组。 本机已有配置中指定 digest 的 Ollama 模型时，可运行 `python -m benchmarks.microring_v02 external-model`。单独冻结的上下文复测入口为 `python -m examples.microring_v02_ollama_retest`。
 
 ## v0.1 冻结基准
 

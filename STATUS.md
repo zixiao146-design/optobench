@@ -26,3 +26,17 @@ A 的 README/图包和 B 的图包均已核验提供方 MD5 与本地 SHA-256。
 实际中断试验在 96 组计划的首个原子分片后发送 SIGINT，首次退出 -2，状态记录 KeyboardInterrupt。以三个工作进程接续其他七片，与独立单进程完整批次的 3,960 条事件及分数逐条一致。公开第三方开发提交完成一个付费相位动作，正确消歧，场误差 0.08450，满足冻结前确定的预测标准。
 
 B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benchmarks.microring_v02 freeze`。
+
+## P5 正式封存与原始实测
+
+冻结提交 f090016，公开摘要 f705c7e4ec3bba6ce964649ac451a05c2e40e3ea5bba0e9e4f04c953d3c452b7。封存阶段启动后生成独立密封种子，768 组的映射承诺 9cb9f715628c8e0fcac9226d423baea3446bd8a199917a1460709a4f86b05e1d。64 片全部完成，26,928 会话，固定专家高信噪比 96/96、严格对称无依据唯一判定 0/384。正式实测完成 1,628 个纳入窗口、36,552 会话，591 窗口可评相位。图包与 B 两条原始扫均通过输入校验。绝对复场和独立芯片身份缺测是实测证据边界。
+
+实际输出在 `benchmarks/microring_v02/results/sealed/` 和 `benchmarks/microring_v02/results/measured/`。下一条命令为 `python -m benchmarks.microring_v02 verify --suite sealed --workers 4`。
+
+## P6 独立验证和交付
+
+干净检出安装独立 v0.2 虚拟环境后，4 项测试和 26,928 条封存独立复评通过。独立检出用只读归档另跑全量实测得到 36,552 条相同评分，评分、纳入、镜像分支及数据清单逐字节一致，耗时 42.68 s。仅标准库的公开选测提交和零成本的初始模式分别重放，格式验收均通过；选测提交费用 2 并通过预测，初始模式保留双解。四类图导出三种格式，最小字号 6 pt，最终 PDF 对齐且无文字碰撞。
+
+本机 Ollama 首轮 18/24。六个 HTTP 400 在开发题复现为上下文超过 4,096 token；首轮分数保留。补充版本从提交 65ac1c6 的独立分配配置生成新种子，8,192 token 的复测 24/24。该批联合通过率中，固定观测模型 2/6、主动模型 1/6，同组 EIG 6/6。模型评分与数值主矩阵分开发布。
+
+完整实测和模拟科学结论见 [研究报告](docs/v0.2/report.md)。本地分支交付，CI 仍运行 v0.1 轻量回归。下一条核验命令为 `python -m benchmarks.microring_v02 score --submission benchmarks/microring_v02/results/third_party.jsonl --published-demo`。
