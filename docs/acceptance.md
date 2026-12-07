@@ -58,3 +58,11 @@ python -m optobench score --submission benchmarks/microring/results/v0.1/correct
 ```
 
 以上独立评分均退出 0。结果位置为 [成功消歧轨迹](../benchmarks/microring/results/v0.1/third-party.jsonl) 与 [正确停测轨迹](../benchmarks/microring/results/v0.1/correct-stop.jsonl)，同目录包含对应分数。无提交接口阻塞。下一条命令为 `git ls-remote --symref origin HEAD`，核验交付分支与默认分支状态。
+
+## 4. GitHub 默认分支与改名核验
+
+仓库转型和结果已在本地通过验收，并提交至交付分支 `optobench-v0.1`。通过 SSH 进行普通快进推送，远端默认分支 `main` 已包含结果提交 `5a61e7ef05b582c6eca0725f9406312c3edc22d2`。GitHub 回读的 [OptoBench CI](https://github.com/zixiao146-design/optical-spec-agent/actions/runs/47781133619) 已通过。
+
+GitHub 改名待完成。按仓库 ID `1208489109` 回读全名为 `zixiao146-design/optical-spec-agent`，默认分支为 `main`，目标名查询为 404。连接器确认账号具有管理员权限，但没有改名操作。CLI 管理请求返回 HTTP 401，浏览器连接检查未发现可用实例。Git SSH 及当前 `origin` 已按原仓库核验。
+
+下一条命令为 `gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web`。CLI 授权恢复后，重新核验仓库 ID、目标名和管理员权限，在同一仓库设置中改名为 `optobench`，并更新描述和主题。回读同一 ID 的新全名及默认分支后，执行 `git remote set-url origin git@github.com:zixiao146-design/optobench.git`。
