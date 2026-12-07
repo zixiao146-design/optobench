@@ -1,0 +1,29 @@
+{
+  "protocol": "optobench.microring/0.1",
+  "baseline_version": "0.1.0",
+  "ranges": {"u": [0.92, 0.96], "v": [0.975, 0.99]},
+  "budgets": [0, 1, 2],
+  "pairs_per_condition": {"smoke": 1, "development": 16, "sealed": 64},
+  "development_seed": 314152026,
+  "initial_grid": {"half_count": 16, "step_rad": 0.02},
+  "fine_grid": {"half_count": 40, "step_rad": 0.0075},
+  "held_out_rad": [-0.217, -0.153, -0.117, -0.033, -0.017, -0.007, 0.007, 0.017, 0.033, 0.117, 0.153, 0.217],
+  "scored_rad": [-0.033, -0.017, -0.007, 0.007, 0.017, 0.033],
+  "power_sigma": 0.002,
+  "field_component_sigma": 0.003,
+  "loss_factor": 0.98,
+  "prediction_fraction": 0.25,
+  "expert_joint_gate": 0.95,
+  "decision_probability": 0.95,
+  "eig_min_bits_per_cost": 0.001,
+  "eig_quadrature_points": 41,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 9152026,
+  "action_costs": {"fine_power": 1, "repeat_power": 1, "phase_field": 2, "loss_power": 1},
+  "conditions": {
+    "A": {"initial_phase": false, "actions": ["fine_power", "repeat_power"]},
+    "B": {"initial_phase": false, "actions": ["fine_power", "phase_field"]},
+    "C": {"initial_phase": false, "actions": ["loss_power"]},
+    "D": {"initial_phase": true, "actions": ["fine_power"]}
+  }
+}

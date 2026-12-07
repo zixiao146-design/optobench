@@ -1,6 +1,0 @@
-{
-  "adapter_name": "meep",
-  "goal": "请为一个银纳米颗粒位于薄膜上的散射问题生成本地预览工作流。",
-  "template_id": "nanoparticle_plasmonics",
-  "language": "zh-CN"
-}

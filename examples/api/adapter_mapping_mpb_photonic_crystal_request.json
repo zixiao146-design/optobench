@@ -1,6 +1,0 @@
-{
-  "adapter_name": "mpb",
-  "goal": "Create a photonic crystal band-structure preview with local metadata only.",
-  "template_id": "photonic_crystal_band_preview",
-  "language": "en"
-}

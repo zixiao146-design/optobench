@@ -1,50 +1,10 @@
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
-dist/
 build/
-*.egg
-
-# Virtual environments
+dist/
 .venv/
-venv/
-env/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# OS
 .DS_Store
-Thumbs.db
-
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Generated outputs (keep directory)
-outputs/*.json
-outputs/*.csv
-outputs/*.png
-outputs/*.py
-outputs/*.geo
-outputs/*.sif
-optical_spec_schema.json
-runs/
-
-# Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/build/
-frontend/test-results/
-frontend/playwright-report/
-test-results/
-playwright-report/
-
-# Secrets
 .env
+.optobench-runs/
+.optobench-private/

@@ -1,0 +1,28 @@
+{
+  "baseline_version": "0.1.0",
+  "protocol": "optobench.microring/0.1",
+  "sha256": {
+    "benchmarks/microring/run.py": "69741799641ff1d132c4f6634397087d296b7c1170de7179f61d3ccd7a341f51",
+    "docs/microring.md": "0b39c38672aeca3ee0a9794167304a37febb3e91534407c0be9411624c50d4ed",
+    "docs/protocol.md": "ffb52c549a0ea32974f8b66b7371824b830cc7ad61243cdae86712e7b269ef18",
+    "examples/third_party.py": "11adc6746595a842690497d835043a6c517639c1a46fe9cfbe84e465e4737cb2",
+    "pyproject.toml": "e04645f9a0b4c011c4f269197dcfe78158c8e292c673b6b61eb334b1ec59f33e",
+    "src/optobench/__init__.py": "ca608dca5d9d4e65be33cb757bafc6e0c7ea34a5a54692c72dcb75236d8083e7",
+    "src/optobench/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/optobench/cli.py": "95d884ecd57d02b99d10fea5fcb65df2f85a771e341a72342692d956cfb92607",
+    "src/optobench/microring/__init__.py": "ca77d00eeb0d12af0048dd65fbaa41a96a2cdfb27af9da5af7f7d79a827dd042",
+    "src/optobench/microring/baselines.py": "31ce112e38a43a8f945b1b57f46eac07609c35a2f0858793fef085d3fdadcd81",
+    "src/optobench/microring/config.json": "69401939b5edccd0b28f75d73d77e4c5937fb961ca6fdbfd18f033e2bf52a045",
+    "src/optobench/microring/config.py": "368a9e73a6ca9509e73407523fbc25ba6ad412d2404664110f44c2e34a30801e",
+    "src/optobench/microring/data.py": "c454e66b92de13b7a3112d2816b1fbe1c459f55143206caa4b38209eb9d52a4c",
+    "src/optobench/microring/fitting.py": "b709e7c521b4464a2baf3fa7425c80deb6533d58f8e610c785c7df9281f853f6",
+    "src/optobench/microring/physics.py": "dec1fa6fbc885ced4bc65a6f73e1db70925d28f2a75b33a63f60b20df203c2a8",
+    "src/optobench/microring/protocol.py": "adde103703e9f4a23a2c18b47d23bf294659362c47fe38ecb34075983bcfad19",
+    "src/optobench/microring/reference.py": "3425fbc2ec17902eaa1071477442eac69683fc4fa6137859247a8ef200e77d64",
+    "src/optobench/microring/report.py": "8fe4c02daf963868461adb5cb4fd67c384ad742afaa449598c7809b2ffb98812",
+    "src/optobench/microring/run.py": "bc807c4b7a67a6e07d35a5f6d726779fb48f584f990ee802af9069ac5712b577",
+    "src/optobench/microring/scoring.py": "d9c63e9913452ccbce0652fdc2ee0185c0d0c879190cd30231f556dde8f528a6",
+    "src/optobench/microring/storage.py": "76874d9a0e78693f8b4234de9d2ae0d57233b27f2ed96e6f1d10a6f3bbf878d7",
+    "src/optobench/microring/transport.py": "0efc344267d2db0db46a936bd34e33132a74ae7f493c800d32531b9168381e29"
+  }
+}
