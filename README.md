@@ -1,5 +1,28 @@
 # OptoBench
 
+## v0.2 实测回放与模拟压力测试
+
+v0.2 使用独立的 Python 3.13 环境和入口。代码、数据许可、评分角色与安装细节见 [v0.2 研究报告](docs/v0.2/report.md) 和 [数据卡](docs/v0.2/data-card.md)。
+
+```bash
+python3.13 -m venv .venv-v02
+source .venv-v02/bin/activate
+python -m pip install -r benchmarks/microring_v02/requirements.txt
+python -m benchmarks.microring_v02 run --suite smoke
+python -m benchmarks.microring_v02 download --source both --raw-b
+python -m benchmarks.microring_v02 plots --examples-only
+python -m benchmarks.microring_v02 run --suite development --workers 4
+python -m benchmarks.microring_v02 run --suite sealed --workers 4
+python -m benchmarks.microring_v02 measured --raw-b
+python -m benchmarks.microring_v02 score --submission benchmarks/microring_v02/results/third_party.jsonl --published-demo
+python -m benchmarks.microring_v02 verify --suite sealed --workers 4
+python -m benchmarks.microring_v02 plots
+```
+
+开发、封存、实测和可导出图件位于 [v0.2 结果目录](benchmarks/microring_v02/results/)。下载的校验缓存与裁判分片默认位于 `.optobench-v02/`，可通过 `OPTOBENCH_V02_STATE` 指定。新本地裁判首次运行封存矩阵时生成自己的密封参数组。
+
+## v0.1 冻结基准
+
 用于评测光学物理推理、器件诊断和实验选择的开放基准。v0.1 首个任务族是**集成光子学微环主动诊断**。
 
 一题给出未知单总线微环的粗直通功率谱、噪声与校准信息，以及带价格的可选测量。参评者在预算 0、1、2 下分别决定测什么、何时停测，以及能否区分欠耦合与过耦合。有两种解释时可保留两条候选，可辨识时还需预测原器件在留出失谐处的复场。

@@ -1,0 +1,11 @@
+{
+  "matching_records": 3960,
+  "matching": true,
+  "signal": "SIGINT",
+  "first_exit": -2,
+  "first_completed_shards": 1,
+  "planned_shards": 8,
+  "previous_failure": "KeyboardInterrupt: ",
+  "resumed_workers": 3,
+  "comparison_workers": 1
+}
