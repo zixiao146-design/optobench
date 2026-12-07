@@ -147,7 +147,11 @@ class Estimator:
                 means = np.concatenate([self.forecast[k] for k in phases],axis=1)[:,good]
                 resid = wrap(y[good]-u@mean-means)
                 weight -= .5*np.sum(resid*np.linalg.solve(v,resid.T).T,axis=1)
-        return normalize(weight),mean,cov
+        weights = normalize(weight)
+        if not inst["phase_coherent"]:
+            weights[:2] = weights[:2].mean()
+            weights[2:] = weights[2:].mean()
+        return weights,mean,cov
 
     def forecast_message(self, action, state):
         weights,mean,_ = state
@@ -167,7 +171,7 @@ class Estimator:
                 angle = wrap(angle + hold_u @ mean)
             holds[branch] = {"power":self.hold_power[k].tolist(),"phase":angle.tolist()}
         return {
-            "type":"measure","action":action,"p_under":float(np.clip(weights[0]+weights[2],0,1)),
+            "type":"measure","action":action,"p_under":.5 if not self.inst["phase_coherent"] else float(np.clip(weights[0]+weights[2],0,1)),
             "expected":{"under":values[under].tolist(),"over":values[over].tolist()},
             "holdout_expected":holds,
         }
@@ -180,7 +184,7 @@ class Estimator:
                 weights = normalize(self.base[:2]).tolist()+[0.,0.]
                 weights = np.asarray(weights)
             weights = weights / weights.sum()
-        p = float(np.clip(weights[0]+weights[2],0,1))
+        p = .5 if not self.inst["phase_coherent"] else float(np.clip(weights[0]+weights[2],0,1))
         pm = float(np.clip(weights[2]+weights[3],0,1))
         cut = CONFIG["verdict_probability"]
         verdict = "under" if p >= cut else "over" if p <= 1-cut else "undetermined"
