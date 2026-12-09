@@ -1,0 +1,26 @@
+{
+  "cpu": "Apple M4 Max",
+  "loaded": {
+    "context_length": 16384,
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "name": "qwen4:35b-a3b-q4_K_M",
+    "size_vram": 21804309543
+  },
+  "machine": "arm64",
+  "macos": "26.6.2",
+  "memory_bytes": 68719476736,
+  "model": {
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "quantization": "Q4_K_M"
+  },
+  "ollama": "0.40.21",
+  "packages": {
+    "h5py": "3.16.0",
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  },
+  "python": "3.13.13",
+  "system": "Darwin"
+}

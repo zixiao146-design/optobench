@@ -34,7 +34,8 @@ python -m evaluations.microring_qwen promptcheck
 python -m evaluations.microring_qwen design
 python -m evaluations.microring_qwen freeze
 python -m evaluations.microring_qwen blind
-python -m evaluations.microring_qwen verify --receipt /tmp/optobench-qwen-rescore.json
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m evaluations.microring_qwen verify --receipt /tmp/optobench-qwen-rescore.json
+python -m evaluations.microring_qwen.checks.requests
 python -m evaluations.microring_qwen replay --trace success
 python -m evaluations.microring_qwen replay --trace failure
 python -m evaluations.microring_qwen replay --trace selection
