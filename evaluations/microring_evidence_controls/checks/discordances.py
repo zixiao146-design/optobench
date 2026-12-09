@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 import numpy as np
 from ..common import HERE, csv_publish
-from ..analysis import Panel
+from ..analysis import Panel, interval
 
 COMPARISONS=(("Qold","Min"),("Qold","Rold"),("Qsingle","Rsingle"),("Qextra","Rextra"),
              ("Qextra","Qold"),("Qextra","Qecho"),("Rextra","Rold"))
@@ -22,7 +22,7 @@ def read(path):
 
 def build(source, dest):
     data=read(source/"groups.csv")
-    agreement=[];devices=[];visibility=[]
+    agreement=[];devices=[];visibility=[];factor_effects=[]
     for label in ("main","stress"):
         panel=Panel(data,label)
         for left,right in COMPARISONS:
@@ -54,9 +54,27 @@ def build(source, dest):
                     case=panel.arr(arm,lambda r:r["visible_split"]==visible and (r["model"]=="mismatch")==alarm)
                     visibility.append(dict(panel=label,arm=arm,actually_visible=visible,reported_mismatch=alarm,
                                            **panel.rate(den*case,den)))
+        for metric,eligible,success in (
+            ("keep_both",lambda r:not r["sufficient"],lambda r:r["correct_dual"]),
+            ("budget_split_recall",lambda r:r["budget_split"],lambda r:r["model"]=="mismatch"),
+            ("actually_visible_recall",lambda r:r["visible_split"] and r["budget_split"],lambda r:r["model"]=="mismatch"),
+            ("single_fpr",lambda r:not r["injected"],lambda r:r["model"]=="mismatch")):
+            den=panel.arr("A",eligible)
+            proportions={a:panel.ratio(den*panel.arr(a,success),den) for a in ("Qextra","Rextra","Qold","Rold","Qecho","Qsingle","Rsingle")}
+            natural={a:int(np.sum(den*panel.arr(a,success))) for a in proportions}
+            for a,b in (("Qextra","Qold"),("Rextra","Rold"),("Qextra","Qecho"),("Qecho","Qold"),("Qold","Rold"),
+                        ("Qextra","Rextra"),("Qextra","Qsingle"),("Rextra","Rsingle")):
+                n=int(den.sum())
+                factor_effects.append(dict(panel=label,metric=metric,contrast=a+"-"+b,left_k=natural[a],right_k=natural[b],n=n,
+                                           natural=(natural[a]-natural[b])/n if n else None,**interval(proportions[a]-proportions[b])))
+            effect=(proportions["Qextra"]-proportions["Qold"])-(proportions["Rextra"]-proportions["Rold"])
+            diff=(natural["Qextra"]-natural["Qold"])-(natural["Rextra"]-natural["Rold"])
+            factor_effects.append(dict(panel=label,metric=metric,contrast="(Qextra-Qold)-(Rextra-Rold)",n=int(den.sum()),
+                                       natural=diff/den.sum() if den.sum() else None,**interval(effect)))
     csv_publish(dest/"decision-agreement.csv",agreement)
     csv_publish(dest/"discordant-devices.csv",devices)
     csv_publish(dest/"split-visibility.csv",visibility)
+    csv_publish(dest/"table-reader-effects.csv",factor_effects)
     print(f"{len(agreement)} paired agreement estimates, {len(devices)} discordant device-comparisons")
 
 
