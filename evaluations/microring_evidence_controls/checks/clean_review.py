@@ -47,6 +47,11 @@ def run(directory):
     invoke("agreements",[base+".checks.discordances","--out",directory/"tables"])
     if files(directory/"tables")!=files(HERE/"results/diagnostics"):
         raise ValueError("descriptive matched-device files differ")
+    invoke("chinese-tables",[base+".checks.tables","--out",directory/"tables.md"])
+    if file_digest(directory/"tables.md")!=file_digest(HERE/"tables.md"):
+        raise ValueError("Chinese numeric tables differ")
+    if read_json(HERE/"results/figure/source.json")["sha256"]!=file_digest(HERE/"results/blind/performance.csv"):
+        raise ValueError("plotted source commitment differs")
     for name in read_json(HERE/"results/blind/examples/index.json"):
         invoke("example-"+name,[base,"example","--name",name])
     live_state=directory/"fresh-state"
