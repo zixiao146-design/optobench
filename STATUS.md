@@ -106,3 +106,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 用同一干净检出再跑 v0.1、v0.2、v0.3 的 smoke，退出码均为 0，墙钟分别为 0.84、1.25、3.36 秒。分别覆盖 8 题的 120 个会话、24 组以及 44 组的 4,650 个会话。v0.1 使用 OPTOBENCH_JUDGE_DIR 及 --out，v0.2 使用 OPTOBENCH_V02_STATE 和 --local-report，v0.3 使用自己的 RUNS/RESULTS 目录。工作根的旧 .venv-v02 查询 v0.1 --help 时缺少已安装的 optobench，退出 1；按 README 在上述新环境安装后，帮助与实际 smoke 均成功。原三代 9/4/4 项测试及新的 4 项协议回归均通过。
 
 中文报告、入门题、分阶段表和重跑命令在 evaluations/microring_qwen/report.md、first-case.md、tables.md、README.md。新增模拟结果支持证据表改善分支判断，并定位到无依据唯一归因、排序敏感性和分裂漏报。真实芯片的绝对参考与跨芯片推广仍缺少新数据。项目仅交付本地 optobench-v03-model-eval，main 与 v0.3 基线均保留原提交。定向耦合器继续封存。下一条可执行的公开核验命令为 `python -m evaluations.microring_qwen.checks.published_scores`。
+
+## 同表微环对照 H0　起点与历史复核
+
+2026-12-09 上海时间 19:40–20:00，从指定 12345d0 建立本地 optobench-microring-evidence-controls。起点只发现用户未跟踪的 README_副本.md。历史 published_scores、requests、公开成功和失败回放及本轮 history-example 均退出 0。实读 756 个请求，复现 378/298/292/86、预算内可检分裂 36 和边界 18、C 相对 B 新增 142/倒退 6。完整结果见 evaluations/microring_evidence_controls/results/history/audit.json。旧材料可读，历史阶段无阻塞。下一条命令为 `python -m evaluations.microring_evidence_controls development`。

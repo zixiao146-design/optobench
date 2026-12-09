@@ -19,3 +19,5 @@ dist/
 
 # Independent frozen-model evaluation logs and local judge binding
 .optobench-model-eval/
+
+.optobench-evidence-controls/
