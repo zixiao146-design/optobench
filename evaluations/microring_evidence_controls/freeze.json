@@ -1,0 +1,55 @@
+{
+  "base": "12345d0fb312a75b77f30ed0bad2ccd4fc8aac0f",
+  "binding_sha256": "dc8d010ee03c59c9006adbfe7c7e08b183afc9e3b34bdeffb7313bd129669a64",
+  "excluded_keys": 5252,
+  "exclusion_sha256": "9b9d390fd38d02374c981a9a261cee0c003ae1811f50394eb4ac6fa07a0289f1",
+  "files": {
+    "evaluations/microring_evidence_controls/__init__.py": "4b6753ed93ed36a9bfb6bef4f4498ea8fab18a05b3c7ed061eb723e794198434",
+    "evaluations/microring_evidence_controls/__main__.py": "2c49272b24ae0173f7e4c16128b6e0e85c9fc877864cbc011b39f77b29504537",
+    "evaluations/microring_evidence_controls/allocation.py": "2e02298ca77787a99d0aad3f21acea2fe17d0a78210f464dd2560e9a1d963b6f",
+    "evaluations/microring_evidence_controls/analysis.py": "6eb4536ab8960415a20963da35363765ea18ee35490cdf0b82a44431de1c8470",
+    "evaluations/microring_evidence_controls/artifacts.py": "bd10e72f30a73dfa04c8c8cc2d33920ffb370ab6d6c317c79e4203dc27238b74",
+    "evaluations/microring_evidence_controls/common.py": "1aa0c1f988bf27368cb1d31bc5c45396bd136824c004d95fe35a9992aba4af9c",
+    "evaluations/microring_evidence_controls/design.py": "9318d448b47bf710a58357b53dcc7c36817a4e4c180783bfad3073423f6b726c",
+    "evaluations/microring_evidence_controls/freeze.py": "593f48669957688e6bf51fd1c8765c058fb314a19609339e7e32a993fa91fe48",
+    "evaluations/microring_evidence_controls/history.py": "fc751ab1c222a89999b5362ecf88d4b978dbd20bbbc00c6dec77e6f6fe813cb6",
+    "evaluations/microring_evidence_controls/independent.py": "cf4d3b4d7e875cd43d1d535d75c8c56f524235881ffc96081fe8931c1bf298b1",
+    "evaluations/microring_evidence_controls/judge.py": "12c3b9f6dfb1d989f39557cfa578121488167ae51fe3b2586e10a2c6851571d6",
+    "evaluations/microring_evidence_controls/packet.py": "01d91a2bb5b61514b54fa61af66591466c40e595199e133db3b5a3e047baa8f3",
+    "evaluations/microring_evidence_controls/preregistration.md": "e151668b04f6d2686371dd771c8792c3a9c856f616e0d75920210a7d092769ea",
+    "evaluations/microring_evidence_controls/results/design/allocation.csv": "78ce60963acb1c1b21cb533706476d2cab6280c107e5bec5e50a35db48581fbf",
+    "evaluations/microring_evidence_controls/results/design/operating-points.csv": "3301df0c13ae6563a1818cf00d750841900f90fb968e626267cef61184b6598b",
+    "evaluations/microring_evidence_controls/results/design/plan.json": "5844ccf8bfd6f222085cbee05be01c8fabc61b8b6690eec4aa32abda360e5bf1",
+    "evaluations/microring_evidence_controls/rules.py": "1cce12e49898e73d7e72902d8fbfd2556f05a448434c34549f43f0ace23bec39",
+    "evaluations/microring_evidence_controls/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "evaluations/microring_evidence_controls/tests/test_controls.py": "fb31a416041a458a5e6309a33c286da0e9e111ddef33a653c71145a94b42efb8",
+    "evaluations/microring_evidence_controls/trial.py": "e283a38b2471452fa379c4e235ebd0d75aee1a76cc3d5a8784946325584b5692"
+  },
+  "legacy_git_trees": {
+    "benchmarks/microring_v02": "9d387fc1c8eb4cd8725acdfe8e60ee30e7ac8d92",
+    "benchmarks/microring_v03": "457650db73f80c5c5574966122c9f3f7c2b791a1",
+    "evaluations/microring_qwen": "f62251ed237222bc8595fd88709d7786734ef163",
+    "src/optobench/microring": "aed1027733894edbf5ff4253097383e64fd118d2"
+  },
+  "ollama": {
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 160,
+      "seed": 33091,
+      "temperature": 0
+    },
+    "quantization": "Q4_K_M",
+    "think": false,
+    "timeout_s": 36
+  },
+  "prior_freeze": "fe7a3b189c74a1f68ddcd1f0ff9033ea17c25e2fb13dda1c65fce8df74ad743c",
+  "prior_results_tree": "3817acd0c2bbd71f2e85d3749608cda8c20863d6",
+  "records": 456,
+  "screened_stress_candidates": 297,
+  "screening_commitment": "b4e237cac2708392227b9cffcd1573e75e3694c51ec7f0ada65836e26ddf7117",
+  "source_commit": "b891130436344f50af06ddfcbd031eafd8fddcd2",
+  "v03_freeze": "7a8f85fc0bdfa8da20b743d47e46620a74fad3d828e6524436294392916a7634",
+  "v03_results_tree": "f07072fee91005ce9ae528324546bab5d78322a7"
+}
