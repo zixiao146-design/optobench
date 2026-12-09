@@ -75,6 +75,14 @@ def build(source, dest):
     csv_publish(dest/"discordant-devices.csv",devices)
     csv_publish(dest/"split-visibility.csv",visibility)
     csv_publish(dest/"table-reader-effects.csv",factor_effects)
+    stress_cells=[]
+    labels=sorted({r["stress"] for r in data if r["panel"]=="stress"})
+    for condition in labels:
+        subset=Panel([r for r in data if r["stress"]==condition],"stress")
+        for arm in ("A","Min","Qold","Rold","Qsingle","Rsingle","Qextra","Rextra","Qecho"):
+            for metric in ("joint","keep_both","budget_split_recall","visible_split_recall","single_fpr"):
+                stress_cells.append(dict(condition=condition,arm=arm,metric=metric,**subset.metric(arm,metric)[0]))
+    csv_publish(dest/"stress-by-condition.csv",stress_cells)
     print(f"{len(agreement)} paired agreement estimates, {len(devices)} discordant device-comparisons")
 
 
