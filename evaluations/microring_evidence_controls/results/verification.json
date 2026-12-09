@@ -2,6 +2,14 @@
   "binding_sha256": "dc8d010ee03c59c9006adbfe7c7e08b183afc9e3b34bdeffb7313bd129669a64",
   "clean_before_and_after": true,
   "environment_install": "fresh Python 3.13, 14 local cached wheels; PIP_NO_INDEX=1 pip install . -r benchmarks/microring_v02/requirements.txt",
+  "figure_review": {
+    "alignment_findings": 0,
+    "collision_failures": 0,
+    "collision_warnings": 0,
+    "minimum_rendered_font_pt": 8,
+    "panels_checked": 3,
+    "source_sha256": "05ff48a7068635df2f43ceea7117f0dc40bf1e4d8d60a8807b08408ce5c1caf1"
+  },
   "freeze_source_commit": "b891130436344f50af06ddfcbd031eafd8fddcd2",
   "fresh_development_inference": {
     "error": null,
@@ -39,6 +47,19 @@
     "interruption_exit": 130,
     "phase": "modelcal",
     "resume_exit": 0
+  },
+  "postscoring_examples": {
+    "categories_replayed": 5,
+    "checked_commit": "034ec2f3812862704ca1e6d2ebe67235f77a2209",
+    "files_independently_identical": {
+      "examples/budget-only-no-alert.json": "4e34d3e5dcced980202b884741a47c03c5a9cb7cb64655653d6768475c414e58",
+      "examples/index.json": "06090ab32c7533482d75e1e6330ae57d56b9e63699ece6fc963d0202c18a5718",
+      "examples/qwen-only-vs-threshold.json": "3a4577056e4c103190d9f20c0b9cc14a410383bd9db98917a83486ee98fbc670",
+      "examples/rule-split-both-missed.json": "59d241893322350adf95aa3fe211e3776e19d84656ea002b36061a494d50b8ab",
+      "examples/rule-split-gain.json": "9c305a9f786f20202cf06a9aab6dc9c39666ddfd8e5f91486c93f32afb177bca",
+      "probability-verdict.csv": "2fce57ff5a3981f1b0d7a5d1aa7eea5f208fc22579b5cff432111bf9b8cf7d4d"
+    },
+    "input_read_only": true
   },
   "prior_artifacts": {
     "benchmarks/microring_v02": "9d387fc1c8eb4cd8725acdfe8e60ee30e7ac8d92",

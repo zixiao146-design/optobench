@@ -122,3 +122,13 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 独立验收工作树为 /private/tmp/optobench-evidence-verify.N8rwlF/repo。全新 Python 3.13 虚拟环境从本机缓存的 14 个轮子离线执行 README 的 pip install，退出 0，pip check 通过。五组轻量测试分别为 9、4、4、4、5 项，旧 published_scores 与新 smoke 均退出 0。保存了独立检查请求边界、同表决定和逐器件独过的程序，可在收齐分片后从此工作树执行。下一条验收命令为 `python -m evaluations.microring_evidence_controls.checks.clean_review --work /tmp/controls-review --receipt /tmp/controls-review.json`，运行前需让 OPTO_CONTROLS_STATE 指向只读绑定与正式账本。
 
 21:24 进度核查，正式盲评已落盘 241/456 个完整器件组，原始本机请求继续执行，尚未汇总正式成绩。事先固定的稳定性请求和压力组均与主试验共用可恢复账本。完整组数命令为 `find .optobench-evidence-controls/blind -name group.json | wc -l`。进程被正常中断时，接续命令为 `python -u -m evaluations.microring_evidence_controls blind`；本次独立复评接续记录在 .optobench-evidence-controls/independent.log。
+
+## 同表微环对照 H3　正式矩阵和研究结果
+
+上海时间 2026-12-09 20:06:17–22:34:23，blind 退出 0，8,886.56 秒。408 个主器件、48 个压力器件全部完成，1,992/1,992 个不同本机回复、5,640/5,640 个合法会话。主样本分支可解 311，实际充分 309、不足 99，可检分裂 102 且均在现有轨迹可见，另保留 6 个注入边界组。各方法共用的 456 条轨迹合计测量成本 568，正式账本共 68,369,863 字节。结果分支提交 9167cf51ab0f0931b9adcd5966e7239b337c09a0。公开 score、wire、逐组独过、中文表、图的渲染与审核命令均退出 0。冻结的两个科学改进条件均未通过，属于本次正式结果。原表 Qwen 减阈值规则的同覆盖风险差为 +6.20 个百分点，97.5% 区间 [+3.36,+8.93]。扩展 Qwen 召回 0/102，同表规则 102/102。详细分母、边界、原始比例与区间见 evaluations/microring_evidence_controls/report.md 和 tables.md。工程阻塞为无。下一条命令为 `python -m evaluations.microring_evidence_controls verify --receipt /tmp/controls-rescore.json`，使用只读输入。
+
+## 同表微环对照 H4　独立复评、示例与交付
+
+干净工作树 /private/tmp/optobench-evidence-verify.N8rwlF/repo 切至上述结果提交，以 Python 3.13 和缓存轮子离线重新安装，退出 0，5.982 秒。以 `OPTO_CONTROLS_STATE="$QC/readonly-state" python -m evaluations.microring_evidence_controls.checks.clean_review --work "$QC/independent" --receipt "$QC/verification.json"` 运行独立验收（QC 为该工作树的父目录），24 步均退出 0，总计 45.982 秒。原始记录重评耗时 16.133 秒，4,440 份只读原件、全部 5,640 行与 21 个正式输出文件逐字节核对；独立公开算式、候选换序及同序各 84 对、实际输入字段、所有例子均通过。另起一个隔离开发请求，实际推理 5.484 秒，1/1 合法。图中文字、点估计和区间经最终渲染目检；图的对齐、PDF 字号和碰撞检查通过。凭证在 evaluations/microring_evidence_controls/results/verification.json。最初离线清点依赖时遇到缺少 six，按当前冻结环境的实际依赖 tzdata 准备缓存后，干净安装、pip check 和复评全部成功。
+
+评后说明用同一份正式账本补充了阈值规则弃答而 Qwen 独过、规则检出分裂的收益及轨迹不可检的漏报。补充提交 034ec2f3812862704ca1e6d2ebe67235f77a2209。在该提交的干净检出，以只读状态执行 `python -m evaluations.microring_evidence_controls.checks.reader_cases publish --out "$QC/extra-reader-cases"`，逐文件比较与五个事件槽回放均退出 0。正式样本、阈值、提示、原始回复和主表继续使用冻结版本，旧 v0.3 与上一轮正式结果保留原 Git 树。本轮交付为本地 optobench-microring-evidence-controls。无待处理工程阻塞。下一条公开核验命令为 `python -m evaluations.microring_evidence_controls score`。
