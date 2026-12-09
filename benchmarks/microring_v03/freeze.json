@@ -1,0 +1,42 @@
+{
+  "binding_sha256": "1b155f162d9f961bdcf510f2987972af42242f029c076d67adc7e90d552149fa",
+  "files": {
+    "benchmarks/microring_v02/freeze.json": "5966ea83029f9a993180a8ff6448853ba76c0c16b232be1a647de4e5bf710073",
+    "benchmarks/microring_v03/__init__.py": "4df2c3a98afc0726f7d8e9f294b048341a49ae74e6ef6cbafb96a8d7a16d9a49",
+    "benchmarks/microring_v03/__main__.py": "b3884c43387534bd6b73bbd26b6ddb54b8588d71c09baff75a2fee6797bfce06",
+    "benchmarks/microring_v03/analysis.py": "a4b3b2ce1f7edb781306f27f6b4b91a163d38fa586605cd52066588c3d768d8a",
+    "benchmarks/microring_v03/design.py": "be74cafeac553f2f080aa14653f34ff1e184422a0388f0e568f4362df9352695",
+    "benchmarks/microring_v03/devices.py": "2810fa04e407439dd02000b38af6cd84d7354fa9abc4cbaf8c068d4f99bbdddb",
+    "benchmarks/microring_v03/figures.py": "8cb389f3823d84a9b589266ea9deaf42b29b44167a2141cd41e1b15d38f07b06",
+    "benchmarks/microring_v03/history.py": "55660c78776efecdf5ab7f1e892f490c7a859d75e965f5560a4c55959fde74b7",
+    "benchmarks/microring_v03/judge.py": "d0ebd66b3527f9cbfcb79c8b899acb32c8be5aac2b770fc21bf5d17e79bafb20",
+    "benchmarks/microring_v03/lock.py": "d334705d04961649f80c224a096040494528cc81e3fee587a8967d3ba679577b",
+    "benchmarks/microring_v03/matrix.py": "cdadc0ea2d2ed850ec02b93cf9870ba1b2c305ce77d5d9dc152fd151bc8f6da6",
+    "benchmarks/microring_v03/measured.py": "14131d752e59c860f28b20f82f8abc4604ce2f19453deecae2287ce043bb6386",
+    "benchmarks/microring_v03/model_trial.py": "f9418cfca88d4bbbe039927930c147af547d4877f6c99493168692f6ca02714b",
+    "benchmarks/microring_v03/participant.py": "a3f65c9cc61f18dc499a52e309701d3abaaa428bd6542fa5a83c90db4d08de2d",
+    "benchmarks/microring_v03/protocol.py": "aba2ea0949a6b0ba2aa783eafc5f324142d543e639ef6bc7d681d891eb64b051",
+    "benchmarks/microring_v03/results/design/calibration-grid.csv": "beef1af7963faec0643eb3657ffde447ba050dc20e7ebdc66a9f047d0c4f0ef7",
+    "benchmarks/microring_v03/results/design/development-candidates.csv": "5286a54357826db59e61e9ca96efd4d4009ef127403f48ebf25e17c4c2457aa9",
+    "benchmarks/microring_v03/results/design/measured-pilot.json": "954f48b78256cef5caa797438e729d7689531186ee4f47464d4a5cbd53aebe96",
+    "benchmarks/microring_v03/results/design/pilot.csv": "9585f988ff48fd19aea36ea0fedc9182c12a000dea72455f0d4fec91cd497934",
+    "benchmarks/microring_v03/results/design/selected.json": "6ef0a63a6c76d3d79be397433f3de9802e3e90b5ce7a55127e7e5dc7e4af860d",
+    "benchmarks/microring_v03/results/design/validation-candidates.csv": "b959d1e915c6171f17fff2592dd9df4a0288da0a94f357417be2b4080e41b7d9",
+    "benchmarks/microring_v03/resume.py": "c5a877178af35f627c4c40cc4374a8688642debd137ba0c38e23184ad3f76b6d",
+    "benchmarks/microring_v03/settings.py": "fb3c43256c67f3cf1adf95ab6581e61e683c60e29acf165721340bd5eaabe5b6",
+    "benchmarks/microring_v03/submission.py": "b04e57720af763d675c07ecf34af0da083d26311d1feef9dc02b2d1f61491833",
+    "benchmarks/microring_v03/terminal_stats.py": "40375c776c737fff6d5b43ed86fe3d1b713895b073d3b0a876cfa2e133289cef",
+    "benchmarks/microring_v03/tests/test_benchmark.py": "9bd2038d47fc31fe446e71b369170ce8000769d27a219563efb949930a6b2a36",
+    "docs/v0.3/data-card.md": "cb3d9ef7ad49c1f8788ea6e1e57a53ab2486dd0e7d55dbdbd0fe58e4338a7068",
+    "docs/v0.3/preregistration.md": "d5e0bcb4f245086ff38537f7fca1b7784adc6732b01230f4259e05f92412c72a",
+    "docs/v0.3/protocol.md": "517e82761fd68b0566cd31d702d0b7ca60cdff635f8ff7ca265afc7f86bc14b6",
+    "examples/microring_v03.py": "1090ebfee3d389fa3686c021fccd803aa7edd4a2916baa45425755961a268dcf"
+  },
+  "mapping": {
+    "external": "ebcfdd11502568d5e0cf6759fe3897822b0c1f93c319eafc8a7ff952f915ebbc",
+    "sealed": "810621f6737ae905c590455485285356e99261081a801d16ff1a2343b6ed70a1"
+  },
+  "protocol": "0.3",
+  "source_commit": "ccd84c21413a3f5cdefeb124a192125ae1f0ef25",
+  "v02_sha256": "f705c7e4ec3bba6ce964649ac451a05c2e40e3ea5bba0e9e4f04c953d3c452b7"
+}
