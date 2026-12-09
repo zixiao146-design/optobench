@@ -1,0 +1,28 @@
+{
+  "allocation_sha256": "74b5c2855fdab3ceff095d32c056839c5c07c263a1fde26efbd7a3ae7624241f",
+  "binding_sha256": "c46b85bcab5f6a284b6a67cfcbe83b9892f99ba1782a025d26e895724ca652bb",
+  "excluded_generator_keys_checked": 4144,
+  "files": {
+    "evaluations/microring_qwen/__init__.py": "51abb29a402b0f85556a9641962349a8b55fbd2aa6613d0c230cebee55ef40fc",
+    "evaluations/microring_qwen/__main__.py": "ac5520243cf6a9f543ade48750ff786a4b96b70eb42d511048bddd31a61fa7ba",
+    "evaluations/microring_qwen/adjudicate.py": "4302f81a339570249a889ef4ee4c4d6558054ff9973d45777a1234d96e9ec974",
+    "evaluations/microring_qwen/allocation.py": "79dccec9c929b1c3dd0f070d7035b5f65ebc7667b94d705ca8489b293310e4df",
+    "evaluations/microring_qwen/artifacts.py": "691eba5354c7beec9e6f021af5a5ae4d95c823b13a9f0f067f55c2b90b896c6f",
+    "evaluations/microring_qwen/common.py": "573589a106481619e29d4217189e041b4c342524779bc6b8232be7565be4d3c7",
+    "evaluations/microring_qwen/design.py": "e22eae55e8c49e1af0389197e4fbae168fa3eafe828820064a61f09f8dc47d1f",
+    "evaluations/microring_qwen/experiment.py": "0b50dd493cfdce7ca07b3ed92ad4d9e8ed9eb5cf46e3d95f19b415c1421395e6",
+    "evaluations/microring_qwen/history.py": "975a6bd827c73863e61eae4029cbdf167b25bfd0c59667bc215ae51a589e8a30",
+    "evaluations/microring_qwen/lock.py": "e0eb819da244a4380078ad981f93f419fb5ab2f2f48167f1560779942acba0de",
+    "evaluations/microring_qwen/messages.py": "4c9c2a02e9ab179300e23eadaff44d113db6030dd1fbddf4a61d5f8a4e1956b3",
+    "evaluations/microring_qwen/preregistration.md": "6a825a86544692e1c09cbaaa6d8a6316e46f07983549e8343ea401b94cc4ca95",
+    "evaluations/microring_qwen/prompts.json": "8b757b65202c8bdeb19c13be8bb994a586d52f74f8df0c3a2e5d2672d9368a80",
+    "evaluations/microring_qwen/results/design/allocation.csv": "40d6aae1aa63f789d43e72705f6f099ae736272ef23f0a13fe69b7e0a03eed6c",
+    "evaluations/microring_qwen/results/design/plan.json": "5b40b1a040c46d13903315693c52f32ecd44b1420730bb6f1477a86b67417a71",
+    "evaluations/microring_qwen/statistics.py": "eaa82d3771645fad06560ce275d6bf90d3fd12a4b577d5818855584f6753ee4c",
+    "evaluations/microring_qwen/tests/test_eval.py": "3b39afa5ad2726c098e686ac998ef1e3def7c7c9f632d9e8750e134f62ec20be"
+  },
+  "groups": 378,
+  "source_commit": "e0f1622ee05f468b7757fdd998944df6ce1fab04",
+  "v03_base": "44bb9e5f97ab38882d2bba390046cdb5e66ea2b9",
+  "v03_freeze_sha256": "7a8f85fc0bdfa8da20b743d47e46620a74fad3d828e6524436294392916a7634"
+}
