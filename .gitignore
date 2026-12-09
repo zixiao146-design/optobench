@@ -16,3 +16,6 @@ dist/
 # v0.3 judge bindings, per-session shards and verification checkouts
 .optobench-v03/
 .venv-v03/
+
+# Independent frozen-model evaluation logs and local judge binding
+.optobench-model-eval/

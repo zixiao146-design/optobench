@@ -1,0 +1,113 @@
+{
+  "eligible_groups": 15,
+  "matched": [
+    {
+      "counts": {
+        "both": 4,
+        "neither": 1,
+        "only_first": 10,
+        "only_second": 0
+      },
+      "first": "A",
+      "group_ids": {
+        "both": [
+          "H01",
+          "H04",
+          "H05",
+          "H11"
+        ],
+        "neither": [
+          "H20"
+        ],
+        "only_first": [
+          "H02",
+          "H03",
+          "H07",
+          "H08",
+          "H09",
+          "H12",
+          "H15",
+          "H16",
+          "H19",
+          "H21"
+        ],
+        "only_second": []
+      },
+      "second": "B"
+    },
+    {
+      "counts": {
+        "both": 11,
+        "neither": 0,
+        "only_first": 3,
+        "only_second": 1
+      },
+      "first": "A",
+      "group_ids": {
+        "both": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H09",
+          "H11",
+          "H12",
+          "H15",
+          "H19",
+          "H21"
+        ],
+        "neither": [],
+        "only_first": [
+          "H07",
+          "H08",
+          "H16"
+        ],
+        "only_second": [
+          "H20"
+        ]
+      },
+      "second": "select"
+    },
+    {
+      "counts": {
+        "both": 4,
+        "neither": 3,
+        "only_first": 8,
+        "only_second": 0
+      },
+      "first": "select",
+      "group_ids": {
+        "both": [
+          "H01",
+          "H04",
+          "H05",
+          "H11"
+        ],
+        "neither": [
+          "H07",
+          "H08",
+          "H16"
+        ],
+        "only_first": [
+          "H02",
+          "H03",
+          "H09",
+          "H12",
+          "H15",
+          "H19",
+          "H20",
+          "H21"
+        ],
+        "only_second": []
+      },
+      "second": "B"
+    }
+  ],
+  "passes": {
+    "A": 14,
+    "B": 4,
+    "select": 12
+  },
+  "valid": 63
+}

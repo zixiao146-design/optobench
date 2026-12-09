@@ -72,3 +72,13 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 从干净检出 9bb23d2e218b491893233f5b627117a92f236dd7 的同一冻结代码安装全新 Python 3.13 环境，使用只读绑定、分片、解包原档。独立重新生成新模拟与实测，退出 0，用时 46.10、76.56 s，逐文件 diff 均退出 0。verify --workers 8 用时 69.68 s，退出 0；封存 14、实测 3、外部 2 个文件一致。v0.1 replay-run --suite full 7,680 条、v0.2 verify --suite sealed --workers 6 的 26,928 条旧轨迹也退出 0。付费、主动停测和一次随机封存配题的第三方进程与独立 score 均退出 0。完整数字与复跑命令见 docs/v0.3/report.md 和 benchmarks/microring_v03/results/verification.json。退出 −15 是刻意注入的中断。无待处理工程阻塞。科学限制为真实空端口、独立芯片、弱分裂及固定覆盖下的排序收益。交付仅在本地 optobench-v0.3，保留原分支及用户未跟踪文件。
 
 下一条独立核验命令为 python -m benchmarks.microring_v03 verify --workers 8。首轮本地交付止于微环。
+
+# 冻结 v0.3 后的本地 Qwen 参评
+
+## E0 起点与公开分母
+
+起点及原本地分支为 optobench-v0.3 / 44bb9e5f97ab38882d2bba390046cdb5e66ea2b9，新分支 optobench-v03-model-eval。用户未跟踪 README 副本独立保留。v0.3 两套本地绑定与冻结摘要已校验，Ollama 0.40.21 回读到 2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd。新增研究位于 evaluations/microring_qwen，私有请求日志位于 .optobench-model-eval。旧数据及结果仅读。三代 unittest discover 依次通过 9、4、4 项；旧 smoke 分别为 120 次会话、24 组、44 组（4,650 次会话，1.96 s），退出码均为 0。使用 OPTOBENCH_V03_RUNS 和 OPTOBENCH_V03_RESULTS 将本次 smoke 重定向到新的本地目录。原 score --fixture paid/stop 均退出 0，用时各 0.002 s。停测例合法、联合通过字段为 false、p_under 0.5、费用 0，联合率分母排除该题。下一条命令为 python -m evaluations.microring_qwen history。
+
+## E1 已知 21 组历史诊断
+
+重放全部历史三路会话，合法 63/63，可解 15，数值终端 14/15、模型选测 12/15、模型终端 4/15。数值和模型终端共享逐题读数，四格为 4、10、0、1。10 个数值独过组中有 5 个模型错判、5 个有证据仍弃答。表中字段可重叠。21/21 个原终端完整请求从原公开题面和拟合器重新构建后匹配历史请求 SHA-256。结果在 evaluations/microring_qwen/results/history。阻塞为无。下一条命令为 python -m evaluations.microring_qwen pilot。
