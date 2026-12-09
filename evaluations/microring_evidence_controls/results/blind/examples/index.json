@@ -1,0 +1,47 @@
+{
+  "branch_vs_min-both_wrong": {
+    "group": "1fdf854fb784f1173d",
+    "main_events": 24,
+    "stress_events": 3
+  },
+  "branch_vs_min-gain": {
+    "group": null,
+    "main_events": 0,
+    "stress_events": 0
+  },
+  "branch_vs_min-regression": {
+    "group": "0e2675db96a112e900",
+    "main_events": 24,
+    "stress_events": 3
+  },
+  "dual-both_wrong": {
+    "group": "00a7b954503f833b50",
+    "main_events": 25,
+    "stress_events": 6
+  },
+  "dual-gain": {
+    "group": "23253e0a7d4e41ad1e",
+    "main_events": 6,
+    "stress_events": 3
+  },
+  "dual-regression": {
+    "group": "01ca9662c5728f8d41",
+    "main_events": 16,
+    "stress_events": 3
+  },
+  "split-both_wrong": {
+    "group": "038164a77d7ebc6d28",
+    "main_events": 102,
+    "stress_events": 18
+  },
+  "split-gain": {
+    "group": null,
+    "main_events": 0,
+    "stress_events": 0
+  },
+  "split-regression": {
+    "group": null,
+    "main_events": 0,
+    "stress_events": 0
+  }
+}

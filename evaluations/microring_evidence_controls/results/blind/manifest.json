@@ -1,0 +1,32 @@
+{
+  "calls": 1992,
+  "groups": 456,
+  "incremental_numeric_content_with_guard": false,
+  "primary_recall_with_guard": false,
+  "primary_risk": false,
+  "score_sha256": "8a46a4867c0a827eead67d8298a2bca76ab61ef184e2e8a589a0aef452ac32b3",
+  "sessions": 5640,
+  "totals": {
+    "main": {
+      "all": 408,
+      "boundary": 6,
+      "budget_split": 102,
+      "eligible": 311,
+      "insufficient": 99,
+      "single": 300,
+      "sufficient": 309,
+      "visible_in_budget": 102
+    },
+    "stress": {
+      "all": 48,
+      "boundary": 6,
+      "budget_split": 18,
+      "eligible": 30,
+      "insufficient": 18,
+      "single": 24,
+      "sufficient": 30,
+      "visible_in_budget": 12
+    }
+  },
+  "valid": 5640
+}

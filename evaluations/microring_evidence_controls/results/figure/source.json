@@ -1,0 +1,22 @@
+{
+  "metrics": [
+    "keep_both",
+    "budget_split_recall",
+    "single_fpr"
+  ],
+  "panel": "main",
+  "readers": [
+    "Qold",
+    "Rold",
+    "Qextra",
+    "Rextra",
+    "Qecho",
+    "Qsingle",
+    "Rsingle",
+    "Min"
+  ],
+  "sha256": "05ff48a7068635df2f43ceea7117f0dc40bf1e4d8d60a8807b08408ce5c1caf1",
+  "source": "results/blind/performance.csv",
+  "weight": "frozen v0.3 cell weights",
+  "whiskers": "95% stratified paired bootstrap, independent physical groups"
+}

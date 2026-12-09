@@ -1,0 +1,90 @@
+{
+  "distinct_response_times": 1992,
+  "extra_echo_equal_rendered_bytes": 456,
+  "extra_minus_echo_tokens_min_mean_max": [
+    -10,
+    31.888157894736842,
+    61
+  ],
+  "native_and_common_arrays_equal": 447,
+  "native_and_common_joint_equal": 456,
+  "rendered_bytes_mean": {
+    "Qecho": 8318.666666666666,
+    "Qecho_repeat": 8110.714285714285,
+    "Qecho_swap": 8110.714285714285,
+    "Qextra": 8318.666666666666,
+    "Qextra_repeat": 8110.714285714285,
+    "Qextra_swap": 8110.714285714285,
+    "Qold": 6926.833333333333,
+    "Qold_repeat": 6723.428571428572,
+    "Qold_swap": 6723.428571428572,
+    "Qsingle": 7022.877192982456,
+    "Qsingle_repeat": 6912.952380952381,
+    "Qsingle_swap": 6912.952380952381
+  },
+  "requests": 1992,
+  "same_packet_all_readers": 456,
+  "tokens": {
+    "Qecho": [
+      3834,
+      4570.429824561404,
+      7016
+    ],
+    "Qecho_repeat": [
+      3846,
+      4407.142857142857,
+      5210
+    ],
+    "Qecho_swap": [
+      3846,
+      4407.142857142857,
+      5210
+    ],
+    "Qextra": [
+      3831,
+      4602.31798245614,
+      7063
+    ],
+    "Qextra_repeat": [
+      3842,
+      4429.9047619047615,
+      5242
+    ],
+    "Qextra_swap": [
+      3842,
+      4429.9047619047615,
+      5242
+    ],
+    "Qold": [
+      3447,
+      4185.642543859649,
+      6629
+    ],
+    "Qold_repeat": [
+      3459,
+      4021.4761904761904,
+      4823
+    ],
+    "Qold_swap": [
+      3459,
+      4021.4761904761904,
+      4823
+    ],
+    "Qsingle": [
+      3542,
+      4039.092105263158,
+      6166
+    ],
+    "Qsingle_repeat": [
+      3554,
+      3925.0476190476193,
+      4402
+    ],
+    "Qsingle_swap": [
+      3554,
+      3925.0476190476193,
+      4402
+    ]
+  },
+  "truncation_failures": {}
+}
