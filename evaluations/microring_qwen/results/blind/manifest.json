@@ -1,0 +1,25 @@
+{
+  "arms": {
+    "A": 378,
+    "B": 378,
+    "Brepeat": 21,
+    "Bswap": 21,
+    "C": 378,
+    "Crepeat": 21,
+    "Cswap": 21,
+    "D": 378,
+    "Drepeat": 21,
+    "Dswap": 21,
+    "select": 21
+  },
+  "eligible": 298,
+  "groups": 378,
+  "main_groups_same_evidence": 378,
+  "primary_pass": true,
+  "protocol_failures": 0,
+  "same_interface_field": 368,
+  "same_interface_joint": 378,
+  "score_sha256": "8d15af951df51af76aa6cb45be7d39bdb76fc4682260b6086698e1ebef0251d7",
+  "secondary_confirmed": true,
+  "sessions": 1659
+}

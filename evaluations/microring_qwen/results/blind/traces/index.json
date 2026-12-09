@@ -1,0 +1,23 @@
+{
+  "failure": {
+    "criterion": "B passes, C fails",
+    "group": "28f64a86e41105ed",
+    "matching_events": 6,
+    "preferred_events": 6,
+    "published": true
+  },
+  "selection": {
+    "criterion": "purchase makes phase unaffordable and eliminates a feasible disambiguation",
+    "group": "2a80eea090af6c81",
+    "matching_events": 1,
+    "preferred_events": 1,
+    "published": true
+  },
+  "success": {
+    "criterion": "C passes, B fails",
+    "group": "00229fe4422a9fb7",
+    "matching_events": 142,
+    "preferred_events": 142,
+    "published": true
+  }
+}
