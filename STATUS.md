@@ -88,3 +88,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 在本地执行 `python -m evaluations.microring_qwen pilot`、`promptcheck` 和 `design` 对应的 execute/choose 入口。21 个开发参数组、11 个独立提示检查组，以及 1,008 个纯数值设计组均完成，退出 0。75 次真实模型调用的墙钟均值 5.402 秒、P90 7.500 秒，总请求用时 405.16 秒。开发可解 14 组中，C/B 结果不一致 8/14。按两小时推理预算选定 378 个正式组，预计自然可解 299.5、有效 291.2，配对差 95% 区间预计半宽 9.44 个百分点。逐层配额和精度公式见 evaluations/microring_qwen/results/design。开发过程中对首个运行发 SIGINT，进程完成第 6 组后退出 130；恢复至 21/21，原有 30 个请求、响应和分片文件的 SHA-256 均一致。第一次比对快照时漏写 pilot 相对目录，命令退出 1，补全路径后比对退出 0。此次属于收据路径问题，模型调用顺序与数据完整。
 
 `python -m unittest discover -s evaluations/microring_qwen/tests -v` 4 项通过。已验证原请求、换序恒等、单点独立漂移、双解分母、失败留在分母和配对分组。用开发分数在临时目录走通出表及绘图，此次工程检查结果不进入研究数据。正式实验以每层 2/3/4 等分、每组一器件的设计运行。现有阻塞为资源下预估半宽超过 8 个百分点，按预注册保留实际区间。下一条命令为 `python -m evaluations.microring_qwen freeze`，提交冻结清单后执行 `python -m evaluations.microring_qwen blind`。
+
+## E3 已冻结并启动本机正式推理
+
+预注册提交 e0f1622ee05f468b7757fdd998944df6ce1fab04，绑定冻结提交 b48642e079d1b0a671497c31bd7f8b95194ebc67。freeze 退出 0，用时约 0.5 秒。正式绑定摘要 c46b85bcab5f6a284b6a67cfcbe83b9892f99ba1782a025d26e895724ca652bb，对 4,144 个既有和开发生成键完成排重。378 个正式组的组号、预算、顺序及次要子集均在首次请求前锁定。
+
+从仓库根目录以 `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv-v02/bin/python -u -m evaluations.microring_qwen blind > .optobench-model-eval/blind.log 2>&1` 开始推理，进度按组提交。只查看计数直至完成全部组，推理过程中不改样本或提示。独立工作树 /private/tmp/optobench-qwen-verify.8XM8mQ/repo 在 b48642e 干净检出并新建 Python 3.13 环境，安装及原三代测试、研究回归、两份公开例重放均退出 0。下游公开复演工具另用 11 个提示核查组完成实测。裁判独立复评的下一条命令为 `python -m evaluations.microring_qwen verify --receipt /tmp/optobench-qwen-rescore.json`，输入需为完整正式分片。
