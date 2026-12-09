@@ -2,7 +2,7 @@
 
 微环给出的同一批读数，数值终端、原 Qwen、看到两候选残差表的 Qwen、看到同格式读数复述的 Qwen 会作出怎样的判断？A–D 共享预算、动作轨迹与公开拟合器，一个物理组在主比较中只计一次。正式输入和回复均来自本机 Ollama；结果目录与 v0.3 基准独立。
 
-[第一次看懂一道微环题](first-case.md) · [已知 21 组的逐项诊断](historical-diagnosis.md) · [确认性问题与冻结条件](preregistration.md) · [冻结清单](freeze.json) · [中文研究报告](report.md)
+[第一次看懂一道微环题](first-case.md) · [已知 21 组的逐项诊断](historical-diagnosis.md) · [确认性问题与冻结条件](preregistration.md) · [冻结清单](freeze.json) · [中文研究报告](report.md) · [分阶段结果与区间](tables.md)
 
 ## 安装与公开复演
 
@@ -15,6 +15,7 @@ python -m pip install . -r benchmarks/microring_v02/requirements.txt
 python -m evaluations.microring_qwen example
 python -m unittest discover -s evaluations/microring_qwen/tests -v
 python -m evaluations.microring_qwen.checks.published_scores
+python -m evaluations.microring_qwen.checks.decisions
 python -m evaluations.microring_qwen.checks.public_trace success
 python -m evaluations.microring_qwen.checks.public_trace failure
 python -m evaluations.microring_qwen.checks.public_trace selection

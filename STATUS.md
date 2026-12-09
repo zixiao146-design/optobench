@@ -94,3 +94,15 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 预注册提交 e0f1622ee05f468b7757fdd998944df6ce1fab04，绑定冻结提交 b48642e079d1b0a671497c31bd7f8b95194ebc67。freeze 退出 0，用时约 0.5 秒。正式绑定摘要 c46b85bcab5f6a284b6a67cfcbe83b9892f99ba1782a025d26e895724ca652bb，对 4,144 个既有和开发生成键完成排重。378 个正式组的组号、预算、顺序及次要子集均在首次请求前锁定。
 
 从仓库根目录以 `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv-v02/bin/python -u -m evaluations.microring_qwen blind > .optobench-model-eval/blind.log 2>&1` 开始推理，进度按组提交。只查看计数直至完成全部组，推理过程中不改样本或提示。独立工作树 /private/tmp/optobench-qwen-verify.8XM8mQ/repo 在 b48642e 干净检出并新建 Python 3.13 环境，安装及原三代测试、研究回归、两份公开例重放均退出 0。下游公开复演工具另用 11 个提示核查组完成实测。裁判独立复评的下一条命令为 `python -m evaluations.microring_qwen verify --receipt /tmp/optobench-qwen-rescore.json`，输入需为完整正式分片。
+
+## E4 正式 A–D、扰动和选测
+
+本机实际运行 `python -m evaluations.microring_qwen blind`，2026-12-09 15:46:38 至 17:38:36（上海时间），退出 0，墙钟 6,717.27 秒。378 个独立参数组全部落盘，预算 2/3/4 各 126 组，开局可解 298，实际证据充分 292。1,659 个会话全部合法，1,300 个本地模型请求均有原始响应。A/B/C/D 的自然联合通过数为 267、126、262、178，分母均为 298。C−B 加权差 +45.80 个百分点，95% 区间 [40.10, 51.43]；C−D 为 +28.47 [24.01, 33.55]。C 的无依据唯一归因 32/86，36/36 个可检分裂漏报。换序 B/C/D 判定分别改变 8/21、4/21、4/21，同序复问对应为 0/21。正式轨迹、公开输入、风险–覆盖图与表位于 evaluations/microring_qwen/results/blind，原包位于 .optobench-model-eval/blind。冻结样本数、提示、阈值和代码哈希全部保持一致。正式结果本地提交 2f0081a34cb78c8a77b762e3f1c0e3fa8c2f955b。工程阻塞为无。下一条命令为 `python -m evaluations.microring_qwen verify --receipt /tmp/optobench-qwen-rescore.json`。
+
+## E5 干净检出、真实新请求与本地交付
+
+在 /private/tmp/optobench-qwen-verify.8XM8mQ/repo 检出上述结果提交，全新 Python 3.13 环境重装成功，私有绑定和全部正式分片复制后设为只读。冻结回复重算 378 组、1,659 个会话，verify 进程墙钟 9.583 秒，2,978 个原始文件承诺、16 个正式输出逐字节一致。独立计算程序再从公开 CSV 核对 5 个配对四格和区间以及 16 个分母。1,300 个输入全部通过可见边界检查；三条选择规则指定的成功、失败、错买轨迹都完成公开与裁判两种复演。隔离组新发 1 个本机请求，4.954 秒得到合法答复。`verify`、`checks.published_scores`、`checks.requests`、`replay`、`checks.public_trace`、`live` 等 18 步均退出 0。收据记录各条命令、耗时与哈希，见 evaluations/microring_qwen/results/verification.json。
+
+用同一干净检出再跑 v0.1、v0.2、v0.3 的 smoke，退出码均为 0，墙钟分别为 0.84、1.25、3.36 秒。分别覆盖 8 题的 120 个会话、24 组以及 44 组的 4,650 个会话。v0.1 使用 OPTOBENCH_JUDGE_DIR 及 --out，v0.2 使用 OPTOBENCH_V02_STATE 和 --local-report，v0.3 使用自己的 RUNS/RESULTS 目录。工作根的旧 .venv-v02 查询 v0.1 --help 时缺少已安装的 optobench，退出 1；按 README 在上述新环境安装后，帮助与实际 smoke 均成功。原三代 9/4/4 项测试及新的 4 项协议回归均通过。
+
+中文报告、入门题、分阶段表和重跑命令在 evaluations/microring_qwen/report.md、first-case.md、tables.md、README.md。新增模拟结果支持证据表改善分支判断，并定位到无依据唯一归因、排序敏感性和分裂漏报。真实芯片的绝对参考与跨芯片推广仍缺少新数据。项目仅交付本地 optobench-v03-model-eval，main 与 v0.3 基线均保留原提交。定向耦合器继续封存。下一条可执行的公开核验命令为 `python -m evaluations.microring_qwen.checks.published_scores`。

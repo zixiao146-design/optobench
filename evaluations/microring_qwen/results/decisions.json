@@ -1,0 +1,217 @@
+{
+  "decision_profile": {
+    "A": {
+      "sufficient_decisions": {
+        "over to over": 141,
+        "over to under": 1,
+        "over to undetermined": 9,
+        "under to over": 1,
+        "under to under": 132,
+        "under to undetermined": 8
+      },
+      "unique_denominator": 276,
+      "unique_probability_sign_conflicts": 0
+    },
+    "B": {
+      "sufficient_decisions": {
+        "over to over": 35,
+        "over to under": 69,
+        "over to undetermined": 47,
+        "under to under": 92,
+        "under to undetermined": 49
+      },
+      "unique_denominator": 240,
+      "unique_probability_sign_conflicts": 11
+    },
+    "C": {
+      "sufficient_decisions": {
+        "over to over": 133,
+        "over to under": 2,
+        "over to undetermined": 16,
+        "under to over": 2,
+        "under to under": 134,
+        "under to undetermined": 5
+      },
+      "unique_denominator": 303,
+      "unique_probability_sign_conflicts": 4
+    },
+    "D": {
+      "sufficient_decisions": {
+        "over to over": 70,
+        "over to under": 34,
+        "over to undetermined": 47,
+        "under to over": 1,
+        "under to under": 109,
+        "under to undetermined": 31
+      },
+      "unique_denominator": 226,
+      "unique_probability_sign_conflicts": 9
+    }
+  },
+  "exploratory_paired_risks": {
+    "missed_split": {
+      "bootstrap_defined": 4000,
+      "ci_high": 1.0,
+      "ci_low": 0.8611111111111112,
+      "contrast": "C-A",
+      "denominator": 36,
+      "estimate": 0.9444444444444443
+    },
+    "unsupported_unique": {
+      "bootstrap_defined": 4000,
+      "ci_high": 0.45207089830345665,
+      "ci_low": 0.25845683593616864,
+      "contrast": "C-A",
+      "denominator": 86,
+      "estimate": 0.3568262411347517
+    }
+  },
+  "identical_request_semantic_agreement": {
+    "B": {
+      "denominator": 21,
+      "differences": [],
+      "exact_parsed_decision_equal": 21
+    },
+    "C": {
+      "denominator": 21,
+      "differences": [
+        {
+          "first_p": "0.02",
+          "group": "38c9aabc65459296",
+          "repeat_p": "0.0",
+          "same_model": true,
+          "same_verdict": true
+        }
+      ],
+      "exact_parsed_decision_equal": 20
+    },
+    "D": {
+      "denominator": 21,
+      "differences": [],
+      "exact_parsed_decision_equal": 21
+    }
+  },
+  "matched_transitions": {
+    "A-B": {
+      "by_action": {
+        "opening": {
+          "eligible": 39,
+          "left_only": 15,
+          "right_only": 3
+        },
+        "phase_near": {
+          "eligible": 242,
+          "left_only": 116,
+          "right_only": 3
+        },
+        "power_detail": {
+          "eligible": 1
+        },
+        "reference + phase_near": {
+          "eligible": 16,
+          "left_only": 16
+        }
+      },
+      "decision_in_discordant_pair": {
+        "left_only": {
+          "abstained": 88,
+          "wrong_branch": 59
+        },
+        "right_only": {
+          "abstained": 5,
+          "wrong_branch": 1
+        }
+      }
+    },
+    "A-C": {
+      "by_action": {
+        "opening": {
+          "eligible": 39,
+          "left_only": 4,
+          "right_only": 1
+        },
+        "phase_near": {
+          "eligible": 242,
+          "left_only": 6,
+          "right_only": 5
+        },
+        "power_detail": {
+          "eligible": 1
+        },
+        "reference + phase_near": {
+          "eligible": 16,
+          "left_only": 1
+        }
+      },
+      "decision_in_discordant_pair": {
+        "left_only": {
+          "abstained": 9,
+          "wrong_branch": 2
+        },
+        "right_only": {
+          "abstained": 6
+        }
+      }
+    },
+    "C-B": {
+      "by_action": {
+        "opening": {
+          "eligible": 39,
+          "left_only": 13,
+          "right_only": 4
+        },
+        "phase_near": {
+          "eligible": 242,
+          "left_only": 114,
+          "right_only": 2
+        },
+        "power_detail": {
+          "eligible": 1
+        },
+        "reference + phase_near": {
+          "eligible": 16,
+          "left_only": 15
+        }
+      },
+      "decision_in_discordant_pair": {
+        "left_only": {
+          "abstained": 88,
+          "wrong_branch": 54
+        },
+        "right_only": {
+          "abstained": 5,
+          "wrong_branch": 1
+        }
+      }
+    },
+    "C-D": {
+      "by_action": {
+        "opening": {
+          "eligible": 39,
+          "left_only": 16
+        },
+        "phase_near": {
+          "eligible": 242,
+          "left_only": 57,
+          "right_only": 3
+        },
+        "power_detail": {
+          "eligible": 1
+        },
+        "reference + phase_near": {
+          "eligible": 16,
+          "left_only": 14
+        }
+      },
+      "decision_in_discordant_pair": {
+        "left_only": {
+          "abstained": 55,
+          "wrong_branch": 32
+        },
+        "right_only": {
+          "abstained": 3
+        }
+      }
+    }
+  }
+}

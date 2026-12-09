@@ -1,0 +1,427 @@
+{
+  "binding_and_original_packets_read_only": true,
+  "checked_out_clean": true,
+  "clean_original_smokes": {
+    "v01": {
+      "cases": 8,
+      "command": "OPTOBENCH_JUDGE_DIR=\"$qc/extra-v01-judge\" python benchmarks/microring/run.py --suite smoke --out \"$qc/extra-v01\"",
+      "exit": 0,
+      "expert_accepted": true,
+      "sessions": 120,
+      "wall_seconds": 0.84
+    },
+    "v02": {
+      "command": "OPTOBENCH_V02_STATE=\"$qc/extra-v02\" python -m benchmarks.microring_v02 run --suite smoke --workers 2 --local-report",
+      "exit": 0,
+      "groups": 24,
+      "shards": 2,
+      "wall_seconds": 1.25
+    },
+    "v03": {
+      "command": "OPTOBENCH_V03_RUNS=\"$qc/extra-v03-runs\" OPTOBENCH_V03_RESULTS=\"$qc/extra-v03-results\" python -m benchmarks.microring_v03 smoke --workers 2",
+      "exit": 0,
+      "groups": 44,
+      "sessions": 4650,
+      "wall_seconds": 3.36
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "switch",
+        "--detach",
+        "2f0081a34cb78c8a77b762e3f1c0e3fa8c2f955b"
+      ],
+      "exit": 0,
+      "seconds": 0.019,
+      "step": "checkout-results"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "--force-reinstall",
+        "--no-deps",
+        "."
+      ],
+      "exit": 0,
+      "seconds": 1.448,
+      "step": "install-results"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evaluations/microring_qwen/tests",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.907,
+      "step": "regression"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "example"
+      ],
+      "exit": 0,
+      "seconds": 0.49,
+      "step": "fixture-replay"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "verify",
+        "--receipt",
+        "$qc/raw-rescore.json"
+      ],
+      "exit": 0,
+      "seconds": 9.583,
+      "step": "raw-rescore"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.published_scores",
+        "--out",
+        "$qc/public-calculation.json"
+      ],
+      "exit": 0,
+      "seconds": 0.328,
+      "step": "public-calculation"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.requests",
+        "--out",
+        "$qc/request-boundaries.json"
+      ],
+      "exit": 0,
+      "seconds": 0.7,
+      "step": "request-boundaries"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.tables"
+      ],
+      "exit": 0,
+      "seconds": 0.255,
+      "step": "public-tables"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "replay",
+        "--trace",
+        "success"
+      ],
+      "exit": 0,
+      "seconds": 0.548,
+      "step": "trace-success"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.public_trace",
+        "success"
+      ],
+      "exit": 0,
+      "seconds": 0.295,
+      "step": "public-trace-success"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "replay",
+        "--trace",
+        "failure"
+      ],
+      "exit": 0,
+      "seconds": 0.538,
+      "step": "trace-failure"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.public_trace",
+        "failure"
+      ],
+      "exit": 0,
+      "seconds": 0.295,
+      "step": "public-trace-failure"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "replay",
+        "--trace",
+        "selection"
+      ],
+      "exit": 0,
+      "seconds": 0.558,
+      "step": "trace-selection"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.public_trace",
+        "selection"
+      ],
+      "exit": 0,
+      "seconds": 0.282,
+      "step": "public-trace-selection"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "history"
+      ],
+      "exit": 0,
+      "seconds": 0.552,
+      "step": "history-score"
+    },
+    {
+      "command": [
+        "diff",
+        "-rq",
+        "evaluations/microring_qwen/results/history",
+        "$qc/audit-outputs/history"
+      ],
+      "exit": 0,
+      "seconds": 0.004,
+      "step": "history-bytes"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen.checks.legacy_inputs"
+      ],
+      "exit": 0,
+      "seconds": 0.42,
+      "step": "history-payloads"
+    },
+    {
+      "command": [
+        "$qc/venv/bin/python",
+        "-m",
+        "evaluations.microring_qwen",
+        "live",
+        "--receipt",
+        "$qc/live-check.json"
+      ],
+      "exit": 0,
+      "seconds": 5.509,
+      "step": "independent-live"
+    }
+  ],
+  "fresh_packet_sha256": {
+    "live/42f7ad4aa8413180/B-0.intent.json": "2c98e9416b3e6a15f7d55410a657411c323e630dba08c6e80da14c9cba9a221a",
+    "live/42f7ad4aa8413180/B-0.json": "f7a78a6a09a2add28a910bb4c0292e524687fa2bc32bf7a52ed5e6498ccb9086",
+    "live/42f7ad4aa8413180/group.json": "bc0f7e066f4df3def7505293b46c3dd3e170c85c1500f0fa20255716f84c863d"
+  },
+  "fresh_request": {
+    "calls": 1,
+    "error": null,
+    "evidence_sha256": "15265def54af7623fbdf26d95bf596ac5cf90acfd0601ba6792230a4b564562c",
+    "groups": 1,
+    "identity": {
+      "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "model": "qwen4:35b-a3b-q4_K_M",
+      "quantization": "Q4_K_M"
+    },
+    "seconds": 4.954475,
+    "sessions": 1,
+    "stage": "live",
+    "valid": 1
+  },
+  "public_input_audit": {
+    "calls_by_role": {
+      "B": 378,
+      "Brepeat": 21,
+      "Bswap": 21,
+      "C": 378,
+      "Crepeat": 21,
+      "Cswap": 21,
+      "D": 378,
+      "Drepeat": 21,
+      "Dswap": 21,
+      "select": 40
+    },
+    "forbidden_private_keys_found": 0,
+    "groups": 378,
+    "mean_reported_prompt_tokens": {
+      "B": 3500.9,
+      "C": 4214.9,
+      "D": 4217.3
+    },
+    "mean_user_message_bytes": {
+      "B": 4164.7,
+      "C": 5343.1,
+      "D": 5335.2
+    },
+    "no_raw_response": 0,
+    "received_distinct_server_timestamps": 1300,
+    "requests_checked": 1300,
+    "same_order_identical_request_pairs": 63,
+    "server_model_tags": [
+      "qwen4:35b-a3b-q4_K_M"
+    ],
+    "wire_issues": {
+      "reused_timestamp": 0
+    }
+  },
+  "published_independent_calculation": {
+    "arm_denominators_checked": 16,
+    "cells": 21,
+    "groups": 378,
+    "paired_checks": {
+      "A-B": {
+        "ci": [
+          0.41872333814412455,
+          0.5330647532915864
+        ],
+        "natural_four_cells": [
+          120,
+          147,
+          6,
+          25
+        ],
+        "weighted_difference": 0.4757072570725708
+      },
+      "A-C": {
+        "ci": [
+          -0.007634840871725086,
+          0.04367501438798616
+        ],
+        "natural_four_cells": [
+          256,
+          11,
+          6,
+          25
+        ],
+        "weighted_difference": 0.017681426814268143
+      },
+      "C-B": {
+        "ci": [
+          0.4009561857500348,
+          0.5142698521021188
+        ],
+        "natural_four_cells": [
+          120,
+          142,
+          6,
+          30
+        ],
+        "weighted_difference": 0.45802583025830257
+      },
+      "C-D": {
+        "ci": [
+          0.2401055539017962,
+          0.3354789452063597
+        ],
+        "natural_four_cells": [
+          175,
+          87,
+          3,
+          33
+        ],
+        "weighted_difference": 0.28474784747847476
+      },
+      "D-B": {
+        "ci": [
+          0.11030533831122206,
+          0.2358455359377648
+        ],
+        "natural_four_cells": [
+          98,
+          80,
+          28,
+          92
+        ],
+        "weighted_difference": 0.17327798277982784
+      }
+    },
+    "primary_arm_rows": 1512
+  },
+  "replayed": {
+    "arms": {
+      "A": 378,
+      "B": 378,
+      "Brepeat": 21,
+      "Bswap": 21,
+      "C": 378,
+      "Crepeat": 21,
+      "Cswap": 21,
+      "D": 378,
+      "Drepeat": 21,
+      "Dswap": 21,
+      "select": 21
+    },
+    "elapsed_seconds": 9.289,
+    "eligible": 298,
+    "groups": 378,
+    "identical_files": {
+      "archive.json": "565f0afced5d0fed872e1bc2523e20863a58cb2de977d43f440fcd9e5b8d3d79",
+      "by-layer.csv": "a93beb4425341a9eda46f2718c698d404142c002bbd84bd1572e06a206fa7a31",
+      "groups.csv": "b0defd5af926b0b9cef7d1420e4753c4eec2822f1b8c5ee64cea28e0630fca0b",
+      "manifest.json": "b87d6043f859678d9b1ab25c0326fdddaad7d51e80326da0ec7cca74fb0cd1e8",
+      "metrics.csv": "57c2ea35ec2fad717584b9e57dd5b502a50b4c3535573a9ec1464edcf56ef4ad",
+      "paired-by-layer.csv": "9d1eaa4e033aac8298b7990b7f848db91628dc1bcceb462a9c3be4af1d6678df",
+      "paired.csv": "4ef905c9b00d25c7cc456028cba16d789812c43ca280c877e364478b5141d22a",
+      "protocol-failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "risk-coverage.csv": "101a832343e5cd4bbf513f08e24af7db5e90f56af461d917a4c5809fb8dcc1bd",
+      "risk-coverage.svg": "2bdc894ac6f9bfc1cf0dec4e0982121e55ac9903d1427fba4fad487d8244e94e",
+      "stability.csv": "9209e465cde65f3df11b7cd77956f6e6f496862e257b17844127f7723fcb5c95",
+      "traces/failure.json": "82b99140e38d518f9ddd828f8470867f5014f87a7c538a8afa8fd77ccd2dd8c2",
+      "traces/index.json": "5306683f918069f25c0187a792249140359966fa8604c67b054d146b979081df",
+      "traces/selection.json": "e5372d26b1620219496f1a50956a3a8b697b503085c82641425930aae7be94dd",
+      "traces/success.json": "c00616b30907dd87aadce44608343a49b4b8a3299b1a9b8e4e0f0edb3e665d87",
+      "transitions.csv": "c34973ce7c854f338cf798969448d3f67a755b078a63f4c2b3e0e96575228ce2"
+    },
+    "main_groups_same_evidence": 378,
+    "primary_pass": true,
+    "protocol_failures": 0,
+    "raw_commitment": "076978b7b4bc9180181414859925f9031980373a06149331698dd6696c11dc9b",
+    "raw_file_count": 2978,
+    "same_interface_field": 368,
+    "same_interface_joint": 378,
+    "score_sha256": "8d15af951df51af76aa6cb45be7d39bdb76fc4682260b6086698e1ebef0251d7",
+    "secondary_confirmed": true,
+    "sessions": 1659
+  },
+  "results_commit": "2f0081a34cb78c8a77b762e3f1c0e3fa8c2f955b",
+  "v03_regression_tests": {
+    "new": 4,
+    "v01": 9,
+    "v02": 4,
+    "v03": 4
+  }
+}
