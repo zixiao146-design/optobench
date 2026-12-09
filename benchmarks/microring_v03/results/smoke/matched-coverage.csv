@@ -1,0 +1,5 @@
+subset,rule,coverage,risk
+all,new,0.6666666666666667,0.0
+all,legacy,0.6666666666666667,0.0
+S2-high,new,0.0,
+S2-high,legacy,0.0,

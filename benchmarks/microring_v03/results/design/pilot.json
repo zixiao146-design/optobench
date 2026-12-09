@@ -1,0 +1,45 @@
+{
+  "approximation": {
+    "changed_sequences": 0,
+    "checks": 88,
+    "max_abs_utility_bits": 0.00041669450143033693
+  },
+  "groups": 44,
+  "mean_cost": 1.5454545454545454,
+  "physics": {
+    "circle_check": [
+      {
+        "analytic_bayes_error": 0.0,
+        "grid_error": [
+          0.0,
+          0.0
+        ],
+        "sigma": 0.04
+      },
+      {
+        "analytic_bayes_error": 1.3339618763443357e-55,
+        "grid_error": [
+          1.321087804613498e-55,
+          1.3331521974379009e-55
+        ],
+        "sigma": 0.1
+      },
+      {
+        "analytic_bayes_error": 0.06610320247448188,
+        "grid_error": [
+          0.06610305703847191,
+          0.06610319338473007
+        ],
+        "sigma": 0.854751425854324
+      }
+    ],
+    "critical_phase_eligible": false,
+    "identical_scalar": true,
+    "ratio_over": -0.35714285714285565,
+    "ratio_under": 0.35714285714285715,
+    "unknown_single_bayes_error": 0.5
+  },
+  "rough_paired_halfwidth_n64": 0.03827588183845752,
+  "seconds": 0.309,
+  "zero_events_upper95_n64": 0.056009089386636624
+}

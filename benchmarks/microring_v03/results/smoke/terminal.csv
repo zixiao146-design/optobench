@@ -1,0 +1,7 @@
+subset,rule,cases,groups,opening_incapable,opening_unique,actual_incapable,actual_unique,capable,correct_unique,abstained,capable_coverage,capable_correct,capable_abstention,actual_unique_rate,brier,coverage
+all,new,65,44,26,0,26,0,39,38,1,0.9411764705882352,0.9411764705882352,0.0588235294117647,0.0,0.059814652727648444,0.6666666666666667
+all,legacy,65,44,26,2,26,2,39,39,0,1.0,1.0,0.0,0.1428571428571429,0.05684300429171006,0.75
+all,always_dual,65,44,26,0,26,0,39,0,39,0.0,0.0,1.0,0.0,0.24999999999999997,0.0
+S2-high,new,4,4,4,0,4,0,0,0,0,,,,0.0,0.12057056690220443,0.0
+S2-high,legacy,4,4,4,2,4,2,0,0,0,,,,0.5,0.10221955015134138,0.5
+S2-high,always_dual,4,4,4,0,4,0,0,0,0,,,,0.0,0.25,0.0

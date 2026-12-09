@@ -1,0 +1,9 @@
+subset,metric,delta,lo95,hi95
+all,unsupported_given_actual_incapable,-0.14285714285714288,-0.29999999999999993,0.0
+all,correct_given_capable,-0.05882352941176471,-0.13333333333333336,0.0
+all,coverage_given_capable,-0.05882352941176471,-0.13333333333333336,0.0
+all,brier,0.0029716484359383773,0.0014013704881792332,0.004541926383698356
+S2-high,unsupported_given_actual_incapable,-0.5,-1.0,0.0
+S2-high,correct_given_capable,,,
+S2-high,coverage_given_capable,,,
+S2-high,brier,0.01835101675086306,-0.0004900143212642077,0.03719204782299033

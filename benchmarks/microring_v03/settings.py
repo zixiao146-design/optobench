@@ -18,7 +18,7 @@ PROTOCOL = "optobench.microring/0.3"
 BASE = "752efda7fbfa96b96d014420f103f67e2bdf45da"
 SIZES = {"pilot":2,"smoke":2,"development":32,"validation":16,"calibration":24,"sealed":64,"external":1}
 SEEDS = {"pilot":700311,"smoke":700312,"development":700313,"validation":700314,"calibration":700315}
-METHODS = ("initial","menu","expert","near","fixed","preset","cheap","cheap_preset","opening","eig","always_dual")
+METHODS = ("initial","menu","expert","near","fixed","preset","cheap","cheap_preset","opening","opening_preset","eig","always_dual")
 
 
 def strata():
@@ -29,6 +29,8 @@ def strata():
 
 
 def allocation(split):
+    if split=="external":
+        return [(cell,5+j) for j,cell in enumerate(strata())]
     return [(cell,i) for cell in strata() for i in range(SIZES[split] * (
         2 if cell[:2]==("S2","high") and split!="external" else 1))]
 
@@ -44,4 +46,3 @@ def sequences(budget):
 
 def gid(seed,cell,index):
     return json_digest(["v03/group",seed,cell,index])[:24]
-

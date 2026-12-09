@@ -46,3 +46,15 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## M0 起点与勘误
 
 起点为本地 optobench-v0.2 的 752efda7fbfa96b96d014420f103f67e2bdf45da。新分支 optobench-v0.3，原工作树只有用户的未跟踪 README 副本。v0.1 的 unittest 9 项和 smoke 120 会话退出 0（1.18、0.79 s），冻结摘要 177a8d951c274b20c114609f09df9431719409eeb4794f338fe40870d1ba64c3。v0.2 的 unittest 4 项和 smoke 24 组退出 0（0.67、1.29 s），冻结摘要 f705c7e4ec3bba6ce964649ac451a05c2e40e3ea5bba0e9e4f04c953d3c452b7。运行命令为 README 的两个旧 smoke、两个版本的 unittest discover 和 frozen_spec。原封存档 26,928 条、768 组，复算 376 项配对区间，12 条原始轨迹在 benchmarks/microring_v03/results/history。预算 2 的 fixed、eig、menu 依次为 623、621、50，分母均为 656。原作者将 A60 解释为有模式分裂的欠耦合。历史结果原样保留。阻塞为无。下一条命令为 python -m benchmarks.microring_v03 smoke。
+
+## M1 固定顺序与选测归因
+
+开发预检 44 个新组用时 0.31 s，含 88 个 17/65 节点积分核对，最优顺序改变 0 次，最大效用差 0.000417 bit。运行 python -m benchmarks.microring_v03 pilot、development --workers 8、smoke，退出 0。开发 704 组、验证 352 组，按预算枚举 1、3、7、15、29 种固定序列及两种停测处理。完整开发矩阵 72,960 会话。开发错误为标量纯功率似然舍入使等权概率偏移约 2.5e-13；显式对称化后四项新测试通过。选优表和前沿见 benchmarks/microring_v03/results/design。阻塞为无。下一条命令为 python -m benchmarks.microring_v03 resume-test。
+
+## M2 参考仪器与实测证据
+
+独立实、虚场计算、临界零场掩膜、匹配偏置、顺序交换和高噪声包裹似然检验通过。A/B 的两份图包及 A60 原始脚本映射已复核。四条发表例的开发翼部预检仅使用付费散点，实际偏置范围见 docs/v0.3/data-card.md。实测阻塞为独立光学参考端口和跨扫时序缺测。下一条命令为 python -m benchmarks.microring_v03 measured（提交冻结后运行）。
+
+## M3 终端校准、外部协议与冻结前检查
+
+528 个独立组完成概率校准，最低可解覆盖 0.88784，选中温度 2、阈值 0.999。四项新单测退出 0。两个外部标准库 JSONL 客户端会话和独立 score 均退出 0，付费例 2 单位且联合通过，严格对称例 0 单位、p=0.5。示例位于 benchmarks/microring_v03/results/demo。真实中断测试 SIGTERM 后退出 −15，首片保留，接续 5 片，与全新 6 片逐字节一致。Ollama 本机清单存在冻结 digest。矩阵、阈值、分层、确认性检验和失败处理见预注册。阻塞为无。下一条命令为 python -m benchmarks.microring_v03 freeze。

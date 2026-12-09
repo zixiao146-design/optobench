@@ -1,5 +1,41 @@
 # OptoBench
 
+用于评测光学物理推理、器件诊断和实验选择的开放基准。当前任务族为集成光子学微环。给定一条直通功率谱和仪器价格表，参评者选择测量或停测、提交欠/过耦合概率，并预测未揭示的复传输。例如，已知相位参考时，2 个成本单位可以买近相位；标量相位有未知整圆偏置时，另付 1 单位的同扫参考才可能消歧。
+
+## v0.3 微环主动测量与可辨识性
+
+开发、校准及正式基线均在本机离线运行。推荐 Python 3.13。下面命令从仓库根目录执行。
+
+```bash
+python3.13 -m venv .venv-v03
+source .venv-v03/bin/activate
+python -m pip install . -r benchmarks/microring_v02/requirements.txt
+python -m unittest discover -s benchmarks/microring_v03/tests -v
+python -m benchmarks.microring_v03 smoke
+python -m benchmarks.microring_v03 development --workers 8
+python -m benchmarks.microring_v03 freeze
+python -m benchmarks.microring_v03 interact --fixture paid --budget 2 --out /tmp/optobench-paid.jsonl -- "$VIRTUAL_ENV/bin/python" "$PWD/examples/microring_v03.py"
+python -m benchmarks.microring_v03 score --fixture paid --submission /tmp/optobench-paid.jsonl
+python -m benchmarks.microring_v03 interact --fixture stop --budget 2 --out /tmp/optobench-stop.jsonl -- "$VIRTUAL_ENV/bin/python" "$PWD/examples/microring_v03.py"
+python -m benchmarks.microring_v03 score --fixture stop --submission /tmp/optobench-stop.jsonl
+```
+
+输出文件须为新路径。也可直接用 score 读回 [付费示例](benchmarks/microring_v03/results/demo/paid.jsonl) 或 [停测示例](benchmarks/microring_v03/results/demo/stop.jsonl)。自己的客户端遵循 [JSONL 协议](docs/v0.3/protocol.md)。正式矩阵和第三方盲评由持有冻结绑定的裁判执行。实测需要同一套已核验的 v0.2 A/B 缓存，首次获取见下方 download 命令。
+
+```bash
+python -m benchmarks.microring_v03 history
+python -m benchmarks.microring_v03 sealed --workers 8
+python -m benchmarks.microring_v03 measured
+python -m benchmarks.microring_v03 external
+python -m benchmarks.microring_v03 verify --workers 8
+python -m benchmarks.microring_v03 resume-test
+python -m benchmarks.microring_v03 plots
+```
+
+冻结提交中的 freeze 命令校验现有清单。公开克隆可运行 smoke、开发矩阵、实测和开发示例；复评已发布的正式封存分数还需本地私有绑定和原始会话分片。环境变量 OPTOBENCH_V03_BINDINGS、OPTOBENCH_V03_RUNS、OPTOBENCH_V02_STATE 分别指向绑定、v0.3 裁判分片、v0.2 原档缓存。verify 在独立目录生成结果并逐文件核对。可选的 external 只调用本机已安装的冻结 Ollama 模型。默认 CI 保留轻量回归。
+
+[中文研究报告](docs/v0.3/report.md) · [预注册](docs/v0.3/preregistration.md) · [实测数据卡](docs/v0.3/data-card.md) · [开发选优](benchmarks/microring_v03/results/design) · [正式结果](benchmarks/microring_v03/results/sealed) · [阶段和退出码](STATUS.md)
+
 ## v0.2 实测回放与模拟压力测试
 
 v0.2 使用独立的 Python 3.13 环境和入口。代码、数据许可、评分角色与安装细节见 [v0.2 研究报告](docs/v0.2/report.md) 和 [数据卡](docs/v0.2/data-card.md)。

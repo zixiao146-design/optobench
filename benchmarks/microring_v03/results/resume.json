@@ -1,0 +1,8 @@
+{
+  "byte_identical_shards": 6,
+  "completed_before_signal": 1,
+  "exit": -15,
+  "groups": 44,
+  "resumed_shards": 5,
+  "signal": "SIGTERM"
+}

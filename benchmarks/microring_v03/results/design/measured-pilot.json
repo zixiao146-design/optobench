@@ -1,0 +1,30 @@
+[
+  {
+    "guard_mhz": 16.874999999999996,
+    "raw_reference_port": false,
+    "record": "A-res20",
+    "wing_offset_rad": -0.00716729634759522,
+    "wing_slope_rad_per_span": 0.07420111823152556
+  },
+  {
+    "guard_mhz": 16.874999999999996,
+    "raw_reference_port": false,
+    "record": "A-res70",
+    "wing_offset_rad": -0.01256907682213702,
+    "wing_slope_rad_per_span": 0.11539556627444741
+  },
+  {
+    "guard_mhz": 16.874999999999996,
+    "raw_reference_port": false,
+    "record": "A-res60",
+    "wing_offset_rad": 0.07035889232387942,
+    "wing_slope_rad_per_span": 0.03947439352032818
+  },
+  {
+    "guard_mhz": 28.125,
+    "raw_reference_port": false,
+    "record": "B-fig4d",
+    "wing_offset_rad": 0.0032296429400721664,
+    "wing_slope_rad_per_span": 0.03826051007152244
+  }
+]
