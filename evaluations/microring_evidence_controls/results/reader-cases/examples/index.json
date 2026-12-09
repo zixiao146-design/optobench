@@ -1,0 +1,27 @@
+{
+  "budget-only-no-alert": {
+    "group": "3720148aea88fa82f3",
+    "main_events": 0,
+    "stress_events": 4
+  },
+  "qwen-only-vs-threshold": {
+    "group": "1e2b10e2cf1f0f8856",
+    "main_events": 10,
+    "stress_events": 4
+  },
+  "rule-split-both-missed": {
+    "group": "3720148aea88fa82f3",
+    "main_events": 0,
+    "stress_events": 4
+  },
+  "rule-split-gain": {
+    "group": "444679f490014a3880",
+    "main_events": 4,
+    "stress_events": 3
+  },
+  "rule-split-regression": {
+    "group": null,
+    "main_events": 0,
+    "stress_events": 0
+  }
+}

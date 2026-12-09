@@ -1,0 +1,570 @@
+{
+  "binding_sha256": "dc8d010ee03c59c9006adbfe7c7e08b183afc9e3b34bdeffb7313bd129669a64",
+  "clean_before_and_after": true,
+  "environment_install": "fresh Python 3.13, 14 local cached wheels; PIP_NO_INDEX=1 pip install . -r benchmarks/microring_v02/requirements.txt",
+  "freeze_source_commit": "b891130436344f50af06ddfcbd031eafd8fddcd2",
+  "fresh_development_inference": {
+    "error": null,
+    "groups": 1,
+    "model_calls": 1,
+    "model_seconds": 5.484168,
+    "sessions": 1,
+    "valid": 1
+  },
+  "fresh_record_sha256": {
+    "live/.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "live/c3071315a67638f32f/Qextra.intent.json": "c9c7b99ec880ed28a4f6f7783ddbfb18f34c733fcce0b2b41c841297cd4e7466",
+    "live/c3071315a67638f32f/Qextra.json": "fbd792e483070aafa3331dde88976b84567c90dff3c8092817fb51f9672ee09c",
+    "live/c3071315a67638f32f/group.json": "20a5fadfa85d9be0d158f3386d4b8ea364e0f493f1c52b6410f4ce49f85a4202"
+  },
+  "frozen_model": {
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 160,
+      "seed": 33091,
+      "temperature": 0
+    },
+    "quantization": "Q4_K_M",
+    "think": false,
+    "timeout_s": 36
+  },
+  "frozen_raw_replay_exit": 0,
+  "interruption_test": {
+    "before_and_after_sha256": "56311e1130bb09ea59aa94bb1fafe396919a2593c376bb52a5a245c4e842ec63",
+    "complete_groups": 60,
+    "files_unchanged": 25,
+    "groups_committed_before": 5,
+    "interruption_exit": 130,
+    "phase": "modelcal",
+    "resume_exit": 0
+  },
+  "prior_artifacts": {
+    "benchmarks/microring_v02": "9d387fc1c8eb4cd8725acdfe8e60ee30e7ac8d92",
+    "benchmarks/microring_v03": "457650db73f80c5c5574966122c9f3f7c2b791a1",
+    "evaluations/microring_qwen": "f62251ed237222bc8595fd88709d7786734ef163",
+    "src/optobench/microring": "aed1027733894edbf5ff4253097383e64fd118d2"
+  },
+  "public_calculation": {
+    "main_physical_groups": 408,
+    "primary_and_echo": {
+      "Qextra-Qecho": [
+        -0.00980392156862745,
+        -0.03846153846153847,
+        0.0
+      ],
+      "Qextra-Qold": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Qold-Rold": [
+        0.06195533769063182,
+        0.033631195533769066,
+        0.08932546977124185
+      ]
+    },
+    "rows_checked": 5640,
+    "strata": 21
+  },
+  "python_version": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+  "raw_and_published": {
+    "calls": 1992,
+    "files": {
+      "archive.json": "db86032673b510118e9a6d3d809fe0a5e79315820a9335725436d92115cd8b9d",
+      "comparisons.csv": "62a08fea18c062ea7a4ad80780ff639266b95783cc14a941c9950f1bfd9fd208",
+      "evidence-branch-applicability.csv": "a87c0608b0312ec6da869cf82079bc7f1f7cf9ba8a3e512b1ec1266e13f0deb3",
+      "examples/branch_vs_min-both_wrong.json": "2391323f20c7456402a72c429dc6a20e8532faa5b7a21ffcb33883da7d83a7b1",
+      "examples/branch_vs_min-regression.json": "4b97c2c2164d14019e25e90c4ef847d5fe2680f6bf16baab4861061bb1f46db5",
+      "examples/dual-both_wrong.json": "a1e669bc398fc00b1c479d2fbbf8aa6db5afd74d52c70028a61826e5ab04b507",
+      "examples/dual-gain.json": "e22ba07d328e16e8624efb74dd35f38e5c0b1173250d0c63f3ceab2fe2b63768",
+      "examples/dual-regression.json": "d382a3766f98bc5f9460282dbec765f7a0aa1de224317e352f0341081f46f389",
+      "examples/index.json": "1283b23581c99651effd66608974cee886490d573e5f9c91be2e576656cf86fd",
+      "examples/split-both_wrong.json": "afff003c2a515bf9415ba25831068d26e9ad99375e0a450a7cb9e0c17c2b6080",
+      "groups.csv": "b9adfcee7796ffaae55628f7f1b8acdf8b9c732ef45f87bbea1b51d2569b73b7",
+      "manifest.json": "8f04214fd7c6ce89d8f04aa9b37730a7fbaabb7c0be37d14d9f8caf8bdb171be",
+      "matched-classes.csv": "6cac5a0ecb617cee7dd1d3cce1755868ad502873681cdb08684227b3b2c397b0",
+      "matched.csv": "4fa23a29c0bbd835fae0c080126496b29d7f40a169fdc2dc303130a251c8bb3f",
+      "model-confusion.csv": "a02b7bd9ef5fa92084425668a911ebf478e71a3e316c2651cb8efd1c7b6e6388",
+      "paired-groups.csv": "6932f91105620242dd5c216c5da1b2232d8f8b6e30c417d667f6a8a8496d09da",
+      "performance.csv": "05ff48a7068635df2f43ceea7117f0dc40bf1e4d8d60a8807b08408ce5c1caf1",
+      "protocol-failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "requests.json": "3b9b31c334c1890afa63278591d6a3544ca99e10d52f60e43c42448588d41741",
+      "risk-coverage.csv": "418f61a8689539a4b49daed95f9efcb1184f504d7f834a5db08efdf38d3e7449",
+      "stability.csv": "4b3f48ac949eaef75e7665484821d0cffc428ad49bd0d6ab23d37bfaa2093d6a"
+    },
+    "groups": 456,
+    "incremental_numeric_content_with_guard": false,
+    "independent": {
+      "main_physical_groups": 408,
+      "primary_and_echo": {
+        "Qextra-Qecho": [
+          -0.00980392156862745,
+          -0.03846153846153847,
+          0.0
+        ],
+        "Qextra-Qold": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Qold-Rold": [
+          0.06195533769063182,
+          0.033631195533769066,
+          0.08932546977124185
+        ]
+      },
+      "rows_checked": 5640,
+      "strata": 21
+    },
+    "primary_recall_with_guard": false,
+    "primary_risk": false,
+    "raw_files": 4440,
+    "score_sha256": "8a46a4867c0a827eead67d8298a2bca76ab61ef184e2e8a589a0aef452ac32b3",
+    "sessions": 5640,
+    "totals": {
+      "main": {
+        "all": 408,
+        "boundary": 6,
+        "budget_split": 102,
+        "eligible": 311,
+        "insufficient": 99,
+        "single": 300,
+        "sufficient": 309,
+        "visible_in_budget": 102
+      },
+      "stress": {
+        "all": 48,
+        "boundary": 6,
+        "budget_split": 18,
+        "eligible": 30,
+        "insufficient": 18,
+        "single": 24,
+        "sufficient": 30,
+        "visible_in_budget": 12
+      }
+    },
+    "valid": 5640
+  },
+  "read_only_inputs": true,
+  "release_and_review_steps": [
+    {
+      "exit": 0,
+      "seconds": 0.75,
+      "step": "public-score"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.824,
+      "step": "public-wire"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.664,
+      "step": "device-comparisons"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.259,
+      "step": "chinese-tables"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.729,
+      "step": "figure-render"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.036,
+      "step": "figure-source"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.027,
+      "step": "figure-text"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.123,
+      "step": "figure-collisions"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.062,
+      "step": "stage-results"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.018,
+      "step": "check-index"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.029,
+      "step": "commit-results"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.027,
+      "step": "clean-checkout"
+    },
+    {
+      "exit": 0,
+      "seconds": 5.982,
+      "step": "clean-install"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.661,
+      "step": "copy-ledger"
+    },
+    {
+      "exit": 0,
+      "seconds": 0.112,
+      "step": "readonly"
+    },
+    {
+      "exit": 0,
+      "seconds": 45.982,
+      "step": "independent-review"
+    }
+  ],
+  "results_commit": "9167cf51ab0f0931b9adcd5966e7239b337c09a0",
+  "steps": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit": 0,
+      "seconds": 0.131,
+      "step": "environment"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "exit": 0,
+      "seconds": 1.021,
+      "step": "v01"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmarks/microring_v02/tests",
+        "-q"
+      ],
+      "exit": 0,
+      "seconds": 0.289,
+      "step": "v02"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmarks/microring_v03/tests",
+        "-q"
+      ],
+      "exit": 0,
+      "seconds": 0.279,
+      "step": "v03"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evaluations/microring_qwen/tests",
+        "-q"
+      ],
+      "exit": 0,
+      "seconds": 4.868,
+      "step": "original-study"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "evaluations.microring_evidence_controls.tests.test_controls",
+        "-q"
+      ],
+      "exit": 0,
+      "seconds": 0.366,
+      "step": "controls"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "smoke"
+      ],
+      "exit": 0,
+      "seconds": 0.574,
+      "step": "smoke"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_qwen.checks.published_scores"
+      ],
+      "exit": 0,
+      "seconds": 0.324,
+      "step": "legacy-published"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "history-example"
+      ],
+      "exit": 0,
+      "seconds": 0.504,
+      "step": "historical-example"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "verify",
+        "--receipt",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/rescore.json"
+      ],
+      "exit": 0,
+      "seconds": 16.133,
+      "step": "raw-rescore"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "score",
+        "--receipt",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/public.json"
+      ],
+      "exit": 0,
+      "seconds": 0.579,
+      "step": "independent-public"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls.checks.wire",
+        "--receipt",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/wire.json"
+      ],
+      "exit": 0,
+      "seconds": 0.825,
+      "step": "wire-boundary"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls.checks.discordances",
+        "--out",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/tables"
+      ],
+      "exit": 0,
+      "seconds": 0.638,
+      "step": "agreements"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls.checks.tables",
+        "--out",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/tables.md"
+      ],
+      "exit": 0,
+      "seconds": 0.248,
+      "step": "chinese-tables"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "branch_vs_min-both_wrong"
+      ],
+      "exit": 0,
+      "seconds": 0.498,
+      "step": "example-branch_vs_min-both_wrong"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "branch_vs_min-gain"
+      ],
+      "exit": 0,
+      "seconds": 0.482,
+      "step": "example-branch_vs_min-gain"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "branch_vs_min-regression"
+      ],
+      "exit": 0,
+      "seconds": 0.5,
+      "step": "example-branch_vs_min-regression"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "dual-both_wrong"
+      ],
+      "exit": 0,
+      "seconds": 0.507,
+      "step": "example-dual-both_wrong"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "dual-gain"
+      ],
+      "exit": 0,
+      "seconds": 0.511,
+      "step": "example-dual-gain"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "dual-regression"
+      ],
+      "exit": 0,
+      "seconds": 0.506,
+      "step": "example-dual-regression"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "split-both_wrong"
+      ],
+      "exit": 0,
+      "seconds": 0.503,
+      "step": "example-split-both_wrong"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "split-gain"
+      ],
+      "exit": 0,
+      "seconds": 0.478,
+      "step": "example-split-gain"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "example",
+        "--name",
+        "split-regression"
+      ],
+      "exit": 0,
+      "seconds": 0.479,
+      "step": "example-split-regression"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "evaluations.microring_evidence_controls",
+        "live",
+        "--receipt",
+        "/private/tmp/optobench-evidence-verify.N8rwlF/independent/live.json"
+      ],
+      "exit": 0,
+      "seconds": 6.023,
+      "step": "fresh-inference"
+    }
+  ],
+  "wire": {
+    "calls_by_arm": {
+      "Qecho": 456,
+      "Qecho_repeat": 21,
+      "Qecho_swap": 21,
+      "Qextra": 456,
+      "Qextra_repeat": 21,
+      "Qextra_swap": 21,
+      "Qold": 456,
+      "Qold_repeat": 21,
+      "Qold_swap": 21,
+      "Qsingle": 456,
+      "Qsingle_repeat": 21,
+      "Qsingle_swap": 21
+    },
+    "distinct_real_replies": 1992,
+    "extra_echo_equal_byte_length_groups": 456,
+    "forbidden_input_keys": 0,
+    "groups": 456,
+    "immutable_archive_bytes": 68369863,
+    "reference_links": {
+      "independent": 42,
+      "known": 18,
+      "shared": 30,
+      "static_linear": 366
+    },
+    "repeated_pairs_with_identical_intents": 84,
+    "requests": 1992,
+    "reversed_pairs_verified": 84,
+    "wire_issues": {}
+  }
+}

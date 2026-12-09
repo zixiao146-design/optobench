@@ -1,0 +1,2872 @@
+{
+  "criterion": "qwen-only-vs-threshold",
+  "group": "1e2b10e2cf1f0f8856",
+  "judge": {
+    "A": {
+      "abstain_with_evidence": false,
+      "actions": [],
+      "arm": "A",
+      "brier": 9.99200520669509e-15,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": true,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": false,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": true,
+      "missed_split": false,
+      "model": "mismatch",
+      "model_seconds": 0.0,
+      "model_uncertain": false,
+      "native_field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "native_joint": true,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.999999900039982,
+      "packet_sha256": null,
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 0,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": null,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": null,
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": true,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "under",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Min": {
+      "abstain_with_evidence": false,
+      "actions": [],
+      "arm": "Min",
+      "brier": 0.016398920617624792,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": true,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": false,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": true,
+      "missed_split": false,
+      "model": "mismatch",
+      "model_seconds": 0.0,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.8719417296008384,
+      "packet_sha256": "975bd6132208a830585c42e13dcbd7801b4b269250f3566ac30687c8235b84e6",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 0,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 6516,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": null,
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": true,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "under",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Qecho": {
+      "abstain_with_evidence": false,
+      "actions": [],
+      "arm": "Qecho",
+      "brier": 0.0025000000000000044,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": true,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": false,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": true,
+      "missed_split": true,
+      "model": "single_sufficient",
+      "model_seconds": 6.397403,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.95,
+      "packet_sha256": "fa7f38b1064c3e5390dcd9e95b56efba8c04870ff6562e3013f3c96c4ed3dce4",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 4333,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 7910,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": "2026-12-09T13:57:01.733384Z",
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": true,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "under",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Qextra": {
+      "abstain_with_evidence": false,
+      "actions": [],
+      "arm": "Qextra",
+      "brier": 0.25,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": true,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": false,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": true,
+      "missed_split": true,
+      "model": "single_sufficient",
+      "model_seconds": 1.900772,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.5,
+      "packet_sha256": "871bf9b1c488cde0a2d39fff5bc7b606226d659b701009d748b341d2d8028f05",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 4372,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 7910,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": "2026-12-09T13:57:09.249857Z",
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": true,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "under",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Qold": {
+      "abstain_with_evidence": false,
+      "actions": [],
+      "arm": "Qold",
+      "brier": 0.25,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": true,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": false,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": true,
+      "missed_split": true,
+      "model": "single_sufficient",
+      "model_seconds": 5.874114,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.5,
+      "packet_sha256": "975bd6132208a830585c42e13dcbd7801b4b269250f3566ac30687c8235b84e6",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 3950,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 6516,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": "2026-12-09T13:56:55.332965Z",
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": true,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "under",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Qsingle": {
+      "abstain_with_evidence": true,
+      "actions": [],
+      "arm": "Qsingle",
+      "brier": 0.25,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": false,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": true,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": false,
+      "missed_split": true,
+      "model": "single_sufficient",
+      "model_seconds": 5.600721,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.5,
+      "packet_sha256": "036273b8a7628d7005cd8955dff4e4e4e69391c03774959ecf67af20b9a333eb",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 3862,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 6722,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": "2026-12-09T13:57:07.340717Z",
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": false,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "undetermined",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Rextra": {
+      "abstain_with_evidence": true,
+      "actions": [],
+      "arm": "Rextra",
+      "brier": 0.00011361485197408393,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": false,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": true,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": false,
+      "missed_split": false,
+      "model": "mismatch",
+      "model_seconds": 0.0,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.9893409732163727,
+      "packet_sha256": "871bf9b1c488cde0a2d39fff5bc7b606226d659b701009d748b341d2d8028f05",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 0,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 7910,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": null,
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": false,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "undetermined",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Rold": {
+      "abstain_with_evidence": true,
+      "actions": [],
+      "arm": "Rold",
+      "brier": 0.00011361485197408393,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": false,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": true,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": false,
+      "missed_split": false,
+      "model": "mismatch",
+      "model_seconds": 0.0,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.9893409732163727,
+      "packet_sha256": "975bd6132208a830585c42e13dcbd7801b4b269250f3566ac30687c8235b84e6",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 0,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 6516,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": null,
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": false,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "undetermined",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    },
+    "Rsingle": {
+      "abstain_with_evidence": true,
+      "actions": [],
+      "arm": "Rsingle",
+      "brier": 0.25,
+      "budget": 2,
+      "budget_model_distance": 26.931051893556184,
+      "budget_split": true,
+      "cell": "S4/mid/spectrum",
+      "correct_branch": false,
+      "correct_dual": false,
+      "cost": 0,
+      "cutoff": 0.15612812313265664,
+      "cv_evaluable": true,
+      "cv_s": 0.013967,
+      "detectable": true,
+      "dual": true,
+      "early": false,
+      "eligible": true,
+      "error": null,
+      "evidence_sha256": "b7a05cc264575432441235e3aa4caff0c83aee4660af0730ab221732c4a39dab",
+      "false_split": false,
+      "field_fail": false,
+      "field_sha256": "5884905cc3b3f2ecb174fda4a7ec5d548f71912326149ce700e693b6dc1a5471",
+      "fit_and_selection_s": 0.01166,
+      "group": "1e2b10e2cf1f0f8856",
+      "injected": true,
+      "joint": false,
+      "missed_split": false,
+      "model": "mismatch",
+      "model_seconds": 0.0,
+      "model_uncertain": false,
+      "native_field_sha256": null,
+      "native_joint": null,
+      "observed_branch_distance": 82.16387552302379,
+      "order": "under/over",
+      "p": 0.5,
+      "packet_sha256": "036273b8a7628d7005cd8955dff4e4e4e69391c03774959ecf67af20b9a333eb",
+      "panel": "main",
+      "prediction": true,
+      "priced_out_phase": false,
+      "prompt_tokens": 0,
+      "protocol_fail": false,
+      "purchased_v03_model_distance": 16.145132894776737,
+      "rendered_bytes": 6722,
+      "renderer": "frozen-v03-model-eval/answer_from_reply",
+      "rmse": 0.005247141858755548,
+      "server_time": null,
+      "stress": null,
+      "strict": false,
+      "sufficient": true,
+      "true_under": true,
+      "unique": false,
+      "unsupported_unique": false,
+      "valid": true,
+      "verdict": "undetermined",
+      "visible_model_distance": 8.667479235343437,
+      "visible_split": true,
+      "wrong_purchase": false,
+      "wrong_with_evidence": false
+    }
+  },
+  "model_calls": {
+    "Qecho": {
+      "intent": {
+        "request": {
+          "format": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "enum": [
+                  "single_sufficient",
+                  "mismatch",
+                  "undetermined"
+                ],
+                "type": "string"
+              },
+              "p_under": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "verdict": {
+                "enum": [
+                  "under",
+                  "over",
+                  "undetermined"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "p_under",
+              "verdict",
+              "model"
+            ],
+            "type": "object"
+          },
+          "messages": [
+            {
+              "content": "Optical microring benchmark. Use only the supplied public measurements. Choose an informative affordable action or stop. On final judgment keep both branches if evidence is insufficient. A static shared scalar reference can cancel a uniform offset. Independent drift cannot. A DUT spectrum carries shape. The numbers in templates are candidate predictions, not measurements. Read the instrument frame and the column definitions in the supplemental table. Values in a row refer to the physical branch named on that row. Compare the available observations before giving the final physical branch, probability a<t and model applicability. RMS values summarize all unmasked points; sampled coordinates are provided for inspection. A missing value is unavailable. Use the same output schema. Decide the coupling direction, sufficiency for a unique direction, and single-mode applicability separately. A unique direction may coexist with mismatch. Preserve both directions when their relative support is inadequate. Large errors for both single-mode candidates can indicate mismatch. A more flexible fit can improve by chance. Use the table units, point counts, complexity and independent visible-point prediction when available. A null is unavailable. A raw-data echo contains repeated observations. Answer using the given JSON schema.",
+              "role": "system"
+            },
+            {
+              "content": "{\"legal\":[],\"paid\":{},\"remaining\":2,\"start\":{\"actions\":{\"phase_near\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.024,-0.016,-0.008,0.008,0.016,0.024]},\"phase_wing\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.134,-0.11,-0.085,0.087,0.108,0.126]},\"power_detail\":{\"channel\":\"power\",\"cost\":1,\"x\":[-0.296,-0.292,-0.284,-0.28,-0.272,-0.268,-0.26,-0.256,-0.248,-0.244,-0.236,-0.232,-0.224,-0.22,-0.212,-0.208,-0.2,-0.196,-0.188,-0.184,-0.176,-0.172,-0.164,-0.16,-0.152,-0.148,-0.14,-0.136,-0.128,-0.124,-0.116,-0.112,-0.104,-0.1,-0.092,-0.088,-0.08,-0.076,-0.028,-0.02,-0.016,-0.008,-0.004,0.004,0.008,0.016,0.02,0.076,0.08,0.088,0.092,0.1,0.104,0.112,0.116,0.124,0.128,0.184,0.188,0.196,0.2,0.208,0.212,0.22,0.224,0.232,0.236,0.244,0.248,0.256,0.26,0.268,0.272,0.28,0.284,0.292,0.296]},\"reference\":{\"channel\":\"reference\",\"cost\":1,\"x\":[-0.32,0.32]}},\"budget\":2,\"case_id\":\"ce3780144d1280b296f8b0b5ef00aa\",\"holdout_x\":[-0.064,-0.061,-0.058,-0.055,-0.052,-0.049,-0.046,-0.043,-0.04,0.038,0.041,0.044,0.047,0.05,0.053,0.056,0.059,0.062,0.146,0.149,0.152,0.155,0.158,0.161,0.164,0.167,0.17],\"initial\":{\"channel\":\"power\",\"values\":[0.8825245723207149,0.8964423061074297,0.8937928295468867,0.8877640453662087,0.8880474155972845,0.8608214770491528,0.8463611281784104,0.8108892901751041,0.820423957591555,0.7712992159245717,0.7667977808325299,0.7438486191434023,0.7168939526062813,0.6836004782922214,0.6560011830715629,0.6099205062915385,0.552850043189358,0.5102284555686073,0.48098047675388667,0.4483820568928802,0.3919601779433422,0.319490029298764,0.31089019579331456,0.3102966255633659,0.30635195350235134,0.3297488611434226,0.4073196791091629,0.4568030533246763,0.47406882645523424,0.5300104023222124,0.5705914353236949,0.6068030702118931,0.7392376778106158,0.7490034016502354,0.7647371822790665,0.7957465759181712,0.7889343866517938,0.8248676064557173,0.8314914386090825,0.8483092429109874,0.8253101579675217,0.8548331893529998,0.875287961038766,0.864322867488282,0.863580751166691],\"x\":[-0.324,-0.312,-0.3,-0.288,-0.276,-0.264,-0.252,-0.24,-0.228,-0.216,-0.204,-0.192,-0.18,-0.168,-0.156,-0.144,-0.132,-0.12,-0.108,-0.096,-0.084,-0.024,-0.012,0.0,0.012,0.024,0.072,0.084,0.096,0.108,0.12,0.132,0.18,0.192,0.204,0.216,0.228,0.24,0.252,0.264,0.276,0.288,0.3,0.312,0.324]},\"instrument\":{\"aperture\":\"local_spectrum\",\"coord_scale\":0.32,\"phase_coherent\":true,\"phase_floor\":0.0007,\"phase_sigma\":0.075,\"power_floor\":0.0005,\"power_sigma\":0.01,\"reacquisition\":\"cached_frame\",\"ref_mean\":[0.0,0.0],\"ref_sigma\":0.025,\"ref_std\":[0.035,0.06],\"reference_link\":\"static_linear\",\"target_phase\":\"intrinsic\"},\"model\":\"One bus. Positive x gives exp(-i x); under means a<t. Field pairs are [Re, Im].\",\"protocol\":\"optobench.microring/0.3\",\"track\":\"simulation\",\"type\":\"start\",\"x_unit\":\"rad\"},\"templates\":{\"under\":{\"amplitude\":[0.5856555035118584,0.579793172444891,0.5740858904126676,0.5685551039880077,0.5632227729139021,0.5581112116953643,0.5532429075227228,0.5486403152605811,0.5443256311263651,0.5681961775158906,0.5737145254610487,0.5794108066890825,0.5852635362803085,0.5912518690594601,0.5973557128510493,0.6035558197733355,0.6098338570270502,0.6161724588770855,0.7768063889017277,0.7812672175130965,0.7856304165421716,0.7898970953741147,0.7940684776232668,0.7981458858961457,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-0.08328250122856173,-0.041151115353285694,0.0021802410819075275,0.08739254714860445,0.12689781518534485,0.16308393352050857]},\"over\":{\"amplitude\":[0.5856555035118582,0.5797931724448903,0.5740858904126678,0.5685551039880076,0.5632227729139024,0.5581112116953637,0.5532429075227231,0.548640315260581,0.5443256311263651,0.5681961775158909,0.5737145254610494,0.5794108066890826,0.5852635362803085,0.5912518690594603,0.5973557128510495,0.6035558197733356,0.6098338570270497,0.6161724588770855,0.7768063889017276,0.7812672175130966,0.7856304165421716,0.7898970953741148,0.7940684776232667,0.7981458858961458,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-2.873159008272806,-3.0100491613879394,3.134641373260512,2.859592028845235,2.726252241568648,2.5974832834094297]}},\"supplement\":{\"columns\":[\"branch\",\"shape\",\"observed_block\",\"valid_n\",\"x_rad\",\"candidate_prediction\",\"observed_minus_predicted\",\"rms_whitened\",\"sigma\"],\"frame\":\"static_linear\",\"coherent\":true,\"units\":\"x and phase in radians; power normalized; angular residuals wrapped\",\"rows\":[[\"under\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"under\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9064\",\"0.3129\",\"0.8713\"],[\"-0.0239\",\"-0.0020\",\"-0.0077\"],\"0.9707\",\"0.0100\"],[\"over\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"over\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.8544\",\"0.3052\",\"0.8357\"],[\"0.0281\",\"0.0057\",\"0.0279\"],\"4.8625\",\"0.0100\"]]},\"appendix\":{\"version\":\"microring-evidence/1\",\"content\":\"raw-data echo\",\"columns\":[\"branch\",\"family\",\"block_n\",\"visible_n\",\"observed_power\",\"observed_x\",\"observed_power\",\"visible_n\",\"sigma\"],\"rows\":[[\"under\",\"single\",45,45,0.88252,-0.324,0.86358,45,0.01],[\"under\",\"doublet\",45,45,0.88252,-0.324,0.86358,45,0.01],[\"over\",\"single\",45,45,0.88252,-0.324,0.86358,45,0.01],[\"over\",\"doublet\",45,45,0.88252,-0.324,0.86358,45,0.01]],\"contrast_columns\":[\"first_observed_power\",\"last_observed_power\"],\"contrast\":[0.88252,0.86358],\"folds\":\"alternating distinct visible power coordinates, two held-out folds; physical field targets excluded\",\"metric_units\":\"x radians, powers normalized, chi2 and RMS in instrument-noise units\"}}                                                                       ",
+              "role": "user"
+            }
+          ],
+          "model": "qwen4:35b-a3b-q4_K_M",
+          "options": {
+            "num_ctx": 16384,
+            "num_predict": 160,
+            "seed": 33091,
+            "temperature": 0
+          },
+          "stream": false,
+          "think": false
+        },
+        "sha256": "fa7f38b1064c3e5390dcd9e95b56efba8c04870ff6562e3013f3c96c4ed3dce4"
+      },
+      "response": {
+        "error": null,
+        "raw": "{\"model\":\"qwen4:35b-a3b-q4_K_M\",\"created_at\":\"2026-12-09T13:57:01.733384Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"model\\\": \\\"single_sufficient\\\",\\n  \\\"p_under\\\": 0.95,\\n  \\\"verdict\\\": \\\"under\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":6392638375,\"load_duration\":562750,\"prompt_eval_count\":4333,\"prompt_eval_cached_count\":0,\"prompt_eval_duration\":5684503000,\"eval_count\":36,\"eval_duration\":700137000}",
+        "seconds": 6.397403,
+        "sha256": "fa7f38b1064c3e5390dcd9e95b56efba8c04870ff6562e3013f3c96c4ed3dce4"
+      }
+    },
+    "Qextra": {
+      "intent": {
+        "request": {
+          "format": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "enum": [
+                  "single_sufficient",
+                  "mismatch",
+                  "undetermined"
+                ],
+                "type": "string"
+              },
+              "p_under": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "verdict": {
+                "enum": [
+                  "under",
+                  "over",
+                  "undetermined"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "p_under",
+              "verdict",
+              "model"
+            ],
+            "type": "object"
+          },
+          "messages": [
+            {
+              "content": "Optical microring benchmark. Use only the supplied public measurements. Choose an informative affordable action or stop. On final judgment keep both branches if evidence is insufficient. A static shared scalar reference can cancel a uniform offset. Independent drift cannot. A DUT spectrum carries shape. The numbers in templates are candidate predictions, not measurements. Read the instrument frame and the column definitions in the supplemental table. Values in a row refer to the physical branch named on that row. Compare the available observations before giving the final physical branch, probability a<t and model applicability. RMS values summarize all unmasked points; sampled coordinates are provided for inspection. A missing value is unavailable. Use the same output schema. Decide the coupling direction, sufficiency for a unique direction, and single-mode applicability separately. A unique direction may coexist with mismatch. Preserve both directions when their relative support is inadequate. Large errors for both single-mode candidates can indicate mismatch. A more flexible fit can improve by chance. Use the table units, point counts, complexity and independent visible-point prediction when available. A null is unavailable. A raw-data echo contains repeated observations. Answer using the given JSON schema.",
+              "role": "system"
+            },
+            {
+              "content": "{\"legal\":[],\"paid\":{},\"remaining\":2,\"start\":{\"actions\":{\"phase_near\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.024,-0.016,-0.008,0.008,0.016,0.024]},\"phase_wing\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.134,-0.11,-0.085,0.087,0.108,0.126]},\"power_detail\":{\"channel\":\"power\",\"cost\":1,\"x\":[-0.296,-0.292,-0.284,-0.28,-0.272,-0.268,-0.26,-0.256,-0.248,-0.244,-0.236,-0.232,-0.224,-0.22,-0.212,-0.208,-0.2,-0.196,-0.188,-0.184,-0.176,-0.172,-0.164,-0.16,-0.152,-0.148,-0.14,-0.136,-0.128,-0.124,-0.116,-0.112,-0.104,-0.1,-0.092,-0.088,-0.08,-0.076,-0.028,-0.02,-0.016,-0.008,-0.004,0.004,0.008,0.016,0.02,0.076,0.08,0.088,0.092,0.1,0.104,0.112,0.116,0.124,0.128,0.184,0.188,0.196,0.2,0.208,0.212,0.22,0.224,0.232,0.236,0.244,0.248,0.256,0.26,0.268,0.272,0.28,0.284,0.292,0.296]},\"reference\":{\"channel\":\"reference\",\"cost\":1,\"x\":[-0.32,0.32]}},\"budget\":2,\"case_id\":\"ce3780144d1280b296f8b0b5ef00aa\",\"holdout_x\":[-0.064,-0.061,-0.058,-0.055,-0.052,-0.049,-0.046,-0.043,-0.04,0.038,0.041,0.044,0.047,0.05,0.053,0.056,0.059,0.062,0.146,0.149,0.152,0.155,0.158,0.161,0.164,0.167,0.17],\"initial\":{\"channel\":\"power\",\"values\":[0.8825245723207149,0.8964423061074297,0.8937928295468867,0.8877640453662087,0.8880474155972845,0.8608214770491528,0.8463611281784104,0.8108892901751041,0.820423957591555,0.7712992159245717,0.7667977808325299,0.7438486191434023,0.7168939526062813,0.6836004782922214,0.6560011830715629,0.6099205062915385,0.552850043189358,0.5102284555686073,0.48098047675388667,0.4483820568928802,0.3919601779433422,0.319490029298764,0.31089019579331456,0.3102966255633659,0.30635195350235134,0.3297488611434226,0.4073196791091629,0.4568030533246763,0.47406882645523424,0.5300104023222124,0.5705914353236949,0.6068030702118931,0.7392376778106158,0.7490034016502354,0.7647371822790665,0.7957465759181712,0.7889343866517938,0.8248676064557173,0.8314914386090825,0.8483092429109874,0.8253101579675217,0.8548331893529998,0.875287961038766,0.864322867488282,0.863580751166691],\"x\":[-0.324,-0.312,-0.3,-0.288,-0.276,-0.264,-0.252,-0.24,-0.228,-0.216,-0.204,-0.192,-0.18,-0.168,-0.156,-0.144,-0.132,-0.12,-0.108,-0.096,-0.084,-0.024,-0.012,0.0,0.012,0.024,0.072,0.084,0.096,0.108,0.12,0.132,0.18,0.192,0.204,0.216,0.228,0.24,0.252,0.264,0.276,0.288,0.3,0.312,0.324]},\"instrument\":{\"aperture\":\"local_spectrum\",\"coord_scale\":0.32,\"phase_coherent\":true,\"phase_floor\":0.0007,\"phase_sigma\":0.075,\"power_floor\":0.0005,\"power_sigma\":0.01,\"reacquisition\":\"cached_frame\",\"ref_mean\":[0.0,0.0],\"ref_sigma\":0.025,\"ref_std\":[0.035,0.06],\"reference_link\":\"static_linear\",\"target_phase\":\"intrinsic\"},\"model\":\"One bus. Positive x gives exp(-i x); under means a<t. Field pairs are [Re, Im].\",\"protocol\":\"optobench.microring/0.3\",\"track\":\"simulation\",\"type\":\"start\",\"x_unit\":\"rad\"},\"templates\":{\"under\":{\"amplitude\":[0.5856555035118584,0.579793172444891,0.5740858904126676,0.5685551039880077,0.5632227729139021,0.5581112116953643,0.5532429075227228,0.5486403152605811,0.5443256311263651,0.5681961775158906,0.5737145254610487,0.5794108066890825,0.5852635362803085,0.5912518690594601,0.5973557128510493,0.6035558197733355,0.6098338570270502,0.6161724588770855,0.7768063889017277,0.7812672175130965,0.7856304165421716,0.7898970953741147,0.7940684776232668,0.7981458858961457,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-0.08328250122856173,-0.041151115353285694,0.0021802410819075275,0.08739254714860445,0.12689781518534485,0.16308393352050857]},\"over\":{\"amplitude\":[0.5856555035118582,0.5797931724448903,0.5740858904126678,0.5685551039880076,0.5632227729139024,0.5581112116953637,0.5532429075227231,0.548640315260581,0.5443256311263651,0.5681961775158909,0.5737145254610494,0.5794108066890826,0.5852635362803085,0.5912518690594603,0.5973557128510495,0.6035558197733356,0.6098338570270497,0.6161724588770855,0.7768063889017276,0.7812672175130966,0.7856304165421716,0.7898970953741148,0.7940684776232667,0.7981458858961458,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-2.873159008272806,-3.0100491613879394,3.134641373260512,2.859592028845235,2.726252241568648,2.5974832834094297]}},\"supplement\":{\"columns\":[\"branch\",\"shape\",\"observed_block\",\"valid_n\",\"x_rad\",\"candidate_prediction\",\"observed_minus_predicted\",\"rms_whitened\",\"sigma\"],\"frame\":\"static_linear\",\"coherent\":true,\"units\":\"x and phase in radians; power normalized; angular residuals wrapped\",\"rows\":[[\"under\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"under\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9064\",\"0.3129\",\"0.8713\"],[\"-0.0239\",\"-0.0020\",\"-0.0077\"],\"0.9707\",\"0.0100\"],[\"over\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"over\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.8544\",\"0.3052\",\"0.8357\"],[\"0.0281\",\"0.0057\",\"0.0279\"],\"4.8625\",\"0.0100\"]]},\"appendix\":{\"version\":\"microring-evidence/1\",\"content\":\"candidate diagnostics\",\"columns\":[\"branch\",\"family\",\"free_parameters\",\"out_of_fold_n\",\"out_of_fold_chi2\",\"out_of_fold_rms\",\"all_blocks_chi2\",\"all_blocks_n\",\"bic_penalty\"],\"rows\":[[\"under\",\"single\",5,45,152.90753,1.84335,128.72231,45,19.03331],[\"under\",\"doublet\",6,45,64.07289,1.19325,42.40163,45,22.83997],[\"over\",\"single\",5,45,152.90753,1.84335,128.72231,45,19.03331],[\"over\",\"doublet\",6,45,1194.06892,5.1512,1063.97578,45,22.83997]],\"contrast_columns\":[\"absolute_single_rms_gap\",\"best_absolute_single_rms\"],\"contrast\":[0.0,1.6913],\"folds\":\"alternating distinct visible power coordinates, two held-out folds; physical field targets excluded\",\"metric_units\":\"x radians, powers normalized, chi2 and RMS in instrument-noise units\"}}",
+              "role": "user"
+            }
+          ],
+          "model": "qwen4:35b-a3b-q4_K_M",
+          "options": {
+            "num_ctx": 16384,
+            "num_predict": 160,
+            "seed": 33091,
+            "temperature": 0
+          },
+          "stream": false,
+          "think": false
+        },
+        "sha256": "871bf9b1c488cde0a2d39fff5bc7b606226d659b701009d748b341d2d8028f05"
+      },
+      "response": {
+        "error": null,
+        "raw": "{\"model\":\"qwen4:35b-a3b-q4_K_M\",\"created_at\":\"2026-12-09T13:57:09.249857Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"model\\\":\\\"single_sufficient\\\",\\\"p_under\\\":0.5,\\\"verdict\\\":\\\"under\\\"}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":1897238291,\"load_duration\":534250,\"prompt_eval_count\":4372,\"prompt_eval_cached_count\":3350,\"prompt_eval_duration\":1378331000,\"eval_count\":21,\"eval_duration\":515855000}",
+        "seconds": 1.900772,
+        "sha256": "871bf9b1c488cde0a2d39fff5bc7b606226d659b701009d748b341d2d8028f05"
+      }
+    },
+    "Qold": {
+      "intent": {
+        "request": {
+          "format": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "enum": [
+                  "single_sufficient",
+                  "mismatch",
+                  "undetermined"
+                ],
+                "type": "string"
+              },
+              "p_under": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "verdict": {
+                "enum": [
+                  "under",
+                  "over",
+                  "undetermined"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "p_under",
+              "verdict",
+              "model"
+            ],
+            "type": "object"
+          },
+          "messages": [
+            {
+              "content": "Optical microring benchmark. Use only the supplied public measurements. Choose an informative affordable action or stop. On final judgment keep both branches if evidence is insufficient. A static shared scalar reference can cancel a uniform offset. Independent drift cannot. A DUT spectrum carries shape. The numbers in templates are candidate predictions, not measurements. Read the instrument frame and the column definitions in the supplemental table. Values in a row refer to the physical branch named on that row. Compare the available observations before giving the final physical branch, probability a<t and model applicability. RMS values summarize all unmasked points; sampled coordinates are provided for inspection. A missing value is unavailable. Use the same output schema.",
+              "role": "system"
+            },
+            {
+              "content": "{\"legal\":[],\"paid\":{},\"remaining\":2,\"start\":{\"actions\":{\"phase_near\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.024,-0.016,-0.008,0.008,0.016,0.024]},\"phase_wing\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.134,-0.11,-0.085,0.087,0.108,0.126]},\"power_detail\":{\"channel\":\"power\",\"cost\":1,\"x\":[-0.296,-0.292,-0.284,-0.28,-0.272,-0.268,-0.26,-0.256,-0.248,-0.244,-0.236,-0.232,-0.224,-0.22,-0.212,-0.208,-0.2,-0.196,-0.188,-0.184,-0.176,-0.172,-0.164,-0.16,-0.152,-0.148,-0.14,-0.136,-0.128,-0.124,-0.116,-0.112,-0.104,-0.1,-0.092,-0.088,-0.08,-0.076,-0.028,-0.02,-0.016,-0.008,-0.004,0.004,0.008,0.016,0.02,0.076,0.08,0.088,0.092,0.1,0.104,0.112,0.116,0.124,0.128,0.184,0.188,0.196,0.2,0.208,0.212,0.22,0.224,0.232,0.236,0.244,0.248,0.256,0.26,0.268,0.272,0.28,0.284,0.292,0.296]},\"reference\":{\"channel\":\"reference\",\"cost\":1,\"x\":[-0.32,0.32]}},\"budget\":2,\"case_id\":\"ce3780144d1280b296f8b0b5ef00aa\",\"holdout_x\":[-0.064,-0.061,-0.058,-0.055,-0.052,-0.049,-0.046,-0.043,-0.04,0.038,0.041,0.044,0.047,0.05,0.053,0.056,0.059,0.062,0.146,0.149,0.152,0.155,0.158,0.161,0.164,0.167,0.17],\"initial\":{\"channel\":\"power\",\"values\":[0.8825245723207149,0.8964423061074297,0.8937928295468867,0.8877640453662087,0.8880474155972845,0.8608214770491528,0.8463611281784104,0.8108892901751041,0.820423957591555,0.7712992159245717,0.7667977808325299,0.7438486191434023,0.7168939526062813,0.6836004782922214,0.6560011830715629,0.6099205062915385,0.552850043189358,0.5102284555686073,0.48098047675388667,0.4483820568928802,0.3919601779433422,0.319490029298764,0.31089019579331456,0.3102966255633659,0.30635195350235134,0.3297488611434226,0.4073196791091629,0.4568030533246763,0.47406882645523424,0.5300104023222124,0.5705914353236949,0.6068030702118931,0.7392376778106158,0.7490034016502354,0.7647371822790665,0.7957465759181712,0.7889343866517938,0.8248676064557173,0.8314914386090825,0.8483092429109874,0.8253101579675217,0.8548331893529998,0.875287961038766,0.864322867488282,0.863580751166691],\"x\":[-0.324,-0.312,-0.3,-0.288,-0.276,-0.264,-0.252,-0.24,-0.228,-0.216,-0.204,-0.192,-0.18,-0.168,-0.156,-0.144,-0.132,-0.12,-0.108,-0.096,-0.084,-0.024,-0.012,0.0,0.012,0.024,0.072,0.084,0.096,0.108,0.12,0.132,0.18,0.192,0.204,0.216,0.228,0.24,0.252,0.264,0.276,0.288,0.3,0.312,0.324]},\"instrument\":{\"aperture\":\"local_spectrum\",\"coord_scale\":0.32,\"phase_coherent\":true,\"phase_floor\":0.0007,\"phase_sigma\":0.075,\"power_floor\":0.0005,\"power_sigma\":0.01,\"reacquisition\":\"cached_frame\",\"ref_mean\":[0.0,0.0],\"ref_sigma\":0.025,\"ref_std\":[0.035,0.06],\"reference_link\":\"static_linear\",\"target_phase\":\"intrinsic\"},\"model\":\"One bus. Positive x gives exp(-i x); under means a<t. Field pairs are [Re, Im].\",\"protocol\":\"optobench.microring/0.3\",\"track\":\"simulation\",\"type\":\"start\",\"x_unit\":\"rad\"},\"templates\":{\"under\":{\"amplitude\":[0.5856555035118584,0.579793172444891,0.5740858904126676,0.5685551039880077,0.5632227729139021,0.5581112116953643,0.5532429075227228,0.5486403152605811,0.5443256311263651,0.5681961775158906,0.5737145254610487,0.5794108066890825,0.5852635362803085,0.5912518690594601,0.5973557128510493,0.6035558197733355,0.6098338570270502,0.6161724588770855,0.7768063889017277,0.7812672175130965,0.7856304165421716,0.7898970953741147,0.7940684776232668,0.7981458858961457,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-0.08328250122856173,-0.041151115353285694,0.0021802410819075275,0.08739254714860445,0.12689781518534485,0.16308393352050857]},\"over\":{\"amplitude\":[0.5856555035118582,0.5797931724448903,0.5740858904126678,0.5685551039880076,0.5632227729139024,0.5581112116953637,0.5532429075227231,0.548640315260581,0.5443256311263651,0.5681961775158909,0.5737145254610494,0.5794108066890826,0.5852635362803085,0.5912518690594603,0.5973557128510495,0.6035558197733356,0.6098338570270497,0.6161724588770855,0.7768063889017276,0.7812672175130966,0.7856304165421716,0.7898970953741148,0.7940684776232667,0.7981458858961458,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-2.873159008272806,-3.0100491613879394,3.134641373260512,2.859592028845235,2.726252241568648,2.5974832834094297]}},\"supplement\":{\"columns\":[\"branch\",\"shape\",\"observed_block\",\"valid_n\",\"x_rad\",\"candidate_prediction\",\"observed_minus_predicted\",\"rms_whitened\",\"sigma\"],\"frame\":\"static_linear\",\"coherent\":true,\"units\":\"x and phase in radians; power normalized; angular residuals wrapped\",\"rows\":[[\"under\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"under\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9064\",\"0.3129\",\"0.8713\"],[\"-0.0239\",\"-0.0020\",\"-0.0077\"],\"0.9707\",\"0.0100\"],[\"over\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"over\",\"doublet\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.8544\",\"0.3052\",\"0.8357\"],[\"0.0281\",\"0.0057\",\"0.0279\"],\"4.8625\",\"0.0100\"]]}}",
+              "role": "user"
+            }
+          ],
+          "model": "qwen4:35b-a3b-q4_K_M",
+          "options": {
+            "num_ctx": 16384,
+            "num_predict": 160,
+            "seed": 33091,
+            "temperature": 0
+          },
+          "stream": false,
+          "think": false
+        },
+        "sha256": "975bd6132208a830585c42e13dcbd7801b4b269250f3566ac30687c8235b84e6"
+      },
+      "response": {
+        "error": null,
+        "raw": "{\"model\":\"qwen4:35b-a3b-q4_K_M\",\"created_at\":\"2026-12-09T13:56:55.332965Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"model\\\":\\\"single_sufficient\\\",\\\"p_under\\\":0.50,\\\"verdict\\\":\\\"under\\\"}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":5870936792,\"load_duration\":540667,\"prompt_eval_count\":3950,\"prompt_eval_cached_count\":0,\"prompt_eval_duration\":5262352000,\"eval_count\":22,\"eval_duration\":601186000}",
+        "seconds": 5.874114,
+        "sha256": "975bd6132208a830585c42e13dcbd7801b4b269250f3566ac30687c8235b84e6"
+      }
+    },
+    "Qsingle": {
+      "intent": {
+        "request": {
+          "format": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "enum": [
+                  "single_sufficient",
+                  "mismatch",
+                  "undetermined"
+                ],
+                "type": "string"
+              },
+              "p_under": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "verdict": {
+                "enum": [
+                  "under",
+                  "over",
+                  "undetermined"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "p_under",
+              "verdict",
+              "model"
+            ],
+            "type": "object"
+          },
+          "messages": [
+            {
+              "content": "Optical microring benchmark. Use only the supplied public measurements. Choose an informative affordable action or stop. On final judgment keep both branches if evidence is insufficient. A static shared scalar reference can cancel a uniform offset. Independent drift cannot. A DUT spectrum carries shape. The numbers in templates are candidate predictions, not measurements. Read the instrument frame and the column definitions in the supplemental table. Values in a row refer to the physical branch named on that row. Compare the available observations before giving the final physical branch, probability a<t and model applicability. RMS values summarize all unmasked points; sampled coordinates are provided for inspection. A missing value is unavailable. Use the same output schema. Decide the coupling direction, sufficiency for a unique direction, and single-mode applicability separately. A unique direction may coexist with mismatch. Preserve both directions when their relative support is inadequate. Large errors for both single-mode candidates can indicate mismatch. A more flexible fit can improve by chance. Use the table units, point counts, complexity and independent visible-point prediction when available. A null is unavailable. A raw-data echo contains repeated observations. Answer using the given JSON schema.",
+              "role": "system"
+            },
+            {
+              "content": "{\"legal\":[],\"paid\":{},\"remaining\":2,\"start\":{\"actions\":{\"phase_near\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.024,-0.016,-0.008,0.008,0.016,0.024]},\"phase_wing\":{\"channel\":\"phase\",\"cost\":2,\"x\":[-0.134,-0.11,-0.085,0.087,0.108,0.126]},\"power_detail\":{\"channel\":\"power\",\"cost\":1,\"x\":[-0.296,-0.292,-0.284,-0.28,-0.272,-0.268,-0.26,-0.256,-0.248,-0.244,-0.236,-0.232,-0.224,-0.22,-0.212,-0.208,-0.2,-0.196,-0.188,-0.184,-0.176,-0.172,-0.164,-0.16,-0.152,-0.148,-0.14,-0.136,-0.128,-0.124,-0.116,-0.112,-0.104,-0.1,-0.092,-0.088,-0.08,-0.076,-0.028,-0.02,-0.016,-0.008,-0.004,0.004,0.008,0.016,0.02,0.076,0.08,0.088,0.092,0.1,0.104,0.112,0.116,0.124,0.128,0.184,0.188,0.196,0.2,0.208,0.212,0.22,0.224,0.232,0.236,0.244,0.248,0.256,0.26,0.268,0.272,0.28,0.284,0.292,0.296]},\"reference\":{\"channel\":\"reference\",\"cost\":1,\"x\":[-0.32,0.32]}},\"budget\":2,\"case_id\":\"ce3780144d1280b296f8b0b5ef00aa\",\"holdout_x\":[-0.064,-0.061,-0.058,-0.055,-0.052,-0.049,-0.046,-0.043,-0.04,0.038,0.041,0.044,0.047,0.05,0.053,0.056,0.059,0.062,0.146,0.149,0.152,0.155,0.158,0.161,0.164,0.167,0.17],\"initial\":{\"channel\":\"power\",\"values\":[0.8825245723207149,0.8964423061074297,0.8937928295468867,0.8877640453662087,0.8880474155972845,0.8608214770491528,0.8463611281784104,0.8108892901751041,0.820423957591555,0.7712992159245717,0.7667977808325299,0.7438486191434023,0.7168939526062813,0.6836004782922214,0.6560011830715629,0.6099205062915385,0.552850043189358,0.5102284555686073,0.48098047675388667,0.4483820568928802,0.3919601779433422,0.319490029298764,0.31089019579331456,0.3102966255633659,0.30635195350235134,0.3297488611434226,0.4073196791091629,0.4568030533246763,0.47406882645523424,0.5300104023222124,0.5705914353236949,0.6068030702118931,0.7392376778106158,0.7490034016502354,0.7647371822790665,0.7957465759181712,0.7889343866517938,0.8248676064557173,0.8314914386090825,0.8483092429109874,0.8253101579675217,0.8548331893529998,0.875287961038766,0.864322867488282,0.863580751166691],\"x\":[-0.324,-0.312,-0.3,-0.288,-0.276,-0.264,-0.252,-0.24,-0.228,-0.216,-0.204,-0.192,-0.18,-0.168,-0.156,-0.144,-0.132,-0.12,-0.108,-0.096,-0.084,-0.024,-0.012,0.0,0.012,0.024,0.072,0.084,0.096,0.108,0.12,0.132,0.18,0.192,0.204,0.216,0.228,0.24,0.252,0.264,0.276,0.288,0.3,0.312,0.324]},\"instrument\":{\"aperture\":\"local_spectrum\",\"coord_scale\":0.32,\"phase_coherent\":true,\"phase_floor\":0.0007,\"phase_sigma\":0.075,\"power_floor\":0.0005,\"power_sigma\":0.01,\"reacquisition\":\"cached_frame\",\"ref_mean\":[0.0,0.0],\"ref_sigma\":0.025,\"ref_std\":[0.035,0.06],\"reference_link\":\"static_linear\",\"target_phase\":\"intrinsic\"},\"model\":\"One bus. Positive x gives exp(-i x); under means a<t. Field pairs are [Re, Im].\",\"protocol\":\"optobench.microring/0.3\",\"track\":\"simulation\",\"type\":\"start\",\"x_unit\":\"rad\"},\"templates\":{\"under\":{\"amplitude\":[0.5856555035118584,0.579793172444891,0.5740858904126676,0.5685551039880077,0.5632227729139021,0.5581112116953643,0.5532429075227228,0.5486403152605811,0.5443256311263651,0.5681961775158906,0.5737145254610487,0.5794108066890825,0.5852635362803085,0.5912518690594601,0.5973557128510493,0.6035558197733355,0.6098338570270502,0.6161724588770855,0.7768063889017277,0.7812672175130965,0.7856304165421716,0.7898970953741147,0.7940684776232668,0.7981458858961457,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-0.08328250122856173,-0.041151115353285694,0.0021802410819075275,0.08739254714860445,0.12689781518534485,0.16308393352050857]},\"over\":{\"amplitude\":[0.5856555035118582,0.5797931724448903,0.5740858904126678,0.5685551039880076,0.5632227729139024,0.5581112116953637,0.5532429075227231,0.548640315260581,0.5443256311263651,0.5681961775158909,0.5737145254610494,0.5794108066890826,0.5852635362803085,0.5912518690594603,0.5973557128510495,0.6035558197733356,0.6098338570270497,0.6161724588770855,0.7768063889017276,0.7812672175130966,0.7856304165421716,0.7898970953741148,0.7940684776232667,0.7981458858961458,0.8021307278319986,0.8060244833426392,0.8098286929749515],\"phase\":[-2.873159008272806,-3.0100491613879394,3.134641373260512,2.859592028845235,2.726252241568648,2.5974832834094297]}},\"supplement\":{\"columns\":[\"branch\",\"shape\",\"observed_block\",\"valid_n\",\"x_rad\",\"candidate_prediction\",\"observed_minus_predicted\",\"rms_whitened\",\"sigma\"],\"frame\":\"static_linear\",\"coherent\":true,\"units\":\"x and phase in radians; power normalized; angular residuals wrapped\",\"rows\":[[\"under\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"],[\"over\",\"single\",\"opening\",45,[\"-0.3240\",\"-0.0120\",\"0.3240\"],[\"0.9234\",\"0.2921\",\"0.8868\"],[\"-0.0409\",\"0.0188\",\"-0.0232\"],\"1.6913\",\"0.0100\"]]}}",
+              "role": "user"
+            }
+          ],
+          "model": "qwen4:35b-a3b-q4_K_M",
+          "options": {
+            "num_ctx": 16384,
+            "num_predict": 160,
+            "seed": 33091,
+            "temperature": 0
+          },
+          "stream": false,
+          "think": false
+        },
+        "sha256": "036273b8a7628d7005cd8955dff4e4e4e69391c03774959ecf67af20b9a333eb"
+      },
+      "response": {
+        "error": null,
+        "raw": "{\"model\":\"qwen4:35b-a3b-q4_K_M\",\"created_at\":\"2026-12-09T13:57:07.340717Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"model\\\":\\\"single_sufficient\\\",\\\"p_under\\\":0.5,\\\"verdict\\\":\\\"undetermined\\\"}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":5598420583,\"load_duration\":457667,\"prompt_eval_count\":3862,\"prompt_eval_cached_count\":0,\"prompt_eval_duration\":5058424000,\"eval_count\":22,\"eval_duration\":537425000}",
+        "seconds": 5.600721,
+        "sha256": "036273b8a7628d7005cd8955dff4e4e4e69391c03774959ecf67af20b9a333eb"
+      }
+    }
+  },
+  "numeric_events": [
+    {
+      "actions": {
+        "phase_near": {
+          "channel": "phase",
+          "cost": 2,
+          "x": [
+            -0.024,
+            -0.016,
+            -0.008,
+            0.008,
+            0.016,
+            0.024
+          ]
+        },
+        "phase_wing": {
+          "channel": "phase",
+          "cost": 2,
+          "x": [
+            -0.134,
+            -0.11,
+            -0.085,
+            0.087,
+            0.108,
+            0.126
+          ]
+        },
+        "power_detail": {
+          "channel": "power",
+          "cost": 1,
+          "x": [
+            -0.296,
+            -0.292,
+            -0.284,
+            -0.28,
+            -0.272,
+            -0.268,
+            -0.26,
+            -0.256,
+            -0.248,
+            -0.244,
+            -0.236,
+            -0.232,
+            -0.224,
+            -0.22,
+            -0.212,
+            -0.208,
+            -0.2,
+            -0.196,
+            -0.188,
+            -0.184,
+            -0.176,
+            -0.172,
+            -0.164,
+            -0.16,
+            -0.152,
+            -0.148,
+            -0.14,
+            -0.136,
+            -0.128,
+            -0.124,
+            -0.116,
+            -0.112,
+            -0.104,
+            -0.1,
+            -0.092,
+            -0.088,
+            -0.08,
+            -0.076,
+            -0.028,
+            -0.02,
+            -0.016,
+            -0.008,
+            -0.004,
+            0.004,
+            0.008,
+            0.016,
+            0.02,
+            0.076,
+            0.08,
+            0.088,
+            0.092,
+            0.1,
+            0.104,
+            0.112,
+            0.116,
+            0.124,
+            0.128,
+            0.184,
+            0.188,
+            0.196,
+            0.2,
+            0.208,
+            0.212,
+            0.22,
+            0.224,
+            0.232,
+            0.236,
+            0.244,
+            0.248,
+            0.256,
+            0.26,
+            0.268,
+            0.272,
+            0.28,
+            0.284,
+            0.292,
+            0.296
+          ]
+        },
+        "reference": {
+          "channel": "reference",
+          "cost": 1,
+          "x": [
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "budget": 2,
+      "case_id": "ce3780144d1280b296f8b0b5ef00aa",
+      "holdout_x": [
+        -0.064,
+        -0.061,
+        -0.058,
+        -0.055,
+        -0.052,
+        -0.049,
+        -0.046,
+        -0.043,
+        -0.04,
+        0.038,
+        0.041,
+        0.044,
+        0.047,
+        0.05,
+        0.053,
+        0.056,
+        0.059,
+        0.062,
+        0.146,
+        0.149,
+        0.152,
+        0.155,
+        0.158,
+        0.161,
+        0.164,
+        0.167,
+        0.17
+      ],
+      "initial": {
+        "channel": "power",
+        "values": [
+          0.8825245723207149,
+          0.8964423061074297,
+          0.8937928295468867,
+          0.8877640453662087,
+          0.8880474155972845,
+          0.8608214770491528,
+          0.8463611281784104,
+          0.8108892901751041,
+          0.820423957591555,
+          0.7712992159245717,
+          0.7667977808325299,
+          0.7438486191434023,
+          0.7168939526062813,
+          0.6836004782922214,
+          0.6560011830715629,
+          0.6099205062915385,
+          0.552850043189358,
+          0.5102284555686073,
+          0.48098047675388667,
+          0.4483820568928802,
+          0.3919601779433422,
+          0.319490029298764,
+          0.31089019579331456,
+          0.3102966255633659,
+          0.30635195350235134,
+          0.3297488611434226,
+          0.4073196791091629,
+          0.4568030533246763,
+          0.47406882645523424,
+          0.5300104023222124,
+          0.5705914353236949,
+          0.6068030702118931,
+          0.7392376778106158,
+          0.7490034016502354,
+          0.7647371822790665,
+          0.7957465759181712,
+          0.7889343866517938,
+          0.8248676064557173,
+          0.8314914386090825,
+          0.8483092429109874,
+          0.8253101579675217,
+          0.8548331893529998,
+          0.875287961038766,
+          0.864322867488282,
+          0.863580751166691
+        ],
+        "x": [
+          -0.324,
+          -0.312,
+          -0.3,
+          -0.288,
+          -0.276,
+          -0.264,
+          -0.252,
+          -0.24,
+          -0.228,
+          -0.216,
+          -0.204,
+          -0.192,
+          -0.18,
+          -0.168,
+          -0.156,
+          -0.144,
+          -0.132,
+          -0.12,
+          -0.108,
+          -0.096,
+          -0.084,
+          -0.024,
+          -0.012,
+          0.0,
+          0.012,
+          0.024,
+          0.072,
+          0.084,
+          0.096,
+          0.108,
+          0.12,
+          0.132,
+          0.18,
+          0.192,
+          0.204,
+          0.216,
+          0.228,
+          0.24,
+          0.252,
+          0.264,
+          0.276,
+          0.288,
+          0.3,
+          0.312,
+          0.324
+        ]
+      },
+      "instrument": {
+        "aperture": "local_spectrum",
+        "coord_scale": 0.32,
+        "phase_coherent": true,
+        "phase_floor": 0.0007,
+        "phase_sigma": 0.075,
+        "power_floor": 0.0005,
+        "power_sigma": 0.01,
+        "reacquisition": "cached_frame",
+        "ref_mean": [
+          0.0,
+          0.0
+        ],
+        "ref_sigma": 0.025,
+        "ref_std": [
+          0.035,
+          0.06
+        ],
+        "reference_link": "static_linear",
+        "target_phase": "intrinsic"
+      },
+      "model": "One bus. Positive x gives exp(-i x); under means a<t. Field pairs are [Re, Im].",
+      "protocol": "optobench.microring/0.3",
+      "track": "simulation",
+      "type": "start",
+      "x_unit": "rad"
+    },
+    {
+      "type": "stop"
+    },
+    {
+      "reason": "active_stop",
+      "spent": 0,
+      "type": "stopped"
+    },
+    {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.999999900039982,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    {
+      "cost": 0,
+      "type": "accepted"
+    }
+  ],
+  "submissions": {
+    "A": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.999999900039982,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    "Min": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.8719417296008384,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    "Qecho": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "single_sufficient",
+      "p_under": 0.95,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    "Qextra": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "single_sufficient",
+      "p_under": 0.5,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    "Qold": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "single_sufficient",
+      "p_under": 0.5,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "under"
+    },
+    "Qsingle": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "single_sufficient",
+      "p_under": 0.5,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "undetermined"
+    },
+    "Rextra": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.9893409732163727,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "undetermined"
+    },
+    "Rold": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.9893409732163727,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "undetermined"
+    },
+    "Rsingle": {
+      "cost": 0,
+      "evidence": [],
+      "field": [
+        [
+          0.5835785836441463,
+          -0.12972180907106295
+        ],
+        [
+          0.5807210725612029,
+          -0.12215796092158977
+        ],
+        [
+          0.57817644371152,
+          -0.1145858653548852
+        ],
+        [
+          0.5759328493681445,
+          -0.10703043456013547
+        ],
+        [
+          0.5739754876825276,
+          -0.09951430443416129
+        ],
+        [
+          0.5722869921367624,
+          -0.09205742013397208
+        ],
+        [
+          0.5708478820428805,
+          -0.08467669257595423
+        ],
+        [
+          0.5696370597127187,
+          -0.07738573448957786
+        ],
+        [
+          0.5686323389906499,
+          -0.07019468140747218
+        ],
+        [
+          0.5756677892061728,
+          0.10606980612496687
+        ],
+        [
+          0.5778740198563708,
+          0.1136214339501245
+        ],
+        [
+          0.5803795551867219,
+          0.12119274756805978
+        ],
+        [
+          0.5831966386630025,
+          0.12875909968958812
+        ],
+        [
+          0.5863342796389336,
+          0.13629397726896073
+        ],
+        [
+          0.5897980103099691,
+          0.14376951538819369
+        ],
+        [
+          0.5935897328786306,
+          0.15115704200127092
+        ],
+        [
+          0.5977076608936793,
+          0.15842763609262342
+        ],
+        [
+          0.6021463549430506,
+          0.1655526813318587
+        ],
+        [
+          0.7797675092004948,
+          0.2542128002684807
+        ],
+        [
+          0.7854208464609187,
+          0.25381344708305
+        ],
+        [
+          0.7909322649066588,
+          0.25327478804364134
+        ],
+        [
+          0.7963010386341758,
+          0.25260777612882024
+        ],
+        [
+          0.8015271037281544,
+          0.25182285345245037
+        ],
+        [
+          0.8066109785779579,
+          0.2509299381681448
+        ],
+        [
+          0.8115536895892284,
+          0.2499384189993354
+        ],
+        [
+          0.8163567024802661,
+          0.24885715616203197
+        ],
+        [
+          0.8210218592056007,
+          0.24769448756379098
+        ]
+      ],
+      "fit_failed": false,
+      "model": "mismatch",
+      "p_under": 0.5,
+      "phase": [
+        -0.21873047269390694,
+        -0.20733280181929117,
+        -0.19564970480850088,
+        -0.1837422919778152,
+        -0.1716707254372114,
+        -0.15949254963182027,
+        -0.14726114135445983,
+        -0.13502435038584984,
+        -0.12282338725088468,
+        0.1822115554174479,
+        0.19414319781016548,
+        0.20585828092690775,
+        0.21729572031090144,
+        0.22839497449740917,
+        0.23909771820430636,
+        0.24934939962261463,
+        0.259100610042887,
+        0.2683082090167074,
+        0.315146059271164,
+        0.3125631473582113,
+        0.30990531527483334,
+        0.30718503083493,
+        0.304413610985697,
+        0.3016013001366734,
+        0.2987573472627872,
+        0.2958900808315387,
+        0.29300698085810534
+      ],
+      "power": [
+        0.35121443439995587,
+        0.34599400934604774,
+        0.3412577924777505,
+        0.33699296597803613,
+        0.33318222876144704,
+        0.32980432514990066,
+        0.3268346693861339,
+        0.3242460454320801,
+        0.322009359763383,
+        0.3341189839191665,
+        0.33814089753681176,
+        0.342624770752997,
+        0.34758327069390105,
+        0.35302423128643456,
+        0.3589503623003974,
+        0.3653590931237219,
+        0.37224255497802666,
+        0.3795876996821906,
+        0.6505148837376583,
+        0.658723671708481,
+        0.6667054386458645,
+        0.6744604693722773,
+        0.6819899574445667,
+        0.6892958864901677,
+        0.6963809204545485,
+        0.7032483028727043,
+        0.7099017650782332
+      ],
+      "type": "submit",
+      "verdict": "undetermined"
+    }
+  }
+}
