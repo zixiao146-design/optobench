@@ -23,7 +23,7 @@ python -m benchmarks.microring_v03 score --fixture stop --submission /tmp/optobe
 输出文件须为新路径。也可直接用 score 读回 [付费示例](benchmarks/microring_v03/results/demo/paid.jsonl) 或 [停测示例](benchmarks/microring_v03/results/demo/stop.jsonl)。自己的客户端遵循 [JSONL 协议](docs/v0.3/protocol.md)。正式矩阵和第三方盲评由持有冻结绑定的裁判执行。实测需要同一套已核验的 v0.2 A/B 缓存，首次获取见下方 download 命令。
 
 ```bash
-python -m benchmarks.microring_v03 history
+OPTOBENCH_V03_RESULTS=/tmp/optobench-v03-history python -m benchmarks.microring_v03 history
 python -m benchmarks.microring_v03 sealed --workers 8
 python -m benchmarks.microring_v03 measured
 python -m benchmarks.microring_v03 external

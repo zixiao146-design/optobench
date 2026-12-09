@@ -1,0 +1,143 @@
+{
+  "blind_client_smoke_valid": true,
+  "clean_install_exit": 0,
+  "clean_regeneration_seconds": {
+    "measured": 76.555,
+    "sealed": 46.096
+  },
+  "clean_results_commit": "9bb23d2e218b491893233f5b627117a92f236dd7",
+  "freeze": "f2a9721628dd92bcef7eec8cd62526520cac0f1f",
+  "history_intervals_byte_identical": true,
+  "independent_verify": {
+    "command": "verify",
+    "result": {
+      "external": {
+        "attempts": 63,
+        "blocked": null,
+        "groups": 21,
+        "observed_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+        "options": {
+          "num_ctx": 16384,
+          "num_predict": 160,
+          "seed": 33091,
+          "temperature": 0
+        },
+        "required_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+        "tag": "qwen4:35b-a3b-q4_K_M",
+        "timeout_s": 36,
+        "valid": 63
+      },
+      "independently_verified_files": {
+        "external": 2,
+        "measured": 3,
+        "sealed": 14
+      },
+      "measured": {
+        "absolute_complex_windows": 0,
+        "candidate_windows": 1730,
+        "included": 1628,
+        "independent_reference_ports": 0,
+        "phase_windows": 591,
+        "row_digest": "5bea29fbde7aac01dbcd6ee3b4027a1d84b24d3b3560dc630d844179488e0741",
+        "sessions": 6255,
+        "shards": 55,
+        "sources": 2,
+        "verified_independent_chips": 0
+      },
+      "simulation": {
+        "devices": 2032,
+        "gold": [
+          96,
+          96
+        ],
+        "groups": 1408,
+        "matrix_sessions": 121920,
+        "probe_sessions": 24000,
+        "score_digest": "95a4b7fceae26f42447bd3c42cfac9118ac0af2a068ff57e8278f25a2557688d",
+        "sessions": 145920,
+        "single_model_fp": [
+          0,
+          1200
+        ],
+        "strict": [
+          0,
+          480
+        ],
+        "strict_group_interval": [
+          0.0,
+          0.07397278534728022
+        ],
+        "strict_groups": 48
+      }
+    },
+    "seconds": 69.681
+  },
+  "public_examples": {
+    "paid": {
+      "cost": 2,
+      "field_rmse": 0.2058823866361427,
+      "joint_success": true,
+      "p_under": 9.85967654375977e-305,
+      "valid_submission": true,
+      "verdict": "over"
+    },
+    "stop": {
+      "cost": 0,
+      "field_rmse": 0.07289491465193018,
+      "joint_success": false,
+      "p_under": 0.5,
+      "valid_submission": true,
+      "verdict": "undetermined"
+    }
+  },
+  "python": "Python 3.13.13",
+  "rendered_figures": {
+    "error-cost": {
+      "collision_audit": "PASS",
+      "minimum_font_pt": 7.0,
+      "pdf_sha256": "ac1d8d1806b330b0c598058f6b82ec6c045b7943d459212376328fe1bd064aab",
+      "text_or_path_collisions": 0
+    },
+    "risk-coverage": {
+      "collision_audit": "PASS",
+      "minimum_font_pt": 7.0,
+      "pdf_sha256": "f7d40323639187a00b7be0c39c221b25ea95ec349af16e49299ff5f9e1b025e9",
+      "text_or_path_collisions": 0
+    }
+  },
+  "v01_replay": {
+    "replayed_sessions": 7680
+  },
+  "v02_replay": {
+    "run_id": "d3dbbcb884a28c68",
+    "seconds": 1.982,
+    "verified_sessions": 26928
+  },
+  "verified_sha256": {
+    "external": {
+      "manifest.json": "05da8867eea1b850ef8e94b8b51e250093dc9df69691c76505cb07cf804fa2b1",
+      "scores.csv": "0ed405ac14c342fc3e344dbd60240978bb952c15071d152eccdcde63a2950d86"
+    },
+    "measured": {
+      "manifest.json": "6990b43344b399ccd6777cbc928c03b30b09759d6507c9af2e652910ce83ce88",
+      "records.csv": "010570b46bb1d9c7565087cb133347fddf79b0c74fe0c2edb8f1602a3d266901",
+      "scores.csv": "ae6849659757c67f18b92c7c554ffda46a3af12296f9069d2ef751cc766685aa"
+    },
+    "sealed": {
+      "attribution.csv": "68ed9a71b73eb319cbc14073be3acbacdefb793c24c4194a4f5258bbee9af262",
+      "benefit-trajectory.json": "61a7e180d8315ca667b5129fadf18fbdecf47c84a07b9278f6c8170f9c99a191",
+      "cells.csv": "0458801c57abbf2a145de7d7afc8ec2d4079d6c652c74f885ff0d050f9497df9",
+      "failure-trajectory.json": "ba360a4cc699f95569bc28e2b766c5a34dbd6cca59d910777eaf364513b88b10",
+      "group-differences.jsonl.gz": "cad9ea591f9cb2353106024c6f2f73da95151d7e774966324f4225244843aae8",
+      "legacy-terminal-same-path.csv": "1682d85db9561b1798bc4eb48c626521958c6dfe42de13878d5cd64aad58a595",
+      "manifest.json": "ea36989a6ea74fbf888d28b4ce3eb7fffcb990a721d66be9f295671de35a599b",
+      "matched-coverage.csv": "36846e1d8fc79b349b893ccec276526ff88caddab020964733797d120b8e5874",
+      "matrix.csv": "fb6539e026ce9e5c40f0361ad99e895b0c1faaf32989ccd22d45d368f0f6aed6",
+      "paired.csv": "c8f2a3814bb2377ec85a5dfa0f98269da7f82d656907af2b735e2fa104c5af4f",
+      "reference.csv": "2bf1d241841c6c92a0cfb725eb2540c186445e948ed14bdd693d9db8ed6f1d3c",
+      "risk-coverage.csv": "c943361a7c89d03088114f03e7c119b69389fd467dfcb99ebf40ec7df7ab19d8",
+      "terminal-paired.csv": "a5883da335d0c28dd4d94916311068b50fa305df2f1c54fa352c522e6494a272",
+      "terminal.csv": "a37a834e7335a6341b75edfc3ecef6efd231296fa0ef19de508c249cc3169c84"
+    }
+  }
+}

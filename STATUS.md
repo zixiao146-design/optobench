@@ -64,3 +64,11 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 预注册和实现提交 ccd84c21413a3f5cdefeb124a192125ae1f0ef25，随后提交冻结 f2a9721628dd92bcef7eec8cd62526520cac0f1f。正式组映射承诺 810621f6737ae905c590455485285356e99261081a801d16ff1a2343b6ed70a1，模型独立组承诺 ebcfdd11502568d5e0cf6759fe3897822b0c1f93c319eafc8a7ff952f915ebbc。读取封存结果前已提交全部 30 项来源校验、冻结表与承诺。开发最终矩阵退出 0，19.96 s。smoke 为 44 组、4,650 会话、1.88 s。
 
 运行 python -m benchmarks.microring_v03 sealed --workers 8，退出 0，33.75 s，176 片，1,408 组、2,032 个器件、121,920 个策略会话及 24,000 个 S3 机制重放。强信号专家联合 96/96，严格对称 0/480，S1 模型误报 0/1,200。运行 measured，退出 0，70.14 s，55 片，1,730 窗筛入 1,628，591 窗有可评分相位，共 6,255 次实测回放。完整成绩在 benchmarks/microring_v03/results/{sealed,measured}。预算 4 主要省测判据通过，预算 2 误差优越性未达到。现有实测缺少可独立验证的光学参考端口。下一条命令为 python -m benchmarks.microring_v03 verify --workers 8。
+
+## M4 独立复评与本地交付
+
+本机模型三路独立 21 组完成，63 个会话全部合法，命令 external 退出 0，321.72 s。三路可解题联合通过分别为数值＋数值 14/15、模型＋数值 12/15、数值＋模型 4/15。开发与报告的主要结论均保留完整固定对照。
+
+从干净检出 9bb23d2e218b491893233f5b627117a92f236dd7 的同一冻结代码安装全新 Python 3.13 环境，使用只读绑定、分片、解包原档。独立重新生成新模拟与实测，退出 0，用时 46.10、76.56 s，逐文件 diff 均退出 0。verify --workers 8 用时 69.68 s，退出 0；封存 14、实测 3、外部 2 个文件一致。v0.1 replay-run --suite full 7,680 条、v0.2 verify --suite sealed --workers 6 的 26,928 条旧轨迹也退出 0。付费、主动停测和一次随机封存配题的第三方进程与独立 score 均退出 0。完整数字与复跑命令见 docs/v0.3/report.md 和 benchmarks/microring_v03/results/verification.json。退出 −15 是刻意注入的中断。无待处理工程阻塞。科学限制为真实空端口、独立芯片、弱分裂及固定覆盖下的排序收益。交付仅在本地 optobench-v0.3，保留原分支及用户未跟踪文件。
+
+下一条独立核验命令为 python -m benchmarks.microring_v03 verify --workers 8。首轮本地交付止于微环。
