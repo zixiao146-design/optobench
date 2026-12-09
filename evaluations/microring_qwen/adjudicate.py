@@ -65,10 +65,18 @@ def row(s,oracle,valid=True):
         assert bool(mark["opening_capable"])==cap and bool(mark["observed_capable"])==actual
         spent=0
         lost_phase=False
+        bought=set()
+        def attainable(prefix):
+            return not truth["strict"] and any(cost<=b and distance>=3.29 and prefix<=set(seq)
+                                               for seq,(cost,distance,_) in oracle.items())
         for name in s.history:
             price=s.start["actions"][name]["cost"]
-            if name not in ("phase_near","phase_wing") and b-spent>=2 and b-spent-price<2:
+            if (name not in ("phase_near","phase_wing") and b-spent>=2 and b-spent-price<2
+                    and attainable(bought) and not attainable(bought|{name})
+                    and any(a in s.start["actions"] and a not in bought and attainable(bought|{a})
+                            for a in ("phase_near","phase_wing"))):
                 lost_phase=True
+            bought.add(name)
             spent+=price
         inst=s.start["instrument"]
         cutoff=CONFIG["relative_rmse_cutoff"]*max(mark["separation"],CONFIG["field_scale_minimum"],

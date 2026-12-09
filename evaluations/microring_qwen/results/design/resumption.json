@@ -1,0 +1,8 @@
+{
+  "committed_before_interrupt": 6,
+  "completed_after_resume": 21,
+  "exit_code": 130,
+  "files_unchanged": 30,
+  "signal": "SIGINT",
+  "verified": true
+}

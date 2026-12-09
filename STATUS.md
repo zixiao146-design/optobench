@@ -82,3 +82,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## E1 已知 21 组历史诊断
 
 重放全部历史三路会话，合法 63/63，可解 15，数值终端 14/15、模型选测 12/15、模型终端 4/15。数值和模型终端共享逐题读数，四格为 4、10、0、1。10 个数值独过组中有 5 个模型错判、5 个有证据仍弃答。表中字段可重叠。21/21 个原终端完整请求从原公开题面和拟合器重新构建后匹配历史请求 SHA-256。结果在 evaluations/microring_qwen/results/history。阻塞为无。下一条命令为 python -m evaluations.microring_qwen pilot。
+
+## E2 开发、样本精度和正式开封条件
+
+在本地执行 `python -m evaluations.microring_qwen pilot`、`promptcheck` 和 `design` 对应的 execute/choose 入口。21 个开发参数组、11 个独立提示检查组，以及 1,008 个纯数值设计组均完成，退出 0。75 次真实模型调用的墙钟均值 5.402 秒、P90 7.500 秒，总请求用时 405.16 秒。开发可解 14 组中，C/B 结果不一致 8/14。按两小时推理预算选定 378 个正式组，预计自然可解 299.5、有效 291.2，配对差 95% 区间预计半宽 9.44 个百分点。逐层配额和精度公式见 evaluations/microring_qwen/results/design。开发过程中对首个运行发 SIGINT，进程完成第 6 组后退出 130；恢复至 21/21，原有 30 个请求、响应和分片文件的 SHA-256 均一致。第一次比对快照时漏写 pilot 相对目录，命令退出 1，补全路径后比对退出 0。此次属于收据路径问题，模型调用顺序与数据完整。
+
+`python -m unittest discover -s evaluations/microring_qwen/tests -v` 4 项通过。已验证原请求、换序恒等、单点独立漂移、双解分母、失败留在分母和配对分组。用开发分数在临时目录走通出表及绘图，此次工程检查结果不进入研究数据。正式实验以每层 2/3/4 等分、每组一器件的设计运行。现有阻塞为资源下预估半宽超过 8 个百分点，按预注册保留实际区间。下一条命令为 `python -m evaluations.microring_qwen freeze`，提交冻结清单后执行 `python -m evaluations.microring_qwen blind`。
