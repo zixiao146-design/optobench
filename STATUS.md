@@ -114,3 +114,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 同表微环对照 H1　开发、校准和开封前承诺
 
 19:43–20:06。以单线程 BLAS 运行 `python -m evaluations.microring_evidence_controls development` 的同源 design --data、pilot、modelcal、design 和 smoke，均退出 0。数值开发和校准各 324 独立组，21 组吞吐试验、60 组枚举校准共 204 次真实模型请求。重新生成 120 个校准请求逐字核对退出 0。独立两套求解在 36 个注入器件上对可见分裂门槛分歧 0，最大距离差 9.89e-10。中断到第 5 组退出 130，接续退出 0，25 份既有文件逐字一致。工程烟测 5 项、v0.1 的 9 项测试和 8 题 smoke、v0.3 的 4 项测试和 44 组 4,650 会话 smoke 均通过。只在临时目录用开发数据检查完整配对汇总及独立重算，672 行通过。历史校核与开发回归无未决阻塞。计划和操作点见 evaluations/microring_evidence_controls/results/design；主 408 组、压力 48 组，预算 2/3/4。预试平均 5.073 秒/请求，预计 1,992 个正式请求共 2.81 小时。下一条命令为 `python -m evaluations.microring_evidence_controls freeze`。
+
+## 同表微环对照 H2　冻结与正式运行
+
+预注册提交 b891130436344f50af06ddfcbd031eafd8fddcd2，冻结提交 1a07e11f53490e84650a30679902913db14b875d。freeze 退出 0，排除 5,252 个历史及开发生成键，锁定 456 个独立器件。绑定 SHA-256 为 dc8d010ee03c59c9006adbfe7c7e08b183afc9e3b34bdeffb7313bd129669a64。2026-12-09 20:06:17 上海时间从根目录运行 `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv-v02/bin/python -u -m evaluations.microring_evidence_controls blind`。进度保存在 .optobench-evidence-controls/blind.log，组完成前只查看运行进度。工程准备完成，待收齐后核对分母。下一条进度命令为 `tail -1 .optobench-evidence-controls/blind.log`。独立评分命令为 `python -m evaluations.microring_evidence_controls verify`，仅在全部原始答复落盘后执行。
+
+独立验收工作树为 /private/tmp/optobench-evidence-verify.N8rwlF/repo。全新 Python 3.13 虚拟环境从本机缓存的 14 个轮子离线执行 README 的 pip install，退出 0，pip check 通过。五组轻量测试分别为 9、4、4、4、5 项，旧 published_scores 与新 smoke 均退出 0。保存了独立检查请求边界、同表决定和逐器件独过的程序，可在收齐分片后从此工作树执行。下一条验收命令为 `python -m evaluations.microring_evidence_controls.checks.clean_review --work /tmp/controls-review --receipt /tmp/controls-review.json`，运行前需让 OPTO_CONTROLS_STATE 指向只读绑定与正式账本。
