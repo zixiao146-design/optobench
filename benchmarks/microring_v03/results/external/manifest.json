@@ -1,0 +1,16 @@
+{
+  "attempts": 63,
+  "blocked": null,
+  "groups": 21,
+  "observed_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 160,
+    "seed": 33091,
+    "temperature": 0
+  },
+  "required_digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+  "tag": "qwen4:35b-a3b-q4_K_M",
+  "timeout_s": 36,
+  "valid": 63
+}
