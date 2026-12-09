@@ -12,3 +12,7 @@ dist/
 # Local v0.2 raw data, environments and judge records
 .optobench-v02/
 .venv-v02/
+
+# v0.3 judge bindings, per-session shards and verification checkouts
+.optobench-v03/
+.venv-v03/

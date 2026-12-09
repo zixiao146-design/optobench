@@ -40,3 +40,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 本机 Ollama 首轮 18/24。六个 HTTP 400 在开发题复现为上下文超过 4,096 token；首轮分数保留。补充版本从提交 65ac1c6 的独立分配配置生成新种子，8,192 token 的复测 24/24。该批联合通过率中，固定观测模型 2/6、主动模型 1/6，同组 EIG 6/6。模型评分与数值主矩阵分开发布。
 
 完整实测和模拟科学结论见 [研究报告](docs/v0.2/report.md)。本地分支交付，CI 仍运行 v0.1 轻量回归。下一条核验命令为 `python -m benchmarks.microring_v02 score --submission benchmarks/microring_v02/results/third_party.jsonl --published-demo`。
+
+# v0.3 阶段记录
+
+## M0 起点与勘误
+
+起点为本地 optobench-v0.2 的 752efda7fbfa96b96d014420f103f67e2bdf45da。新分支 optobench-v0.3，原工作树只有用户的未跟踪 README 副本。v0.1 的 unittest 9 项和 smoke 120 会话退出 0（1.18、0.79 s），冻结摘要 177a8d951c274b20c114609f09df9431719409eeb4794f338fe40870d1ba64c3。v0.2 的 unittest 4 项和 smoke 24 组退出 0（0.67、1.29 s），冻结摘要 f705c7e4ec3bba6ce964649ac451a05c2e40e3ea5bba0e9e4f04c953d3c452b7。运行命令为 README 的两个旧 smoke、两个版本的 unittest discover 和 frozen_spec。原封存档 26,928 条、768 组，复算 376 项配对区间，12 条原始轨迹在 benchmarks/microring_v03/results/history。预算 2 的 fixed、eig、menu 依次为 623、621、50，分母均为 656。原作者将 A60 解释为有模式分裂的欠耦合。历史结果原样保留。阻塞为无。下一条命令为 python -m benchmarks.microring_v03 smoke。

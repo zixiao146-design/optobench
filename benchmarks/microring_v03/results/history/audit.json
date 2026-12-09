@@ -1,0 +1,24 @@
+{
+  "budget2": {
+    "eig": [
+      621,
+      656
+    ],
+    "fixed": [
+      623,
+      656
+    ],
+    "menu": [
+      50,
+      656
+    ]
+  },
+  "groups": 768,
+  "paired_recomputed": 376,
+  "raw_trace_examples": 12,
+  "records": 26928,
+  "s2_high_b4": {
+    "eig": 22,
+    "fixed": 20
+  }
+}
