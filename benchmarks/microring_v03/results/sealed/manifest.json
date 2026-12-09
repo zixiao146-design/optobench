@@ -1,0 +1,25 @@
+{
+  "devices": 2032,
+  "gold": [
+    96,
+    96
+  ],
+  "groups": 1408,
+  "matrix_sessions": 121920,
+  "probe_sessions": 24000,
+  "score_digest": "95a4b7fceae26f42447bd3c42cfac9118ac0af2a068ff57e8278f25a2557688d",
+  "sessions": 145920,
+  "single_model_fp": [
+    0,
+    1200
+  ],
+  "strict": [
+    0,
+    480
+  ],
+  "strict_group_interval": [
+    0.0,
+    0.07397278534728022
+  ],
+  "strict_groups": 48
+}

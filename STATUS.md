@@ -58,3 +58,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## M3 终端校准、外部协议与冻结前检查
 
 528 个独立组完成概率校准，最低可解覆盖 0.88784，选中温度 2、阈值 0.999。四项新单测退出 0。两个外部标准库 JSONL 客户端会话和独立 score 均退出 0，付费例 2 单位且联合通过，严格对称例 0 单位、p=0.5。示例位于 benchmarks/microring_v03/results/demo。真实中断测试 SIGTERM 后退出 −15，首片保留，接续 5 片，与全新 6 片逐字节一致。Ollama 本机清单存在冻结 digest。矩阵、阈值、分层、确认性检验和失败处理见预注册。阻塞为无。下一条命令为 python -m benchmarks.microring_v03 freeze。
+
+## M4 冻结与开封
+
+预注册和实现提交 ccd84c21413a3f5cdefeb124a192125ae1f0ef25，随后提交冻结 f2a9721628dd92bcef7eec8cd62526520cac0f1f。正式组映射承诺 810621f6737ae905c590455485285356e99261081a801d16ff1a2343b6ed70a1，模型独立组承诺 ebcfdd11502568d5e0cf6759fe3897822b0c1f93c319eafc8a7ff952f915ebbc。读取封存结果前已提交全部 30 项来源校验、冻结表与承诺。开发最终矩阵退出 0，19.96 s。smoke 为 44 组、4,650 会话、1.88 s。
+
+运行 python -m benchmarks.microring_v03 sealed --workers 8，退出 0，33.75 s，176 片，1,408 组、2,032 个器件、121,920 个策略会话及 24,000 个 S3 机制重放。强信号专家联合 96/96，严格对称 0/480，S1 模型误报 0/1,200。运行 measured，退出 0，70.14 s，55 片，1,730 窗筛入 1,628，591 窗有可评分相位，共 6,255 次实测回放。完整成绩在 benchmarks/microring_v03/results/{sealed,measured}。预算 4 主要省测判据通过，预算 2 误差优越性未达到。现有实测缺少可独立验证的光学参考端口。下一条命令为 python -m benchmarks.microring_v03 verify --workers 8。

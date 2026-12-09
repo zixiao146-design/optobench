@@ -1,0 +1,12 @@
+{
+  "absolute_complex_windows": 0,
+  "candidate_windows": 1730,
+  "included": 1628,
+  "independent_reference_ports": 0,
+  "phase_windows": 591,
+  "row_digest": "5bea29fbde7aac01dbcd6ee3b4027a1d84b24d3b3560dc630d844179488e0741",
+  "sessions": 6255,
+  "shards": 55,
+  "sources": 2,
+  "verified_independent_chips": 0
+}

@@ -1,0 +1,6 @@
+budget,can_afford_two,eig_executed_two,both_executed_two,changed_second_purchase,one_path_stopped,changed_group_rmse
+0,0,0,0,0,0,
+1,0,0,0,0,0,
+2,1408,0,0,0,0,
+3,1408,224,197,0,27,
+4,1408,236,206,1,30,-0.03446676525009257
