@@ -110,3 +110,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 同表微环对照 H0　起点与历史复核
 
 2026-12-09 上海时间 19:40–20:00，从指定 12345d0 建立本地 optobench-microring-evidence-controls。起点只发现用户未跟踪的 README_副本.md。历史 published_scores、requests、公开成功和失败回放及本轮 history-example 均退出 0。实读 756 个请求，复现 378/298/292/86、预算内可检分裂 36 和边界 18、C 相对 B 新增 142/倒退 6。完整结果见 evaluations/microring_evidence_controls/results/history/audit.json。旧材料可读，历史阶段无阻塞。下一条命令为 `python -m evaluations.microring_evidence_controls development`。
+
+## 同表微环对照 H1　开发、校准和开封前承诺
+
+19:43–20:06。以单线程 BLAS 运行 `python -m evaluations.microring_evidence_controls development` 的同源 design --data、pilot、modelcal、design 和 smoke，均退出 0。数值开发和校准各 324 独立组，21 组吞吐试验、60 组枚举校准共 204 次真实模型请求。重新生成 120 个校准请求逐字核对退出 0。独立两套求解在 36 个注入器件上对可见分裂门槛分歧 0，最大距离差 9.89e-10。中断到第 5 组退出 130，接续退出 0，25 份既有文件逐字一致。工程烟测 5 项、v0.1 的 9 项测试和 8 题 smoke、v0.3 的 4 项测试和 44 组 4,650 会话 smoke 均通过。只在临时目录用开发数据检查完整配对汇总及独立重算，672 行通过。历史校核与开发回归无未决阻塞。计划和操作点见 evaluations/microring_evidence_controls/results/design；主 408 组、压力 48 组，预算 2/3/4。预试平均 5.073 秒/请求，预计 1,992 个正式请求共 2.81 小时。下一条命令为 `python -m evaluations.microring_evidence_controls freeze`。

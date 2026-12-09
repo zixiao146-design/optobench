@@ -1,0 +1,9 @@
+{
+  "before_and_after_sha256": "56311e1130bb09ea59aa94bb1fafe396919a2593c376bb52a5a245c4e842ec63",
+  "complete_groups": 60,
+  "files_unchanged": 25,
+  "groups_committed_before": 5,
+  "interruption_exit": 130,
+  "phase": "modelcal",
+  "resume_exit": 0
+}

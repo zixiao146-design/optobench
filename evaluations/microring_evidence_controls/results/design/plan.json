@@ -1,0 +1,88 @@
+{
+  "calibration_groups": 324,
+  "counts": {
+    "S1/high/spectrum": 12,
+    "S1/low/spectrum": 12,
+    "S1/mid/spectrum": 12,
+    "S2/high/spectrum": 36,
+    "S2/low/spectrum": 12,
+    "S2/mid/spectrum": 12,
+    "S3/high/independent": 12,
+    "S3/high/known": 6,
+    "S3/high/shared": 12,
+    "S3/high/spectrum": 6,
+    "S3/low/independent": 12,
+    "S3/low/known": 6,
+    "S3/low/shared": 6,
+    "S3/low/spectrum": 6,
+    "S3/mid/independent": 12,
+    "S3/mid/known": 6,
+    "S3/mid/shared": 6,
+    "S3/mid/spectrum": 6,
+    "S4/high/spectrum": 12,
+    "S4/low/spectrum": 102,
+    "S4/mid/spectrum": 102
+  },
+  "coverage": 0.5,
+  "desired_halfwidth": {
+    "recall": 0.15,
+    "risk": 0.1
+  },
+  "development_groups": 324,
+  "disk_budget_gib": 1.5,
+  "effective_detectable": 87.16479400749063,
+  "effective_insufficient": 72.2,
+  "expected_detectable": 102.33333333333333,
+  "expected_fixed_risk_halfwidth": 0.04708518961400978,
+  "expected_inference_hours": 2.8069404718627453,
+  "expected_insufficient": 100.0,
+  "expected_raw_gib": 0.06759010494819709,
+  "expected_recall_halfwidth": 0.07183141567759,
+  "expected_requests": 1992,
+  "expected_risk_halfwidth_proxy": 0.07289269994628639,
+  "fpr_limit": 0.05,
+  "groups": 456,
+  "hours_resource_envelope": 4.5,
+  "main": 408,
+  "model_calibration_fpr": {
+    "Qextra": [
+      0,
+      36
+    ],
+    "Qold": [
+      0,
+      36
+    ]
+  },
+  "model_calibration_groups": 60,
+  "pilot_mean_cv_s": 0.014045975308641975,
+  "pilot_mean_fit_selection_s": 0.008219222222222222,
+  "pilot_mean_group_bytes": 145731.57142857142,
+  "real_call_seconds": 5.072783985294118,
+  "real_pilot_groups": 21,
+  "recall_discordant": [
+    1,
+    25
+  ],
+  "risk_discordant_proxy": [
+    7,
+    81
+  ],
+  "rule": {
+    "bad_rms": 1.3959715857338384,
+    "cut": 0.995,
+    "cv_weight": 0.5,
+    "exponent": 0.5,
+    "extra_cut": 2.0012100000000004,
+    "old_cut": 0.0,
+    "temperature": 1.0
+  },
+  "stability": 21,
+  "stress": 48,
+  "visible_validation": {
+    "accepted": true,
+    "compared": 36,
+    "max_distance_delta": 9.886278462545306e-10,
+    "threshold_disagreements": 0
+  }
+}
