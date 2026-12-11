@@ -1,0 +1,26 @@
+{
+  "sessions": 319,
+  "requests": 638,
+  "valid": 638,
+  "fit_failed_trajectories": 0,
+  "order_counts": {
+    "Qextra/over-first": 160,
+    "Qextra/under-first": 159,
+    "Qold/over-first": 160,
+    "Qold/under-first": 159
+  },
+  "prompt_count_n": 638,
+  "prompt_tokens_range": [
+    4586,
+    8052
+  ],
+  "completion_tokens": 17638,
+  "duration_recorded_n": 638,
+  "elapsed_seconds": 4594.523752,
+  "median_seconds": 7.09998,
+  "ledger_bytes": 19794780,
+  "errors": {},
+  "reason": {
+    "stop": 638
+  }
+}

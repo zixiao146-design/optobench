@@ -1,0 +1,64 @@
+{
+  "archived_files": {
+    "digest": "e9b0d7160a105f3eaf2d2836db9ca0ae3f697096dfdd819488fd192fcb1ed479",
+    "files": 1595
+  },
+  "checkpoints": {
+    "interrupted_exit": 130,
+    "prefix_files": 10,
+    "prefix_identical": true,
+    "resumed_exit": 0,
+    "seconds_including_resume": 4611.255,
+    "total_groups": 319
+  },
+  "dev_probe_before": {
+    "tokens": 4901,
+    "valid": true,
+    "wire": {
+      "dev.intent.json": "c9c7b99ec880ed28a4f6f7783ddbfb18f34c733fcce0b2b41c841297cd4e7466",
+      "dev.json": "5b15cd0c4cc61123e1d732d94127df512aa9a748592909e80f41e0118f3d1a74"
+    }
+  },
+  "finished_shanghai": "2026-12-11T20:21:39+08:00",
+  "frozen_commit": "91a61f669dc459a6d2b6d494c59b76ad607a5b5b",
+  "hardware": {
+    "chip": "Apple M4 Max",
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "macos": "26.6.2",
+    "memory_bytes": 68719476736,
+    "model_size_bytes": 36981025364,
+    "model_tag": "qwen4:35b-a3b-q4_K_M",
+    "ollama": "0.40.21"
+  },
+  "initial_signal_seconds": 30.433,
+  "median_seconds_per_request": 7.09998,
+  "preserved_prefix": {
+    "014b4d78506048c23408/Qextra.intent.json": "1e94fde02dc30850c8290fb45245f41aa8617582875747fd625d7c24f5d7046b",
+    "014b4d78506048c23408/Qextra.json": "411c1756d0faa07166708a83f53257982459ee183c5acd67cda51c80a8766357",
+    "014b4d78506048c23408/Qold.intent.json": "2f892eaaa8b70a89e67993295ee287bdd804a2fe11efa172fd8af519d2298a66",
+    "014b4d78506048c23408/Qold.json": "35a9a64ef712ccf81d3d56af978c73df2c009ce5d9e6cc35155839d81864f251",
+    "014b4d78506048c23408/group.json": "6597848df083574af154d8daa4eede31decaac2d4258f7b19e99b655dc189d1c",
+    "015a859acab0e422c38d/Qextra.intent.json": "ae9d3d979d66c88892b30885068fc14978fde8e32bdf6529c4578b1e4b40ea67",
+    "015a859acab0e422c38d/Qextra.json": "252d9f09a97def6df7c3238fbbe76d3d1515b5ecee02b23636485837ebfd4978",
+    "015a859acab0e422c38d/Qold.intent.json": "21cfac4a45db74974ce1acae8e182402eae21544b23a17159eb10b8c803f9a5b",
+    "015a859acab0e422c38d/Qold.json": "b8c802ff925e57489ace0139942cd391bf542e783105e25046659b2eeb281eae",
+    "015a859acab0e422c38d/group.json": "6baa08cb76938d54e58ceb939ab72aa245fc412621b9dcd3e906e831786feaf8"
+  },
+  "raw_ledger_bytes": 19794780,
+  "responses": 638,
+  "seconds_in_model_requests": 4594.523752,
+  "seconds_including_interrupt": 4611.255,
+  "start_shanghai": "2026-12-11T19:04:47+08:00",
+  "timing_seconds": {
+    "download_cached": 9.8,
+    "freeze": 22.62,
+    "idempotent_run": 1.05,
+    "inventory": 0.75,
+    "public_recount": 0.02,
+    "reconstruct": 15.39,
+    "request_audit": 0.25,
+    "score": 1.09,
+    "verify_download": 9.65
+  },
+  "valid_responses": 638
+}

@@ -1,0 +1,33 @@
+{
+  "E1": 0,
+  "E2": 0,
+  "anonymous_trajectories": 319,
+  "direction_half_risks": {
+    "Qold": 1.0,
+    "Rold": 1.0
+  },
+  "direction_only": 57,
+  "intersecting_fraction_of_eligible_weight": "1/2",
+  "legal": 1595,
+  "paired_inputs": 638,
+  "split_pairs": {
+    "E2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E2_engineered_all": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "E2_engineered_visible": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
