@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-11 Asia/Shanghai",
+  "coverage": "按来源去重的可行性检索；API 计数可重叠且含无关命中，不能换算芯片数。",
+  "datacite": [
+    {
+      "query": "(titles.title:\"microring resonators\" OR titles.title:\"ring resonators\")",
+      "url": "https://api.datacite.org/dois?query=%28titles.title%3A%22microring+resonators%22+OR+titles.title%3A%22ring+resonators%22%29&resource-type-id=dataset&page%5Bsize%5D=55",
+      "reported_total": 44,
+      "returned_dois": [
+        "10.21979/n9/2q2qxp",
+        "10.5281/zenodo.19457097",
+        "10.5281/zenodo.19457098",
+        "10.15129/c2f8437a-f373-43fe-b2dd-14cddbff2a97",
+        "10.15129/bf442fef-80fd-4875-8c47-e81af64ce6d5",
+        "10.15129/395d8539-9633-4d06-aada-083336056669",
+        "10.15129/ef6a79ac-c941-4ca6-a270-85e701dfa409",
+        "10.57760/sciencedb.j00273.00052",
+        "10.57760/sciencedb.j00273.00050",
+        "10.7910/dvn/oxduoo",
+        "10.6084/m9.figshare.31788541",
+        "10.6084/m9.figshare.31788541.v1",
+        "10.5281/zenodo.18240904",
+        "10.5281/zenodo.18240905",
+        "10.5281/zenodo.17657882",
+        "10.5281/zenodo.17657883",
+        "10.6084/m9.figshare.30598326",
+        "10.6084/m9.figshare.30598326.v1",
+        "10.5281/zenodo.17297550",
+        "10.5281/zenodo.17282124",
+        "10.5281/zenodo.17282125",
+        "10.5281/zenodo.17264892",
+        "10.5281/zenodo.17264891",
+        "10.17635/lancaster/researchdata/612",
+        "10.5281/zenodo.16615811",
+        "10.5281/zenodo.16566910",
+        "10.5281/zenodo.16566911",
+        "10.6084/m9.figshare.8397908.v1",
+        "10.57760/sciencedb.14097",
+        "10.57760/sciencedb.09972",
+        "10.5281/zenodo.14922368",
+        "10.5281/zenodo.14922369",
+        "10.5258/soton/d2495",
+        "10.5518/941",
+        "10.5258/soton/d2590",
+        "10.24378/exe.743",
+        "10.5258/soton/d1999",
+        "10.25549/usctheses-c127-648914",
+        "10.15129/7da6a6a3-b298-4e4a-b720-94a699017f61",
+        "10.5258/soton/d0417",
+        "10.6084/m9.figshare.6235499.v1",
+        "10.6084/m9.figshare.6235499",
+        "10.6084/m9.figshare.8397908",
+        "10.5525/gla.researchdata.990"
+      ]
+    },
+    {
+      "query": "(descriptions.description:\"backscattering\" OR descriptions.description:\"mode splitting\") AND (descriptions.description:\"microring\" OR titles.title:\"microresonator\")",
+      "url": "https://api.datacite.org/dois?query=%28descriptions.description%3A%22backscattering%22+OR+descriptions.description%3A%22mode+splitting%22%29+AND+%28descriptions.description%3A%22microring%22+OR+titles.title%3A%22microresonator%22%29&resource-type-id=dataset&page%5Bsize%5D=55",
+      "reported_total": 2,
+      "returned_dois": [
+        "10.5281/zenodo.22888528",
+        "10.5281/zenodo.22888529"
+      ]
+    },
+    {
+      "query": "(titles.title:\"ring resonator\" OR titles.title:\"microresonator\") AND (descriptions.description:\"transmission\" OR descriptions.description:\"spectra\")",
+      "url": "https://api.datacite.org/dois?query=%28titles.title%3A%22ring+resonator%22+OR+titles.title%3A%22microresonator%22%29+AND+%28descriptions.description%3A%22transmission%22+OR+descriptions.description%3A%22spectra%22%29&resource-type-id=dataset&page%5Bsize%5D=55",
+      "reported_total": 8,
+      "returned_dois": [
+        "10.5281/zenodo.24768044",
+        "10.5281/zenodo.24768372",
+        "10.15129/dd612174-7983-4d01-82dd-9823d991a489",
+        "10.5258/soton/d2921",
+        "10.5281/zenodo.6856556",
+        "10.5281/zenodo.6856557",
+        "10.6084/m9.figshare.17706092",
+        "10.6084/m9.figshare.17706092.v1"
+      ]
+    },
+    {
+      "query": "titles.title:\"lithium tantalate\" AND (titles.title:\"photonics\" OR titles.title:\"resonator\")",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22lithium+tantalate%22+AND+%28titles.title%3A%22photonics%22+OR+titles.title%3A%22resonator%22%29&resource-type-id=dataset&page%5Bsize%5D=55",
+      "reported_total": 2,
+      "returned_dois": [
+        "10.5281/zenodo.15652706",
+        "10.5281/zenodo.15652705"
+      ]
+    },
+    {
+      "query": "titles.title:\"silicon nitride\" AND (titles.title:\"ultralow\" OR titles.title:\"ultra-low\")",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22silicon+nitride%22+AND+%28titles.title%3A%22ultralow%22+OR+titles.title%3A%22ultra-low%22%29&resource-type-id=dataset&page%5Bsize%5D=55",
+      "reported_total": 4,
+      "returned_dois": [
+        "10.5281/zenodo.8308503",
+        "10.5281/zenodo.8308502",
+        "10.5281/zenodo.4273989",
+        "10.5281/zenodo.4273990"
+      ]
+    },
+    {
+      "query": "creators.name:Örsel AND (descriptions.description:backscattering OR titles.title:Rayleigh)",
+      "url": "https://api.datacite.org/dois?query=creators.name%3A%C3%96rsel+AND+%28descriptions.description%3Abackscattering+OR+titles.title%3ARayleigh%29&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "titles.title:\"Understanding intrinsic loss\"",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Understanding+intrinsic+loss%22&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "titles.title:\"metallic etch masks\"",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22metallic+etch+masks%22&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "titles.title:backscattering AND (titles.title:microresonators OR titles.title:microring OR titles.title:resonators)",
+      "url": "https://api.datacite.org/dois?query=titles.title%3Abackscattering+AND+%28titles.title%3Amicroresonators+OR+titles.title%3Amicroring+OR+titles.title%3Aresonators%29&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "titles.title:\"supermode\" AND (descriptions.description:microring OR descriptions.description:microresonator)",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22supermode%22+AND+%28descriptions.description%3Amicroring+OR+descriptions.description%3Amicroresonator%29&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "(titles.title:\"spectral interferometry\" OR titles.title:\"vector spectrum analyzer\") AND (descriptions.description:microresonator OR descriptions.description:microring)",
+      "url": "https://api.datacite.org/dois?query=%28titles.title%3A%22spectral+interferometry%22+OR+titles.title%3A%22vector+spectrum+analyzer%22%29+AND+%28descriptions.description%3Amicroresonator+OR+descriptions.description%3Amicroring%29&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    },
+    {
+      "query": "titles.title:\"Rayleigh mirror\"",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Rayleigh+mirror%22&resource-type-id=dataset&page%5Bsize%5D=60",
+      "reported_total": 0,
+      "returned_dois": []
+    }
+  ],
+  "zip_directory_records": {
+    "lt": {
+      "file_count": 281,
+      "listing_sha256": "29858f863adb17652c89efaa82eed9486798a4c7438006a0320eb06daef4fbb9",
+      "local_record": "metadata/members-lt.json"
+    },
+    "girardi": {
+      "file_count": 151,
+      "listing_sha256": "7a0c1e9b1f430f486881e80d45a07c9b77c03f57cffbf7f81a0459e3c6849b6b",
+      "local_record": "metadata/members-girardi.json"
+    },
+    "fibre-Fig1": {
+      "file_count": 8,
+      "listing_sha256": "c6ab15e3d782067f5a01161ff69fc4fc33f84cf2aacf81e5b16677dbf0ced13c",
+      "local_record": "metadata/members-fibre-Fig1.json"
+    },
+    "fibre-Fig2": {
+      "file_count": 1,
+      "listing_sha256": "4f6e08eaf5d26a503a90e33f467c6072b32dca48ef491b69a95842323a3f6b92",
+      "local_record": "metadata/members-fibre-Fig2.json"
+    },
+    "fibre-Fig3": {
+      "file_count": 7,
+      "listing_sha256": "ed8bcb3f64d03fa4c536f30ea5727f7c769e80f29b8789c6c169f04218cef188",
+      "local_record": "metadata/members-fibre-Fig3.json"
+    },
+    "fibre-Fig4": {
+      "file_count": 9,
+      "listing_sha256": "c04a3b6e057e5b28b7d468a229d579f664f35f97af5cd5ecb26b8b6b204615bc",
+      "local_record": "metadata/members-fibre-Fig4.json"
+    },
+    "femto": {
+      "file_count": 381,
+      "listing_sha256": "cf1295ebd655f1cf080fe7348990edaf9fd2c0484a5ae0e7f43bb3bff4b98d08",
+      "local_record": "metadata/members-femto.json"
+    }
+  },
+  "routes": [
+    {
+      "channel": "论文、图注和数据声明",
+      "search_terms": [
+        "microring resonator backscattering raw data transmission reflection same mode",
+        "cold cavity doublet repeat forward backward through reflection",
+        "negligible backscattering no mode splitting independent resolution negative microring",
+        "coherent direction spectral interferometry ring resonators raw data",
+        "作者名/标题 + dataset, Figshare, Zenodo, Data availability"
+      ],
+      "rollup": "先看文章 Methods、图注和数据声明，再核对记录 DOI、原始目录、原文件列。"
+    },
+    {
+      "channel": "作者归档/其他索引",
+      "sources": [
+        "DataCite",
+        "Crossref",
+        "Zenodo",
+        "Figshare",
+        "Southampton ePrints",
+        "校方公开论文/作者手稿",
+        "出版社与补充材料"
+      ],
+      "rollup": "DOI 版本/概念号、出版社副本、arXiv 与同图归档按一次研究处理。"
+    },
+    {
+      "channel": "访问与恢复",
+      "details": "OpenAlex 技能路由返回 HTTP 503，部分 PMC/出版页有验证页，使用出版页、作者手稿、机构库和 DataCite 交叉核对。Zenodo ZIP 容器目录接口返回 403，经公开下载端点 HTTP 206 读取 ZIP 中央目录及必要成员。RAR 使用 Figshare 公开的独立按图文件。"
+    }
+  ],
+  "other_leads": [
+    {
+      "source": "10.5281/zenodo.18240905",
+      "reason": "集成环阵列，逐环耦合模型，非单总线孤立环。"
+    },
+    {
+      "source": "10.6084/m9.figshare.17706092",
+      "reason": "目录为原位功能化传输系列，变化的工况，未见同模式独立分裂/方向原件。"
+    },
+    {
+      "source": "10.5258/soton/d2921",
+      "reason": "Southampton 链路器件数据，按图含偏置、传输及链路测量；目录未建立同模无偏冷腔独立参考。"
+    },
+    {
+      "source": "10.1016/j.measurement.2026.120316",
+      "reason": "热场主动改变模态，异温对应不同工况。"
+    },
+    {
+      "source": "10.1038/s41377-020-00440-2",
+      "reason": "两只纤维耦合硅玻璃棒腔、散射尖端扫描。低本征回散和探测器底噪被报道，几何非本卷片上单总线环；未作为阴性。"
+    },
+    {
+      "source": "https://bibliotheque.ec-lyon.fr/documents/TH_T2678_heldirani.pdf",
+      "reason": "El Dirani 图 85 有片上氮化硅环 TE、两端口，OSA 分辨率 1.12 pm（1576 nm 约 135 MHz）；仅图且有端面寄生反射。缺逐点数值，亦不支持本批 5 MHz 阴性。"
+    },
+    {
+      "source": "10.1186/s43593-023-00043-5",
+      "reason": "实测端口为 add-drop，调制散射子；无散射子对照仍为该拓扑。"
+    }
+  ]
+}

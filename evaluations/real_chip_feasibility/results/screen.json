@@ -1,0 +1,254 @@
+{
+  "wang": {
+    "scope": "D101_LT_A2/F1/C4/02/WG004/pol1",
+    "bands": [
+      {
+        "rollback_steps": 0,
+        "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser1_calibData.mat",
+        "points": 7847986,
+        "estimated_axis_mhz": [
+          184089259.07075986,
+          200375699.19211116
+        ],
+        "wavelength_command_nm": [
+          1500.0,
+          1630.0
+        ],
+        "median_step_mhz": 2.0707772374153137,
+        "resolution_mhz": null,
+        "laser_power_native": 6.0,
+        "refl": {
+          "finite": 7847986,
+          "range": [
+            -0.002166748046875,
+            0.010498046875
+          ]
+        },
+        "phase": {
+          "finite": 7847986,
+          "range": [
+            -0.06593492531568917,
+            0.06590101218431083
+          ]
+        },
+        "input": {
+          "finite": 7847986,
+          "range": [
+            0.051422119140625,
+            0.081329345703125
+          ]
+        }
+      },
+      {
+        "rollback_steps": 251,
+        "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser2_calibData.mat",
+        "points": 7771538,
+        "estimated_axis_mhz": [
+          199323279.04325056,
+          221620632.2731568
+        ],
+        "wavelength_command_nm": [
+          1355.0,
+          1505.0
+        ],
+        "median_step_mhz": 2.8539792895317078,
+        "resolution_mhz": null,
+        "laser_power_native": 5.0,
+        "refl": {
+          "finite": 7771538,
+          "range": [
+            -0.002166748046875,
+            0.00677490234375
+          ]
+        },
+        "phase": {
+          "finite": 7771538,
+          "range": [
+            -0.05577515448994303,
+            0.05576659355693197
+          ]
+        },
+        "input": {
+          "finite": 7771538,
+          "range": [
+            0.047454833984375,
+            0.074005126953125
+          ]
+        }
+      },
+      {
+        "rollback_steps": 0,
+        "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser3_calibData.mat",
+        "points": 7792877,
+        "estimated_axis_mhz": [
+          220505321.59136373,
+          238238086.1408191
+        ],
+        "wavelength_command_nm": [
+          1260.0,
+          1360.0
+        ],
+        "median_step_mhz": 2.268193855881691,
+        "resolution_mhz": null,
+        "laser_power_native": 6.0,
+        "refl": {
+          "finite": 7792877,
+          "range": [
+            -0.002410888671875,
+            0.003936767578125
+          ]
+        },
+        "phase": {
+          "finite": 7792877,
+          "range": [
+            -0.03606883355125937,
+            0.03650196722999063
+          ]
+        },
+        "input": {
+          "finite": 7792877,
+          "range": [
+            0.028076171875,
+            0.070037841796875
+          ]
+        }
+      }
+    ],
+    "scout_halfwidth_mhz": 400.0,
+    "scout_stride": 6,
+    "located": 208,
+    "presented": 208,
+    "incomplete": 0,
+    "opening_points": [
+      49
+    ],
+    "laser2_span_contains": 13,
+    "repeat_laser2_covered": 13,
+    "repeat_laser3_covered": 0,
+    "repeat_laser2_two_valleys": 4,
+    "opening_two_valleys": 5,
+    "both_evaluable": 13,
+    "both_unregistered_shapes": 0,
+    "author_frequency_check": {
+      "author_modes_in_band": 196,
+      "nearest_scout_mhz_median": 6.572450906038284,
+      "nearest_scout_mhz_p90": 15.175647169351578,
+      "nearest_within_halfwindow": 196,
+      "offset_fitted": false
+    },
+    "independent_split_certificates": 0,
+    "registered_visibility_evaluated": 0,
+    "optical_resolution_mhz": null,
+    "registration_tolerance_mhz": null,
+    "independent_branch": null,
+    "sufficiency": null,
+    "independent_negative": null
+  },
+  "published": [
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "1064 nm",
+      "native_points": 521,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 5.857842862200617,
+      "step_mhz": 0.022530164854617674,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "1550 nm",
+      "native_points": 141,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 7.250258185936326,
+      "step_mhz": 0.1035751169419475,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "458 nm",
+      "native_points": 191,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 22.625301920362027,
+      "step_mhz": 0.24069470128044657,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "532 nm",
+      "native_points": 181,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 1.753944980373463,
+      "step_mhz": 0.01948827755970517,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "685 nm",
+      "native_points": 161,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 4.217870976251631,
+      "step_mhz": 0.0527233872031454,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "780 nm",
+      "native_points": 641,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 8.457649424421795,
+      "step_mhz": 0.02643015445131791,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Chen Fig.1f",
+      "spectrum": "965 nm",
+      "native_points": 261,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 8.346722425086906,
+      "step_mhz": 0.06420555711605314,
+      "opening_points": 49,
+      "opening_two_valleys": false,
+      "unregistered_opening_separation_mhz": null,
+      "independent_truth": null,
+      "registered_visible": null
+    },
+    {
+      "source": "Xu Fig.2b",
+      "spectrum": "Pa=0 first measured channel only",
+      "native_points": 3046,
+      "center_mhz": 0.0,
+      "halfwidth_mhz": 14995.561658,
+      "step_mhz": 12.311626999999135,
+      "opening_points": 49,
+      "opening_two_valleys": true,
+      "unregistered_opening_separation_mhz": 1249.6301380000007,
+      "independent_truth": null,
+      "registered_visible": null
+    }
+  ],
+  "model_requests": 0
+}

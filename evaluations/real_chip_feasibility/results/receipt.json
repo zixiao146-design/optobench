@@ -1,0 +1,35 @@
+{
+  "schema": "optobench-real-chip-intake-r1",
+  "purpose": "prospective",
+  "endpoint_clusters": {
+    "E1": {
+      "chip": 0,
+      "lab": 0,
+      "source": 0
+    },
+    "E2": {
+      "chip": 0,
+      "lab": 0,
+      "source": 0
+    },
+    "negative": {
+      "chip": 0,
+      "lab": 0,
+      "source": 0
+    },
+    "direction_only": {
+      "chip": 0,
+      "lab": 0,
+      "source": 0
+    }
+  },
+  "presented": 208,
+  "admitted": 0,
+  "endpoint_counts": {
+    "E1": 0,
+    "E2": 0,
+    "negative": 0,
+    "direction_only": 0
+  },
+  "binding_sha256": "6b4d94a24d00a62b9ae4ecbcb4131ad23dc0fc9926e1cef8e740a209a9bc056f"
+}

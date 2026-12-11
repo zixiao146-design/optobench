@@ -1,0 +1,9 @@
+{
+  "schema": "optobench-real-chip-intake-r1",
+  "purpose": "prospective",
+  "mapping": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs": {},
+  "targets": {},
+  "evidence": "e7718b9b4c5dea4ca508dd711213fd7382de5695cfdf218baadcc92abadc3dd2",
+  "intake": "c985369a658aca328b7260084407cb95eab01cef5cc5c28c64c70f6c57492a27"
+}

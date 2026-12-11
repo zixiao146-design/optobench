@@ -1,0 +1,9 @@
+source,spectrum,native_points,center_mhz,halfwidth_mhz,step_mhz,opening_points,opening_two_valleys,unregistered_opening_separation_mhz,independent_truth,registered_visible
+Chen Fig.1f,1064 nm,521,0.0,5.857842862200617,0.022530164854617674,49,False,,,
+Chen Fig.1f,1550 nm,141,0.0,7.250258185936326,0.1035751169419475,49,False,,,
+Chen Fig.1f,458 nm,191,0.0,22.625301920362027,0.24069470128044657,49,False,,,
+Chen Fig.1f,532 nm,181,0.0,1.753944980373463,0.01948827755970517,49,False,,,
+Chen Fig.1f,685 nm,161,0.0,4.217870976251631,0.0527233872031454,49,False,,,
+Chen Fig.1f,780 nm,641,0.0,8.457649424421795,0.02643015445131791,49,False,,,
+Chen Fig.1f,965 nm,261,0.0,8.346722425086906,0.06420555711605314,49,False,,,
+Xu Fig.2b,Pa=0 first measured channel only,3046,0.0,14995.561658,12.311626999999135,49,True,1249.6301380000007,,

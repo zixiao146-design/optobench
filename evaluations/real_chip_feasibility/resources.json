@@ -1,0 +1,286 @@
+{
+  "archives": [
+    {
+      "doi": "10.5281/zenodo.10979503",
+      "url": "https://zenodo.org/records/10979503/files/Zenodo_LTOI_PIC.zip",
+      "api": "https://zenodo.org/api/records/10979503/files/Zenodo_LTOI_PIC.zip/content",
+      "bytes": 9567684088,
+      "provider_checksum": "md5:8fae24350fd0e93540e0f2ee07ac89c6",
+      "members": [
+        {
+          "member": "Zenodo_LTOI_PIC/Figure2/2a/F1/D101_LT_A2_F1_C4_02_WG004_pol1_laser1_calibData.mat",
+          "local": "lt/Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser1_calibData.mat",
+          "bytes": 94310048,
+          "sha256": "49f2ef6b226704b8cb99a674cc6298e69a975d111cf9d51468c3ef6d011b6c0a",
+          "offset": 4973189561,
+          "compressed_bytes": 92709648,
+          "method": 8,
+          "crc32": 1479832752
+        },
+        {
+          "member": "Zenodo_LTOI_PIC/Figure2/2a/F1/D101_LT_A2_F1_C4_02_WG004_pol1_laser2_calibData.mat",
+          "local": "lt/Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser2_calibData.mat",
+          "bytes": 92385994,
+          "sha256": "6e78ae62db235c0f2cea14246a9951c7663cb87a4537584659717cf54d736221",
+          "offset": 5197477429,
+          "compressed_bytes": 90785047,
+          "method": 8,
+          "crc32": 4020075858
+        },
+        {
+          "member": "Zenodo_LTOI_PIC/Figure2/2a/F1/D101_LT_A2_F1_C4_02_WG004_pol1_laser3_calibData.mat",
+          "local": "lt/Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser3_calibData.mat",
+          "bytes": 90293728,
+          "sha256": "973f240bdaa68cb9f294dddcf4ace5d941b5fa3fb044d13a996af36181efd0a6",
+          "offset": 5288262587,
+          "compressed_bytes": 88719915,
+          "method": 8,
+          "crc32": 3569073382
+        },
+        {
+          "member": "Zenodo_LTOI_PIC/Figure2/2a/Readme.txt",
+          "local": "lt/Zenodo_LTOI_PIC__Figure2__2a__Readme.txt",
+          "bytes": 198,
+          "sha256": "3a754d0fa95a246b43fb01168d1ccd7b24c30762de10feae6dea694098a8945c",
+          "offset": 8473344899,
+          "compressed_bytes": 145,
+          "method": 8,
+          "crc32": 2407655620
+        },
+        {
+          "member": "Zenodo_LTOI_PIC/Figure2/2a/F1/D101_LT_A2_F1_C4_02_WG004_pol1_laser1_calibData_res5.mat",
+          "local": "lt-summary.mat",
+          "bytes": 186004,
+          "sha256": "6a67b575dc9588506fc6f7845b2321c845843f33be2c12a299efa14822ac934f",
+          "offset": 5196996427,
+          "compressed_bytes": 132245,
+          "method": 8,
+          "crc32": 3202516399
+        }
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.17478213",
+      "url": "https://zenodo.org/records/17478213/files/Fig1.zip",
+      "api": "https://zenodo.org/api/records/17478213/files/Fig1.zip/content",
+      "bytes": 37837,
+      "provider_checksum": "md5:dd41b45771857d41537a0fb479a39b3f",
+      "members": [
+        {
+          "member": "Fig1/Fig1.f/Q_1064nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_1064nm.mat",
+          "bytes": 5586,
+          "sha256": "88c4da22ad51a9456f62ae0299983fd778efdab74a137861a3c2ccf50bf8afd1",
+          "offset": 13208,
+          "compressed_bytes": 5587,
+          "method": 8,
+          "crc32": 526821049
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_1550nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_1550nm.mat",
+          "bytes": 1925,
+          "sha256": "d619d8c5563a98b08650562c30cdffb7eed5e461e0a6dc559c93eaa55e8144bd",
+          "offset": 18897,
+          "compressed_bytes": 1930,
+          "method": 8,
+          "crc32": 1194832313
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_458nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_458nm.mat",
+          "bytes": 2242,
+          "sha256": "a7c35ff8e7fbcd925fd62d50270711376b2b327e09b9041cc2b57fa9681b6d49",
+          "offset": 20929,
+          "compressed_bytes": 2247,
+          "method": 8,
+          "crc32": 854755367
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_532nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_532nm.mat",
+          "bytes": 2252,
+          "sha256": "8de415e018340579f83c5c56a339057668a2bfefd419935fa3a19f227280a6de",
+          "offset": 23277,
+          "compressed_bytes": 2257,
+          "method": 8,
+          "crc32": 3534346372
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_685nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_685nm.mat",
+          "bytes": 1975,
+          "sha256": "48c76d8b07141f7c58af3c51a4c59c215855b6ed9afbabb5c9d942aeaabb8d33",
+          "offset": 25635,
+          "compressed_bytes": 1980,
+          "method": 8,
+          "crc32": 1786292967
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_780nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_780nm.mat",
+          "bytes": 6528,
+          "sha256": "ac148513de0a71c894ac60ac71fa449248ef484ce35294c434b10cd6d492dd58",
+          "offset": 27716,
+          "compressed_bytes": 6499,
+          "method": 8,
+          "crc32": 3136838104
+        },
+        {
+          "member": "Fig1/Fig1.f/Q_965nm.mat",
+          "local": "fibre/Fig1__Fig1.f__Q_965nm.mat",
+          "bytes": 2408,
+          "sha256": "356d8c68766b757d1c72dbe22b04d056d4a7b6fb18036ea192fdb1b3d5af7306",
+          "offset": 34316,
+          "compressed_bytes": 2413,
+          "method": 8,
+          "crc32": 3034178806
+        }
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.8308503",
+      "url": "https://zenodo.org/records/8308503/files/Data%20Multilayer%20integration%20in%20silicon%20nitride%20decoupling%20linear%20and%20nonlinear%20functionalities%20for%20ultralow%20loss%20photonic%20integrated%20systems.zip",
+      "api": "https://zenodo.org/api/records/8308503/files/Data%20Multilayer%20integration%20in%20silicon%20nitride%20decoupling%20linear%20and%20nonlinear%20functionalities%20for%20ultralow%20loss%20photonic%20integrated%20systems.zip/content",
+      "bytes": 2229385560,
+      "provider_checksum": "md5:0ce779f396681361c6e8c41a281d5a77",
+      "members": [
+        {
+          "member": "2_bcd_loss_histogram/Data_Q/T200_W1500/chip2_r227u_w1500_g1300.mat",
+          "local": "girardi/2_bcd_loss_histogram__Data_Q__T200_W1500__chip2_r227u_w1500_g1300.mat",
+          "bytes": 155955,
+          "sha256": "861bed32484e7ddf36760cafc692bb52d90305c0490afe78476707a9478fd22f",
+          "offset": 652562,
+          "compressed_bytes": 154872,
+          "method": 8,
+          "crc32": 4216749163
+        },
+        {
+          "member": "2_bcd_loss_histogram/Data_Q/T740_W1900/chip4_r227u_w1900_g350.mat",
+          "local": "girardi/2_bcd_loss_histogram__Data_Q__T740_W1900__chip4_r227u_w1900_g350.mat",
+          "bytes": 167790,
+          "sha256": "9ae61a50aed1c45a577cde129650b0f80fd015b0ca505f98ae7a686624d90cac",
+          "offset": 1598516,
+          "compressed_bytes": 166635,
+          "method": 8,
+          "crc32": 3759665742
+        },
+        {
+          "member": "2_bcd_loss_histogram/Data_Q/T740_W800/chip4_r227u_w800_g700.mat",
+          "local": "girardi/2_bcd_loss_histogram__Data_Q__T740_W800__chip4_r227u_w800_g700.mat",
+          "bytes": 393931,
+          "sha256": "3e46023038b58015b0def1982bea6093d5ccaf98f5e8ef95d81ba70670af5af4",
+          "offset": 2255531,
+          "compressed_bytes": 372313,
+          "method": 8,
+          "crc32": 4180156063
+        },
+        {
+          "member": "2_bcd_loss_histogram/Data_Q/readme.txt",
+          "local": "girardi/2_bcd_loss_histogram__Data_Q__readme.txt",
+          "bytes": 37,
+          "sha256": "cf07c9a5415b32eb94f2fed6df3748c278ab3fbc9215fdd961cecc096dedbee2",
+          "offset": 652457,
+          "compressed_bytes": 37,
+          "method": 0,
+          "crc32": 2567594172
+        }
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.17657883",
+      "url": "https://zenodo.org/records/17657883/files/OpenData.zip",
+      "api": "https://zenodo.org/api/records/17657883/files/OpenData.zip/content",
+      "bytes": 23467854,
+      "provider_checksum": "md5:7f1f5617840d8aed783c6132f36412f7",
+      "members": [
+        {
+          "member": "OpenData/README.txt",
+          "local": "femto/OpenData__README.txt",
+          "bytes": 704,
+          "sha256": "9dfbd07c26adf777a95f5b9afbb8e16cbbcd65a578f75d9ec52cf7a663d3c587",
+          "offset": 71,
+          "compressed_bytes": 194,
+          "method": 8,
+          "crc32": 1753850610
+        },
+        {
+          "member": "OpenData/Figure 2 and 4/Python code/Figure2and4.py",
+          "local": "femto/OpenData__Figure 2 and 4__Python code__Figure2and4.py",
+          "bytes": 11882,
+          "sha256": "6e4d1017e2f0e0661f693ae884b1c59786e1ac86a6ea39929e0d3cbb0f78165a",
+          "offset": 8076402,
+          "compressed_bytes": 3874,
+          "method": 8,
+          "crc32": 2179775103
+        },
+        {
+          "member": "OpenData/Figure 2 and 4/Python code/README.txt",
+          "local": "femto/OpenData__Figure 2 and 4__Python code__README.txt",
+          "bytes": 2417,
+          "sha256": "0ea16dbce3cbd60ea865e11a75b74878fb9d5861f8bb7c90714c68fd40f3e5c0",
+          "offset": 12769251,
+          "compressed_bytes": 1143,
+          "method": 8,
+          "crc32": 1147798059
+        },
+        {
+          "member": "OpenData/Figure 3/Python code/README.txt",
+          "local": "femto/OpenData__Figure 3__Python code__README.txt",
+          "bytes": 1740,
+          "sha256": "3b8c5586be266ddc0a2c21f18b9c3adb028b18b093becfb50120c59770bbc4f1",
+          "offset": 13437359,
+          "compressed_bytes": 793,
+          "method": 8,
+          "crc32": 3238334138
+        },
+        {
+          "member": "OpenData/Figure 5/Python code/README.txt",
+          "local": "femto/OpenData__Figure 5__Python code__README.txt",
+          "bytes": 1598,
+          "sha256": "24cead52d0b2980e5938d7e259b92e05151dc7d61242b64af207af8a1e6684c1",
+          "offset": 18790693,
+          "compressed_bytes": 728,
+          "method": 8,
+          "crc32": 1246360261
+        },
+        {
+          "member": "OpenData/Figure 2 and 4/Python code/Resonator7_1.csv",
+          "local": "gualandi-first.csv",
+          "bytes": 346297,
+          "sha256": "2e6562b3e5ed7987f875180e2edacc9dc8d00e60ee57236e8f1cf63a790cabc3",
+          "offset": 2814738,
+          "compressed_bytes": 64370,
+          "method": 8,
+          "crc32": 3964974223
+        }
+      ]
+    }
+  ],
+  "direct": [
+    {
+      "doi": "10.6084/m9.figshare.31788541.v1",
+      "url": "https://ndownloader.figshare.com/files/62883859",
+      "local": "Fig2.rar",
+      "bytes": 87843,
+      "sha256": "7ca4434decd028ef09843bdd94c2348069fe2c2e0c8aef31a3ef36b2210f4c60",
+      "provider_checksum": "md5:87d9ce0060d3babe4aeac9f7306681a8"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31788541.v1",
+      "url": "https://ndownloader.figshare.com/files/62883862",
+      "local": "Fig3.rar",
+      "bytes": 126456,
+      "sha256": "641494a6545692ee66fcd896cb6db19cf3feacf253e48069a1f14b1e2ddda9d8",
+      "provider_checksum": "md5:3e1c9632a9275ff5e25b8a16b02d2c46"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31788541.v1",
+      "url": "https://ndownloader.figshare.com/files/62883868",
+      "local": "Supplementary.rar",
+      "bytes": 4236593,
+      "sha256": "7f3d989ff2562add24c0e65d6f5e80a5edd5acda87122458d361e618d9e79a4c",
+      "provider_checksum": "md5:7546ce6e768415052f977587158435c0"
+    }
+  ]
+}
