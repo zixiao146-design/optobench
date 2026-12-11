@@ -144,3 +144,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 真实芯片卷 R2　盲化冻结
 
 冻结入口退出 0，22.62 秒。1779 条窗口/附加观测候选记账，319 条实际匿名轨迹。四类真值、原生坐标、原始文件指纹和 HMAC 绑定在裁判侧。每套表给 Qwen 与确定性程序的开局、读数、候选数组和格式相同。冻结摘要及版本在 evaluations/microring_real_chips/freeze.json。定位器报告少数零突出度候选，按已定门槛自然排除。下一条命令为 `python -m evaluations.microring_real_chips.checks.resume`，真实发出 SIGTERM 后接续同一账本。
+
+## 真实芯片卷 R3　中断接续与观测覆盖审计
+
+上海时间 2026-12-11 19:06 开始本机 Qwen 盲评。首发后给运行进程真实发送 SIGTERM，已提交 2 组，退出 130；同一账本自动接续。19:20 已完整写入至少 60/319 组。此时只做了原档和观测覆盖审计，正式方法成绩待全部回复封账后计算。独立目录从同一作者原档和裁判密钥重建，`python -m evaluations.microring_real_chips.checks.reconstruct --out .optobench-real-chips/check-reconstructed` 退出 0，用时 15.39 秒，1,779 条候选与 319 条输入的绑定完全一致。下载缓存复验、库存、冻结指纹检查分别用时 9.65、0.75、0.80 秒，均退出 0。干净检出中的 Python 3.13 新环境离线安装耗时 5.48 秒，pip check 与 smoke 均退出 0。
+
+额外核对两只工程化目标纵模，来自同一器件。每个原始窗有 24,000 个实际点，谷间距分别为 5.471 与 5.564 GHz；两个谷底各自都落在隔离的留出块中，冻结开局 49 个功率点中逐例均有 0 个低于 0.8。逐例数据与物理图见 evaluations/microring_real_chips/results/diagnostics/engineered-aperture.csv 和 results/figure/split-aperture.pdf。图 PDF 几何审查 0 异常，已查看导出版本。盘点显示 9 项研究、6 个测量团队、9 个采集归属簇；可靠重复的不足标签、天然分裂目标模和真单模阴性仍缺少独立实测证据。检查方法的报告工具及定义在正式分数可见前存档。下一条可执行命令为 `tail -1 .optobench-real-chips/logs/run.log`。收齐后运行 `python -m evaluations.microring_real_chips score`。
