@@ -147,7 +147,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 
 ## 真实芯片卷 R3　中断接续与观测覆盖审计
 
-上海时间 2026-12-11 19:06 开始本机 Qwen 盲评。首发后给运行进程真实发送 SIGTERM，已提交 2 组，退出 130；同一账本自动接续。19:20 已完整写入至少 60/319 组。此时只做了原档和观测覆盖审计，正式方法成绩待全部回复封账后计算。独立目录从同一作者原档和裁判密钥重建，`python -m evaluations.microring_real_chips.checks.reconstruct --out .optobench-real-chips/check-reconstructed` 退出 0，用时 15.39 秒，1,779 条候选与 319 条输入的绑定完全一致。下载缓存复验、库存、冻结指纹检查分别用时 9.65、0.75、0.80 秒，均退出 0。干净检出中的 Python 3.13 新环境离线安装耗时 5.48 秒，pip check 与 smoke 均退出 0。
+上海时间 2026-12-11 19:04:47 启动盲评进程，首个模型回复于 19:04:56 写入。首发后给运行进程真实发送 SIGTERM，已提交 2 组，退出 130；同一账本自动接续。19:20 已完整写入至少 60/319 组。此时只做了原档和观测覆盖审计，正式方法成绩待全部回复封账后计算。独立目录从同一作者原档和裁判密钥重建，`python -m evaluations.microring_real_chips.checks.reconstruct --out .optobench-real-chips/check-reconstructed` 退出 0，用时 15.39 秒，1,779 条候选与 319 条输入的绑定完全一致。下载缓存复验、库存、冻结指纹检查分别用时 9.65、0.75、0.80 秒，均退出 0。干净检出中的 Python 3.13 新环境离线安装耗时 5.48 秒，pip check 与 smoke 均退出 0。
 
 额外核对两个工程化目标纵模，来自同一器件。每个原始窗有 24,000 个实际点，谷间距分别为 5.471 与 5.564 GHz；两个谷底各自都落在隔离的留出块中，冻结开局 49 个功率点中逐例均有 0 个低于 0.8。逐例数据与物理图见 evaluations/microring_real_chips/results/diagnostics/engineered-aperture.csv 和 results/figure/split-aperture.pdf。图 PDF 几何审查 0 异常，已查看导出版本。盘点显示 9 项研究、6 个测量团队、9 个采集归属簇；可靠重复的不足标签、天然分裂目标模和真单模阴性仍缺少独立实测证据。检查方法的报告工具及定义在正式分数可见前存档。下一条可执行命令为 `tail -1 .optobench-real-chips/logs/run.log`。收齐后运行 `python -m evaluations.microring_real_chips score`。
 
@@ -156,3 +156,9 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 真实芯片卷 R4　正式结果
 
 上海时间 2026-12-11 20:21 收齐 319/319 条轨迹。含中断和恢复共 4,611.26 秒，退出 130 后接续退出 0，停机前 10 份文件逐字节一致。幂等重跑 `python -m evaluations.microring_real_chips run` 用时 1.05 秒，正式 score 用时 1.09 秒，均退出 0。638/638 次真实 Ollama 请求成功，五个终端共 1,595/1,595 个合法提交，拟合失败 0/319。公开独立算法、请求边界审核及三个真实单案重放均退出 0。E1 主分母 0，方向替代分析 57 个过耦合共振来自同一片，50% 覆盖下两臂错误权重均为 100%。E2 主分母 0，两个当前不可见的工程化目标两法均未报警，真实阴性芯片 0。匿名逐题、逐片、来源流转和模型资源见 evaluations/microring_real_chips/results。下一条命令为 `python -m evaluations.microring_real_chips review --out /tmp/optobench-chip-review`，在结果提交的干净检出、全新环境、只读输入上运行。
+
+## 真实芯片卷 R5　干净检出独立复评与本地交付
+
+结果提交为 4909eb4d1015c6ff5c12652a4a154d7c337d1f5d。2026-12-11 上海时间 20:22–20:23，在 /private/tmp/optobench-chip-review.47O7xT/results-repo 的独立干净检出，用全新 Python 3.13.13 环境和离线轮子安装，5.31 秒，pip check 退出 0，smoke 退出 0。OPTO_REAL_STATE 指向同级 readonly，全部输入无写权限。`python -m evaluations.microring_real_chips review --out /private/tmp/optobench-chip-review.47O7xT/independent` 退出 0，用时 31.80 秒。从只读原包重建 640 个文件，核对 1,595 个账本文件和 9 个核心输出；另外从匿名 CSV 重新推导风险与召回，9 个诊断文件及 3 个图件的摘要一致。三个真实回放均退出 0。干净检出最后另发开发请求，耗时 5.44 秒，1/1 合法；与开封前开发请求的判定相同，原始响应因时间等运行信息而不同。正式成绩复评完全使用首次保存的真实回复。
+
+两项科学端点缺独立实测分母，外部卷工程验收通过。未决证据与最低补采方案见 evaluations/microring_real_chips/report.md。历史 A/B 四个原档、22 个历史文件和 6 棵白名单微环树仍与起点相符。原工作树的未提交文件保留。分支 optobench-microring-real-chips 仅在本地交付，main 为 b5aae88c7338d45f1cc257d7b41b72a68c730480。最终 SHA 可由 `git rev-parse optobench-microring-real-chips` 读取，也随报告的 Git 归档展开。从实际运行目录再照 README 安装 .venv-real，5.35 秒，pip check、smoke、工程化单例退出 0。README 的默认绑定恢复耗时 15.33 秒，第二次完整只读复评耗时 34.88 秒，两份核心收据逐字节一致；638 个请求正文中的来源标识抽查词表命中 0。带最终 SHA 的本地签收报告位于 .optobench-real-chips/delivery/evaluations/microring_real_chips/report.md。下一条可执行命令为 `.venv-real/bin/python -m evaluations.microring_real_chips example --name engineered`。

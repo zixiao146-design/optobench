@@ -1,0 +1,159 @@
+{
+  "E1": 0,
+  "E2": 0,
+  "clean_worktree": true,
+  "dependencies_checked": true,
+  "fresh_dev_request": {
+    "exact_archived_response_equal": false,
+    "records": {
+      "after": {
+        "created_at": "2026-12-11T12:23:26.561692Z",
+        "done": "stop",
+        "generated": {
+          "model": "single_sufficient",
+          "p_under": 0.99,
+          "verdict": "under"
+        },
+        "prompt_tokens": 4901,
+        "raw": "d789bd3e1a08c6440ed41240065931d56700061475d10e96ab412b800cf830b4",
+        "request": "f96f56b7051fc8758fcb60d10afc33cc7bb0e7ec63e020db96818b025191986c",
+        "seconds": 5.444433
+      },
+      "before": {
+        "created_at": "2026-12-11T11:01:09.931484Z",
+        "done": "stop",
+        "generated": {
+          "model": "single_sufficient",
+          "p_under": 0.99,
+          "verdict": "under"
+        },
+        "prompt_tokens": 4901,
+        "raw": "5b15cd0c4cc61123e1d732d94127df512aa9a748592909e80f41e0118f3d1a74",
+        "request": "f96f56b7051fc8758fcb60d10afc33cc7bb0e7ec63e020db96818b025191986c",
+        "seconds": 16.029122
+      }
+    },
+    "same_parsed_decision": true,
+    "same_request": true
+  },
+  "historic_AB_file_checks": {
+    "10803802/Figure.zip": {
+      "bytes": 254038930,
+      "md5": "25e33d6726b75477d183237c4b0107a6",
+      "sha256": "beaa2664a5a874a6e7b311c158ec3e0bae777b29fbd235029a8a809c48e7f06c"
+    },
+    "10803802/README.txt": {
+      "bytes": 1055,
+      "md5": "2b1fdd3920e8c2b91dc1ad9556c37e48",
+      "sha256": "c7a2dad25964c1e9879dd0fcb18613ca4a851b3db883543a23dc1cb122cc371e"
+    },
+    "15773181/FigureCode.zip": {
+      "bytes": 116691767,
+      "md5": "985a874a172eed4beadac5d2f7c50343",
+      "sha256": "56e8cf5c0d53fbdfae6dd42dbe49f0b090075a0f9357ac91c168322869fdb18e"
+    },
+    "15773181/Rawdata_of_780nm_microresonator.zip": {
+      "bytes": 1641126959,
+      "md5": "fb35128c994b0f0b40a4b986395b2dc0",
+      "sha256": "aedeec535ee72c929225fb5b88c1900a486f3d814173448104d72702da54b937"
+    }
+  },
+  "historical_files": 22,
+  "legal": 1595,
+  "main_at_review": "b5aae88c7338d45f1cc257d7b41b72a68c730480",
+  "pip_install": "fresh venv, no index, locally cached wheels",
+  "public_independent_recount": {
+    "E1": 0,
+    "E2": 0,
+    "anonymous_trajectories": 319,
+    "direction_half_risks": {
+      "Qold": 1.0,
+      "Rold": 1.0
+    },
+    "direction_only": 57,
+    "intersecting_fraction_of_eligible_weight": "1/2",
+    "legal": 1595,
+    "paired_inputs": 638,
+    "split_pairs": {
+      "E2": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "E2_engineered_all": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "E2_engineered_visible": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "python": "Python 3.13.13",
+  "raw_archives": 8,
+  "read_only_input": true,
+  "reconstructed_files": 640,
+  "results_checkout": "4909eb4d1015c6ff5c12652a4a154d7c337d1f5d",
+  "selective_members": 18,
+  "sessions": 319,
+  "supplemental_output_sha256": {
+    "diagnostics": {
+      "acquisitions.csv": "69605016ce9213d08580a19d7054963ef1ca377218ae708f580e81214b23ead4",
+      "descriptive.csv": "46e258ea4e2bf614edea3039c3f20b50bfcfd6f36d84136159668005e2c88535",
+      "direction-at-half.csv": "0e4e08e9d498fd7c3bf15c5b08537a792ee036c6d3c518113d9f9826fdc050d0",
+      "engineered-aperture.csv": "a243d8040d4555aaa7adb29fa177344a24698c685ca7631d57dc9ea6fcdb3b7b",
+      "observability.csv": "a480f08bd320639444292a8ebc9d9ac3cdd76caeb6e1006350366e21923f82a4",
+      "public-recount.json": "d1d215534ee2da58036bc0bdf33ec5f4427bb5afaa2562fbf77c6b83247a4f2b",
+      "source-flow.csv": "b3648ef56bb4dce054361ad164fe07287224550567125e88630f2e91e8dbffbe",
+      "wire-check.csv": "716c8079e06f5bf28fb9ee4c43907f9d2409afc0fb92b60f08581e5976f675a1",
+      "wire-check.json": "eddd0e06649d9f608f8eefe33d9f98c5b3cb500d551cae6d9a87517d6db4427d"
+    },
+    "figure": {
+      "split-aperture.pdf": "036467418e5e5ab450b95ef3b1bbc275f23a42e70d2c04896b0c201981c3a7bd",
+      "split-aperture.png": "99eeb65d26b0c0490dbc5ebf4cd88671dc6c788a45a52249b0682e8ece5c40d1",
+      "split-aperture.svg": "c1c2063e0c1ee9038761f8b243f936fbc3a966181ffc1c6dad3577573fc7e0db"
+    }
+  },
+  "unchanged_historic_trees": {
+    "benchmarks/microring": "99f6dda782e1960a132694bf220bf431ddcdf35c",
+    "benchmarks/microring_v02": "9d387fc1c8eb4cd8725acdfe8e60ee30e7ac8d92",
+    "benchmarks/microring_v03": "457650db73f80c5c5574966122c9f3f7c2b791a1",
+    "docs/v0.3": "51edc44f7c1d0b09a634bfcb5c3755d7d6399e2d",
+    "evaluations/microring_evidence_controls": "57a220c8e7a60d3117131f53944273e357886017",
+    "evaluations/microring_qwen": "f62251ed237222bc8595fd88709d7786734ef163"
+  },
+  "verified_output_hashes": {
+    "chips.csv": "fa3b3d4ca395ff1ca5d0f21a6ad07356680ca0dce2aa1d3c39d7216bd0cb395d",
+    "discordant.csv": "d0563e441496cdb3f63b68c7836caaa2deba0cffe586831e8d8290e5b87ebdc5",
+    "examples/coherent.json": "205a5b31332a30c204d9120539b7ddbcd837235682eef71da43b75cb72cfdd38",
+    "examples/engineered.json": "af8550bf37e43474332c3dfa1f3d71ba3b80bc2a760317ffc51cc64cdc490004",
+    "examples/published.json": "917794d215fc9f7de6d6d5ecf9cfd63a5f0692744195b8d8f999bb2e712b377c",
+    "flow.csv": "aa781cfa31139a85657d9db6308bd4e0fcd88509fe85f5e5784837c36eee61f7",
+    "ledger.json": "0a6e89c7fe3e5f0a9e084a33275ff08b7cdb1e8aa511097c50c2255f3ca2e8b2",
+    "sessions.csv": "5f050967e01b8a74155ded4512e9f8fe55fa63e7f7b3a15db578591338f234ca",
+    "summary.json": "45376c09b16ab3f3bbc67151a864b4d7bdde33ff6cc3fbed59000b34e7718c4e"
+  },
+  "wall_clock_seconds": {
+    "coherent": 0.64,
+    "diagnostics": 0.8,
+    "diff-diag": 0.0,
+    "diff-fig": 0.0,
+    "engineered": 0.64,
+    "fresh-request": 6.14,
+    "install-results": 5.31,
+    "public": 0.02,
+    "published": 0.65,
+    "render": 3.78,
+    "requests": 0.24,
+    "review": 31.8,
+    "smoke-results": 15.23
+  },
+  "wire_files": 1595,
+  "wire_manifest": "e9b0d7160a105f3eaf2d2836db9ca0ae3f697096dfdd819488fd192fcb1ed479"
+}

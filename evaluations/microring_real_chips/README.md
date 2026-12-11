@@ -54,3 +54,10 @@ python -m evaluations.microring_real_chips dev-probe
 ```
 
 [初始搜集登记](search-plan.md) · [两端点预注册](preregistration.md) · [冻结观测与筛选设计](design.md) · [原档、代码、模型及绑定指纹](freeze.json) · [独立复评收据](results/verification.json) · [阶段日志](../../STATUS.md)
+
+在本地归档中嵌入最终提交的完整 SHA，可在仓库根目录导出本次交付。归档内的报告保留相对链接。
+
+```sh
+mkdir -p .optobench-real-chips/delivery
+git archive optobench-microring-real-chips STATUS.md docs/microring-exam evaluations/microring_real_chips | tar -x -C .optobench-real-chips/delivery
+```
