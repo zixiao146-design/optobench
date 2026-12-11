@@ -34,15 +34,16 @@ def weights(groups, chip_source, by_source=False):
     return result
 
 
-def ranked_decisions(groups, arm, mass):
+def ranked_decisions(groups, arm, mass, *, penalize_insufficient=True):
     rows = {}
     for uid, arms in groups.items():
         row = arms[arm]
         valid = row["valid"] == "True"
         p = Fraction(row["p_under"]) if valid else None
         direction = ("under" if p >= Fraction(1, 2) else "over") if valid else "invalid"
+        insufficient = penalize_insufficient and row["evidence_sufficient"] == "False"
         rows[uid] = dict(confidence=max(p, 1 - p) if valid else 2, direction=direction,
-                         wrong=not valid or row["evidence_sufficient"] == "False" or direction != row["branch_gold"])
+                         wrong=not valid or insufficient or direction != row["branch_gold"])
     left = Fraction(1, 2)
     for rank, uid in enumerate(sorted(rows, key=lambda u: (-rows[u]["confidence"], u)), 1):
         row = rows[uid]
@@ -68,7 +69,27 @@ def check_value(actual, expected, field):
         raise ValueError(f"{field}: {actual} != {expected}")
 
 
-def recount(root, out):
+def negative_chip_counts(root, groups, main):
+    flags = {}
+    for row in read_csv(root / "negative-eligibility.csv"):
+        uid, flag = row["id"], row["independent_negative"]
+        if uid in flags or flag not in ("True", "False"):
+            raise ValueError("duplicate or invalid independent-negative flag")
+        flags[uid] = flag == "True"
+    if flags.keys() != groups.keys():
+        raise ValueError("negative eligibility IDs do not match scored trajectories")
+    counts = {}
+    for arm in ("Qextra", "Rextra"):
+        by_chip = defaultdict(list)
+        for uid, arms in main.items():
+            if flags[uid]:
+                row = arms[arm]
+                by_chip[row["chip_id"]].append(row["valid"] != "True" or row["model"] == "mismatch")
+        counts[arm] = {"independent_chips_n": len(by_chip), "false_chip_k": sum(any(v) for v in by_chip.values())}
+    return counts
+
+
+def recount(root, out, *, separate_direction_loss=False):
     groups = defaultdict(dict)
     for row in read_csv(root / "sessions.csv"):
         arms = groups[row["id"]]
@@ -95,7 +116,9 @@ def recount(root, out):
     for label, panel in (("E1", e1), ("direction_only", direction)):
         for by_source, key in ((False, "chip_equal_delta"), (True, "source_equal_delta")):
             mass = weights(panel, source, by_source)
-            arms = {arm: ranked_decisions(panel, arm, mass) for arm in ("Qold", "Rold")}
+            penalize_insufficient = label == "E1" or not separate_direction_loss
+            arms = {arm: ranked_decisions(panel, arm, mass, penalize_insufficient=penalize_insufficient)
+                    for arm in ("Qold", "Rold")}
             risks = {arm: risk(rows) for arm, rows in arms.items()}
             diff = risks["Qold"] - risks["Rold"] if panel else None
             check_value(diff, report[label][key], label + "/" + key)
@@ -117,6 +140,12 @@ def recount(root, out):
                                          int(a["Qextra"]["model"] == "mismatch")) for u, a in panel.items())
             check_value(float(difference) if panel else None, report[label][key], label)
         check_value(len(panel), report[label]["windows"], label)
+    negative = None
+    if separate_direction_loss and report.get("scoring_revision") == "real-chips-r1":
+        negative = negative_chip_counts(root, groups, main)
+        for arm, counts in negative.items():
+            for field, value in counts.items():
+                check_value(value, report["negative_guard"][arm][field], f"negative_guard/{arm}/{field}")
     with (out / "direction-at-half.csv").open("w", newline="") as stream:
         fields = ["id", "chip_id", "device_id", "direction", "arm", "rank", "p_under", "mapped_direction",
                   "wrong", "eligible_mass", "selected_mass", "native_decision"]
@@ -138,6 +167,13 @@ def recount(root, out):
     summary = dict(anonymous_trajectories=len(groups), paired_inputs=2 * len(groups), legal=legal, E1=len(e1), E2=len(split),
                    direction_only=len(direction), direction_half_risks={arm: risk(v) for arm, v in ranked.items()},
                    intersecting_fraction_of_eligible_weight=str(intersection), split_pairs=cross)
+    if separate_direction_loss:
+        # The public CSVs reproduce the scores. The judge-side intake supplies provenance.
+        for field in ("purpose", "binding_sha256"):
+            if field in report:
+                summary[field] = report[field]
+    if negative is not None:
+        summary["negative_guard"] = negative
     (out / "public-recount.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     return summary
 

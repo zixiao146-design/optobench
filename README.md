@@ -4,6 +4,17 @@
 
 [微环诊断卷定稿](docs/microring-exam/README.md) · [真实芯片外部验证](evaluations/microring_real_chips/README.md) · [同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
 
+## 从真实芯片的一道题开始
+
+在仓库根目录运行以下命令，仅用 Python 标准库即可从 1,595 份公开提交重算两项主要统计，并检查概率平局时各方法给出了多少次唯一方向。
+
+```bash
+python3 -m evaluations.microring_real_chips.checks.public_statistics --out /tmp/optobench-chip-public
+python3 -m evaluations.microring_real_chips.checks.verdict_consistency
+```
+
+要查看一个真实共振的测点、两支候选与 Qwen 的首次回答，可以按[公开示例与 R1 验收说明](evaluations/microring_real_chips/README.md)安装科学计算依赖。已发布的 319 条真实轨迹中，两项主检验的入组数均为 0；下一批芯片可先运行独立证据入组检查。
+
 ## v0.3 微环主动测量与可辨识性
 
 开发、校准及正式基线均在本机离线运行。推荐 Python 3.13。下面命令从仓库根目录执行。

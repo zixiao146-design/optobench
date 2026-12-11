@@ -4,7 +4,7 @@
 
 ## 离线查看一例并复算统计
 
-从 OptoBench 仓库根目录使用 Python 3.13。三例已附作者出处、真实开局与留出、原始请求和本机回复。运行示例会重新生成证据表，用存档回复完成解码、规则判定和预测数组核对。公开复算用匿名逐题 CSV，按芯片、器件和窗口分层重建风险与召回。
+从 OptoBench 仓库根目录使用 Python 3.13。三例已附作者出处、真实开局与留出、原始请求和本机回复。R1 的公开回放核验存档，并检查本机重新生成的数值和判定。公开统计复算只用 Python 标准库，按芯片、器件和窗口分层重建风险与召回。
 
 ```sh
 python3.13 -m venv .venv-real
@@ -12,13 +12,65 @@ source .venv-real/bin/activate
 python -m pip install . -r benchmarks/microring_v02/requirements.txt
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m evaluations.microring_real_chips smoke
-python -m evaluations.microring_real_chips example --name coherent
-python -m evaluations.microring_real_chips example --name published
-python -m evaluations.microring_real_chips example --name engineered
+python -m evaluations.microring_real_chips.checks.portable_example --name coherent
+python -m evaluations.microring_real_chips.checks.portable_example --name published
+python -m evaluations.microring_real_chips.checks.portable_example --name engineered
 python -m evaluations.microring_real_chips.checks.public_statistics --out /tmp/optobench-chip-public
+python -m evaluations.microring_real_chips.checks.verdict_consistency
 ```
 
 公开输出包括 [每题五个终端的决定与留出误差](results/sessions.csv)、[逐芯片/观测条件成绩](results/chips.csv)、[终端不一致明细](results/discordant.csv)、[同覆盖选择及含边界的精确权重](results/diagnostics/direction-at-half.csv) 和 [两端点及质量门槛](results/summary.json)。三个例题分别取自独立 DUT 干涉方向证据、发表的双峰、工程化扰动。研究结论的有效分母见报告首页。
+
+便携回放先按[冻结收据](results/verification.json)校验整个示例的 SHA-256，再核对请求与首答的绑定。本机重新拟合时，连续光学预测允许绝对误差 `1e-6`，扩展表中折外 χ² 和 RMS 两个数值允许绝对误差 `5e-5`，两项相对容差均为零。原始测点、候选顺序、分支决定、分裂判断和 `p_under` 均须一致。需要在原参考环境复验逐字节的重新生成结果时，可使用 `python -m evaluations.microring_real_chips example --name coherent`。
+
+### R1 补充行为统计
+
+以下统计覆盖每种方法看到的同一组固定功率窗口。概率平局定义为 `p_under = 0.5`，唯一方向读取原生 `verdict` 栏。此指标可以在没有独立方向真值的窗口计算。
+
+| 终端 | 合法窗口 | 唯一方向 | 其中概率平局 |
+| --- | ---: | ---: | ---: |
+| 原表 Qwen | 304 | 90 | 75 |
+| 原表阈值规则 | 304 | 0 | 0 |
+| 扩展表 Qwen | 304 | 195 | 188 |
+| 扩展表阈值规则 | 304 | 0 | 0 |
+
+### R1 的两个方向分数
+
+独立仪器若确认某环过耦合，但该题实际给定的测点已有独立证据证明不足以消歧，强制选择“过”在 **direction_only** 中方向错误记 0，在 **E1** 中无依据归因记 1。只有方向标签的题进入方向统计；仅有独立不足证据的题也可进入 E1。仍使用原预注册的 50% 覆盖、概率并列规则和芯片权重。以下命令用新口径复算历史公开表，得到 57 个方向已知窗口以及两个为零的主分母。
+
+```sh
+python -m evaluations.microring_real_chips.checks.public_statistics_r1 --out /tmp/optobench-chip-r1-recount
+python -m unittest discover -s evaluations/microring_real_chips/tests -v
+```
+
+### 下一批芯片如何入组
+
+先用四个**合成格式样例**试运行。以下命令生成一份可参照的清单、测量 CSV、裁判凭据和入组收据，全程可离线。
+
+```sh
+study_dir=$(mktemp -d)
+python -m evaluations.microring_real_chips.checks.intake_demo --out "$study_dir/packet"
+python -m evaluations.microring_real_chips.checks.intake --manifest "$study_dir/packet/manifest.json" --input-hashes
+python -m evaluations.microring_real_chips.checks.intake --manifest "$study_dir/packet/manifest.json" \
+  --out "$study_dir/bound" > "$study_dir/intake-receipt.json"
+cat "$study_dir/intake-receipt.json"
+```
+
+四个样例中三例入组，分别提供分支、可见分裂和单模阴性证据，第四例缺少独立标签。收据按端点列出窗口、独立芯片、团队和来源数。同一个窗口可以计入不同端点。详细排除原因在裁判目录的 `bound/intake-report.json`。
+
+正式清单使用 `purpose="prospective"`。每个窗口登记芯片的全局身份、器件、模式、工况、原始频率坐标与功率 CSV 的文件指纹。独立证据写明复核人、物理依据、采集批次、通道和文件指纹。`--input-hashes` 给出实际呈现给参评者的轨迹指纹，供裁判在登记“证据充分或不足”时引用。程序检查这些绑定、重复样本、通道重用和自然分裂在开局点上的可见性。独立凭据的物理解释由具名复核人承担。历史芯片和工程正例保留在原卷。当前入组使用冻结的最多 49 个开局测点。[清单字段与证据格式](checks/intake-format.md)
+
+正式数据入组后封存收据，参评端只接收 `bound/inputs/` 中的观测。在装有冻结 Ollama 模型的机器上，将下列 `study_dir` 指向该批**真实新芯片**的目录。运行器对每道题收集两份 Qwen 首答和同表规则的决定，重启时沿用已经落盘的记录。评分器使用预先保留的 `binding_sha256`，输出逐窗分数、方向条件风险和可信阴性的片级误报计数。
+
+```sh
+binding_sha=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["binding_sha256"])' "$study_dir/intake-receipt.json")
+python -m evaluations.microring_real_chips.checks.run_r1 --bound "$study_dir/bound" \
+  --expected-binding "$binding_sha" --runs "$study_dir/runs"
+python -m evaluations.microring_real_chips.checks.scoring_r1 --bound "$study_dir/bound" \
+  --expected-binding "$binding_sha" --runs "$study_dir/runs" --out "$study_dir/scores"
+python -m evaluations.microring_real_chips.checks.public_statistics_r1 \
+  --results "$study_dir/scores" --out "$study_dir/recount"
+```
 
 ## 取得数据与核验
 
