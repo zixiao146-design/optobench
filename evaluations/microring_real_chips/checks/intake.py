@@ -42,6 +42,7 @@ def positive(value, name):
 
 
 def artifact(base, ref):
+    base = base.resolve()
     path = (base / required(ref, "file")).resolve()
     if not path.is_relative_to(base) or not path.is_file():
         raise ValueError("artifact is missing or outside the packet")

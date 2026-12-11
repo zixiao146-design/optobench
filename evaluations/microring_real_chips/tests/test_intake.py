@@ -9,7 +9,7 @@ from pathlib import Path
 
 from evaluations.microring_real_chips.acquire import atomic
 from evaluations.microring_real_chips.binding import digest
-from evaluations.microring_real_chips.checks.intake import prepare, public_case, SCHEMA
+from evaluations.microring_real_chips.checks.intake import artifact, prepare, public_case, SCHEMA
 from evaluations.microring_real_chips.checks.intake_demo import fixture_case, fixture_claim
 from evaluations.microring_real_chips.checks.requests import forbidden_keys
 from evaluations.microring_real_chips.checks.scoring_r1 import score
@@ -21,6 +21,21 @@ def read(path):
 
 
 class Intake(unittest.TestCase):
+    def test_symlinked_packet_root_preserves_file_boundary(self):
+        packet = self.root / "packet"
+        packet.mkdir()
+        alias = self.root / "packet-alias"
+        alias.symlink_to(packet, target_is_directory=True)
+        payload = b"fixture measurement"
+        (packet / "trace.csv").write_bytes(payload)
+        ref = {"file": "trace.csv", "sha256": hashlib.sha256(payload).hexdigest()}
+        self.assertEqual(artifact(alias, ref), (packet / "trace.csv").resolve())
+        outside = self.root / "other.csv"
+        outside.write_bytes(payload)
+        (packet / "escape.csv").symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "outside the packet"):
+            artifact(alias, {**ref, "file": "escape.csv"})
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
