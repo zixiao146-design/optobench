@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "model": {
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "quantization": "Q4_K_M"
+  },
+  "samples": 319,
+  "candidate_rows": 1779,
+  "binding": "6cc9b2a25de6498a68feddbbe9f1c1699d348682ed5a47f9d5d70e0d60a99025",
+  "mapping": "6fcfa258f998fdda2f09164d1c16a74661b0705def63b1b9e9ffa256b62ff438",
+  "hmac_key_commitment": "67b066cb91e2a1f9cbbb33d6dcee49c0f8d33caa11698d0d31142721a16188fa",
+  "raw": {
+    "17349057": {
+      "bytes": 15427945,
+      "md5": "7673eddcd2f3c89da4ddc5e2ae212bf3",
+      "sha256": "ec0e08ab81fd034abdc004e077ce9847809044665d06bd08330b5b2dbb021e7b"
+    },
+    "4273990": {
+      "bytes": 54311323,
+      "md5": "24ffb802156c064f86ceec3371312c6a",
+      "sha256": "3db57c6bbc5954a7a16d5c42beb97a76f5f830a457dfa95f9daa1c48f7efb16a"
+    },
+    "5083349": {
+      "bytes": 5090284167,
+      "md5": "0c7f8cb6fb7a49f306ce1db49c54cda9",
+      "sha256": "54c1fb41335c65913c3acfea83ae767312e8ab037dab2de956fd79dc5e945707"
+    },
+    "7529404": {
+      "bytes": 772721349,
+      "md5": "ee3a15e0d204bb864ca98e16e253500b",
+      "sha256": "2112bf5212ba70de340a900d6e8adfc8e2dcb09314a3f2cc313ad4c9dfa5e4f5"
+    },
+    "7894620": {
+      "bytes": 248688602,
+      "md5": "4e048a80446b8d7dc92a6404f3c1fe5a",
+      "sha256": "bca07d25694479b9c03d348ba98e78a124297587b1c8a46ace9051332db72b75"
+    },
+    "Li": {
+      "bytes": 1547078,
+      "md5": "27c8a3d9860e20de1c8e6014c91d75ad",
+      "sha256": "f2354bc0abc45475723c24a809cd3e2700fab6e7b02977de456bf40f013cdb9f"
+    },
+    "8125893": {
+      "bytes": 371049332,
+      "md5": "b971ebf6e9c79f53a42e48c415514193",
+      "sha256": "a7c0fc72307fbba49daf900b34c18dfac536f63e43148261d5a16673154283ac"
+    },
+    "18164363": {
+      "bytes": 124030949,
+      "md5": "f09c69ee3dd7d0d8972a60730b8e637f",
+      "sha256": "7ff7bb88ed9c0ce35b75955f4a5a43e23b98f4d735ba726d65e74e0acfe9d149"
+    }
+  },
+  "selected_members": "c28c2325bbe9a3f9ed2069c0f93a300c1e43c8e2c191f65548c611b2a6ee7415",
+  "code": {
+    "__main__.py": "3ced67f88fde15bc8d8b73253be0aadb3611518a8be14767861e500ca6a115a7",
+    "acquire.py": "043356b76192820a5405b3a2255a2b0699d9a2fb5bbdb65f9c875bb2562a92c2",
+    "audit.py": "526b61d66936133611c0145e3c5122176faa24069efdf8adf635956d96b6fba6",
+    "binding.py": "219c1a72e8305d4b14771ec1ab69ded82a142348d1be72fbbdc03822ac20a602",
+    "members.py": "ca35d0c5efefa697ecdea172bc0f5369bc1e65626962d783fb15fbb57823a774",
+    "observations.py": "17a9ee2fe1c2df8e71566b5dc4ebc69def7d6a15ee34d1adf7fbc59f3c220eae",
+    "participant.py": "a35114ab69b3d8cad521b0bfb3ecd0c1c5b818938a95f5ea50e8dc172a0b490b",
+    "ranges.py": "e4f228afd60df885d8708e0d6857661b9860d406b82478d9c25e31e44c1b3372",
+    "records.py": "b03fcb75d000e06d5b82263a2e09a39d672928c23afc2fe7a7117801ca795784",
+    "scores.py": "dd96d4f84a922d01e1d714cba04bb47bb5dafbbe1727de9453de0de02a7a83c0",
+    "search.py": "c2627bba70b252a144bb4e3aa7742059aabbdab137ea09430484514c2bf2bafd"
+  },
+  "inputs": {
+    "sources.json": "9a8497f404b3370ef7d317c7f8ef6fee60374e7c07d40654eab8d37e42e4767b",
+    "members.json": "31f8ca9f5fb756f905cbae1585818de413e3a841e92a6721c9821db3e51aa748",
+    "preregistration.md": "46dd1d44aca7eeb0965c1a4307ea0c968670008792ab62baf89f139323d90c8c",
+    "design.md": "49fe9e6ac0e8f63207c5c0d8edc1b059c4ddffb2b26eed52d769885ccbe9643c"
+  },
+  "history": "37aecaa9230002377e07a628b5f7012c0a48a614fe787ce232344b8dc86c4902"
+}

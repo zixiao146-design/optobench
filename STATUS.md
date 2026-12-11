@@ -140,3 +140,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 真实芯片卷 R1　来源筛选、归档校验和预注册
 
 定稿 5c862db，首次外查前锁定规则 d049cd7，外部终点预注册 d9a7fe7。2026-12-11 上海约 18:41–19:04 取得 8 个完整 ZIP、2 个大 ZIP 中的 18 个零偏置/分析成员，另查同研究 RAR 的目录记录。Strathclyde 公共门面 HTTP 403 后从同校 Pure 服务取得；5.09 GB Zenodo 流式下载转为逐段续传，供方 MD5 与本地 SHA 全卷校验。OpenAlex 的 cites 过滤器首次返回 HTTP 400，以作品 ID 重试并翻页成功，Crossref、DataCite、Zenodo 等回执见外部卷目录。原始 v0.3/两次模拟研究保持冻结。外部 smoke 退出 0，人工文件格式夹具检查 30 个留出点及换序恒等。原模拟开发组的新 Ollama 请求用时 16.03 秒，4,901 提示词元，1/1 合法，模型 digest 正确。本阶段未看新实测方法成绩。下一条命令为 `python -m evaluations.microring_real_chips freeze`。
+
+## 真实芯片卷 R2　盲化冻结
+
+冻结入口退出 0，22.62 秒。1779 条窗口/附加观测候选记账，319 条实际匿名轨迹。四类真值、原生坐标、原始文件指纹和 HMAC 绑定在裁判侧。每套表给 Qwen 与确定性程序的开局、读数、候选数组和格式相同。冻结摘要及版本在 evaluations/microring_real_chips/freeze.json。定位器报告少数零突出度候选，按已定门槛自然排除。下一条命令为 `python -m evaluations.microring_real_chips.checks.resume`，真实发出 SIGTERM 后接续同一账本。
