@@ -43,6 +43,7 @@ python -m evaluations.microring_real_chips.checks.intake --manifest "$audit_root
 | 坐标检查 | 第一次整扫检查因 laser2 非单调退出 1，尚未计算谷位。按原始坐标核出 251 个回退步，在 `b881017` 登记单调段纳入办法；随后全体 208 窗开局重建退出 0 | `python -m evaluations.real_chip_feasibility.screen --out "$audit_root/screen"` |
 | 物理审查与入组 | R1 两条 intake 命令退出 0，208 窗、1 片、1 团队送审；4 类端点均 0。无需请求账本。 | `python -m evaluations.real_chip_feasibility.review` |
 | 回归 | R1 intake 的 6 项、v0.1 单元 9 项均通过；v0.1 数值 smoke 为 8 题 × 3 预算 × 5 方法，专家门槛通过。退出均为 0 | `python -m unittest discover -s evaluations/microring_real_chips/tests -p test_intake.py -v` |
+| 独立复核 | 从干净检出逐字节重建原编号的 208 份输入哈希、清单、排除收据和绑定。另用全新匿名编号复跑，公开测点逐值、分母和排除原因一致。两次退出 0；另用 CSV 独立计数核对 13 窗内的四格。[复核记录](results/verification.json) | `python -m evaluations.real_chip_feasibility.review` |
 | 后续数据 | 独立证书仍缺；可按草稿索取同模低功率透射、独立反射/复扫、频标、光学分辨率和逐片映射。新原档另存并由具名人员核实后，建立新 prospective 清单 | `python -m evaluations.microring_real_chips.checks.intake --help` |
 
 本机为 Apple M4 Max，macOS 26.6.2（25G83），Python 3.13.13，NumPy 2.4.4，SciPy 1.17.1，h5py 3.16.0。数值烟测命令为 `python benchmarks/microring/run.py --suite smoke --out .optobench-real-chips/feasibility/v01-smoke`。来源归档的许可证逐项列出；Wang、Chen 和 Xu 的开局点为原档的选点和翼部归一化派生数据，保留作者署名、原始数据定位与许可。[Wang 等](https://zenodo.org/records/10979503) · [Chen 等](https://zenodo.org/records/17478213) · [Xu 等](https://doi.org/10.6084/m9.figshare.31788541.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

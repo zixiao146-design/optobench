@@ -1,0 +1,82 @@
+{
+  "base_commit": "f14c3206cd1b5eb27e495154dfeb7a3e12c9d9c4",
+  "tested_commit": "24559cd0ca53d624486aad4a0a06b69e8767a997",
+  "clean_checkout": true,
+  "source_files": 25,
+  "source_bytes": 282732131,
+  "case_input_hashes": 208,
+  "byte_identical": [
+    "input-hashes.json",
+    "packet/manifest.json",
+    "intake/intake-report.json",
+    "intake/binding.json",
+    "intake/map.json",
+    "receipt.json"
+  ],
+  "covered_13": {
+    "primary_and_repeat": 0,
+    "primary_only": 0,
+    "repeat_only": 4,
+    "neither": 9
+  },
+  "outside_195": {
+    "primary_two_valleys": 5,
+    "primary_other": 190
+  },
+  "original_roster": {
+    "schema": "optobench-real-chip-intake-r1",
+    "purpose": "prospective",
+    "endpoint_clusters": {
+      "E1": {
+        "chip": 0,
+        "lab": 0,
+        "source": 0
+      },
+      "E2": {
+        "chip": 0,
+        "lab": 0,
+        "source": 0
+      },
+      "negative": {
+        "chip": 0,
+        "lab": 0,
+        "source": 0
+      },
+      "direction_only": {
+        "chip": 0,
+        "lab": 0,
+        "source": 0
+      }
+    },
+    "presented": 208,
+    "admitted": 0,
+    "endpoint_counts": {
+      "E1": 0,
+      "E2": 0,
+      "negative": 0,
+      "direction_only": 0
+    },
+    "binding_sha256": "6b4d94a24d00a62b9ae4ecbcb4131ad23dc0fc9926e1cef8e740a209a9bc056f"
+  },
+  "fresh_roster": {
+    "presented": 208,
+    "admitted": 0,
+    "endpoints": {
+      "E1": 0,
+      "E2": 0,
+      "negative": 0,
+      "direction_only": 0
+    },
+    "readings_and_scientific_counts_identical": true,
+    "binding_changed": true
+  },
+  "test_exit_codes": {
+    "r1_intake_6": 0,
+    "v01_unit_9": 0,
+    "v01_smoke": 0,
+    "clean_original_roster": 0,
+    "clean_fresh_roster": 0,
+    "independent_recount": 0
+  },
+  "model_requests": 0
+}
