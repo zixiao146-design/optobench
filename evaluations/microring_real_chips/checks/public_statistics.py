@@ -113,6 +113,7 @@ def recount(root, out, *, separate_direction_loss=False):
     visible = {u: a for u, a in designed.items() if a["Qold"]["split_visible"] == "True"}
     out.mkdir(parents=True, exist_ok=True)
     ranked = {}
+    chip_risks = {}
     for label, panel in (("E1", e1), ("direction_only", direction)):
         for by_source, key in ((False, "chip_equal_delta"), (True, "source_equal_delta")):
             mass = weights(panel, source, by_source)
@@ -122,9 +123,11 @@ def recount(root, out, *, separate_direction_loss=False):
             risks = {arm: risk(rows) for arm, rows in arms.items()}
             diff = risks["Qold"] - risks["Rold"] if panel else None
             check_value(diff, report[label][key], label + "/" + key)
-            if not by_source and panel:
-                for arm, value in risks.items():
-                    check_value(value, report[label]["top_half"][arm]["risk"], arm)
+            if not by_source:
+                chip_risks[label] = risks
+                if panel:
+                    for arm, value in risks.items():
+                        check_value(value, report[label]["top_half"][arm]["risk"], arm)
             if label == "direction_only" and not by_source:
                 ranked = arms
         check_value(len(panel), report[label]["windows"], label)
@@ -165,7 +168,7 @@ def recount(root, out, *, separate_direction_loss=False):
     m = weights(direction, source)
     intersection = sum(min(ranked["Qold"][u]["selected_mass"], ranked["Rold"][u]["selected_mass"]) for u in m)
     summary = dict(anonymous_trajectories=len(groups), paired_inputs=2 * len(groups), legal=legal, E1=len(e1), E2=len(split),
-                   direction_only=len(direction), direction_half_risks={arm: risk(v) for arm, v in ranked.items()},
+                   direction_only=len(direction), direction_half_risks=chip_risks["direction_only"],
                    intersecting_fraction_of_eligible_weight=str(intersection), split_pairs=cross)
     if separate_direction_loss:
         # The public CSVs reproduce the scores. The judge-side intake supplies provenance.
@@ -173,6 +176,7 @@ def recount(root, out, *, separate_direction_loss=False):
             if field in report:
                 summary[field] = report[field]
     if negative is not None:
+        summary["e1_half_risks"] = chip_risks["E1"]
         summary["negative_guard"] = negative
     (out / "public-recount.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     return summary

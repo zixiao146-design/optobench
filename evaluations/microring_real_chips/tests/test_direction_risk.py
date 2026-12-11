@@ -56,6 +56,7 @@ class DirectionLossTest(unittest.TestCase):
             bound, runs = root / "bound", root / "runs"
             case = json.loads((RELEASE / "examples/coherent.json").read_text())
             uid = case["id"]
+            atomic(bound / "inputs" / (uid + ".json"), case["input"])
             atomic(bound / "map.json", [case["truth"]])
             atomic(bound / "judge" / (uid + ".json"), case["target"])
             atomic(bound / "binding.json", {"inputs": {uid: digest(case["input"])},
@@ -174,9 +175,12 @@ class DirectionLossTest(unittest.TestCase):
             ("over", True, .9, 1, 1),
             ("over", None, .1, None, 0),
             ("over", None, .5, None, 1),
+            ("under", True, .5, 0, 0),
+            ("over", True, .5, 1, 1),
             (None, False, .1, 1, None),
             (None, None, .1, None, None),
             ("over", False, None, 1, 1),
+            ("over", True, None, 1, 1),
         ]
         for gold, sufficient, p, e1, conditional in cases:
             with self.subTest(gold=gold, sufficient=sufficient, p=p), TemporaryDirectory() as temp:
@@ -196,6 +200,8 @@ class DirectionLossTest(unittest.TestCase):
                         self.assertEqual(selected["risk"], expected)
                         self.assertEqual(selected["mass"], .5)
                 self.assertEqual(recount["direction_half_risks"]["Qold"], conditional)
+                self.assertEqual(recount["e1_half_risks"]["Qold"], e1)
+                self.assertEqual(recount, json.loads((root / "recount/public-recount.json").read_text()))
 
     def test_historical_public_outputs(self):
         with TemporaryDirectory() as temp:

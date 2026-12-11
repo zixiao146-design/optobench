@@ -92,6 +92,34 @@ class ProspectiveRunTest(unittest.TestCase):
         self.assertIsNotNone(group["arms"]["Rextra"]["answer"])
         with patch("urllib.request.urlopen", side_effect=AssertionError("unexpected request")):
             self.launch()
+            result = score(self.bound, self.runs, self.root / "scores", expected_binding=self.sha)
+        self.assertEqual((result["sessions"], result["legal"]), (3, 14))
+
+    def test_score_checks_observations_and_first_replies_of_registered_fixture(self):
+        with patch("urllib.request.urlopen", self.http):
+            self.launch()
+        uid = self.ids[0]
+        observation = self.bound / "inputs" / (uid + ".json")
+        changed = json.loads(observation.read_bytes())
+        changed["start"]["initial"]["values"][0] += 0.01
+        first_reply = self.runs / uid / "Qold.json"
+        edits = [(observation, json.dumps(changed).encode(), "observation digest"),
+                 (first_reply, first_reply.read_bytes() + b" ", "first wires")]
+        for path, replacement, reason in edits:
+            with self.subTest(file=path.name):
+                out = self.root / ("score-" + path.name)
+                original = path.read_bytes()
+                path.write_bytes(replacement)
+                try:
+                    with self.assertRaisesRegex(ValueError, reason):
+                        score(self.bound, self.runs, out, expected_binding=self.sha)
+                    self.assertFalse(out.exists())
+                finally:
+                    path.write_bytes(original)
+        for marker in ("run.json", "run.lock"):
+            (self.runs / marker).unlink()
+            with self.assertRaisesRegex(ValueError, "run.json receipt"):
+                score(self.bound, self.runs, self.root / "score-no-receipt", expected_binding=self.sha)
 
     def test_unadmitted_or_changed_inputs_stop_before_model(self):
         path = self.bound / "inputs" / (self.ids[-1] + ".json")

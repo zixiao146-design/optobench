@@ -43,6 +43,8 @@ python -m evaluations.microring_real_chips.checks.public_statistics_r1 --out /tm
 python -m unittest discover -s evaluations/microring_real_chips/tests -v
 ```
 
+新入组数据的独立复算收据同时列出 `direction_half_risks` 和 `e1_half_risks`。两栏均按芯片等权选满 50% 的质量，各自的端点没有合资格窗口时记为 `null`。
+
 ### 下一批芯片如何入组
 
 先用四个**合成格式样例**试运行。以下命令生成一份可参照的清单、测量 CSV、裁判凭据和入组收据，全程可离线。
@@ -60,7 +62,7 @@ cat "$study_dir/intake-receipt.json"
 
 正式清单使用 `purpose="prospective"`。每个窗口登记芯片的全局身份、器件、模式、工况、原始频率坐标与功率 CSV 的文件指纹。独立证据写明复核人、物理依据、采集批次、通道和文件指纹。`--input-hashes` 给出实际呈现给参评者的轨迹指纹，供裁判在登记“证据充分或不足”时引用。程序检查这些绑定、重复样本、通道重用和自然分裂在开局点上的可见性。独立凭据的物理解释由具名复核人承担。历史芯片和工程正例保留在原卷。当前入组使用冻结的最多 49 个开局测点。[清单字段与证据格式](checks/intake-format.md)
 
-正式数据入组后封存收据，参评端只接收 `bound/inputs/` 中的观测。在装有冻结 Ollama 模型的机器上，将下列 `study_dir` 指向该批**真实新芯片**的目录。运行器对每道题收集两份 Qwen 首答和同表规则的决定，重启时沿用已经落盘的记录。评分器使用预先保留的 `binding_sha256`，输出逐窗分数、方向条件风险和可信阴性的片级误报计数。
+正式数据入组后封存收据，参评端只接收 `bound/inputs/` 中的观测。在装有冻结 Ollama 模型的机器上，将下列 `study_dir` 指向该批**真实新芯片**的目录。运行器对每道题收集两份 Qwen 首答和同表规则的决定，重启时沿用已经落盘的记录。对运行器登记的批次，评分器用首条请求前保存的 `binding_sha256` 复核当前公开观测、裁判凭据及首发请求和首答，再输出逐窗分数、两项方向风险和可信阴性的片级误报计数。
 
 ```sh
 binding_sha=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["binding_sha256"])' "$study_dir/intake-receipt.json")

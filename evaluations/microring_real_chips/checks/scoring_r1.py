@@ -10,7 +10,7 @@ from .. import scores
 from ..acquire import HERE, atomic
 from ..binding import digest
 from .intake import SCHEMA
-from .run_r1 import wire_state
+from .run_r1 import observations, wire_state
 
 
 def verified_binding(bound, expected_binding):
@@ -44,7 +44,7 @@ def verified_binding(bound, expected_binding):
 def verify_prospective_run(runs, binding, metadata):
     marker = runs / "run.json"
     if not marker.is_file():
-        raise ValueError("prospective scoring requires the R1 runner's run.json receipt")
+        raise ValueError("scoring a registered run requires the R1 runner's run.json receipt")
     expected = {"schema": SCHEMA, **metadata, "model": scores.read(HERE / "freeze.json")["model"]}
     if scores.read(marker) != expected:
         raise ValueError("run.json differs from the intake receipt or frozen model")
@@ -93,8 +93,15 @@ def score(bound, runs, out, *, expected_binding=None):
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise FileExistsError("choose a new or empty R1 score directory")
     binding, metadata = verified_binding(bound, expected_binding)
-    if metadata.get("purpose") == "prospective":
+    purpose = metadata.get("purpose")
+    # Score-only synthetic submissions have no runner ledger. A recorded first
+    # request always belongs to a registered run, even after loss of its marker.
+    registered_fixture = purpose == "synthetic-format-fixture" and (
+        (runs / "run.json").exists() or (runs / "run.lock").exists() or any(runs.glob("*/Qold.intent.json"))
+    )
+    if purpose == "prospective" or registered_fixture:
         verify_prospective_run(runs, binding, metadata)
+        observations(bound, expected_binding, purpose)
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as temp:
         stage = Path(temp) / "score"
