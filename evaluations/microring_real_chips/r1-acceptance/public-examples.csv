@@ -1,0 +1,16 @@
+case,id,arm,verdict,model,p_under
+coherent,08bfd783be49efb7557c,Qold,under,single_sufficient,0.5
+coherent,08bfd783be49efb7557c,Rold,undetermined,single_sufficient,0.5
+coherent,08bfd783be49efb7557c,Min,under,single_sufficient,0.5153997402876436
+coherent,08bfd783be49efb7557c,Qextra,under,single_sufficient,0.5
+coherent,08bfd783be49efb7557c,Rextra,undetermined,single_sufficient,0.5
+published,53d7ac1fbf263034c076,Qold,undetermined,single_sufficient,0.5
+published,53d7ac1fbf263034c076,Rold,undetermined,mismatch,0.5
+published,53d7ac1fbf263034c076,Min,under,mismatch,0.8506463577902326
+published,53d7ac1fbf263034c076,Qextra,under,single_sufficient,0.5
+published,53d7ac1fbf263034c076,Rextra,undetermined,mismatch,0.5
+engineered,55a797d3b29b818f5be9,Qold,undetermined,single_sufficient,0.5
+engineered,55a797d3b29b818f5be9,Rold,undetermined,single_sufficient,0.5
+engineered,55a797d3b29b818f5be9,Min,under,single_sufficient,0.5
+engineered,55a797d3b29b818f5be9,Qextra,under,single_sufficient,0.5
+engineered,55a797d3b29b818f5be9,Rextra,undetermined,single_sufficient,0.5

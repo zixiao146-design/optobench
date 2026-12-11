@@ -1,0 +1,13 @@
+case,scope,direction,sufficient,p_under,E1_judge,E1_csv,direction_only_judge,direction_only_csv,E1_risk_explicit_in_recount
+correct-insufficient,synthetic-format-fixture,over,False,0.1,1.0,1.0,0.0,0.0,True
+reversed-insufficient,synthetic-format-fixture,over,False,0.9,1.0,1.0,1.0,1.0,True
+correct-sufficient,synthetic-format-fixture,over,True,0.1,0.0,0.0,0.0,0.0,True
+reversed-sufficient,synthetic-format-fixture,over,True,0.9,1.0,1.0,1.0,1.0,True
+unknown-sufficiency,synthetic-format-fixture,over,,0.1,,,0.0,0.0,True
+unknown-sufficiency-tie,synthetic-format-fixture,over,,0.5,,,1.0,1.0,True
+tie-under-sufficient,synthetic-format-fixture,under,True,0.5,0.0,0.0,0.0,0.0,True
+tie-over-sufficient,synthetic-format-fixture,over,True,0.5,1.0,1.0,1.0,1.0,True
+only-insufficient,synthetic-format-fixture,,False,0.1,1.0,1.0,,,True
+no-labels,synthetic-format-fixture,,,0.1,,,,,True
+invalid-reply,synthetic-format-fixture,over,False,,1.0,1.0,1.0,1.0,True
+invalid-sufficient,synthetic-format-fixture,over,True,,1.0,1.0,1.0,1.0,True

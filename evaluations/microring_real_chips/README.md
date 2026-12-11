@@ -45,6 +45,8 @@ python -m unittest discover -s evaluations/microring_real_chips/tests -v
 
 新入组数据的独立复算收据同时列出 `direction_half_risks` 和 `e1_half_risks`。两栏均按芯片等权选满 50% 的质量，各自的端点没有合资格窗口时记为 `null`。
 
+在 Apple M4 Max 上的回放、评分反例、模拟入组与冻结原档复评均已实跑。[R1 本地验收记录](r1-acceptance/README.md)
+
 ### 下一批芯片如何入组
 
 先用四个**合成格式样例**试运行。以下命令生成一份可参照的清单、测量 CSV、裁判凭据和入组收据，全程可离线。
