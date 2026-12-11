@@ -1,0 +1,202 @@
+{
+  "17349057": {
+    "doi": "10.5281/zenodo.17349057",
+    "title": "Quadrature squeezing in a nanophotonic microresonator",
+    "authors": [
+      "Ulanov, Alexander",
+      "Ruhnke, Bastian",
+      "Wildi, Thibault",
+      "Herr, Tobias"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 4,
+    "files": [
+      {
+        "name": "zenodo.zip",
+        "url": "https://zenodo.org/api/records/17349057/files/zenodo.zip/content",
+        "bytes": 15427945,
+        "md5": "7673eddcd2f3c89da4ddc5e2ae212bf3",
+        "sha256": "ec0e08ab81fd034abdc004e077ce9847809044665d06bd08330b5b2dbb021e7b"
+      }
+    ]
+  },
+  "4273990": {
+    "doi": "10.5281/zenodo.4273990",
+    "title": "High-yield, wafer-scale fabrication of ultralow-loss, dispersion-engineered silicon nitride photonic circuits",
+    "authors": [
+      "Liu, Junqiu",
+      "Huang, Guanhao",
+      "He, Jijun"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 3,
+    "files": [
+      {
+        "name": "03_Zenodo open data_2020_11_14.zip",
+        "url": "https://zenodo.org/api/records/4273990/files/03_Zenodo%20open%20data_2020_11_14.zip/content",
+        "bytes": 54311323,
+        "md5": "24ffb802156c064f86ceec3371312c6a",
+        "sha256": "3db57c6bbc5954a7a16d5c42beb97a76f5f830a457dfa95f9daa1c48f7efb16a"
+      }
+    ]
+  },
+  "5082267": {
+    "doi": "10.5281/zenodo.5082267",
+    "title": "Raw data for: Frequency-comb-calibrated swept-wavelength interferometry",
+    "authors": [
+      "Twayana, Krishna"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 4,
+    "files": [
+      {
+        "name": "Frequency-comb-calibrated swept-wavelength interferometry.rar",
+        "url": "https://zenodo.org/api/records/5082267/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.rar/content",
+        "bytes": 5075255787,
+        "md5": "3d545a0713bd6be0c756fe7fbbb05fac"
+      }
+    ]
+  },
+  "5083349": {
+    "doi": "10.5281/zenodo.5083349",
+    "title": "Raw data for: Frequency-Comb-Assisted Swept-Wavelength Interferometry",
+    "authors": [
+      "Twayana, Krishna"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 2,
+    "files": [
+      {
+        "name": "Frequency-comb-calibrated swept-wavelength interferometry.zip",
+        "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+        "bytes": 5090284167,
+        "md5": "0c7f8cb6fb7a49f306ce1db49c54cda9",
+        "sha256": "54c1fb41335c65913c3acfea83ae767312e8ab037dab2de956fd79dc5e945707"
+      }
+    ]
+  },
+  "7529404": {
+    "doi": "10.5281/zenodo.7529404",
+    "title": "Raw data for: Hyperparametric oscillation via bound states in the continuum",
+    "authors": [
+      "Lei, Fuchuan",
+      "Ye, Zhichao",
+      "Twayana, Krishna",
+      "Gao, Yan",
+      "Girardi, Marcello",
+      "Helgason, Oskar B.",
+      "Zhao, Ping",
+      "Torres-Company, Victor"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 2,
+    "files": [
+      {
+        "name": "Data for Hyperparametric oscillation via bound states in the continuum.zip",
+        "url": "https://zenodo.org/api/records/7529404/files/Data%20for%20Hyperparametric%20oscillation%20via%20bound%20states%20in%20the%20continuum.zip/content",
+        "bytes": 772721349,
+        "md5": "ee3a15e0d204bb864ca98e16e253500b",
+        "sha256": "2112bf5212ba70de340a900d6e8adfc8e2dcb09314a3f2cc313ad4c9dfa5e4f5"
+      }
+    ]
+  },
+  "7894620": {
+    "doi": "10.5281/zenodo.7894620",
+    "title": "Open data for \"3D integration enables ultra-low-noise isolator-free lasers in Si photonics\"",
+    "authors": [
+      "Xiang, Chao",
+      "Jin, Warren",
+      "Terra, Osama",
+      "Dong, Bozhang",
+      "Wang, Heming",
+      "Wu, Lue",
+      "Guo, Joel",
+      "Morin, Theodore",
+      "Hughes, Eamonn",
+      "Ji, QIng-Xin",
+      "Feshali, Avi",
+      "Paniccia, Mario",
+      "Vahala, Kerry",
+      "Bowers, John"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 2,
+    "files": [
+      {
+        "name": "Zenodo.zip",
+        "url": "https://zenodo.org/api/records/7894620/files/Zenodo.zip/content",
+        "bytes": 248688602,
+        "md5": "4e048a80446b8d7dc92a6404f3c1fe5a",
+        "sha256": "bca07d25694479b9c03d348ba98e78a124297587b1c8a46ace9051332db72b75"
+      }
+    ]
+  },
+  "Li": {
+    "doi": "10.15129/bf442fef-80fd-4875-8c47-e81af64ce6d5",
+    "title": "Photonic integration of lithium niobate micro-ring resonators onto silicon nitride waveguide chips by transfer-printing",
+    "authors": [
+      "Zhibo Li",
+      "Jack Smith",
+      "Mark Scullion",
+      "Nils Kolja Wessling",
+      "Loyd McKnight",
+      "Martin Dawson",
+      "Michael Strain"
+    ],
+    "license": "CC BY 4.0",
+    "files": [
+      {
+        "name": "Data_PhotonicIntegrationOfLithiumNiobate_Li_et_al.zip",
+        "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/143617344/Data_PhotonicIntegrationOfLithiumNiobate_Li_et_al.zip",
+        "original_url": "https://pureportal.strath.ac.uk/files/143617344/Data_PhotonicIntegrationOfLithiumNiobate_Li_et_al.zip",
+        "sha256": "f2354bc0abc45475723c24a809cd3e2700fab6e7b02977de456bf40f013cdb9f",
+        "bytes": 1547078
+      }
+    ]
+  },
+  "8125893": {
+    "doi": "10.5281/zenodo.8125893",
+    "title": "Data accompanying \"Compact lithium niobate microring resonators in the ultrahigh Q/V regime\"",
+    "authors": [
+      "Gao, Yan",
+      "Lei, Fuchuan",
+      "Girardi, Marcello",
+      "Ye, Zhichao",
+      "Van Laer, Raphaël",
+      "Torres-Company, Victor",
+      "Schröder, Jochen"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 2,
+    "files": [
+      {
+        "name": "data.zip",
+        "url": "https://zenodo.org/api/records/8125893/files/data.zip/content",
+        "bytes": 371049332,
+        "md5": "b971ebf6e9c79f53a42e48c415514193",
+        "sha256": "a7c0fc72307fbba49daf900b34c18dfac536f63e43148261d5a16673154283ac"
+      }
+    ]
+  },
+  "18164363": {
+    "doi": "10.5281/zenodo.18164363",
+    "title": "Raw Data for article \"Intensity difference squeezing in a strongly overcoupled silicon nitride microresonator\"",
+    "authors": [
+      "Persia, Sara",
+      "Sun, Yi",
+      "Adya, Vaishali",
+      "Torres Company, Victor"
+    ],
+    "license": "cc-by-4.0",
+    "revision": 4,
+    "files": [
+      {
+        "name": "Data_Zenodo_Intensity_difference_squeezing_Review.zip",
+        "url": "https://zenodo.org/api/records/18164363/files/Data_Zenodo_Intensity_difference_squeezing_Review.zip/content",
+        "bytes": 124030949,
+        "md5": "f09c69ee3dd7d0d8972a60730b8e637f",
+        "sha256": "7ff7bb88ed9c0ce35b75955f4a5a43e23b98f4d735ba726d65e74e0acfe9d149"
+      }
+    ]
+  }
+}

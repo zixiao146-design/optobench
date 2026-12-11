@@ -1,0 +1,122 @@
+{
+  "crossref-Twayana": {
+    "query": "https://api.crossref.org/works/10.1364/OE.430818",
+    "n": 36,
+    "error": null
+  },
+  "citing-Twayana": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW3178278535&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 52,
+    "error": null
+  },
+  "crossref-Xiang": {
+    "query": "https://api.crossref.org/works/10.1038/s41586-023-06251-w",
+    "n": 62,
+    "error": null
+  },
+  "citing-Xiang": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4385490806&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 336,
+    "error": null
+  },
+  "crossref-Ulanov": {
+    "query": "https://api.crossref.org/works/10.1038/s41467-025-66703-x",
+    "n": 57,
+    "error": null
+  },
+  "citing-Ulanov": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4416763336&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 39,
+    "error": null
+  },
+  "crossref-Lei": {
+    "query": "https://api.crossref.org/works/10.1103/PhysRevLett.130.093801",
+    "n": 78,
+    "error": null
+  },
+  "citing-Lei": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4322626382&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 36,
+    "error": null
+  },
+  "crossref-Liu": {
+    "query": "https://api.crossref.org/works/10.1038/s41467-021-21973-z",
+    "n": 80,
+    "error": null
+  },
+  "citing-Liu": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW3029584541&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 570,
+    "error": null
+  },
+  "crossref-Li": {
+    "query": "https://api.crossref.org/works/10.1364/OME.474200",
+    "n": 32,
+    "error": null
+  },
+  "citing-Li": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4304893058&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 38,
+    "error": null
+  },
+  "crossref-Gao": {
+    "query": "https://api.crossref.org/works/10.1364/OL.496336",
+    "n": 37,
+    "error": null
+  },
+  "citing-Gao": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4382055469&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 40,
+    "error": null
+  },
+  "crossref-Chen": {
+    "query": "https://api.crossref.org/works/10.1364/OE.562026",
+    "n": 48,
+    "error": null
+  },
+  "citing-Chen": {
+    "query": "https://api.openalex.org/works?filter=cites%3AW4410346035&per_page=100&select=title%2Cdoi&sort=cited_by_count%3Adesc",
+    "n": 2,
+    "error": null
+  },
+  "datacite-0": {
+    "query": "https://api.datacite.org/dois?query=microring+backscattering+transmission&resource-type-id=dataset&page%5Bsize%5D=25",
+    "n": 2,
+    "error": null
+  },
+  "zenodo-0": {
+    "query": "https://zenodo.org/api/records?q=microring+backscattering+transmission&size=25",
+    "n": 25,
+    "error": null
+  },
+  "datacite-1": {
+    "query": "https://api.datacite.org/dois?query=microresonator+swept+wavelength+interferometry&resource-type-id=dataset&page%5Bsize%5D=25",
+    "n": 0,
+    "error": null
+  },
+  "zenodo-1": {
+    "query": "https://zenodo.org/api/records?q=microresonator+swept+wavelength+interferometry&size=25",
+    "n": 25,
+    "error": null
+  },
+  "datacite-2": {
+    "query": "https://api.datacite.org/dois?query=microring+undercoupled+overcoupled+phase+data&resource-type-id=dataset&page%5Bsize%5D=25",
+    "n": 0,
+    "error": null
+  },
+  "zenodo-2": {
+    "query": "https://zenodo.org/api/records?q=microring+undercoupled+overcoupled+phase+data&size=25",
+    "n": 25,
+    "error": null
+  },
+  "datacite-3": {
+    "query": "https://api.datacite.org/dois?query=resonator+wafer+linewidth+transmission+spectra&resource-type-id=dataset&page%5Bsize%5D=25",
+    "n": 0,
+    "error": null
+  },
+  "zenodo-3": {
+    "query": "https://zenodo.org/api/records?q=resonator+wafer+linewidth+transmission+spectra&size=25",
+    "n": 25,
+    "error": null
+  }
+}

@@ -136,3 +136,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 ## 真实芯片卷 R0　模拟卷定稿
 
 从 5caec9864feb629459baae485b32f99e45d254c5 建独立工作树，原工作树两份未跟踪副本继续由用户保管。本次 score 1.17 秒、双解收益与漏报回放、对照 smoke 1.16 秒、v0.3 smoke 5.80 秒、v0.1 smoke 和 9 项回归均退出 0。只读私有包完整 verify 退出 0，17.24 秒，456 组、5,640 会话、4,440 原件，21 份输出。命令和本次新收据见 docs/microring-exam。下一条命令为 git show HEAD:docs/microring-exam/freeze.json，核对后锁定外部搜集规则。
+
+## 真实芯片卷 R1　来源筛选、归档校验和预注册
+
+定稿 5c862db，首次外查前锁定规则 d049cd7，外部终点预注册 d9a7fe7。2026-12-11 上海约 18:41–19:04 取得 8 个完整 ZIP、2 个大 ZIP 中的 18 个零偏置/分析成员，另查同研究 RAR 的目录记录。Strathclyde 公共门面 HTTP 403 后从同校 Pure 服务取得；5.09 GB Zenodo 流式下载转为逐段续传，供方 MD5 与本地 SHA 全卷校验。OpenAlex 的 cites 过滤器首次返回 HTTP 400，以作品 ID 重试并翻页成功，Crossref、DataCite、Zenodo 等回执见外部卷目录。原始 v0.3/两次模拟研究保持冻结。外部 smoke 退出 0，人工文件格式夹具检查 30 个留出点及换序恒等。原模拟开发组的新 Ollama 请求用时 16.03 秒，4,901 提示词元，1/1 合法，模型 digest 正确。本阶段未看新实测方法成绩。下一条命令为 `python -m evaluations.microring_real_chips freeze`。

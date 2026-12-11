@@ -1,0 +1,21 @@
+# 来源、排除与重复采集账本
+
+采集截止 2026-12-11 上海。9 项研究进入原始测量审查。下载索引记录供方链接、作者、许可、版本、字节数与摘要；选择性下载的两份大 ZIP 只校验选中成员，列有偏移、CRC32 和各自 SHA-256。完整元数据和原档保存在本地裁判缓存。全量处理脚本不执行第三方归档内的代码。[完整归档](sources.json) · [按成员取得的零偏置记录](members.json) · [目录与引用查询回执](search-receipt.json)
+
+|来源与面板|档内实物、支持与限制|
+|---|---|
+|Twayana，Chalmers，Fig.2|wafer242/gap3 同一 SiN 环，探测光低于 −12 dBm。原 MAT 中 ch1、ch2、ch3、ch4 各有一亿个 uint8 样本，依次为环直通、DUT 干涉、辅助 MZI、梳拍频。频率校准激光线宽 10 kHz，作者将干涉图映射到约 1 MHz 网格。整扫取原生 MATLAB 曲线对象的原始 XData/YData；局部 MAT 的 freq、tx、phi 区别于 critical couple fit.mat。相位零点来自同扫最短路径和线性背景，不能当绝对场或第二次独立扫描。5082267 是同作者同研究的 RAR，记录供方 MD5，不贡献第二片。Fig.3 螺旋波导不取。 [原文](https://doi.org/10.1364/OE.430818) · [ZIP](https://zenodo.org/records/5083349) · [RAR](https://zenodo.org/records/5082267)|
+|Xiang，UCSB 团队，ED5a|相邻 die 的独立被动 SiN 环，两模来自同一器件。1558.mat / 1575.mat 的三套 cell 分别含反射估计、光滑透射拟合和带测量波动的直通样本。脚本绘制顺序与论文用色有歧义，按数组内容与图例交叉核验，独立金标留空。频轴 MHz，由 10 m 不平衡光纤 MZI 校准。dataR 是反射估计统计。Fig1 双轴中的 dBm 曲线及 Q 统计不补作局部独立复测。 [图注与补材](https://www.nature.com/articles/s41586-023-06251-w) · [原档](https://zenodo.org/records/7894620)|
+|Ulanov，Hamburg/DESY，Fig.2b/c/d|trace.npy 两行是波长 nm 和强度，同一扫的两个局部放大只计一次。梳校准扫描；有两个空间谐波的环内壁周期起伏，目标为两外侧纵模。corrugation / splittings 记录跨扰动幅度响应，支持工程化归属。未给每一片的透射、重复扫绑定和频率分辨率上界。泵、理论压缩谱及光电噪声不纳入。 [正文](https://doi.org/10.1038/s41467-025-66703-x) · [原档](https://zenodo.org/records/17349057)|
+|Li，Strathclyde Institute of Photonics，Fig.1/4|实际成员是 Fig.1 bend loss.csv 和 Fig.4 transmission.txt。前者为弯曲损耗；后者两列 nm、强度，0.0003 nm 间距，433,333 个实测点。同一转印 LN 环的三个横模家族，不可把相邻凹陷全归为背散射。大学公开门户下载先返回 HTTP 403，使用同一大学 Pure 的 ws/portalfiles/portal 取得相同编号文件。作者和 CC BY 4.0 见落地页。 [论文](https://doi.org/10.1364/OME.474200) · [数据](https://doi.org/10.15129/bf442fef-80fd-4875-8c47-e81af64ce6d5)|
+|Lei，Chalmers，Fig.3、S3、S5|Figure3EXP.mat 给 145 个相位块，gap150nm_T_Q.mat 给 139 个；Tranmission/transmission 与 freq 是宽带弱探针扫描。S3 另有 1200 nm 总线的电压整扫。Fig4 的高功率 OPO、理论模式和拟合 Q 分开。相位来自 SWI；原文中 TE00/TE10 经共同耗散通道产生 BIC，缺对目标自然背散射模式的独立归属。与 Twayana 共作者，芯片序号未证明独立。 [论文及补材入口](https://doi.org/10.1103/PhysRevLett.130.093801) · [原档](https://zenodo.org/records/7529404)|
+|Liu，EPFL，Fig.3c/d 与 SI|同一 D48_4_F8_C7 器件有原生 MATLAB data 点和按名称区分的 sidebands、resonance、fit，以及时域 ringdown。其余多数 Q 图由每共振的 kappa/omega/gof/index 构成，原扫描计数不能恢复逐点透射。时域衰减提供加载损耗；它独自不能给欠/过或排除弱分裂。D48 的标识与 780 nm 的 Shi 历史系列、论文及波段均不同，Liu 为共同作者；不以论文中的晶圆良率或统计器件数作实物。 [正文与 SI](https://doi.org/10.1038/s41467-021-21973-z) · [原档](https://zenodo.org/records/4273990)|
+|Gao，Chalmers，Fig.3|LNC49 的 500 GHz 及 1 THz 两环有原生 freq_vector(Hz)、ring_res，分别记录 6,666,667 个点。局部 Q 示范和全谱来自同研究，不重复计器件，微环尺寸与材料区别于 Twayana 的 SiN。无独立相干方向/反射金标。 [论文](https://doi.org/10.1364/OL.496336) · [原档](https://zenodo.org/records/8125893)|
+|Persia，Chalmers，Fig.1b|显式 wafer28/chip410/device12，与 Twayana 的 wafer242 不同。冷腔 f_vect/response 给 10,833,989 点，文件另含 phase_response。作者以 SWI 解释有效耦合，公开脚本不说明该数组单位、相位符号与独立零点；双横模准 BIC 与后续高功率挤压分开。 [原文](https://research.chalmers.se/publication/550560/file/550560_AdditionalFile_cd61d3ed.pdf) · [原档](https://zenodo.org/records/18164363)|
+|Chen，USTC，零偏置|1-1 至 1-6 各留 EO 或 EO1 中 0 V 首两次、同目录 main.m。第一扫用 DUT 电压；第二扫裁判封存。三角驱动、DUT、稳频腔不是三个 DUT 端口。原文含端面 Fabry–Pérot 的校正，名义扫频不保证重复的绝对对齐。六器件从属 die 无法逐一证明。18 个选中成员来自两个不同 ZIP，供方整档 MD5 仅作目录记录，未下载的调谐实验不计。 [论文](https://doi.org/10.1364/OE.562026) · [原档](https://zenodo.org/records/14922369)|
+
+**历史排除。** Luo（International Quantum Academy、USTC 等，10803802）和 Shi（USTC、International Quantum Academy 等，15773181）两团队有交叠。排除文章版、原生曲线、原始降扫及二次绘图。历史归档的作者、SHA、版本和文件级出处已随定稿保存。[历史 A](https://doi.org/10.1038/s41377-024-01435-z) · [历史 B](https://doi.org/10.1038/s41467-025-61970-0)
+
+**检索流转。** 第一轮打开六个种子与大学源文件，第二轮用四类主题查询 Zenodo、DataCite、大学和期刊 Source Data，并沿 Crossref 参考文献及 OpenAlex 前向引文追踪。扩展得到 Gao、Persia、Chen 三套实测。两条后续路径分别追查独立相干/端口，以及天然分裂、空反射和晶圆扫。第三轮筛出的 Puckett 有 ringdown 及耦合辅助证据，原始谱限向作者索取。Grant 有直通与反射图，未找到可验证的成对下载数组。Ghent 的 add/drop、Columbia 的 add/drop 或网络及主动调制不符合本卷端口边界。Deriushkina（6451876）的仪器校验对象是 waveshaper/光路；7651525 是色散参数，7568863 的归档为 PDF，19457098 测热铷原子集体强耦合。第四轮查 Zhang 的 OFDR、校准频扫、环的非厄米调控、期刊补材及相同标题的大学再版，只得到文章/测试对象不合或同一存档。两轮新增可纳入原档均为 0。检索截止只界定本次可得证据。[Puckett 数据声明](https://doi.org/10.1038/s41467-021-21205-4) · [Grant 图 4](https://static1.squarespace.com/static/60404157b68a5453a865f98e/t/67ac80a2859b2453fca65da1/1739358394503/PW_2022.pdf) · [Zhang OFDR](https://opg.optica.org/ol/abstract.cfm?uri=ol-46-10-2400)
+
+数据衍生例依所列归档署名，源归档保留原许可；未另获许可的论文原文及补材仅在裁判本机保管。
