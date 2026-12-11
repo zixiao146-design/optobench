@@ -1,0 +1,116 @@
+{
+  "base": "5caec9864feb629459baae485b32f99e45d254c5",
+  "binding": "1a07e11f53490e84650a30679902913db14b875d",
+  "results": "9167cf51ab0f0931b9adcd5966e7239b337c09a0",
+  "git_trees": {
+    "benchmarks/microring": "99f6dda782e1960a132694bf220bf431ddcdf35c",
+    "benchmarks/microring_v02": "9d387fc1c8eb4cd8725acdfe8e60ee30e7ac8d92",
+    "benchmarks/microring_v03": "457650db73f80c5c5574966122c9f3f7c2b791a1",
+    "docs/v0.3": "51edc44f7c1d0b09a634bfcb5c3755d7d6399e2d",
+    "evaluations/microring_qwen": "f62251ed237222bc8595fd88709d7786734ef163",
+    "evaluations/microring_evidence_controls": "57a220c8e7a60d3117131f53944273e357886017"
+  },
+  "sha256": {
+    "benchmarks/microring_v02/sources.json": "f44ed30b56663b2d284f65bdd99beaa5a2cc383a7a58c65537b0e67dfeefd3c9",
+    "benchmarks/microring_v02/methods.py": "a22d6df328860d5283ca3a6c5eb65b46f8ae435f3af87c6911d35af9e9e1688a",
+    "benchmarks/microring_v02/grade.py": "1346c21102fdd83159cd26ef4f5bd8dc20af74d2b0fd0e60c2b1aa136be70337",
+    "benchmarks/microring_v02/freeze.json": "5966ea83029f9a993180a8ff6448853ba76c0c16b232be1a647de4e5bf710073",
+    "benchmarks/microring_v03/freeze.json": "7a8f85fc0bdfa8da20b743d47e46620a74fad3d828e6524436294392916a7634",
+    "benchmarks/microring_v03/judge.py": "d0ebd66b3527f9cbfcb79c8b899acb32c8be5aac2b770fc21bf5d17e79bafb20",
+    "benchmarks/microring_v03/participant.py": "a3f65c9cc61f18dc499a52e309701d3abaaa428bd6542fa5a83c90db4d08de2d",
+    "benchmarks/microring_v03/devices.py": "2810fa04e407439dd02000b38af6cd84d7354fa9abc4cbaf8c068d4f99bbdddb",
+    "benchmarks/microring_v03/protocol.py": "aba2ea0949a6b0ba2aa783eafc5f324142d543e639ef6bc7d681d891eb64b051",
+    "benchmarks/microring_v03/results/sealed/manifest.json": "ea36989a6ea74fbf888d28b4ce3eb7fffcb990a721d66be9f295671de35a599b",
+    "benchmarks/microring_v03/results/measured/manifest.json": "6990b43344b399ccd6777cbc928c03b30b09759d6507c9af2e652910ce83ce88",
+    "evaluations/microring_qwen/experiment.py": "0b50dd493cfdce7ca07b3ed92ad4d9e8ed9eb5cf46e3d95f19b415c1421395e6",
+    "evaluations/microring_qwen/messages.py": "4c9c2a02e9ab179300e23eadaff44d113db6030dd1fbddf4a61d5f8a4e1956b3",
+    "evaluations/microring_qwen/prompts.json": "8b757b65202c8bdeb19c13be8bb994a586d52f74f8df0c3a2e5d2672d9368a80",
+    "evaluations/microring_qwen/freeze.json": "fe7a3b189c74a1f68ddcd1f0ff9033ea17c25e2fb13dda1c65fce8df74ad743c",
+    "evaluations/microring_evidence_controls/freeze.json": "f1937578c36ce3b205766a9a232f5fc8f4d80786c081bf1e0f075de6a39f11f7",
+    "evaluations/microring_evidence_controls/rules.py": "1cce12e49898e73d7e72902d8fbfd2556f05a448434c34549f43f0ace23bec39",
+    "evaluations/microring_evidence_controls/packet.py": "01d91a2bb5b61514b54fa61af66591466c40e595199e133db3b5a3e047baa8f3",
+    "evaluations/microring_evidence_controls/results/design/plan.json": "5844ccf8bfd6f222085cbee05be01c8fabc61b8b6690eec4aa32abda360e5bf1",
+    "evaluations/microring_evidence_controls/results/blind/manifest.json": "8f04214fd7c6ce89d8f04aa9b37730a7fbaabb7c0be37d14d9f8caf8bdb171be",
+    "evaluations/microring_evidence_controls/results/blind/archive.json": "db86032673b510118e9a6d3d809fe0a5e79315820a9335725436d92115cd8b9d",
+    "evaluations/microring_evidence_controls/results/verification.json": "ef987ed3444665d52bec3ed125307dd1461732159541325bf9a3e5ea9309a9c9"
+  },
+  "AB": {
+    "A": {
+      "record": "10803802",
+      "revision": 4,
+      "dataset_doi": "10.5281/zenodo.10803802",
+      "title": "A wideband, high-resolution vector spectrum analyzer for integrated photonics",
+      "creators": [
+        "Luo, Yi-Han",
+        "Shi, Baoqi",
+        "Sun, Wei",
+        "Chen, Ruiyang",
+        "Huang, Sanli",
+        "Wang, Zhongkai",
+        "Long, Jinbao",
+        "Shen, Chen",
+        "Ye, Zhichao",
+        "Guo, Hairun",
+        "Liu, Junqiu"
+      ],
+      "license": "CC BY 4.0",
+      "files": {
+        "README.txt": {
+          "source": "https://zenodo.org/api/records/10803802/files/README.txt/content",
+          "bytes": 1055,
+          "md5": "2b1fdd3920e8c2b91dc1ad9556c37e48",
+          "sha256": "c7a2dad25964c1e9879dd0fcb18613ca4a851b3db883543a23dc1cb122cc371e"
+        },
+        "Figure.zip": {
+          "source": "https://zenodo.org/api/records/10803802/files/Figure.zip/content",
+          "bytes": 254038930,
+          "md5": "25e33d6726b75477d183237c4b0107a6",
+          "sha256": "beaa2664a5a874a6e7b311c158ec3e0bae777b29fbd235029a8a809c48e7f06c"
+        }
+      },
+      "paper": "https://doi.org/10.1038/s41377-024-01435-z"
+    },
+    "B": {
+      "record": "15773181",
+      "revision": 6,
+      "dataset_doi": "10.5281/zenodo.15773181",
+      "title": "Dataset for: A hyperfine-transition-referenced vector spectrum analyzer for visible-light integrated photonics",
+      "creators": [
+        "Shi, Baoqi",
+        "Zheng, Ming-Yang",
+        "Hu, Yue",
+        "Zhao, Yunkai",
+        "Shang, Zhenyuan",
+        "Zhong, Zeying",
+        "Chen, Zhen",
+        "Luo, Yi-Han",
+        "Long, Jinbao",
+        "Sun, Wei",
+        "Ma, Wenbo",
+        "Xie, Xiu-Ping",
+        "Gao, Lan",
+        "Shen, Chen",
+        "Wang, Anting",
+        "Liang, Wei",
+        "Zhang, Qiang",
+        "Liu, Junqiu"
+      ],
+      "license": "CC BY 4.0",
+      "files": {
+        "Rawdata_of_780nm_microresonator.zip": {
+          "source": "https://zenodo.org/api/records/15773181/files/Rawdata_of_780nm_microresonator.zip/content",
+          "bytes": 1641126959,
+          "md5": "fb35128c994b0f0b40a4b986395b2dc0",
+          "sha256": "aedeec535ee72c929225fb5b88c1900a486f3d814173448104d72702da54b937"
+        },
+        "FigureCode.zip": {
+          "source": "https://zenodo.org/api/records/15773181/files/FigureCode.zip/content",
+          "bytes": 116691767,
+          "md5": "985a874a172eed4beadac5d2f7c50343",
+          "sha256": "56e8cf5c0d53fbdfae6dd42dbe49f0b090075a0f9357ac91c168322869fdb18e"
+        }
+      },
+      "paper": "https://doi.org/10.1038/s41467-025-61970-0"
+    }
+  }
+}

@@ -132,3 +132,7 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 干净工作树 /private/tmp/optobench-evidence-verify.N8rwlF/repo 切至上述结果提交，以 Python 3.13 和缓存轮子离线重新安装，退出 0，5.982 秒。以 `OPTO_CONTROLS_STATE="$QC/readonly-state" python -m evaluations.microring_evidence_controls.checks.clean_review --work "$QC/independent" --receipt "$QC/verification.json"` 运行独立验收（QC 为该工作树的父目录），24 步均退出 0，总计 45.982 秒。原始记录重评耗时 16.133 秒，4,440 份只读原件、全部 5,640 行与 21 个正式输出文件逐字节核对；独立公开算式、候选换序及同序各 84 对、实际输入字段、所有例子均通过。另起一个隔离开发请求，实际推理 5.484 秒，1/1 合法。图中文字、点估计和区间经最终渲染目检；图的对齐、PDF 字号和碰撞检查通过。凭证在 evaluations/microring_evidence_controls/results/verification.json。最初离线清点依赖时遇到缺少 six，按当前冻结环境的实际依赖 tzdata 准备缓存后，干净安装、pip check 和复评全部成功。
 
 评后说明用同一份正式账本补充了阈值规则弃答而 Qwen 独过、规则检出分裂的收益及轨迹不可检的漏报。补充提交 034ec2f3812862704ca1e6d2ebe67235f77a2209。在该提交的干净检出，以只读状态执行 `python -m evaluations.microring_evidence_controls.checks.reader_cases publish --out "$QC/extra-reader-cases"`，逐文件比较与五个事件槽回放均退出 0。正式样本、阈值、提示、原始回复和主表继续使用冻结版本，旧 v0.3 与上一轮正式结果保留原 Git 树。本轮交付为本地 optobench-microring-evidence-controls。无待处理工程阻塞。下一条公开核验命令为 `python -m evaluations.microring_evidence_controls score`。
+
+## 真实芯片卷 R0　模拟卷定稿
+
+从 5caec9864feb629459baae485b32f99e45d254c5 建独立工作树，原工作树两份未跟踪副本继续由用户保管。本次 score 1.17 秒、双解收益与漏报回放、对照 smoke 1.16 秒、v0.3 smoke 5.80 秒、v0.1 smoke 和 9 项回归均退出 0。只读私有包完整 verify 退出 0，17.24 秒，456 组、5,640 会话、4,440 原件，21 份输出。命令和本次新收据见 docs/microring-exam。下一条命令为 git show HEAD:docs/microring-exam/freeze.json，核对后锁定外部搜集规则。

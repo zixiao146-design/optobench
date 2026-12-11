@@ -21,3 +21,4 @@ dist/
 .optobench-model-eval/
 
 .optobench-evidence-controls/
+.optobench-real-chips/

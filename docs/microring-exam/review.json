@@ -1,0 +1,78 @@
+{
+  "calls": 1992,
+  "files": {
+    "archive.json": "db86032673b510118e9a6d3d809fe0a5e79315820a9335725436d92115cd8b9d",
+    "comparisons.csv": "62a08fea18c062ea7a4ad80780ff639266b95783cc14a941c9950f1bfd9fd208",
+    "evidence-branch-applicability.csv": "a87c0608b0312ec6da869cf82079bc7f1f7cf9ba8a3e512b1ec1266e13f0deb3",
+    "examples/branch_vs_min-both_wrong.json": "2391323f20c7456402a72c429dc6a20e8532faa5b7a21ffcb33883da7d83a7b1",
+    "examples/branch_vs_min-regression.json": "4b97c2c2164d14019e25e90c4ef847d5fe2680f6bf16baab4861061bb1f46db5",
+    "examples/dual-both_wrong.json": "a1e669bc398fc00b1c479d2fbbf8aa6db5afd74d52c70028a61826e5ab04b507",
+    "examples/dual-gain.json": "e22ba07d328e16e8624efb74dd35f38e5c0b1173250d0c63f3ceab2fe2b63768",
+    "examples/dual-regression.json": "d382a3766f98bc5f9460282dbec765f7a0aa1de224317e352f0341081f46f389",
+    "examples/index.json": "1283b23581c99651effd66608974cee886490d573e5f9c91be2e576656cf86fd",
+    "examples/split-both_wrong.json": "afff003c2a515bf9415ba25831068d26e9ad99375e0a450a7cb9e0c17c2b6080",
+    "groups.csv": "b9adfcee7796ffaae55628f7f1b8acdf8b9c732ef45f87bbea1b51d2569b73b7",
+    "manifest.json": "8f04214fd7c6ce89d8f04aa9b37730a7fbaabb7c0be37d14d9f8caf8bdb171be",
+    "matched-classes.csv": "6cac5a0ecb617cee7dd1d3cce1755868ad502873681cdb08684227b3b2c397b0",
+    "matched.csv": "4fa23a29c0bbd835fae0c080126496b29d7f40a169fdc2dc303130a251c8bb3f",
+    "model-confusion.csv": "a02b7bd9ef5fa92084425668a911ebf478e71a3e316c2651cb8efd1c7b6e6388",
+    "paired-groups.csv": "6932f91105620242dd5c216c5da1b2232d8f8b6e30c417d667f6a8a8496d09da",
+    "performance.csv": "05ff48a7068635df2f43ceea7117f0dc40bf1e4d8d60a8807b08408ce5c1caf1",
+    "protocol-failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "requests.json": "3b9b31c334c1890afa63278591d6a3544ca99e10d52f60e43c42448588d41741",
+    "risk-coverage.csv": "418f61a8689539a4b49daed95f9efcb1184f504d7f834a5db08efdf38d3e7449",
+    "stability.csv": "4b3f48ac949eaef75e7665484821d0cffc428ad49bd0d6ab23d37bfaa2093d6a"
+  },
+  "groups": 456,
+  "incremental_numeric_content_with_guard": false,
+  "independent": {
+    "main_physical_groups": 408,
+    "primary_and_echo": {
+      "Qextra-Qecho": [
+        -0.00980392156862745,
+        -0.03846153846153847,
+        0.0
+      ],
+      "Qextra-Qold": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Qold-Rold": [
+        0.06195533769063182,
+        0.033631195533769066,
+        0.08932546977124185
+      ]
+    },
+    "rows_checked": 5640,
+    "strata": 21
+  },
+  "primary_recall_with_guard": false,
+  "primary_risk": false,
+  "raw_files": 4440,
+  "score_sha256": "8a46a4867c0a827eead67d8298a2bca76ab61ef184e2e8a589a0aef452ac32b3",
+  "sessions": 5640,
+  "totals": {
+    "main": {
+      "all": 408,
+      "boundary": 6,
+      "budget_split": 102,
+      "eligible": 311,
+      "insufficient": 99,
+      "single": 300,
+      "sufficient": 309,
+      "visible_in_budget": 102
+    },
+    "stress": {
+      "all": 48,
+      "boundary": 6,
+      "budget_split": 18,
+      "eligible": 30,
+      "insufficient": 18,
+      "single": 24,
+      "sufficient": 30,
+      "visible_in_budget": 12
+    }
+  },
+  "valid": 5640
+}

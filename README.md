@@ -2,7 +2,7 @@
 
 用于评测光学物理推理、器件诊断和实验选择的开放基准。当前任务族为集成光子学微环。给定一条直通功率谱和仪器价格表，参评者选择测量或停测、提交欠/过耦合概率，并预测未揭示的复传输。例如，已知相位参考时，2 个成本单位可以买近相位；标量相位有未知整圆偏置时，另付 1 单位的同扫参考才可能消歧。
 
-[同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
+[微环诊断卷定稿](docs/microring-exam/README.md) · [同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
 
 ## v0.3 微环主动测量与可辨识性
 
