@@ -35,7 +35,9 @@ def render(out):
     ax.legend([handles[i] for i in (1,2,0)],[labels[i] for i in (1,2,0)],loc="lower center",
               bbox_to_anchor=(.5,1.03),frameon=False,ncol=3,handlelength=1.7,columnspacing=1.5)
     fig.savefig(out/"split-aperture.pdf",metadata={"CreationDate":None,"ModDate":None})
-    fig.savefig(out/"split-aperture.svg",metadata={"Date":None})
+    svg=out/"split-aperture.svg"
+    fig.savefig(svg,metadata={"Date":None})
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
     fig.savefig(out/"split-aperture.png",dpi=300)
     plt.close(fig)
     return uid,len(x)
