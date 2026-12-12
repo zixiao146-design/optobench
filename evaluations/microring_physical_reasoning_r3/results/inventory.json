@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "bytes": 36981025364,
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "details": {
+        "families": [
+          "qwen4exp"
+        ],
+        "family": "qwen4exp",
+        "format": "gguf",
+        "parameter_size": "56.4B",
+        "parent_model": "qwen4-35b-a3b-q4_K_M.gguf",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+      "gguf": {
+        "general.architecture": "qwen4exp",
+        "general.parameter_count": 56376690560,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8
+      },
+      "model": "qwen4:35b-a3b-q4_K_M"
+    }
+  ],
+  "version": "0.40.21"
+}

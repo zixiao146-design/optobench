@@ -190,3 +190,13 @@ T="$(mktemp -d)"
 |干净检出|在 `056a754d70ce9d669ec4bedb1f2219a7676bdd3e` 执行 rebuild。封存 108.88 s、开发 45.68 s，350 新分片，实测重建 38.88 s。20 件逐字节一致。在 `97da3e16e28ca810c608b8ebc3ef71735b58e105` 核对重生成数据和发布数据，独立计数相同，额外交叉表 2 份、图件 16 份重建相同。R2 测试 8 项通过，历史测试再过。|研究数据、收据和图件已交付。下一批需独立同模与可信阴性标签。|`python3 -m evaluations.microring_observability_r2.review`|
 
 现场执行日志在 `.optobench-real-chips/r2/`，重建临时目录为 `/private/tmp/optobench-r2-verify.i6RXnS`。签收副本含最终 SHA，位于 `.optobench-real-chips/r2/delivery/evaluations/microring_observability_r2/report.md`。Git 工作树内可运行 `git rev-parse optobench-observability-r2` 核对本地交付提交。
+
+## OptoBench R3　微环物理推理（2026-12-12，上海时间）
+
+以下命令在独立工作树 optobench-physical-reasoning-r3 根目录执行。P=evaluations.microring_physical_reasoning_r3，D=evaluations/microring_physical_reasoning_r3，S=.optobench-real-chips/r3。新研究只读历史资料，正式样本和回复永久排除训练用途。时间为阶段实测或墙钟。
+
+|阶段|命令、规模、结果、耗时|累计实际本机请求与阻塞|估时及下一条命令|
+|---|---|---|---|
+|起点 11:54–11:58|从 525427abd7dc69621eb5675f1ae8f47223c8b020 建新分支，登记 218 个旧文件。ollama list、R2 review 和历史 controls score 退出 0。新正式组 0。|仅一个已安装本地模型。预检 3 请求和中断试验 1 请求。|约 8–16 h。运行 `python -m "$P.resume"` 复核中断凭据。|
+|仪器与规则开发 11:58–12:07|`python -m "$P.matrix" check` 40 组 1,720 行，5.77 s。`python -m "$P.matrix" development` 从 40 个检查点恢复到 2,000 组 86,000 行，186.46 s，均退出 0。独立修正裁判对称性后才运行。|可选工具试验另 89 请求，12 组 364.525 s，11 组跳过工具。一条思考回复超长，保留。|待测速。运行 `python -m "$P.pilot"`。|
+|协议试验 至 12:10|6 个独立开发组、50 请求，177.346 s，退出 0。6/6 工具返回，另有 1 条长思考截断。强制中断子进程退出 86，恢复两次未重发。|累计 143 请求，正式 0。无第二模型，不下载。|正式推理预估 9.099 h。运行 `python -m "$P.lock" freeze`。|

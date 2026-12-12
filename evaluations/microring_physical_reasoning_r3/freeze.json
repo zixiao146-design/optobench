@@ -1,0 +1,101 @@
+{
+  "base": "525427abd7dc69621eb5675f1ae8f47223c8b020",
+  "history": {
+    "count": 414,
+    "paths": [
+      "AGENTS.md",
+      "docs/microring-exam",
+      "evaluations/microring_real_chips",
+      "evaluations/microring_evidence_controls",
+      "evaluations/microring_observability_r2",
+      "evaluations/microring_qwen",
+      "benchmarks/microring_v02",
+      "benchmarks/microring_v03"
+    ],
+    "tree_sha256": "92e08fb26327aa7454b4d22355ca54d8a4fbec690500556277f71335cb12e734"
+  },
+  "model": {
+    "dense_ctx": 32768,
+    "digest": "2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd",
+    "model": "qwen4:35b-a3b-q4_K_M",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 160,
+      "seed": 33091,
+      "temperature": 0
+    },
+    "quantization": "Q4_K_M",
+    "think": false,
+    "thinking_tokens": 3072,
+    "timeout_s": 60,
+    "timeout_thinking_s": 120
+  },
+  "private": {
+    "excluded_groups": 2178,
+    "excluded_sha256": "63ba06a5370330bf03d8974208621342a532e38afc3d8250ef8feac45d48bf5e",
+    "group_assignment": "2e9d84e4bbea1b009186bbd41f9a72d37a65b26cdc43b5f311b16f4a5b0111ff",
+    "groups": 5480,
+    "sha256": "05080dfdd4368dcbf87ccbb94471be85119a446252283854be46e9fbe84d5d72"
+  },
+  "protocol": {
+    "baselines.py": "644d065fd1c684ac8e83cec4c869034f550dc9d3b5219058034f110df25b8116",
+    "blind.py": "2a2c2e200a74cca29b7835aa647bedbdd3b57ae2914c06fb665bf54576cacbc9",
+    "common.py": "b3af05304c63d981e8c77da4f31f314665554c037428dd43b23752a0298072a1",
+    "contrasts.py": "40b7ecf26be651ef91190735101340244c5cc53bf88aa32a04054adf262557fd",
+    "data-card.md": "5be0d896146ee3ff43630d003c4abe0b1d257b5ae4f15063e1ca5f136986a7f6",
+    "error-taxonomy.md": "08cd9be9bc465ed1a05f332489fb960ee73067af7500c046d49cbd7803e3bbb4",
+    "fitting.py": "36d234f861c645cb9eb534d74f3e62958566f2e3a0fdf829894177e59e23f06c",
+    "independent.py": "78cdcb1c250f9a7e2d6b68bb9d5a3d1f04f1619b4cd67f4f4e3a0c6af49df90d",
+    "judge.py": "ee7a294e4b20c0eff953275c427ecad7658663809271d3b6e934fb00caf0dbee",
+    "ledger.py": "acf3294ef185d301da2be0ba6c3f9f1281c60104c09cd299d886c013b744993b",
+    "lock.py": "1aadc746e75b5c4373212ede898924970dfde29dbc27c0dbbbb1f77cc2db11de",
+    "matrix.py": "8bdebf19fd400790da7f54a592565a1b858c46a4801ea958424674fc284a47e7",
+    "messages.py": "63e2822e85b1e981e80d0d2f5e1a168d4152d7aa7490fe0d93c42e060c6e03aa",
+    "model-card.md": "a373cc6794fec55640c13858b600bfaa77ea4808c9805dcceb866e6e89515c68",
+    "numerical.md": "f8f1106ff000c3a16c62df6cb00d87b729620eea0e348c118c84bccd56def18c",
+    "physics.py": "19d110aeba1eeed9b2d5cddecf143ace7a7067815a87d77dc4750466f336853c",
+    "pilot.py": "f0faa8a2ee7b7892639c4a3b634598c3f45b5f9b3f62223da0bd3c096eddbf76",
+    "preregistration.md": "c77c6e9dfc030271447e550e6aff6524befd56bebe82de54fa64aea3f8e14521",
+    "results/development-numeric.csv.gz": "0188926748b052ce3659dccc8a1be5544f677cb52c3a56a05e3fd2d61720ec0c",
+    "results/final-pilot.json": "efbb30440be5dc139ab2a024202e40ba464b1f09b124aee42506be8d02e5de9c",
+    "results/inventory.json": "60df842e63c8f4c73681f1356c385cc327c723baff4dc0b71860a47ff58d1af1",
+    "results/pilot.json": "374f582a05223d63d817a9a7973844569dd75c489e647d7e54d0d0aea4aec700",
+    "results/resume.json": "b598b575d11b1551611f73e801fcd3f6f58033261a10d84272f28063315e5912",
+    "resume.py": "812e784545273efb8d2a220cff5b29305ef27aca6726f291b293263f633d0be5",
+    "schedule.py": "62eb50e049e3ce3a98b9a627006734816f347892b0d78b8ee07056a867c2eb45",
+    "scoring.md": "80321f4a6045870e24bdfe4caf3e6af03dc2b45a18031b63a5e8e16ef712468e",
+    "scoring.py": "3cca15b053bed08c2eba728bfc9905861eb44cdd4b10e9d231921a239a8570d2",
+    "showcase.py": "320bf5a2d41b879ab5448fa7166101e58b5549b799ed53e5b5425c50fae6782d",
+    "tests_numeric.py": "0b1b75302711b682bdbcc28383a0477e29c24aaa9a5a2e1a8850f51fa8af9af8",
+    "tests_physics.py": "9d04333bf1756206ce2d2d8a22c838f41d0d4e6b1fc2b0547f459e3bcb13e884",
+    "tests_protocol.py": "944f05333f873f4c1f6af66cc49771ffd5fc89c45868aa48da20bff7f92f5334",
+    "trial.py": "1a755bcf732d400018367e6443e4277fb10807314260c42f6c2664ff55de987f"
+  },
+  "schedule": {
+    "jobs": 10120,
+    "max_requests": 11320,
+    "roster_sha256": "c9e9de50e6988c71091c3f20ab86f7887591df5db56a14ed5081622e44883e14"
+  },
+  "size": {
+    "auxiliary": 120,
+    "dense": 40,
+    "main": 1200,
+    "ood": 120,
+    "probes": 80,
+    "projected_hours": {
+      "1200": 9.099,
+      "400": 4.549,
+      "640": 5.914,
+      "800": 6.824,
+      "960": 7.734
+    },
+    "seconds": {
+      "core": 18.283431166666666,
+      "dense": 28.574827499999998,
+      "short": 2.1757638333333333,
+      "thinking": 33.546003
+    },
+    "thinking": 80
+  },
+  "version": "physical-reasoning-r3.0"
+}

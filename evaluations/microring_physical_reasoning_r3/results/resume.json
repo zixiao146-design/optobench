@@ -1,0 +1,9 @@
+{
+  "first_worker_exit": 86,
+  "intent": "2afbc356050306b4e721fd68067c81af3685a086a788c8424f49d7cd72260d65",
+  "receipt": "d5b7fcbd8ddbbba122396b0d1903d0132e3dfa2e46d9e42c294505cdeb81cad2",
+  "reissues": 0,
+  "resumed_twice": true,
+  "scope": "development only",
+  "status": "uncertain_send_after_interruption"
+}
