@@ -64,6 +64,7 @@ def review(target, private=False, plots=False, workers=12):
     source = target if private else RESULTS
     execute("independent", "--input", source, "--out", target / "independent.json")
     execute("analysis", "--input", source, "--out", target)
+    execute("diagnostics", "--input", source, "--out", target)
     execute(
         "viewer",
         "--showcase",

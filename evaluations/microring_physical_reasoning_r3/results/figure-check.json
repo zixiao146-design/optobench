@@ -1,0 +1,198 @@
+{
+  "verification": "PASS",
+  "version": "OptoBench R3",
+  "inputs": {
+    "figures.py": "62a47b1f8ee960558d40a5ef9018ac35c8378a23222675128cdf2ea3c82579c7",
+    "models.csv.gz": "c7b9f4b40816d59fe22bd5c6cb1448fb810013c0e9cdfe1ea5afdbf8205db7f0",
+    "sealed-numeric.csv.gz": "0faa844e1afb2f304f9200c964bb1e75a31f725a2083f2d53684c6ad583dd159"
+  },
+  "matched_simulation_groups": 1200,
+  "numeric_main": 5000,
+  "figures": {
+    "fig1": {
+      "data_rows": 1,
+      "sha256": {
+        "csv": "9e394b2662d241474abe4cdcc69aaa334e15453aac325e581102a03f67a9c76f",
+        "pdf": "7632143cd140be83de76f10ea8fdb531f2bc22545467fb117a0849eaa46153f6",
+        "png": "595f21615cb6f3d3a4f4f4d81f8d66dd6cb8dd3f3cf3bb3015f919c6cb4c7753"
+      },
+      "pixel_size": [
+        4322,
+        2670
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 14,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "NOT APPLICABLE"
+    },
+    "fig2": {
+      "data_rows": 78,
+      "sha256": {
+        "csv": "c7d633107945ab70b03056f6597f7f393b709fb74671822bbfe5b8da6cc79ba0",
+        "pdf": "3ea81dc018f72081a7243d184e72f2196dea5a9bf0f51e52e98732d4a5168297",
+        "png": "8d91a935459d51f48efebc2aac55da48a2a122cf84a4be52436b2b3f727ade0c"
+      },
+      "pixel_size": [
+        4322,
+        3168
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "NOT APPLICABLE"
+    },
+    "fig3": {
+      "data_rows": 10,
+      "sha256": {
+        "csv": "ed17de6752de49f1b075869af8abf28c3de6e3581db0204d908d4d3f801232a9",
+        "pdf": "c0470dfece9650c8ab37cc226b1ff02e1b64f5fac406975d21482b28c30acb59",
+        "png": "2d2b94e6f01f97e12d661dc5c60397de3483971ec2d4ccad408835c53ab8ac79"
+      },
+      "pixel_size": [
+        4322,
+        2610
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 4,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "PASS"
+    },
+    "fig4": {
+      "data_rows": 54,
+      "sha256": {
+        "csv": "78c26c4b42731aaf242a1bb802f0f84cd4eb200088ef0cd7d6b4b25b7a4e14f0",
+        "pdf": "542241cd5f21f8681e6d68d1987565e02989ee7f67af7d55388adeaee940ebd0",
+        "png": "eff2ffb276a714e9f712b3401262aaf8eb47d371aab3218a4ecf7cbd3755066c"
+      },
+      "pixel_size": [
+        4322,
+        3978
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 54,
+        "contained_image_overlays": 54
+      },
+      "min_font_pt": 7.8,
+      "panels": "PASS"
+    },
+    "fig5": {
+      "data_rows": 2265,
+      "sha256": {
+        "csv": "77d3298dc8cc6d2cdc33cc856a44f43136196c102320bf9854e87d242535fd2d",
+        "pdf": "ef2eb1df9dc62dd2d3cc1af6e6907ff694c150999396afbbda347c7473dc97ca",
+        "png": "1f2b93429c78616763bc402f80a949573e474f4bf56247718cc236452ff96800"
+      },
+      "pixel_size": [
+        4322,
+        3378
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "PASS"
+    },
+    "fig6": {
+      "data_rows": 7,
+      "sha256": {
+        "csv": "d63706675a41093b3a6ac51b48f4ad8ea9e75a75f70cecca48a3187696651557",
+        "pdf": "2814a1239c3c85deef64bd1c6f4d3192d5e54ac8703dc24ce39c258023e834a7",
+        "png": "46f57d41241ba1feefbfd30314995b31c2b1137ed00ada60a9c3a449082ddd7f"
+      },
+      "pixel_size": [
+        4322,
+        2700
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "NOT APPLICABLE"
+    },
+    "fig7": {
+      "data_rows": 40,
+      "sha256": {
+        "csv": "6d6e45068acfcec1f62e23cdc2a361a2a01b7a312c5f7e3ab25d35e1a30e3a46",
+        "pdf": "62fa4299f27269229ce753938843252f923159831ce373c95211cfdc42319d92",
+        "png": "3fc6c3212b378982a1a2d58bd3130171ec86fe58760dce16c70f5c274c840fc4"
+      },
+      "pixel_size": [
+        4322,
+        2880
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "NOT APPLICABLE"
+    },
+    "fig8": {
+      "data_rows": 6,
+      "sha256": {
+        "csv": "0eb34e40b4a16804f49a4f74475fdba553b3aeb335ecd4d17493e45d01fe4520",
+        "pdf": "371279eb4a11dab0624f3f8dcd7420a42d655fe156df6b8313a6fbc8259e8a7e",
+        "png": "6ce0317583adc7d2818adab55ce5c7ef748ebd88e73543584eaa151ea8ca9f29"
+      },
+      "pixel_size": [
+        4322,
+        2544
+      ],
+      "dpi": 600,
+      "width_mm": 183.0,
+      "collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "min_font_pt": 7.8,
+      "panels": "PASS"
+    }
+  },
+  "data_checks": {
+    "all_rows": 2461,
+    "main_contrasts": 4,
+    "risk_prefixes": 2250,
+    "published_risk_checkpoints": 500,
+    "p_half_on_single_QA_QB_QC_QD": 1800
+  },
+  "replay_file_count": 24,
+  "manual_review": "Eight raster previews inspected, including revised overlap key and interval scale."
+}

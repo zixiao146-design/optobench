@@ -1,0 +1,11 @@
+reader,measure,k,n,percent,delta_pp,adjusted_lower,adjusted_upper
+B2,M0-49,232,343,67.6,,,
+B2,M1-49,331,343,96.5,,,
+Qold,M0-49,0,343,0.0,,,
+Qold,M1-49,0,343,0.0,,,
+paired,Both,0,180,0.0,,,
+paired,Rule only,102,180,56.7,,,
+paired,Qwen only,0,180,0.0,,,
+paired,Neither,78,180,43.3,,,
+Qold,M1 minus M0,,343,,0.0,0.0,0.0
+Qold minus B2,M1 minus M0,,343,,-28.86297376093295,-35.27696793002916,-22.448979591836736

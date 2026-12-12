@@ -57,6 +57,7 @@ caffeinate -i python -u -m "$P.blind" run
 python -m "$P.blind" score
 python -m "$P.independent"
 python -m "$P.analysis"
+python -m "$P.diagnostics"
 python -m "$P.audit"
 python -m "$P.showcase"
 python -m "$P.viewer"
@@ -70,5 +71,5 @@ node "$D/viewer_check.cjs"
 
 - [主比较](results/comparisons.json)与[桥接交叉表](results/bridge.json)给配对差及校正区间。[逐组配对](results/paired.csv.gz)可复算全部四项主差。
 - [比率](results/metrics.csv)、[均值](results/means.csv)、[机制混淆](results/confusion.csv)、[风险覆盖](results/risk_coverage.csv)。scope=numeric 为 5,000 组，main 为各方案的预设前缀，比较主条件取 M1-49 和 view=all。其他方案看 [辅助配对](results/auxiliary.json)，不同方案的模型分母不尽相同。
-- [稳健性](results/robustness.csv)、[次序](results/display.json)、[错误及重叠](results/error_rates.csv)、[无效行](results/invalid.json)、[案例索引](results/examples.json)、[推理费用](results/costs.csv)、[拟合审计](results/audit.json)。无效行可能包含工具初答与终答，唯一失败条目见[独立收据](results/independent.json)。
+- [事后诊断](results/diagnostics.json)、[稳健性](results/robustness.csv)、[次序](results/display.json)、[错误及重叠](results/error_rates.csv)、[无效行](results/invalid.json)、[案例索引](results/examples.json)、[推理费用](results/costs.csv)、[拟合审计](results/audit.json)。无效行可能包含工具初答与终答，唯一失败条目见[独立收据](results/independent.json)。
 - [全部数值行](results/sealed-numeric.csv.gz)、[模型及联合行](results/models.csv.gz)、[首次回答](results/responses.jsonl.gz)、[账本摘要](results/ledger.json)。研究输出仅供赛后审计，第三方参评请从公开观测端开始。

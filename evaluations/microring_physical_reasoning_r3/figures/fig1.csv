@@ -1,0 +1,2 @@
+cohort,numeric_groups,paired_groups,primary,validation_points,observer
+Held-out simulation,5000,1200,M1-49,97,qwen4:35b-a3b-q4_K_M

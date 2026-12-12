@@ -732,6 +732,24 @@ def risk(c):
             )
         values.append(row)
         labels.append(texts)
+    # At forced coverage tied probabilities use the same ID order. If the
+    # complete model curves coincide, draw their common path only once.
+    if len(handles) == len(arms) and all(
+        np.array_equal(line.get_ydata(), handles[-1].get_ydata())
+        for line in handles[1:-1]
+    ):
+        for line in handles[1:-1]:
+            line.remove()
+        label = "A, B, C and D coincide"
+        if all(
+            row["valid"] == "1" and float(row["p"]) == 0.5
+            for arm in arms[1:]
+            for row in c.arm(arm)
+            if row["kind"] == "single"
+        ):
+            label += "   /   All p = 0.5, ties ordered by group ID"
+        handles[-1].set_label(label)
+        handles = [handles[0], handles[-1]]
     if handles:
         key(fig, handles)
     ax.set(
@@ -1010,11 +1028,17 @@ def inference_cost(c):
         xlim=(0, 1.06 * time_ceiling + 0.01),
         xlabel="Seconds per device",
     )
+    # The dot plot can have very narrow intervals at the full sample size.
+    # Set its range from the interval endpoints so that both ends are legible.
+    low = min(r["lower95"] for r in source)
+    high = max(r["upper95"] for r in source)
+    step = 5 if high - low <= 20 else 10 if high - low <= 40 else 25
+    ticks = np.arange(np.floor(low / step), np.ceil(high / step) + 1) * step
     right.set(
         ylim=left.get_ylim(),
         yticks=[],
-        xlim=(-4, 104),
-        xticks=np.arange(0, 101, 25),
+        xlim=(ticks[0] - 0.18 * step, ticks[-1] + 0.18 * step),
+        xticks=ticks,
         xlabel="Accepted answers (%)",
     )
     for ax in (left, right):

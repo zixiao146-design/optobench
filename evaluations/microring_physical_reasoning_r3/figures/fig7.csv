@@ -1,0 +1,41 @@
+arm,flag,description,k,n,percent,status
+Q-A,F1,Knowledge,,0,NA,not identifiable
+Q-B,F1,Knowledge,,0,NA,not identifiable
+Q-C,F1,Knowledge,,0,NA,not identifiable
+Q-D,F1,Knowledge,,0,NA,not identifiable
+Q-A,F2,Calculation,,0,NA,not identifiable
+Q-B,F2,Calculation,,0,NA,not identifiable
+Q-C,F2,Calculation,,0,NA,not identifiable
+Q-D,F2,Calculation,,0,NA,not identifiable
+Q-A,F3,Not visible on miss,4,1200,0.3,scored
+Q-B,F3,Not visible on miss,0,1200,0.0,scored
+Q-C,F3,Not visible on miss,0,1200,0.0,scored
+Q-D,F3,Not visible on miss,0,1200,0.0,scored
+Q-A,F4,Wrong adequacy,463,1200,38.6,scored
+Q-B,F4,Wrong adequacy,483,1200,40.2,scored
+Q-C,F4,Wrong adequacy,263,1200,21.9,scored
+Q-D,F4,Wrong adequacy,175,1200,14.6,scored
+Q-A,F5,Unsupported choice,442,1200,36.8,scored
+Q-B,F5,Unsupported choice,499,1200,41.6,scored
+Q-C,F5,Unsupported choice,283,1200,23.6,scored
+Q-D,F5,Unsupported choice,317,1200,26.4,scored
+Q-A,F6,Miss despite fit,,0,NA,not identifiable
+Q-B,F6,Miss despite fit,,0,NA,not identifiable
+Q-C,F6,Miss despite fit,247,1200,20.6,scored
+Q-D,F6,Miss despite fit,255,1200,21.2,scored
+Q-A,F7,Probability conflict,1044,1200,87.0,scored
+Q-B,F7,Probability conflict,1062,1200,88.5,scored
+Q-C,F7,Probability conflict,687,1200,57.2,scored
+Q-D,F7,Probability conflict,904,1200,75.3,scored
+Q-A,F8,Tool failure,,0,NA,not identifiable
+Q-B,F8,Tool failure,,0,NA,not identifiable
+Q-C,F8,Tool failure,,0,NA,not identifiable
+Q-D,F8,Tool failure,0,1200,0.0,scored
+Q-A,F9,Protocol failure,0,1200,0.0,scored
+Q-B,F9,Protocol failure,0,1200,0.0,scored
+Q-C,F9,Protocol failure,0,1200,0.0,scored
+Q-D,F9,Protocol failure,0,1200,0.0,scored
+Q-A,F10,Unclassified error,90,1200,7.5,scored
+Q-B,F10,Unclassified error,61,1200,5.1,scored
+Q-C,F10,Unclassified error,115,1200,9.6,scored
+Q-D,F10,Unclassified error,84,1200,7.0,scored
