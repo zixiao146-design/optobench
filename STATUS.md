@@ -162,3 +162,31 @@ B 的候选正式块未开封。下一条命令为 `.venv-v02/bin/python -m benc
 结果提交为 4909eb4d1015c6ff5c12652a4a154d7c337d1f5d。2026-12-11 上海时间 20:22–20:23，在 /private/tmp/optobench-chip-review.47O7xT/results-repo 的独立干净检出，用全新 Python 3.13.13 环境和离线轮子安装，5.31 秒，pip check 退出 0，smoke 退出 0。OPTO_REAL_STATE 指向同级 readonly，全部输入无写权限。`python -m evaluations.microring_real_chips review --out /private/tmp/optobench-chip-review.47O7xT/independent` 退出 0，用时 31.80 秒。从只读原包重建 640 个文件，核对 1,595 个账本文件和 9 个核心输出；另外从匿名 CSV 重新推导风险与召回，9 个诊断文件及 3 个图件的摘要一致。三个真实回放均退出 0。干净检出最后另发开发请求，耗时 5.44 秒，1/1 合法；与开封前开发请求的判定相同，原始响应因时间等运行信息而不同。正式成绩复评完全使用首次保存的真实回复。
 
 两项科学端点缺独立实测分母，外部卷工程验收通过。未决证据与最低补采方案见 evaluations/microring_real_chips/report.md。历史 A/B 四个原档、22 个历史文件和 6 棵白名单微环树仍与起点相符。原工作树的未提交文件保留。分支 optobench-microring-real-chips 仅在本地交付，main 为 b5aae88c7338d45f1cc257d7b41b72a68c730480。最终 SHA 可由 `git rev-parse optobench-microring-real-chips` 读取，也随报告的 Git 归档展开。从实际运行目录再照 README 安装 .venv-real，5.35 秒，pip check、smoke、工程化单例退出 0。README 的默认绑定恢复耗时 15.33 秒，第二次完整只读复评耗时 34.88 秒，两份核心收据逐字节一致；638 个请求正文中的来源标识抽查词表命中 0。带最终 SHA 的本地签收报告位于 .optobench-real-chips/delivery/evaluations/microring_real_chips/report.md。下一条可执行命令为 `.venv-real/bin/python -m evaluations.microring_real_chips example --name engineered`。
+
+## OptoBench R2　微环观测信息与可辨识性（2026-12-12，上海时间）
+
+独立工作树 `/Users/lizixiao/Desktop/光学设计agent/optobench-observability-r2`，分支 `optobench-observability-r2`。从 `optobench-real-chip-feasibility` 的 `b89be2a6a7e214a2a688879aea641c7c8227e65e` 开始，旧工作树的未跟踪副本保留。未触碰其他器件盲卷、未请求模型、未发信、未推送或合并。main 保持 b5aae88。环境为 Apple M4 Max 64 GiB，macOS 26.6.2 (25G83) arm64，Python 3.13.13、NumPy 2.4.4、SciPy 1.17.1、Matplotlib 3.10.9、h5py 3.16.0。pip check 退出 0。
+
+[操作说明](evaluations/microring_observability_r2/README.md) · [八问报告](evaluations/microring_observability_r2/report.md) · [复评收据](evaluations/microring_observability_r2/results/verification.json)。从仓库根目录运行，各阶段的下一条命令使用以下环境。
+
+```sh
+source ../optobench-microring-real-chips-r1/.venv-real/bin/activate
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+P=evaluations.microring_observability_r2
+D=evaluations/microring_observability_r2/results
+T="$(mktemp -d)"
+```
+
+|阶段|实跑结果与出口|问题及处理|下一条可执行命令|
+|---|---|---|---|
+|资料与采样|读取历史预注册、原件缓存和定位规则，复核 Wang 208 窗，退出 0。实测按原档入库。|同片多窗保留层级，13 个异扫覆盖窗无同模误差界，未作 M6。|`python -m "$P.real" --workers 5 --out "$T/real" --view "$T/view.gz"`|
+|实测回顾|三轮实测，最终 5 进程 39.62 s，3,598 窗，104,342 行。realstats 和 realmask 均退出 0，后者首轮并行 64.73 s。结果见 results/real 及 real_removal.csv。|修正开发期插值微小负数和量化伪格，重算。冻结定位器有突出度为零警告。9,422 行点数不足、406 行翼点不足均保留。|`python -m "$P.realstats" --out "$T/real_statistics.json"`|
+|小样与开发|matrix pilot 80 组 10 进程 3.26 s。matrix development 12 进程先 --limit 4、后继续至 100 个分片，复用 4 片，用时 42.89 s。analysis 与 mask development 退出 0，2,000 组、660 个可配准目标。|开发组四个方案均未通过全部主门槛，未降低要求。|`python -m "$P.analysis" development --out "$T"`|
+|预注册与锁定|matrix freeze 退出 0，在 `c55d63b1889a018d5a541e5aa0c5e2a0fbcb793b` 提交实验实现、方案、开发结果与私有种子承诺。|开封前清理预注册末尾空行后生成最终摘要，种子承诺未变。私有种子在 .optobench-real-chips/r2/sealed.seed。|`python -m "$P.matrix" sealed --workers 12 --state "$T/shards" --out "$T"`|
+|封存|matrix sealed --workers 12 首轮 140.18 s，250 个新分片共 13,736,706 B，最大进程峰值 144,408,576 B。5,000 组、160,000 行，1,676 可配准，1,750 真单模。两项汇总退出 0。表在 results/sealed.csv.gz。|分片异常 0。M0 一次复拟合达到上限，按预注册保留。四个新方案均过预注册主门槛。|`python -m "$P.analysis" sealed --out "$T"`|
+|历史回归|v0.1、v0.2、v0.3、R1 单元测试 9、4、4、24 项通过。v0.1 smoke、full 专家验收通过，summary.csv、summary.md、comparisons.csv 和 manifest.json 逐字节一致。R1 smoke、三例回放、public_statistics_r1、verdict_consistency、可行性原编号复评全部退出 0。|v0.1 cases.jsonl 的 UUID 和次序按设计随机，去 record_id 后 7,680 行多重集合精确相同。R1 两份公开复算文件逐字节相同。|`python -m unittest "$P.tests" "$P.realtests"`|
+|历史只读复核|在独立 e4f381c 检出用原档、绑定和保存的回复运行真实芯片 review，重建 640 份绑定文件，核验 1,595 份账本、9 个核心产物，另查 12 个补充摘要及 22 个历史文件。复核全部退出 0。|旧接收收据还含原环境与历史请求信息，逐个比较本次输出字段均一致。E1、E2 真实主分母仍为零。|`python -m evaluations.microring_real_chips.checks.public_statistics_r1 --out "$T/recount"`|
+|图件与交互|figures 首轮 6.61 s，8 幅 PDF 和 PNG 重画一致。便携 524 窗、完整 3,598 窗，两版 Chrome 逐窗核对退出 0，无网络请求或浏览器错误。|全量分卷约 444 MiB，仅本机保留。两版逐项交叉核对 1,841 次删点翻转。|`python -m "$P.viewer_verify" --all-windows`|
+|干净检出|在 `056a754d70ce9d669ec4bedb1f2219a7676bdd3e` 执行 rebuild。封存 108.88 s、开发 45.68 s，350 新分片，实测重建 38.88 s。20 件逐字节一致。在 `97da3e16e28ca810c608b8ebc3ef71735b58e105` 核对重生成数据和发布数据，独立计数相同，额外交叉表 2 份、图件 16 份重建相同。R2 测试 8 项通过，历史测试再过。|研究数据、收据和图件已交付。下一批需独立同模与可信阴性标签。|`python3 -m evaluations.microring_observability_r2.review`|
+
+现场执行日志在 `.optobench-real-chips/r2/`，重建临时目录为 `/private/tmp/optobench-r2-verify.i6RXnS`。签收副本含最终 SHA，位于 `.optobench-real-chips/r2/delivery/evaluations/microring_observability_r2/report.md`。Git 工作树内可运行 `git rev-parse optobench-observability-r2` 核对本地交付提交。

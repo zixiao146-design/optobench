@@ -4,6 +4,10 @@
 
 [微环诊断卷定稿](docs/microring-exam/README.md) · [真实芯片外部验证](evaluations/microring_real_chips/README.md) · [同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
 
+## R2 微环观测信息与可辨识性
+
+在 R1 的 88 个密谱双谷窗中，历史开局保留 32 个，全窗均匀 49 点保留 67 个。实测回顾与 5,000 组独立模拟的结论分开报告。[八问报告](evaluations/microring_observability_r2/report.md) · [本地交互页](evaluations/microring_observability_r2/results/index.html) · [运行与复核](evaluations/microring_observability_r2/README.md)
+
 ## 从真实芯片的一道题开始
 
 在仓库根目录运行以下命令，仅用 Python 标准库即可从 1,595 份公开提交重算两项主要统计，并检查概率平局时各方法给出了多少次唯一方向。
