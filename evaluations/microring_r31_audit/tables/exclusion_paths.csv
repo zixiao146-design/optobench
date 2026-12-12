@@ -1,0 +1,11 @@
+candidate,best,chi_best,n,fixed_cross,rescued,failed_candidate,with_field
+neighbor,single,neighbor,37,37,37,1,25
+neighbor,single,single,4,3,3,0,1
+neighbor,single,split,19,7,6,1,14
+neighbor,split,neighbor,7,7,7,0,3
+neighbor,split,split,75,11,11,1,49
+single,split,split,12,0,0,0,7
+split,neighbor,neighbor,4,0,0,0,2
+split,single,neighbor,210,210,112,0,162
+split,single,single,74,74,74,0,58
+split,single,split,107,107,107,0,76

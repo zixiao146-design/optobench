@@ -13,3 +13,7 @@
 ## 23:42 · B6 全精度分解
 
 在沙箱内用 Archive() 和 decompose(Archive(), out, state) 单独运行退出 0。5480 分片匹配原承诺，30640 个观测计划含复扫、91920 个有限三家族分数、15098 条被排除的支持项。主组 549 项漏报，固定原赢家跨线 456 项，重排救回 357 项，误加 339 项。24 个主组有未收敛标记，未删除。示例的第三家族改变了无惩罚排序。下一条命令为 offline -m "$M" --state "$S" --out "$T/full"，核对正式、开发及预检原文。
+
+## 23:45 至 23:48 · 概率与边界
+
+offline -m "$M" --state "$S" --out "$T/full" 退出 0。正式 10120 任务、11320 首答均验签并复演评分，低思考 63 份截断。开发 139、预检 3，另有中断演练 1 项无首答。新增 J 派生行核对及分层表后，同命令 --out "$T/full2" 退出 0，22 份 CSV。offline -m unittest -v "$M.test_audit" 退出 0，9/9 通过。bash evaluations/microring_r31_audit/verify.sh --public-only 退出 0，约 10 秒，公开 14 份表字节一致。原档无缺件，评分入参只可复演。下一条命令为 bash evaluations/microring_r31_audit/verify.sh。

@@ -1,0 +1,10 @@
+panel,arm,n,use_B6,changed
+equivalent,J-C,120,118,0
+external,J-C,120,44,0
+instrument,J-C,120,45,0
+parameter,J-C,120,44,3
+sealed,J-A,1200,130,31
+sealed,J-B,1200,135,17
+sealed,J-C,1200,494,15
+sealed,J-D,1200,233,9
+sealed,J-E,1200,158,13

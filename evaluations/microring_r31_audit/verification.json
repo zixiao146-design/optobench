@@ -1,0 +1,67 @@
+{
+  "archive": {
+    "calls": 11320,
+    "development_rows": 86000,
+    "groups": 5480,
+    "groups_sha256": "2e9d84e4bbea1b009186bbd41f9a72d37a65b26cdc43b5f311b16f4a5b0111ff",
+    "main": 1200,
+    "model_rows": 11320,
+    "roster": 10120,
+    "schedule_sha256": "c9e9de50e6988c71091c3f20ab86f7887591df5db56a14ed5081622e44883e14",
+    "scored_rows": 17800,
+    "sealed_rows": 219480
+  },
+  "b6": {
+    "archive_commitment": "57dca08bfd0eb96b5a0eb5f26c4ff769df60c19089639429ee6d5669f02229f5",
+    "control": "02c52dfa1edcc5fb44a8",
+    "excluded_rows": 15098,
+    "finite_fits": 91920,
+    "max_identity_error": 7.275957614183426e-11,
+    "plans": 30640,
+    "shards": 5480
+  },
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 310031
+  },
+  "dev_choice": "single|split",
+  "hashes": {
+    "C_B6.csv": "476f852b284b9a3ded2f877145dd56c9cb7645db11bd484b294433fdd97a4c16",
+    "ablation.csv": "19827fff11281a035c2db46191947c056127d707ed27dbd6c2c5ec0c1d7fb0c2",
+    "constant_tiers.csv": "93cabe11a55d2ad32be67e9267e5a7eff7e1276a35792147f6cfb8e69e4e418c",
+    "constants.csv": "b30dd0abf68e95a844de09390be1b680a3b135c2efb2310568d57eac9abf2dcc",
+    "correctness.csv": "fdf03c5e66c21cf349ce41e40c38050f57ca4c8fd9ab3a23dd4643cdd26cabff",
+    "derived_probability.csv": "078f9ce3b25cff78e056e317b4047907c35b66cd2d5497d041d3b62250cee0ca",
+    "direction.csv": "5850b5c75f76465cd126931d7eb65e018100931eeb10c3e17b59326df0bfaac8",
+    "direction_pairs.csv": "9c18b3cb0372974b3fefb35b1c2995a17fadddf1b6df2cc6cfbdb79b5cb2b43b",
+    "examples.csv": "5027caeaccd7ec0674541abad0c3fc17009dcf4bd5632d40f61a55dbf3e47945",
+    "excluded.csv": "1cbc2af802a033b9a005397f59580a9c1ea22a0b10e5da90392754274074e47e",
+    "exclusion_paths.csv": "a9d70bbfb225ce826b6f6e72cfa0db45b15658473fd47e3187eb60a556f8195d",
+    "frequency.csv": "7bd301a26a104944c55490a0b397917d181acc3445ec37d2407de1627b523782",
+    "matched.csv": "e6942e47fd292b2399ba96f0c520d299152b8740c111f60b2b60f7f2af5a5413",
+    "multiple.csv": "d8ae9c813ada2e9870b89af66be09366eb3b54ee0eefc5e0fe85bd68b918fb11",
+    "pressure.csv": "37d1ad914b3154f79da3780989804663ade01c1700f6dc2d7a14e767964e167c",
+    "probability.csv": "14d8363271d7d131c458f2e68edd9851892193b54430107b98a8b39dfff5c8a6",
+    "probability_chain.csv": "d26963ae90d72e2879eb48ce9e889b48af5b24357882a57b45997d1bef497ad1",
+    "registration.csv": "30fbd4eda824ab30be3f545435e3e42737cb5eab408f8927c2ed823aef7f2cc8",
+    "registration_cross.csv": "ee972d8db71ef0c14d74db4f28b8742ea482313c9e3a09490c91f3ac1c75d376",
+    "stability.csv": "4aff667a9d7f877cd044eaa4d2c3d07b93db2bc3fb673d13b5772e53786c57de",
+    "support_shift.csv": "f41b52540c2e9bdd92ae755c1847e4f8b261742093c49ab6325bbbc890be47dd",
+    "tiers.csv": "2c7237f0e80e329e3bbe80e44c24aebcbde0a58cb4658cd05a04329d194e0d59"
+  },
+  "input_manifest": "03d538b0f7024f9d2385415ea9df9c9c60ec32dfc6ca3a7de728e23de7dd1644",
+  "probability": {
+    "derived": 6480,
+    "extra": 142,
+    "interruption_unknown": 1,
+    "invalid": 63,
+    "ledger": "c73f964e92275dafc0a71b43afdb592413b16a1e4e9002ac1b52271ef717f528",
+    "raw_half": 10852,
+    "repeat": 80,
+    "reply_count": 11320,
+    "scorer_replayed": 11320,
+    "swap": 80
+  },
+  "published_files": 94,
+  "scope": "全量"
+}
