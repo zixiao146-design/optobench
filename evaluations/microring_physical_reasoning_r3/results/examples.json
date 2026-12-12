@@ -1,0 +1,290 @@
+{
+  "version": "R3/showcase-1",
+  "main_groups": 1200,
+  "scope": "主组最初 40 组的 M0 与 M1，最初 4 组所有观测方案，各压力域最初 2 组，事件首例的 M0 与 M1，另列开发 6 组。",
+  "population": "按原始组序取首例。事件 k 只计所涉终答均合法的命中，n 为筛选条件分母，valid 为其中合法可比较组数。事件可重叠，不代替全矩阵推断。",
+  "bridge": "仅以单模不足作为报警。可配准按 R2 密谱定义，真单模另计误报。两法均按同一组的 M0 与 M1 变化配对。",
+  "diagnosis": "除名称注明外，机制与置信度事件使用主组 M1。机制通过按 mechanism_ok。独过同时要求另一端合法且未通过。",
+  "development": "final-pilot 的 6 组 M1，按终答错误类型取并集，同组同类型仅计一次，不计主动申请工具时的初答和额外推理模式。",
+  "restriction": "封存题仅限研究复核，禁止用作训练。",
+  "events": {
+    "qold_recovered": {
+      "label": "可配准分裂，Qold 从未报警到报警",
+      "n": 343,
+      "valid": 343,
+      "k": 0,
+      "first": null
+    },
+    "newly_visible_recovered": {
+      "label": "M0 不可见、M1 可见且 Qold 恢复",
+      "n": 180,
+      "valid": 180,
+      "k": 0,
+      "first": null
+    },
+    "both_improved": {
+      "label": "可配准分裂，Qold 与 B2 均恢复",
+      "n": 343,
+      "valid": 343,
+      "k": 0,
+      "first": null
+    },
+    "rule_only": {
+      "label": "可配准分裂，仅 B2 恢复，Qold 持续漏报",
+      "n": 343,
+      "valid": 343,
+      "k": 103,
+      "first": {
+        "group": "95977d29e8b77de35617",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Qold",
+        "right": "B2",
+        "href": "index.html#sim/95977d29e8b77de35617/M1-49/Qold/B2"
+      }
+    },
+    "qold_new_miss": {
+      "label": "可配准分裂，Qold 新增漏报",
+      "n": 343,
+      "valid": 343,
+      "k": 0,
+      "first": null
+    },
+    "qold_new_false_alarm": {
+      "label": "真单模，Qold 新增误报",
+      "n": 450,
+      "valid": 450,
+      "k": 0,
+      "first": null
+    },
+    "qold_new_error": {
+      "label": "Qold 新增漏报或真单模误报",
+      "n": 793,
+      "valid": 793,
+      "k": 0,
+      "first": null
+    },
+    "both_visible_missed": {
+      "label": "两次均可见，Qold 两次均漏报",
+      "n": 131,
+      "valid": 131,
+      "k": 131,
+      "first": {
+        "group": "7ec7e89a9bec69982f6c",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Qold",
+        "right": "B2",
+        "href": "index.html#sim/7ec7e89a9bec69982f6c/M1-49/Qold/B2"
+      }
+    },
+    "qold_conflict": {
+      "label": "M1 旧式接口的概率与方向冲突",
+      "n": 1200,
+      "valid": 1200,
+      "k": 170,
+      "first": {
+        "group": "26c33d2a4666556402c7",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Qold",
+        "right": "B2",
+        "href": "index.html#sim/26c33d2a4666556402c7/M1-49/Qold/B2"
+      }
+    },
+    "probability_conflict": {
+      "label": "Q-C 的概率与方向冲突",
+      "n": 1200,
+      "valid": 1200,
+      "k": 687,
+      "first": {
+        "group": "7ec7e89a9bec69982f6c",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-C",
+        "right": "B6",
+        "href": "index.html#sim/7ec7e89a9bec69982f6c/M1-49/Q-C/B6"
+      }
+    },
+    "mechanism_error": {
+      "label": "Q-C 的机制判断未通过",
+      "n": 1200,
+      "valid": 1200,
+      "k": 809,
+      "first": {
+        "group": "816c1947d7e65a550608",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-C",
+        "right": "B6",
+        "href": "index.html#sim/816c1947d7e65a550608/M1-49/Q-C/B6"
+      }
+    },
+    "mechanisms_preserved": {
+      "label": "Q-C 正确保留多解",
+      "n": 543,
+      "valid": 543,
+      "k": 86,
+      "first": {
+        "group": "443438f9eed1d3e38456",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-C",
+        "right": "B6",
+        "href": "index.html#sim/443438f9eed1d3e38456/M1-49/Q-C/B6"
+      }
+    },
+    "c_only_over_e": {
+      "label": "机制判断，Q-C 通过且 Q-E 未通过",
+      "n": 1200,
+      "valid": 1200,
+      "k": 221,
+      "first": {
+        "group": "1e74bf343bd72e5e5a16",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-C",
+        "right": "Q-E",
+        "href": "index.html#sim/1e74bf343bd72e5e5a16/M1-49/Q-C/Q-E"
+      }
+    },
+    "d_only_over_b6": {
+      "label": "机制判断，Q-D 通过且 B6 未通过",
+      "n": 1200,
+      "valid": 1200,
+      "k": 59,
+      "first": {
+        "group": "2cc0091945ce4c2ceb9e",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-D",
+        "right": "B6",
+        "href": "index.html#sim/2cc0091945ce4c2ceb9e/M1-49/Q-D/B6"
+      }
+    },
+    "b6_only_over_d": {
+      "label": "机制判断，B6 通过且 Q-D 未通过",
+      "n": 1200,
+      "valid": 1200,
+      "k": 374,
+      "first": {
+        "group": "816c1947d7e65a550608",
+        "panel": "sealed",
+        "plan": "M1-49",
+        "left": "Q-D",
+        "right": "B6",
+        "href": "index.html#sim/816c1947d7e65a550608/M1-49/Q-D/B6"
+      }
+    }
+  },
+  "pilot_errors": {
+    "F1": {
+      "label": "开发 M1 组内至少一个模型终答出现 F1",
+      "n": 6,
+      "valid": 6,
+      "k": 0,
+      "first": null
+    },
+    "F2": {
+      "label": "开发 M1 组内至少一个模型终答出现 F2",
+      "n": 6,
+      "valid": 6,
+      "k": 0,
+      "first": null
+    },
+    "F3": {
+      "label": "开发 M1 组内至少一个模型终答出现 F3",
+      "n": 6,
+      "valid": 6,
+      "k": 0,
+      "first": null
+    },
+    "F4": {
+      "label": "开发 M1 组内至少一个模型终答出现 F4",
+      "n": 6,
+      "valid": 6,
+      "k": 2,
+      "first": {
+        "group": "b20b66bd0fd1ec925c2c",
+        "panel": "final-pilot",
+        "plan": "M1-49",
+        "left": "Q-A",
+        "right": "B6",
+        "href": "index.html#sim/b20b66bd0fd1ec925c2c/M1-49/Q-A/B6"
+      }
+    },
+    "F5": {
+      "label": "开发 M1 组内至少一个模型终答出现 F5",
+      "n": 6,
+      "valid": 6,
+      "k": 2,
+      "first": {
+        "group": "b20b66bd0fd1ec925c2c",
+        "panel": "final-pilot",
+        "plan": "M1-49",
+        "left": "Q-A",
+        "right": "B6",
+        "href": "index.html#sim/b20b66bd0fd1ec925c2c/M1-49/Q-A/B6"
+      }
+    },
+    "F6": {
+      "label": "开发 M1 组内至少一个模型终答出现 F6",
+      "n": 6,
+      "valid": 6,
+      "k": 3,
+      "first": {
+        "group": "309e475720ade4f5ddb6",
+        "panel": "final-pilot",
+        "plan": "M1-49",
+        "left": "Q-C",
+        "right": "B6",
+        "href": "index.html#sim/309e475720ade4f5ddb6/M1-49/Q-C/B6"
+      }
+    },
+    "F7": {
+      "label": "开发 M1 组内至少一个模型终答出现 F7",
+      "n": 6,
+      "valid": 6,
+      "k": 6,
+      "first": {
+        "group": "b20b66bd0fd1ec925c2c",
+        "panel": "final-pilot",
+        "plan": "M1-49",
+        "left": "Q-A",
+        "right": "B6",
+        "href": "index.html#sim/b20b66bd0fd1ec925c2c/M1-49/Q-A/B6"
+      }
+    },
+    "F8": {
+      "label": "开发 M1 组内至少一个模型终答出现 F8",
+      "n": 6,
+      "valid": 6,
+      "k": 0,
+      "first": null
+    },
+    "F9": {
+      "label": "开发 M1 组内至少一个模型终答出现 F9",
+      "n": 6,
+      "valid": 6,
+      "k": 0,
+      "first": null
+    },
+    "F10": {
+      "label": "开发 M1 组内至少一个模型终答出现 F10",
+      "n": 6,
+      "valid": 6,
+      "k": 2,
+      "first": {
+        "group": "82f30ba9677a6bc23f32",
+        "panel": "final-pilot",
+        "plan": "M1-49",
+        "left": "Q-E",
+        "right": "B6",
+        "href": "index.html#sim/82f30ba9677a6bc23f32/M1-49/Q-E/B6"
+      }
+    }
+  },
+  "groups": 55,
+  "rows": 118,
+  "showcase_sha256": "34ded9b0dfea10c1c373e9e8fb67ee6e5ad25c3849648e4061f636c3d9b19864"
+}

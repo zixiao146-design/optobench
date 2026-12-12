@@ -1,0 +1,147 @@
+{
+  "B2_sealed_all": {
+    "M0-49": {
+      "k": 992,
+      "n": 1443
+    },
+    "M1-49": {
+      "k": 1400,
+      "n": 1443
+    }
+  },
+  "failed_jobs": 63,
+  "files": {
+    "models.csv.gz": "c7b9f4b40816d59fe22bd5c6cb1448fb810013c0e9cdfe1ea5afdbf8205db7f0",
+    "responses.jsonl.gz": "c081bc5b155ce6d1d875c1798f8de6bc2e51dc784fb1a802a4d73eba0a65d36c",
+    "sealed-numeric.csv.gz": "0faa844e1afb2f304f9200c964bb1e75a31f725a2083f2d53684c6ad583dd159"
+  },
+  "group_assignment": "2e9d84e4bbea1b009186bbd41f9a72d37a65b26cdc43b5f311b16f4a5b0111ff",
+  "groups": {
+    "equivalent": 120,
+    "external": 120,
+    "instrument": 120,
+    "parameter": 120,
+    "sealed": 5000
+  },
+  "independent_main": 1200,
+  "invalid_nonvariant_rows": {
+    "J-A": 0,
+    "J-B": 0,
+    "J-C": 0,
+    "J-D": 0,
+    "J-E": 0,
+    "Q-A": 0,
+    "Q-B": 0,
+    "Q-C": 0,
+    "Q-D": 0,
+    "Q-D0": 0,
+    "Q-E": 0,
+    "Qold": 0
+  },
+  "jobs": 10120,
+  "mechanism_ok": {
+    "B6": {
+      "k": 685,
+      "n": 1200
+    },
+    "Q-A": {
+      "k": 324,
+      "n": 1200
+    },
+    "Q-B": {
+      "k": 321,
+      "n": 1200
+    },
+    "Q-C": {
+      "k": 391,
+      "n": 1200
+    },
+    "Q-D": {
+      "k": 370,
+      "n": 1200
+    },
+    "Q-D0": {
+      "k": 374,
+      "n": 1200
+    },
+    "Q-E": {
+      "k": 325,
+      "n": 1200
+    }
+  },
+  "model_rows": 17800,
+  "numeric_rows": 219480,
+  "ood_mechanism_ok": {
+    "equivalent": {
+      "B6": {
+        "k": 16,
+        "n": 120
+      },
+      "model": {
+        "k": 115,
+        "n": 120
+      }
+    },
+    "external": {
+      "B6": {
+        "k": 66,
+        "n": 120
+      },
+      "model": {
+        "k": 33,
+        "n": 120
+      }
+    },
+    "instrument": {
+      "B6": {
+        "k": 69,
+        "n": 120
+      },
+      "model": {
+        "k": 32,
+        "n": 120
+      }
+    },
+    "parameter": {
+      "B6": {
+        "k": 62,
+        "n": 120
+      },
+      "model": {
+        "k": 41,
+        "n": 120
+      }
+    }
+  },
+  "output_tokens": 866386,
+  "prompt_tokens": 21073646,
+  "requests": 11320,
+  "roster_sha256": "c9e9de50e6988c71091c3f20ab86f7887591df5db56a14ed5081622e44883e14",
+  "scope": "public rows + response bodies, no private target arrays or HTTP envelopes",
+  "seconds": 31431.241572,
+  "split_eligible_alarm": {
+    "B2": {
+      "M0-49": {
+        "k": 232,
+        "n": 343
+      },
+      "M1-49": {
+        "k": 331,
+        "n": 343
+      }
+    },
+    "Qold": {
+      "M0-49": {
+        "k": 0,
+        "n": 343
+      },
+      "M1-49": {
+        "k": 0,
+        "n": 343
+      }
+    }
+  },
+  "status": "ok",
+  "tool_calls": 1200,
+  "variant_jobs": 720
+}

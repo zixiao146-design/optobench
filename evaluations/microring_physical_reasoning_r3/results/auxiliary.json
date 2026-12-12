@@ -1,0 +1,537 @@
+{
+  "M0-49": {
+    "B6_adequate_ok": {
+      "ci95": [
+        -0.23333333333333334,
+        -0.058333333333333334
+      ],
+      "delta": -0.14166666666666666,
+      "discordant_p": 0.004551384132355452,
+      "equal": 87,
+      "n": 120,
+      "negative": 25,
+      "positive": 8
+    },
+    "B6_mechanism_ok": {
+      "ci95": [
+        -0.26666666666666666,
+        -0.08333333333333333
+      ],
+      "delta": -0.175,
+      "discordant_p": 0.0007528970600105822,
+      "equal": 83,
+      "n": 120,
+      "negative": 29,
+      "positive": 8
+    },
+    "B6_rmse": {
+      "ci95": [
+        0.024189419518919248,
+        0.04628633909863173
+      ],
+      "delta": 0.03484797526243433,
+      "equal": 0,
+      "n": 120,
+      "negative": 30,
+      "positive": 90
+    },
+    "adequate_ok": {
+      "ci95": [
+        -0.15833333333333333,
+        0.025
+      ],
+      "delta": -0.06666666666666667,
+      "discordant_p": 0.21532714972272515,
+      "equal": 88,
+      "n": 120,
+      "negative": 20,
+      "positive": 12
+    },
+    "mechanism_ok": {
+      "ci95": [
+        -0.26666666666666666,
+        -0.08333333333333333
+      ],
+      "delta": -0.175,
+      "discordant_p": 0.0005082604475319386,
+      "equal": 85,
+      "n": 120,
+      "negative": 28,
+      "positive": 7
+    },
+    "registered_alarm": {
+      "ci95": [
+        -0.14705882352941177,
+        0.0
+      ],
+      "delta": -0.058823529411764705,
+      "discordant_p": 0.5,
+      "equal": 32,
+      "n": 34,
+      "negative": 2,
+      "positive": 0
+    },
+    "rmse": {
+      "ci95": [
+        0.02599465313694478,
+        0.046961417487275094
+      ],
+      "delta": 0.03614610336713247,
+      "equal": 0,
+      "n": 120,
+      "negative": 28,
+      "positive": 92
+    },
+    "seconds": {
+      "ci95": [
+        0.9030593835416666,
+        1.0173685066666667
+      ],
+      "delta": 0.9596363,
+      "equal": 0,
+      "n": 120,
+      "negative": 0,
+      "positive": 120
+    },
+    "valid": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 120,
+      "n": 120,
+      "negative": 0,
+      "positive": 0
+    }
+  },
+  "M1-97": {
+    "B6_adequate_ok": {
+      "ci95": [
+        -0.041666666666666664,
+        0.041666666666666664
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 114,
+      "n": 120,
+      "negative": 3,
+      "positive": 3
+    },
+    "B6_mechanism_ok": {
+      "ci95": [
+        -0.016666666666666666,
+        0.06666666666666667
+      ],
+      "delta": 0.025,
+      "discordant_p": 0.453125,
+      "equal": 113,
+      "n": 120,
+      "negative": 2,
+      "positive": 5
+    },
+    "B6_rmse": {
+      "ci95": [
+        -0.00029060934805324844,
+        -0.00014567204045895488
+      ],
+      "delta": -0.0002167283946352435,
+      "equal": 0,
+      "n": 120,
+      "negative": 87,
+      "positive": 33
+    },
+    "adequate_ok": {
+      "ci95": [
+        0.08333333333333333,
+        0.23333333333333334
+      ],
+      "delta": 0.15833333333333333,
+      "discordant_p": 0.00015652179718017578,
+      "equal": 95,
+      "n": 120,
+      "negative": 3,
+      "positive": 22
+    },
+    "mechanism_ok": {
+      "ci95": [
+        -0.13333333333333333,
+        0.016666666666666666
+      ],
+      "delta": -0.058333333333333334,
+      "discordant_p": 0.21003961563110352,
+      "equal": 97,
+      "n": 120,
+      "negative": 15,
+      "positive": 8
+    },
+    "registered_alarm": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 34,
+      "n": 34,
+      "negative": 0,
+      "positive": 0
+    },
+    "rmse": {
+      "ci95": [
+        -0.0017814437815741298,
+        0.0018966515925519173
+      ],
+      "delta": -7.870559175439402e-05,
+      "equal": 0,
+      "n": 120,
+      "negative": 84,
+      "positive": 36
+    },
+    "seconds": {
+      "ci95": [
+        2.0041115914583334,
+        2.175223690625
+      ],
+      "delta": 2.087429366666667,
+      "equal": 0,
+      "n": 120,
+      "negative": 0,
+      "positive": 120
+    },
+    "valid": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 120,
+      "n": 120,
+      "negative": 0,
+      "positive": 0
+    }
+  },
+  "M3-25": {
+    "B6_adequate_ok": {
+      "ci95": [
+        -0.19166666666666668,
+        -0.05
+      ],
+      "delta": -0.11666666666666667,
+      "discordant_p": 0.004343509674072266,
+      "equal": 98,
+      "n": 120,
+      "negative": 18,
+      "positive": 4
+    },
+    "B6_mechanism_ok": {
+      "ci95": [
+        0.025,
+        0.175
+      ],
+      "delta": 0.1,
+      "discordant_p": 0.022655844688415527,
+      "equal": 96,
+      "n": 120,
+      "negative": 6,
+      "positive": 18
+    },
+    "B6_rmse": {
+      "ci95": [
+        -0.000907179473131358,
+        0.0004721696813165577
+      ],
+      "delta": -0.00016209796849938726,
+      "equal": 0,
+      "n": 120,
+      "negative": 44,
+      "positive": 76
+    },
+    "adequate_ok": {
+      "ci95": [
+        -0.125,
+        0.025
+      ],
+      "delta": -0.05,
+      "discordant_p": 0.30745625495910645,
+      "equal": 96,
+      "n": 120,
+      "negative": 15,
+      "positive": 9
+    },
+    "mechanism_ok": {
+      "ci95": [
+        -0.08333333333333333,
+        0.06666666666666667
+      ],
+      "delta": -0.008333333333333333,
+      "discordant_p": 1.0,
+      "equal": 97,
+      "n": 120,
+      "negative": 12,
+      "positive": 11
+    },
+    "registered_alarm": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 34,
+      "n": 34,
+      "negative": 0,
+      "positive": 0
+    },
+    "rmse": {
+      "ci95": [
+        -0.0024590370375258404,
+        0.0011660568655829577
+      ],
+      "delta": -0.000565407982755535,
+      "equal": 0,
+      "n": 120,
+      "negative": 46,
+      "positive": 74
+    },
+    "seconds": {
+      "ci95": [
+        0.2918322529166667,
+        0.4250382114583333
+      ],
+      "delta": 0.35710499166666665,
+      "equal": 0,
+      "n": 120,
+      "negative": 15,
+      "positive": 105
+    },
+    "valid": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 120,
+      "n": 120,
+      "negative": 0,
+      "positive": 0
+    }
+  },
+  "M4-49": {
+    "B6_adequate_ok": {
+      "ci95": [
+        -0.08333333333333333,
+        0.025
+      ],
+      "delta": -0.025,
+      "discordant_p": 0.548828125,
+      "equal": 109,
+      "n": 120,
+      "negative": 7,
+      "positive": 4
+    },
+    "B6_mechanism_ok": {
+      "ci95": [
+        -0.008333333333333333,
+        0.10833333333333334
+      ],
+      "delta": 0.05,
+      "discordant_p": 0.1795654296875,
+      "equal": 106,
+      "n": 120,
+      "negative": 4,
+      "positive": 10
+    },
+    "B6_rmse": {
+      "ci95": [
+        -0.00027360908042802293,
+        9.897417856515499e-05
+      ],
+      "delta": -6.573046726258515e-05,
+      "equal": 0,
+      "n": 120,
+      "negative": 55,
+      "positive": 65
+    },
+    "adequate_ok": {
+      "ci95": [
+        0.025,
+        0.15833333333333333
+      ],
+      "delta": 0.09166666666666666,
+      "discordant_p": 0.0192108154296875,
+      "equal": 101,
+      "n": 120,
+      "negative": 4,
+      "positive": 15
+    },
+    "mechanism_ok": {
+      "ci95": [
+        -0.15,
+        0.0
+      ],
+      "delta": -0.075,
+      "discordant_p": 0.0931396484375,
+      "equal": 97,
+      "n": 120,
+      "negative": 16,
+      "positive": 7
+    },
+    "registered_alarm": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 34,
+      "n": 34,
+      "negative": 0,
+      "positive": 0
+    },
+    "rmse": {
+      "ci95": [
+        -0.00133103817297578,
+        0.0013156281997872762
+      ],
+      "delta": 6.847118438635947e-05,
+      "equal": 0,
+      "n": 120,
+      "negative": 55,
+      "positive": 65
+    },
+    "seconds": {
+      "ci95": [
+        0.9042323739583333,
+        1.0292406052083334
+      ],
+      "delta": 0.9661103416666665,
+      "equal": 0,
+      "n": 120,
+      "negative": 2,
+      "positive": 118
+    },
+    "valid": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 120,
+      "n": 120,
+      "negative": 0,
+      "positive": 0
+    }
+  },
+  "M7-1025": {
+    "B6_adequate_ok": {
+      "ci95": [
+        -0.05,
+        0.15
+      ],
+      "delta": 0.05,
+      "discordant_p": 0.625,
+      "equal": 36,
+      "n": 40,
+      "negative": 1,
+      "positive": 3
+    },
+    "B6_mechanism_ok": {
+      "ci95": [
+        -0.05,
+        0.15
+      ],
+      "delta": 0.05,
+      "discordant_p": 0.625,
+      "equal": 36,
+      "n": 40,
+      "negative": 1,
+      "positive": 3
+    },
+    "B6_rmse": {
+      "ci95": [
+        -0.00043389877105714446,
+        -0.00011915586991577744
+      ],
+      "delta": -0.00027309935432461084,
+      "equal": 0,
+      "n": 40,
+      "negative": 31,
+      "positive": 9
+    },
+    "adequate_ok": {
+      "ci95": [
+        0.025,
+        0.275
+      ],
+      "delta": 0.15,
+      "discordant_p": 0.0703125,
+      "equal": 32,
+      "n": 40,
+      "negative": 1,
+      "positive": 7
+    },
+    "mechanism_ok": {
+      "ci95": [
+        -0.175,
+        0.125
+      ],
+      "delta": -0.025,
+      "discordant_p": 1.0,
+      "equal": 31,
+      "n": 40,
+      "negative": 5,
+      "positive": 4
+    },
+    "registered_alarm": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 10,
+      "n": 10,
+      "negative": 0,
+      "positive": 0
+    },
+    "rmse": {
+      "ci95": [
+        -0.007149690999540771,
+        0.003177664966786454
+      ],
+      "delta": -0.0017625851615136166,
+      "equal": 0,
+      "n": 40,
+      "negative": 29,
+      "positive": 11
+    },
+    "seconds": {
+      "ci95": [
+        14.917535729999999,
+        19.781145469375
+      ],
+      "delta": 17.335194474999998,
+      "equal": 0,
+      "n": 40,
+      "negative": 0,
+      "positive": 40
+    },
+    "valid": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 40,
+      "n": 40,
+      "negative": 0,
+      "positive": 0
+    }
+  }
+}

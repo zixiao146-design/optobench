@@ -1,0 +1,3352 @@
+{
+  "exploratory": {
+    "B6_B5": {
+      "adequate_ok": {
+        "ci95": [
+          -0.08916666666666667,
+          -0.058333333333333334
+        ],
+        "delta": -0.07333333333333333,
+        "discordant_p": 1.7282743364816433e-24,
+        "equal": 1108,
+        "n": 1200,
+        "negative": 90,
+        "positive": 2
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.14395393474088292,
+          0.21113243761996162
+        ],
+        "delta": 0.1765834932821497,
+        "discordant_p": 4.0389678347315804e-28,
+        "equal": 429,
+        "n": 521,
+        "negative": 0,
+        "positive": 92
+      },
+      "branch_ok": {
+        "ci95": [
+          0.022222222222222223,
+          0.05555555555555555
+        ],
+        "delta": 0.03777777777777778,
+        "discordant_p": 1.52587890625e-05,
+        "equal": 433,
+        "n": 450,
+        "negative": 0,
+        "positive": 17
+      },
+      "brier": {
+        "ci95": [
+          -0.0076410027715372465,
+          -0.0016432363512200287
+        ],
+        "delta": -0.004377867496256866,
+        "equal": 442,
+        "n": 450,
+        "negative": 8,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.00980392156862745,
+          0.05392156862745098
+        ],
+        "delta": 0.029411764705882353,
+        "discordant_p": 0.03125,
+        "equal": 198,
+        "n": 204,
+        "negative": 0,
+        "positive": 6
+      },
+      "field_rmse": {
+        "ci95": [
+          0.0008252313440236504,
+          0.012583711846570431
+        ],
+        "delta": 0.0065260460871159375,
+        "equal": 184,
+        "n": 225,
+        "negative": 10,
+        "positive": 31
+      },
+      "identified": {
+        "ci95": [
+          -0.0167427701674277,
+          -0.0030441400304414
+        ],
+        "delta": -0.0091324200913242,
+        "discordant_p": 0.03125,
+        "equal": 651,
+        "n": 657,
+        "negative": 6,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.0,
+          0.13636363636363635
+        ],
+        "delta": 0.045454545454545456,
+        "discordant_p": 1.0,
+        "equal": 21,
+        "n": 22,
+        "negative": 0,
+        "positive": 1
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.0575,
+          0.08833333333333333
+        ],
+        "delta": 0.0725,
+        "discordant_p": 3.773842968353187e-21,
+        "equal": 1101,
+        "n": 1200,
+        "negative": 6,
+        "positive": 93
+      },
+      "rmse": {
+        "ci95": [
+          -1.4043338573927538e-05,
+          4.8370944182622225e-06
+        ],
+        "delta": -3.487098166294022e-06,
+        "equal": 1076,
+        "n": 1200,
+        "negative": 59,
+        "positive": 65
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.0575,
+          0.08833333333333333
+        ],
+        "delta": 0.0725,
+        "discordant_p": 3.773842968353187e-21,
+        "equal": 1101,
+        "n": 1200,
+        "negative": 6,
+        "positive": 93
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 246,
+        "n": 246,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.24677716390423574,
+          -0.17679558011049723
+        ],
+        "delta": -0.21178637200736647,
+        "discordant_p": 4.81482486096809e-35,
+        "equal": 428,
+        "n": 543,
+        "negative": 115,
+        "positive": 0
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "J-A_Q-A": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.013435700575815739,
+          0.04222648752399232
+        ],
+        "delta": 0.026871401151631478,
+        "discordant_p": 0.0001220703125,
+        "equal": 507,
+        "n": 521,
+        "negative": 0,
+        "positive": 14
+      },
+      "branch_ok": {
+        "ci95": [
+          0.13333333333333333,
+          0.20222222222222222
+        ],
+        "delta": 0.16666666666666666,
+        "discordant_p": 5.293955920339377e-23,
+        "equal": 375,
+        "n": 450,
+        "negative": 0,
+        "positive": 75
+      },
+      "brier": {
+        "ci95": [
+          -0.023243807173899938,
+          -0.011590242171443563
+        ],
+        "delta": -0.017139138091119242,
+        "equal": 419,
+        "n": 450,
+        "negative": 31,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.08823529411764706,
+          0.18137254901960784
+        ],
+        "delta": 0.1323529411764706,
+        "discordant_p": 1.4901161193847656e-08,
+        "equal": 177,
+        "n": 204,
+        "negative": 0,
+        "positive": 27
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.009729233872018263,
+          -0.0024601359733683495
+        ],
+        "delta": -0.005846402720198953,
+        "equal": 197,
+        "n": 225,
+        "negative": 20,
+        "positive": 8
+      },
+      "identified": {
+        "ci95": [
+          0.0258751902587519,
+          0.0547945205479452
+        ],
+        "delta": 0.0395738203957382,
+        "discordant_p": 2.9802322387695312e-08,
+        "equal": 631,
+        "n": 657,
+        "negative": 0,
+        "positive": 26
+      },
+      "insufficient": {
+        "ci95": [
+          -0.22727272727272727,
+          0.0
+        ],
+        "delta": -0.09090909090909091,
+        "discordant_p": 0.5,
+        "equal": 20,
+        "n": 22,
+        "negative": 2,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.021666666666666667,
+          0.0425
+        ],
+        "delta": 0.03166666666666667,
+        "discordant_p": 4.1109160520136356e-10,
+        "equal": 1158,
+        "n": 1200,
+        "negative": 2,
+        "positive": 40
+      },
+      "rmse": {
+        "ci95": [
+          -0.0007532099860667285,
+          -0.00026182652913731296
+        ],
+        "delta": -0.0004954966227791991,
+        "equal": 1147,
+        "n": 1200,
+        "negative": 41,
+        "positive": 12
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.023333333333333334,
+          0.04416666666666667
+        ],
+        "delta": 0.03333333333333333,
+        "discordant_p": 1.8189894035458565e-12,
+        "equal": 1160,
+        "n": 1200,
+        "negative": 0,
+        "positive": 40
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.02032520325203252
+        ],
+        "delta": 0.008130081300813009,
+        "discordant_p": 0.5,
+        "equal": 244,
+        "n": 246,
+        "negative": 0,
+        "positive": 2
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.0570902394106814,
+          0.10313075506445672
+        ],
+        "delta": 0.07918968692449356,
+        "discordant_p": 2.2737367544323206e-13,
+        "equal": 500,
+        "n": 543,
+        "negative": 0,
+        "positive": 43
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "J-B_Q-B": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.0019193857965451055,
+          0.019193857965451054
+        ],
+        "delta": 0.009596928982725527,
+        "discordant_p": 0.0625,
+        "equal": 516,
+        "n": 521,
+        "negative": 0,
+        "positive": 5
+      },
+      "branch_ok": {
+        "ci95": [
+          0.09777777777777778,
+          0.16
+        ],
+        "delta": 0.1288888888888889,
+        "discordant_p": 6.938893903907228e-18,
+        "equal": 392,
+        "n": 450,
+        "negative": 0,
+        "positive": 58
+      },
+      "brier": {
+        "ci95": [
+          -0.013888419279274441,
+          -0.005469262370774961
+        ],
+        "delta": -0.009400828242439742,
+        "equal": 433,
+        "n": 450,
+        "negative": 17,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.04411764705882353,
+          0.11764705882352941
+        ],
+        "delta": 0.0784313725490196,
+        "discordant_p": 3.0517578125e-05,
+        "equal": 188,
+        "n": 204,
+        "negative": 0,
+        "positive": 16
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.008044612512026839,
+          -0.001472488168274221
+        ],
+        "delta": -0.004445707584439076,
+        "equal": 209,
+        "n": 225,
+        "negative": 13,
+        "positive": 3
+      },
+      "identified": {
+        "ci95": [
+          0.0076103500761035,
+          0.0273972602739726
+        ],
+        "delta": 0.0167427701674277,
+        "discordant_p": 0.0009765625,
+        "equal": 646,
+        "n": 657,
+        "negative": 0,
+        "positive": 11
+      },
+      "insufficient": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 22,
+        "n": 22,
+        "negative": 0,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.0075,
+          0.02
+        ],
+        "delta": 0.013333333333333334,
+        "discordant_p": 3.0517578125e-05,
+        "equal": 1184,
+        "n": 1200,
+        "negative": 0,
+        "positive": 16
+      },
+      "rmse": {
+        "ci95": [
+          -2.5201885048009925e-05,
+          -3.31845206923528e-06
+        ],
+        "delta": -1.19705945849386e-05,
+        "equal": 1175,
+        "n": 1200,
+        "negative": 20,
+        "positive": 5
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.0075,
+          0.02
+        ],
+        "delta": 0.013333333333333334,
+        "discordant_p": 3.0517578125e-05,
+        "equal": 1184,
+        "n": 1200,
+        "negative": 0,
+        "positive": 16
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 246,
+        "n": 246,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.022099447513812154,
+          0.053406998158379376
+        ],
+        "delta": 0.03683241252302026,
+        "discordant_p": 1.9073486328125e-06,
+        "equal": 523,
+        "n": 543,
+        "negative": 0,
+        "positive": 20
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "J-C_Q-C": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.0019193857965451055,
+          0.019193857965451054
+        ],
+        "delta": 0.009596928982725527,
+        "discordant_p": 0.0625,
+        "equal": 516,
+        "n": 521,
+        "negative": 0,
+        "positive": 5
+      },
+      "branch_ok": {
+        "ci95": [
+          0.1111111111111111,
+          0.17555555555555555
+        ],
+        "delta": 0.14222222222222222,
+        "discordant_p": 1.0842021724855044e-19,
+        "equal": 386,
+        "n": 450,
+        "negative": 0,
+        "positive": 64
+      },
+      "brier": {
+        "ci95": [
+          -0.012220218847297985,
+          -0.0038888888888888055
+        ],
+        "delta": -0.007776779060593642,
+        "equal": 436,
+        "n": 450,
+        "negative": 14,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.03431372549019608,
+          0.09803921568627451
+        ],
+        "delta": 0.06372549019607843,
+        "discordant_p": 0.000244140625,
+        "equal": 191,
+        "n": 204,
+        "negative": 0,
+        "positive": 13
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.010131322548872838,
+          -0.0019692011303291722
+        ],
+        "delta": -0.005818176734083403,
+        "equal": 210,
+        "n": 225,
+        "negative": 14,
+        "positive": 1
+      },
+      "identified": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 657,
+        "n": 657,
+        "negative": 0,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 22,
+        "n": 22,
+        "negative": 0,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.0008333333333333334,
+          0.008333333333333333
+        ],
+        "delta": 0.004166666666666667,
+        "discordant_p": 0.0625,
+        "equal": 1195,
+        "n": 1200,
+        "negative": 0,
+        "positive": 5
+      },
+      "rmse": {
+        "ci95": [
+          -2.529676977967571e-06,
+          2.2800168623751007e-06
+        ],
+        "delta": -3.2111677620271125e-07,
+        "equal": 1176,
+        "n": 1200,
+        "negative": 17,
+        "positive": 7
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.0008333333333333334,
+          0.008333333333333333
+        ],
+        "delta": 0.004166666666666667,
+        "discordant_p": 0.0625,
+        "equal": 1195,
+        "n": 1200,
+        "negative": 0,
+        "positive": 5
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 246,
+        "n": 246,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.053406998158379376,
+          0.09576427255985268
+        ],
+        "delta": 0.07366482504604052,
+        "discordant_p": 1.8189894035458565e-12,
+        "equal": 503,
+        "n": 543,
+        "negative": 0,
+        "positive": 40
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "J-D_Q-D": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.007677543186180422,
+          0.028790786948176585
+        ],
+        "delta": 0.01727447216890595,
+        "discordant_p": 0.00390625,
+        "equal": 512,
+        "n": 521,
+        "negative": 0,
+        "positive": 9
+      },
+      "branch_ok": {
+        "ci95": [
+          0.03777777777777778,
+          0.08
+        ],
+        "delta": 0.057777777777777775,
+        "discordant_p": 2.9802322387695312e-08,
+        "equal": 424,
+        "n": 450,
+        "negative": 0,
+        "positive": 26
+      },
+      "brier": {
+        "ci95": [
+          -0.008332972914839329,
+          -0.0022216324731098827
+        ],
+        "delta": -0.0049994102508875765,
+        "equal": 441,
+        "n": 450,
+        "negative": 9,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.014705882352941176,
+          0.06862745098039216
+        ],
+        "delta": 0.0392156862745098,
+        "discordant_p": 0.0078125,
+        "equal": 196,
+        "n": 204,
+        "negative": 0,
+        "positive": 8
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.011286169539425218,
+          -0.001413233247175068
+        ],
+        "delta": -0.00572417569920588,
+        "equal": 207,
+        "n": 225,
+        "negative": 14,
+        "positive": 4
+      },
+      "identified": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 657,
+        "n": 657,
+        "negative": 0,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 22,
+        "n": 22,
+        "negative": 0,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.0033333333333333335,
+          0.0125
+        ],
+        "delta": 0.0075,
+        "discordant_p": 0.00390625,
+        "equal": 1191,
+        "n": 1200,
+        "negative": 0,
+        "positive": 9
+      },
+      "rmse": {
+        "ci95": [
+          -8.617187894683704e-06,
+          -2.0682487132107146e-06
+        ],
+        "delta": -5.321949212751751e-06,
+        "equal": 1150,
+        "n": 1200,
+        "negative": 37,
+        "positive": 13
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.0033333333333333335,
+          0.0125
+        ],
+        "delta": 0.0075,
+        "discordant_p": 0.00390625,
+        "equal": 1191,
+        "n": 1200,
+        "negative": 0,
+        "positive": 9
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.012195121951219513
+        ],
+        "delta": 0.0040650406504065045,
+        "discordant_p": 1.0,
+        "equal": 245,
+        "n": 246,
+        "negative": 0,
+        "positive": 1
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.08839779005524862,
+          0.141804788213628
+        ],
+        "delta": 0.1141804788213628,
+        "discordant_p": 4.336808689942018e-19,
+        "equal": 481,
+        "n": 543,
+        "negative": 0,
+        "positive": 62
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "J-E_Q-E": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.0,
+          0.013435700575815739
+        ],
+        "delta": 0.005758157389635317,
+        "discordant_p": 0.25,
+        "equal": 518,
+        "n": 521,
+        "negative": 0,
+        "positive": 3
+      },
+      "branch_ok": {
+        "ci95": [
+          0.11333333333333333,
+          0.17777777777777778
+        ],
+        "delta": 0.14444444444444443,
+        "discordant_p": 5.421010862427522e-20,
+        "equal": 385,
+        "n": 450,
+        "negative": 0,
+        "positive": 65
+      },
+      "brier": {
+        "ci95": [
+          -0.010190422410425198,
+          -0.0029686626579648267
+        ],
+        "delta": -0.006301995985559364,
+        "equal": 438,
+        "n": 450,
+        "negative": 12,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.024509803921568627,
+          0.08823529411764706
+        ],
+        "delta": 0.05392156862745098,
+        "discordant_p": 0.0009765625,
+        "equal": 193,
+        "n": 204,
+        "negative": 0,
+        "positive": 11
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.004526135964697028,
+          -0.00043405777580967844
+        ],
+        "delta": -0.0021860705727815405,
+        "equal": 217,
+        "n": 225,
+        "negative": 6,
+        "positive": 2
+      },
+      "identified": {
+        "ci95": [
+          0.0045662100456621,
+          0.0213089802130898
+        ],
+        "delta": 0.0121765601217656,
+        "discordant_p": 0.0078125,
+        "equal": 649,
+        "n": 657,
+        "negative": 0,
+        "positive": 8
+      },
+      "insufficient": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 22,
+        "n": 22,
+        "negative": 0,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.004166666666666667,
+          0.015
+        ],
+        "delta": 0.009166666666666667,
+        "discordant_p": 0.0009765625,
+        "equal": 1189,
+        "n": 1200,
+        "negative": 0,
+        "positive": 11
+      },
+      "rmse": {
+        "ci95": [
+          -0.00018816523696553138,
+          -1.296394550356776e-05
+        ],
+        "delta": -8.737479530085059e-05,
+        "equal": 1187,
+        "n": 1200,
+        "negative": 10,
+        "positive": 3
+      },
+      "seconds": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "set_exact": {
+        "ci95": [
+          0.004166666666666667,
+          0.015
+        ],
+        "delta": 0.009166666666666667,
+        "discordant_p": 0.0009765625,
+        "equal": 1189,
+        "n": 1200,
+        "negative": 0,
+        "positive": 11
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 246,
+        "n": 246,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.014732965009208104,
+          0.0423572744014733
+        ],
+        "delta": 0.027624309392265192,
+        "discordant_p": 6.103515625e-05,
+        "equal": 528,
+        "n": 543,
+        "negative": 0,
+        "positive": 15
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-B_Q-A": {
+      "adequate_ok": {
+        "ci95": [
+          -0.03,
+          -0.0025
+        ],
+        "delta": -0.016666666666666666,
+        "discordant_p": 0.02052693371370707,
+        "equal": 1132,
+        "n": 1200,
+        "negative": 44,
+        "positive": 24
+      },
+      "alarm": {
+        "ci95": [
+          0.026239067055393587,
+          0.06997084548104957
+        ],
+        "delta": 0.04664723032069971,
+        "discordant_p": 3.0517578125e-05,
+        "equal": 327,
+        "n": 343,
+        "negative": 0,
+        "positive": 16
+      },
+      "ambiguous": {
+        "ci95": [
+          0.0,
+          0.005758157389635317
+        ],
+        "delta": 0.0019193857965451055,
+        "discordant_p": 1.0,
+        "equal": 520,
+        "n": 521,
+        "negative": 0,
+        "positive": 1
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.006666666666666667,
+          0.03777777777777778
+        ],
+        "delta": 0.015555555555555555,
+        "discordant_p": 0.24778856337070465,
+        "equal": 423,
+        "n": 450,
+        "negative": 10,
+        "positive": 17
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.014705882352941176,
+          0.10294117647058823
+        ],
+        "delta": 0.058823529411764705,
+        "discordant_p": 0.01690053939819336,
+        "equal": 182,
+        "n": 204,
+        "negative": 5,
+        "positive": 17
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.006293176435061464,
+          0.006257851438129416
+        ],
+        "delta": -4.614663975984978e-05,
+        "equal": 173,
+        "n": 225,
+        "negative": 25,
+        "positive": 27
+      },
+      "identified": {
+        "ci95": [
+          -0.0258751902587519,
+          0.0228310502283105
+        ],
+        "delta": -0.0015220700152207,
+        "discordant_p": 1.0,
+        "equal": 596,
+        "n": 657,
+        "negative": 31,
+        "positive": 30
+      },
+      "insufficient": {
+        "ci95": [
+          -0.3181818181818182,
+          0.045454545454545456
+        ],
+        "delta": -0.13636363636363635,
+        "discordant_p": 0.375,
+        "equal": 17,
+        "n": 22,
+        "negative": 4,
+        "positive": 1
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.015833333333333335,
+          0.010833333333333334
+        ],
+        "delta": -0.0025,
+        "discordant_p": 0.8071946913670247,
+        "equal": 1133,
+        "n": 1200,
+        "negative": 35,
+        "positive": 32
+      },
+      "rmse": {
+        "ci95": [
+          -0.001079451716774453,
+          -0.0002601532344247759
+        ],
+        "delta": -0.0006666497270605365,
+        "equal": 977,
+        "n": 1200,
+        "negative": 112,
+        "positive": 111
+      },
+      "seconds": {
+        "ci95": [
+          -0.007351012375000007,
+          0.017342720500000002
+        ],
+        "delta": 0.004854064166666664,
+        "equal": 0,
+        "n": 1200,
+        "negative": 477,
+        "positive": 723
+      },
+      "set_exact": {
+        "ci95": [
+          -0.014166666666666666,
+          0.0125
+        ],
+        "delta": -0.0008333333333333334,
+        "discordant_p": 1.0,
+        "equal": 1135,
+        "n": 1200,
+        "negative": 33,
+        "positive": 32
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.029166666666666667,
+          0.0008333333333333334
+        ],
+        "delta": -0.014166666666666666,
+        "discordant_p": 0.08205429958748713,
+        "equal": 1115,
+        "n": 1200,
+        "negative": 51,
+        "positive": 34
+      },
+      "unsupported": {
+        "ci95": [
+          -0.016260162601626018,
+          0.12195121951219512
+        ],
+        "delta": 0.052845528455284556,
+        "discordant_p": 0.15971168311801956,
+        "equal": 173,
+        "n": 246,
+        "negative": 30,
+        "positive": 43
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.06813996316758748,
+          0.141804788213628
+        ],
+        "delta": 0.10497237569060773,
+        "discordant_p": 5.46197809541596e-08,
+        "equal": 432,
+        "n": 543,
+        "negative": 27,
+        "positive": 84
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-C_B5": {
+      "adequate_ok": {
+        "ci95": [
+          -0.20416666666666666,
+          -0.15666666666666668
+        ],
+        "delta": -0.18083333333333335,
+        "discordant_p": 1.5134039531453106e-50,
+        "equal": 951,
+        "n": 1200,
+        "negative": 233,
+        "positive": 16
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.11132437619961612,
+          0.1708253358925144
+        ],
+        "delta": 0.1401151631477927,
+        "discordant_p": 2.117582368135751e-22,
+        "equal": 448,
+        "n": 521,
+        "negative": 0,
+        "positive": 73
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.7311111111111112,
+          -0.64
+        ],
+        "delta": -0.6866666666666666,
+        "discordant_p": 6.918087988735879e-85,
+        "equal": 129,
+        "n": 450,
+        "negative": 315,
+        "positive": 6
+      },
+      "brier": {
+        "ci95": [
+          0.10514978743207816,
+          0.12854213034649298
+        ],
+        "delta": 0.1168061583325372,
+        "equal": 233,
+        "n": 450,
+        "negative": 2,
+        "positive": 215
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.5196078431372549,
+          -0.36764705882352944
+        ],
+        "delta": -0.44607843137254904,
+        "discordant_p": 3.0015862863275967e-22,
+        "equal": 101,
+        "n": 204,
+        "negative": 97,
+        "positive": 6
+      },
+      "field_rmse": {
+        "ci95": [
+          0.08858742810713587,
+          0.12406567577999764
+        ],
+        "delta": 0.10578519936325285,
+        "equal": 20,
+        "n": 225,
+        "negative": 32,
+        "positive": 173
+      },
+      "identified": {
+        "ci95": [
+          -0.4855403348554033,
+          -0.4079147640791476
+        ],
+        "delta": -0.4459665144596651,
+        "discordant_p": 1.256727927116218e-88,
+        "equal": 364,
+        "n": 657,
+        "negative": 293,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.36363636363636365,
+          0.7727272727272727
+        ],
+        "delta": 0.5909090909090909,
+        "discordant_p": 0.000244140625,
+        "equal": 9,
+        "n": 22,
+        "negative": 0,
+        "positive": 13
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.20333333333333334,
+          -0.1425
+        ],
+        "delta": -0.1725,
+        "discordant_p": 1.5636353221403737e-27,
+        "equal": 821,
+        "n": 1200,
+        "negative": 293,
+        "positive": 86
+      },
+      "rmse": {
+        "ci95": [
+          0.001468203467473148,
+          0.0023153465798855036
+        ],
+        "delta": 0.0018638066288012907,
+        "equal": 440,
+        "n": 1200,
+        "negative": 165,
+        "positive": 595
+      },
+      "seconds": {
+        "ci95": [
+          2.5053535402291667,
+          2.549475894145833
+        ],
+        "delta": 2.5273326225,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.20333333333333334,
+          -0.1425
+        ],
+        "delta": -0.1725,
+        "discordant_p": 1.5636353221403737e-27,
+        "equal": 821,
+        "n": 1200,
+        "negative": 293,
+        "positive": 86
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.5216666666666666,
+          -0.46416666666666667
+        ],
+        "delta": -0.49333333333333335,
+        "discordant_p": 1.2338789709326767e-178,
+        "equal": 608,
+        "n": 1200,
+        "negative": 592,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.6707317073170732,
+          0.7804878048780488
+        ],
+        "delta": 0.7276422764227642,
+        "discordant_p": 2.61012178719941e-54,
+        "equal": 67,
+        "n": 246,
+        "negative": 0,
+        "positive": 179
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.7422191528545119,
+          -0.6666666666666666
+        ],
+        "delta": -0.7053406998158379,
+        "discordant_p": 1.0151767349262597e-115,
+        "equal": 160,
+        "n": 543,
+        "negative": 383,
+        "positive": 0
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-C_B6": {
+      "adequate_ok": {
+        "ci95": [
+          -0.13083333333333333,
+          -0.08333333333333333
+        ],
+        "delta": -0.1075,
+        "discordant_p": 9.828711345563082e-19,
+        "equal": 977,
+        "n": 1200,
+        "negative": 176,
+        "positive": 47
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          -0.08061420345489444,
+          0.007677543186180422
+        ],
+        "delta": -0.036468330134357005,
+        "discordant_p": 0.1265229449726362,
+        "equal": 382,
+        "n": 521,
+        "negative": 79,
+        "positive": 60
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.7666666666666667,
+          -0.6822222222222222
+        ],
+        "delta": -0.7244444444444444,
+        "discordant_p": 1.203337125541979e-96,
+        "equal": 122,
+        "n": 450,
+        "negative": 327,
+        "positive": 1
+      },
+      "brier": {
+        "ci95": [
+          0.1095173198863019,
+          0.13294624421747697
+        ],
+        "delta": 0.12118402582879408,
+        "equal": 225,
+        "n": 450,
+        "negative": 2,
+        "positive": 223
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.5441176470588235,
+          -0.4068627450980392
+        ],
+        "delta": -0.47549019607843135,
+        "discordant_p": 3.155443620884047e-28,
+        "equal": 105,
+        "n": 204,
+        "negative": 98,
+        "positive": 1
+      },
+      "field_rmse": {
+        "ci95": [
+          0.08295641252771795,
+          0.11681947171836975
+        ],
+        "delta": 0.09925915327613691,
+        "equal": 21,
+        "n": 225,
+        "negative": 33,
+        "positive": 171
+      },
+      "identified": {
+        "ci95": [
+          -0.4764079147640791,
+          -0.3987823439878234
+        ],
+        "delta": -0.4368340943683409,
+        "discordant_p": 8.043058733543795e-87,
+        "equal": 370,
+        "n": 657,
+        "negative": 287,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.2727272727272727,
+          0.7727272727272727
+        ],
+        "delta": 0.5454545454545454,
+        "discordant_p": 0.0018310546875,
+        "equal": 8,
+        "n": 22,
+        "negative": 1,
+        "positive": 13
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.27666666666666667,
+          -0.21333333333333335
+        ],
+        "delta": -0.245,
+        "discordant_p": 3.278842122003885e-48,
+        "equal": 760,
+        "n": 1200,
+        "negative": 367,
+        "positive": 73
+      },
+      "rmse": {
+        "ci95": [
+          0.0014713326701919088,
+          0.002317188763933271
+        ],
+        "delta": 0.0018672937269675841,
+        "equal": 443,
+        "n": 1200,
+        "negative": 157,
+        "positive": 600
+      },
+      "seconds": {
+        "ci95": [
+          2.5053535402291667,
+          2.549475894145833
+        ],
+        "delta": 2.5273326225,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.27666666666666667,
+          -0.21333333333333335
+        ],
+        "delta": -0.245,
+        "discordant_p": 3.278842122003885e-48,
+        "equal": 760,
+        "n": 1200,
+        "negative": 367,
+        "positive": 73
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.5216666666666666,
+          -0.46416666666666667
+        ],
+        "delta": -0.49333333333333335,
+        "discordant_p": 1.2338789709326767e-178,
+        "equal": 608,
+        "n": 1200,
+        "negative": 592,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.6707317073170732,
+          0.7804878048780488
+        ],
+        "delta": 0.7276422764227642,
+        "discordant_p": 2.61012178719941e-54,
+        "equal": 67,
+        "n": 246,
+        "negative": 0,
+        "positive": 179
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.5414364640883977,
+          -0.4438305709023941
+        ],
+        "delta": -0.49355432780847147,
+        "discordant_p": 3.6416600956291055e-59,
+        "equal": 225,
+        "n": 543,
+        "negative": 293,
+        "positive": 25
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-C_Q-B": {
+      "adequate_ok": {
+        "ci95": [
+          0.16083333333333333,
+          0.20583333333333334
+        ],
+        "delta": 0.18333333333333332,
+        "discordant_p": 6.084901604001878e-60,
+        "equal": 970,
+        "n": 1200,
+        "negative": 5,
+        "positive": 225
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.10940499040307101,
+          0.1689059500959693
+        ],
+        "delta": 0.1381957773512476,
+        "discordant_p": 4.235164736271502e-22,
+        "equal": 449,
+        "n": 521,
+        "negative": 0,
+        "positive": 72
+      },
+      "branch_ok": {
+        "ci95": [
+          0.006666666666666667,
+          0.04888888888888889
+        ],
+        "delta": 0.02666666666666667,
+        "discordant_p": 0.022655844688415527,
+        "equal": 426,
+        "n": 450,
+        "negative": 6,
+        "positive": 18
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.024509803921568627,
+          0.04411764705882353
+        ],
+        "delta": 0.00980392156862745,
+        "discordant_p": 0.79052734375,
+        "equal": 190,
+        "n": 204,
+        "negative": 6,
+        "positive": 8
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.023600822538701174,
+          0.009621900461017028
+        ],
+        "delta": -0.00689355623510094,
+        "equal": 39,
+        "n": 225,
+        "negative": 102,
+        "positive": 84
+      },
+      "identified": {
+        "ci95": [
+          -0.0730593607305936,
+          0.030441400304414
+        ],
+        "delta": -0.0213089802130898,
+        "discordant_p": 0.4544758131053214,
+        "equal": 355,
+        "n": 657,
+        "negative": 158,
+        "positive": 144
+      },
+      "insufficient": {
+        "ci95": [
+          0.3181818181818182,
+          0.7272727272727273
+        ],
+        "delta": 0.5454545454545454,
+        "discordant_p": 0.00048828125,
+        "equal": 10,
+        "n": 22,
+        "negative": 0,
+        "positive": 12
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.02666666666666667,
+          0.09083333333333334
+        ],
+        "delta": 0.058333333333333334,
+        "discordant_p": 0.0004304069704178389,
+        "equal": 814,
+        "n": 1200,
+        "negative": 158,
+        "positive": 228
+      },
+      "rmse": {
+        "ci95": [
+          -0.007602223722070975,
+          -0.005476743782729767
+        ],
+        "delta": -0.006516417785672688,
+        "equal": 338,
+        "n": 1200,
+        "negative": 441,
+        "positive": 421
+      },
+      "seconds": {
+        "ci95": [
+          0.7530142184166667,
+          0.7766829935833335
+        ],
+        "delta": 0.7648602825,
+        "equal": 0,
+        "n": 1200,
+        "negative": 11,
+        "positive": 1189
+      },
+      "set_exact": {
+        "ci95": [
+          0.02666666666666667,
+          0.09083333333333334
+        ],
+        "delta": 0.058333333333333334,
+        "discordant_p": 0.0004304069704178389,
+        "equal": 814,
+        "n": 1200,
+        "negative": 158,
+        "positive": 228
+      },
+      "shape_ok": {
+        "ci95": [
+          0.035833333333333335,
+          0.0675
+        ],
+        "delta": 0.051666666666666666,
+        "discordant_p": 5.784543378399463e-11,
+        "equal": 1106,
+        "n": 1200,
+        "negative": 16,
+        "positive": 78
+      },
+      "unsupported": {
+        "ci95": [
+          -0.14634146341463414,
+          -0.008130081300813009
+        ],
+        "delta": -0.07723577235772358,
+        "discordant_p": 0.04216544399495113,
+        "equal": 167,
+        "n": 246,
+        "negative": 49,
+        "positive": 30
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.6648250460405156,
+          -0.570902394106814
+        ],
+        "delta": -0.6187845303867403,
+        "discordant_p": 5.1414532333859376e-80,
+        "equal": 165,
+        "n": 543,
+        "negative": 357,
+        "positive": 21
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-C_Q-E": {
+      "adequate_ok": {
+        "ci95": [
+          0.15083333333333335,
+          0.19666666666666666
+        ],
+        "delta": 0.17333333333333334,
+        "discordant_p": 5.548751518273953e-50,
+        "equal": 966,
+        "n": 1200,
+        "negative": 13,
+        "positive": 221
+      },
+      "alarm": {
+        "ci95": [
+          0.0058309037900874635,
+          0.03206997084548105
+        ],
+        "delta": 0.01749271137026239,
+        "discordant_p": 0.03125,
+        "equal": 337,
+        "n": 343,
+        "negative": 0,
+        "positive": 6
+      },
+      "ambiguous": {
+        "ci95": [
+          0.10748560460652591,
+          0.16698656429942418
+        ],
+        "delta": 0.1362763915547025,
+        "discordant_p": 8.470329472543003e-22,
+        "equal": 450,
+        "n": 521,
+        "negative": 0,
+        "positive": 71
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.0022222222222222222,
+          0.03777777777777778
+        ],
+        "delta": 0.017777777777777778,
+        "discordant_p": 0.11531829833984375,
+        "equal": 430,
+        "n": 450,
+        "negative": 6,
+        "positive": 14
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.0392156862745098,
+          0.0196078431372549
+        ],
+        "delta": -0.00980392156862745,
+        "discordant_p": 0.75390625,
+        "equal": 194,
+        "n": 204,
+        "negative": 6,
+        "positive": 4
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.02723654635545291,
+          0.004771803993920294
+        ],
+        "delta": -0.011262197062531504,
+        "equal": 44,
+        "n": 225,
+        "negative": 100,
+        "positive": 81
+      },
+      "identified": {
+        "ci95": [
+          -0.0745814307458143,
+          0.0258751902587519
+        ],
+        "delta": -0.0243531202435312,
+        "discordant_p": 0.37844103077758573,
+        "equal": 367,
+        "n": 657,
+        "negative": 153,
+        "positive": 137
+      },
+      "insufficient": {
+        "ci95": [
+          0.22727272727272727,
+          0.7727272727272727
+        ],
+        "delta": 0.5,
+        "discordant_p": 0.00738525390625,
+        "equal": 7,
+        "n": 22,
+        "negative": 2,
+        "positive": 13
+      },
+      "mechanism_ok": {
+        "ci95": [
+          0.023333333333333334,
+          0.08666666666666667
+        ],
+        "delta": 0.055,
+        "discordant_p": 0.0007799697295312523,
+        "equal": 824,
+        "n": 1200,
+        "negative": 155,
+        "positive": 221
+      },
+      "rmse": {
+        "ci95": [
+          -0.00778168496879703,
+          -0.005607399096801729
+        ],
+        "delta": -0.006670968925593567,
+        "equal": 339,
+        "n": 1200,
+        "negative": 429,
+        "positive": 432
+      },
+      "seconds": {
+        "ci95": [
+          -0.1613167263958333,
+          -0.13461476716666668
+        ],
+        "delta": -0.14796280333333334,
+        "equal": 0,
+        "n": 1200,
+        "negative": 996,
+        "positive": 204
+      },
+      "set_exact": {
+        "ci95": [
+          0.023333333333333334,
+          0.08666666666666667
+        ],
+        "delta": 0.055,
+        "discordant_p": 0.0007799697295312523,
+        "equal": 824,
+        "n": 1200,
+        "negative": 155,
+        "positive": 221
+      },
+      "shape_ok": {
+        "ci95": [
+          0.029166666666666667,
+          0.06166666666666667
+        ],
+        "delta": 0.045,
+        "discordant_p": 2.7069291882474876e-08,
+        "equal": 1104,
+        "n": 1200,
+        "negative": 21,
+        "positive": 75
+      },
+      "unsupported": {
+        "ci95": [
+          -0.0975609756097561,
+          0.036585365853658534
+        ],
+        "delta": -0.028455284552845527,
+        "discordant_p": 0.47668779343427553,
+        "equal": 175,
+        "n": 246,
+        "negative": 39,
+        "positive": 32
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.6906077348066298,
+          -0.6058471454880301
+        ],
+        "delta": -0.6482504604051565,
+        "discordant_p": 2.768873211557538e-94,
+        "equal": 173,
+        "n": 543,
+        "negative": 361,
+        "positive": 9
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-D_B5": {
+      "adequate_ok": {
+        "ci95": [
+          -0.1275,
+          -0.0875
+        ],
+        "delta": -0.1075,
+        "discordant_p": 2.3851293661281204e-26,
+        "equal": 1035,
+        "n": 1200,
+        "negative": 147,
+        "positive": 18
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          0.08253358925143954,
+          0.1362763915547025
+        ],
+        "delta": 0.10748560460652591,
+        "discordant_p": 2.7755575615628914e-17,
+        "equal": 465,
+        "n": 521,
+        "negative": 0,
+        "positive": 56
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.6666666666666666,
+          -0.5688888888888889
+        ],
+        "delta": -0.6177777777777778,
+        "discordant_p": 6.89315707492186e-73,
+        "equal": 154,
+        "n": 450,
+        "negative": 287,
+        "positive": 9
+      },
+      "brier": {
+        "ci95": [
+          0.10514978743207816,
+          0.12854213034649298
+        ],
+        "delta": 0.1168061583325372,
+        "equal": 233,
+        "n": 450,
+        "negative": 2,
+        "positive": 215
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.5196078431372549,
+          -0.36764705882352944
+        ],
+        "delta": -0.44607843137254904,
+        "discordant_p": 3.0015862863275967e-22,
+        "equal": 101,
+        "n": 204,
+        "negative": 97,
+        "positive": 6
+      },
+      "field_rmse": {
+        "ci95": [
+          0.07949848390589687,
+          0.11457713177569277
+        ],
+        "delta": 0.09668720297445359,
+        "equal": 51,
+        "n": 225,
+        "negative": 20,
+        "positive": 154
+      },
+      "identified": {
+        "ci95": [
+          -0.4961948249619482,
+          -0.4185692541856925
+        ],
+        "delta": -0.45662100456621,
+        "discordant_p": 9.818186930595453e-91,
+        "equal": 357,
+        "n": 657,
+        "negative": 300,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.5454545454545454,
+          0.9090909090909091
+        ],
+        "delta": 0.7272727272727273,
+        "discordant_p": 3.0517578125e-05,
+        "equal": 6,
+        "n": 22,
+        "negative": 0,
+        "positive": 16
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.22,
+          -0.16
+        ],
+        "delta": -0.19,
+        "discordant_p": 3.4038037132433936e-34,
+        "equal": 828,
+        "n": 1200,
+        "negative": 300,
+        "positive": 72
+      },
+      "rmse": {
+        "ci95": [
+          0.0006832190031723964,
+          0.0010141038104069578
+        ],
+        "delta": 0.0008435493507729256,
+        "equal": 565,
+        "n": 1200,
+        "negative": 122,
+        "positive": 513
+      },
+      "seconds": {
+        "ci95": [
+          4.322485732895834,
+          4.3686617700625
+        ],
+        "delta": 4.3454923899999995,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.22,
+          -0.16
+        ],
+        "delta": -0.19,
+        "discordant_p": 3.4038037132433936e-34,
+        "equal": 828,
+        "n": 1200,
+        "negative": 300,
+        "positive": 72
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.5091666666666667,
+          -0.45166666666666666
+        ],
+        "delta": -0.48083333333333333,
+        "discordant_p": 4.043174611952195e-174,
+        "equal": 623,
+        "n": 1200,
+        "negative": 577,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.6747967479674797,
+          0.7886178861788617
+        ],
+        "delta": 0.7317073170731707,
+        "discordant_p": 5.97065358821865e-53,
+        "equal": 64,
+        "n": 246,
+        "negative": 1,
+        "positive": 181
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.6279926335174953,
+          -0.5451197053406999
+        ],
+        "delta": -0.5874769797421732,
+        "discordant_p": 1.8726705418768793e-96,
+        "equal": 224,
+        "n": 543,
+        "negative": 319,
+        "positive": 0
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-D_B6": {
+      "adequate_ok": {
+        "ci95": [
+          -0.05583333333333333,
+          -0.013333333333333334
+        ],
+        "delta": -0.034166666666666665,
+        "discordant_p": 0.0022621705763248914,
+        "equal": 1027,
+        "n": 1200,
+        "negative": 107,
+        "positive": 66
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          -0.10940499040307101,
+          -0.026871401151631478
+        ],
+        "delta": -0.0690978886756238,
+        "discordant_p": 0.00142806171357955,
+        "equal": 399,
+        "n": 521,
+        "negative": 79,
+        "positive": 43
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.7,
+          -0.6111111111111112
+        ],
+        "delta": -0.6555555555555556,
+        "discordant_p": 2.340655764253956e-87,
+        "equal": 153,
+        "n": 450,
+        "negative": 296,
+        "positive": 1
+      },
+      "brier": {
+        "ci95": [
+          0.1095173198863019,
+          0.13294624421747697
+        ],
+        "delta": 0.12118402582879408,
+        "equal": 225,
+        "n": 450,
+        "negative": 2,
+        "positive": 223
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.5441176470588235,
+          -0.4068627450980392
+        ],
+        "delta": -0.47549019607843135,
+        "discordant_p": 3.155443620884047e-28,
+        "equal": 105,
+        "n": 204,
+        "negative": 98,
+        "positive": 1
+      },
+      "field_rmse": {
+        "ci95": [
+          0.07335508565499094,
+          0.10789251500142674
+        ],
+        "delta": 0.09016115688733764,
+        "equal": 52,
+        "n": 225,
+        "negative": 22,
+        "positive": 151
+      },
+      "identified": {
+        "ci95": [
+          -0.487062404870624,
+          -0.4094368340943683
+        ],
+        "delta": -0.4474885844748858,
+        "discordant_p": 6.28363963558109e-89,
+        "equal": 363,
+        "n": 657,
+        "negative": 294,
+        "positive": 0
+      },
+      "insufficient": {
+        "ci95": [
+          0.4090909090909091,
+          0.9090909090909091
+        ],
+        "delta": 0.6818181818181818,
+        "discordant_p": 0.000274658203125,
+        "equal": 5,
+        "n": 22,
+        "negative": 1,
+        "positive": 16
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.29333333333333333,
+          -0.23166666666666666
+        ],
+        "delta": -0.2625,
+        "discordant_p": 4.3729006267807985e-57,
+        "equal": 767,
+        "n": 1200,
+        "negative": 374,
+        "positive": 59
+      },
+      "rmse": {
+        "ci95": [
+          0.0006876908728022408,
+          0.0010169575955704944
+        ],
+        "delta": 0.0008470364489392198,
+        "equal": 567,
+        "n": 1200,
+        "negative": 119,
+        "positive": 514
+      },
+      "seconds": {
+        "ci95": [
+          4.322485732895834,
+          4.3686617700625
+        ],
+        "delta": 4.3454923899999995,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.29333333333333333,
+          -0.23166666666666666
+        ],
+        "delta": -0.2625,
+        "discordant_p": 4.3729006267807985e-57,
+        "equal": 767,
+        "n": 1200,
+        "negative": 374,
+        "positive": 59
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.5091666666666667,
+          -0.45166666666666666
+        ],
+        "delta": -0.48083333333333333,
+        "discordant_p": 4.043174611952195e-174,
+        "equal": 623,
+        "n": 1200,
+        "negative": 577,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.6747967479674797,
+          0.7886178861788617
+        ],
+        "delta": 0.7317073170731707,
+        "discordant_p": 5.97065358821865e-53,
+        "equal": 64,
+        "n": 246,
+        "negative": 1,
+        "positive": 181
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          -0.42173112338858193,
+          -0.3314917127071823
+        ],
+        "delta": -0.3756906077348066,
+        "discordant_p": 1.297851041752235e-47,
+        "equal": 309,
+        "n": 543,
+        "negative": 219,
+        "positive": 15
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-D_Q-C": {
+      "adequate_ok": {
+        "ci95": [
+          0.051666666666666666,
+          0.095
+        ],
+        "delta": 0.07333333333333333,
+        "discordant_p": 3.599961156920934e-11,
+        "equal": 1020,
+        "n": 1200,
+        "negative": 46,
+        "positive": 134
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          -0.06525911708253358,
+          0.0
+        ],
+        "delta": -0.03262955854126679,
+        "discordant_p": 0.07478815428283364,
+        "equal": 440,
+        "n": 521,
+        "negative": 49,
+        "positive": 32
+      },
+      "branch_ok": {
+        "ci95": [
+          0.03777777777777778,
+          0.1
+        ],
+        "delta": 0.06888888888888889,
+        "discordant_p": 3.3053764732060564e-05,
+        "equal": 395,
+        "n": 450,
+        "negative": 12,
+        "positive": 43
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.03431372549019608,
+          0.03431372549019608
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 192,
+        "n": 204,
+        "negative": 6,
+        "positive": 6
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.02318523651091653,
+          0.0047495115181422
+        ],
+        "delta": -0.009097996388799276,
+        "equal": 74,
+        "n": 225,
+        "negative": 89,
+        "positive": 62
+      },
+      "identified": {
+        "ci95": [
+          -0.0532724505327245,
+          0.030441400304414
+        ],
+        "delta": -0.0106544901065449,
+        "discordant_p": 0.6659330459055764,
+        "equal": 464,
+        "n": 657,
+        "negative": 100,
+        "positive": 93
+      },
+      "insufficient": {
+        "ci95": [
+          -0.045454545454545456,
+          0.3181818181818182
+        ],
+        "delta": 0.13636363636363635,
+        "discordant_p": 0.375,
+        "equal": 17,
+        "n": 22,
+        "negative": 1,
+        "positive": 4
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.045,
+          0.01
+        ],
+        "delta": -0.0175,
+        "discordant_p": 0.2311029759004322,
+        "equal": 921,
+        "n": 1200,
+        "negative": 150,
+        "positive": 129
+      },
+      "rmse": {
+        "ci95": [
+          -0.0014731842628533764,
+          -0.0006102539540767143
+        ],
+        "delta": -0.0010202572780283648,
+        "equal": 627,
+        "n": 1200,
+        "negative": 304,
+        "positive": 269
+      },
+      "seconds": {
+        "ci95": [
+          1.8015365349999999,
+          1.8351947575624998
+        ],
+        "delta": 1.8181597674999996,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.045,
+          0.01
+        ],
+        "delta": -0.0175,
+        "discordant_p": 0.2311029759004322,
+        "equal": 921,
+        "n": 1200,
+        "negative": 150,
+        "positive": 129
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.0033333333333333335,
+          0.029166666666666667
+        ],
+        "delta": 0.0125,
+        "discordant_p": 0.1674443344120586,
+        "equal": 1097,
+        "n": 1200,
+        "negative": 44,
+        "positive": 59
+      },
+      "unsupported": {
+        "ci95": [
+          -0.06097560975609756,
+          0.06910569105691057
+        ],
+        "delta": 0.0040650406504065045,
+        "discordant_p": 1.0,
+        "equal": 177,
+        "n": 246,
+        "negative": 34,
+        "positive": 35
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.06261510128913444,
+          0.1731123388581952
+        ],
+        "delta": 0.11786372007366483,
+        "discordant_p": 4.013754744072749e-05,
+        "equal": 305,
+        "n": 543,
+        "negative": 87,
+        "positive": 151
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-D_Q-D0": {
+      "adequate_ok": {
+        "ci95": [
+          0.0,
+          0.004166666666666667
+        ],
+        "delta": 0.0016666666666666668,
+        "discordant_p": 0.5,
+        "equal": 1198,
+        "n": 1200,
+        "negative": 0,
+        "positive": 2
+      },
+      "alarm": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 343,
+        "n": 343,
+        "negative": 0,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          -0.08061420345489444,
+          -0.04030710172744722
+        ],
+        "delta": -0.05950095969289827,
+        "discordant_p": 9.313225746154785e-10,
+        "equal": 490,
+        "n": 521,
+        "negative": 31,
+        "positive": 0
+      },
+      "branch_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 204,
+        "n": 204,
+        "negative": 0,
+        "positive": 0
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.005746220615116376,
+          0.010168077447258072
+        ],
+        "delta": 0.002302106349527015,
+        "equal": 164,
+        "n": 225,
+        "negative": 38,
+        "positive": 23
+      },
+      "identified": {
+        "ci95": [
+          0.0273972602739726,
+          0.0593607305936073
+        ],
+        "delta": 0.0426179604261796,
+        "discordant_p": 7.450580596923828e-09,
+        "equal": 629,
+        "n": 657,
+        "negative": 0,
+        "positive": 28
+      },
+      "insufficient": {
+        "ci95": [
+          -0.13636363636363635,
+          0.0
+        ],
+        "delta": -0.045454545454545456,
+        "discordant_p": 1.0,
+        "equal": 21,
+        "n": 22,
+        "negative": 1,
+        "positive": 0
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.015833333333333335,
+          0.009166666666666667
+        ],
+        "delta": -0.0033333333333333335,
+        "discordant_p": 0.6988834276200058,
+        "equal": 1140,
+        "n": 1200,
+        "negative": 32,
+        "positive": 28
+      },
+      "rmse": {
+        "ci95": [
+          -0.0004897839682627684,
+          -0.00012464915711083607
+        ],
+        "delta": -0.000279815531900768,
+        "equal": 1035,
+        "n": 1200,
+        "negative": 115,
+        "positive": 50
+      },
+      "seconds": {
+        "ci95": [
+          0.9189853228333333,
+          0.930549221625
+        ],
+        "delta": 0.9246687091666667,
+        "equal": 0,
+        "n": 1200,
+        "negative": 0,
+        "positive": 1200
+      },
+      "set_exact": {
+        "ci95": [
+          -0.015833333333333335,
+          0.009166666666666667
+        ],
+        "delta": -0.0033333333333333335,
+        "discordant_p": 0.6988834276200058,
+        "equal": 1140,
+        "n": 1200,
+        "negative": 32,
+        "positive": 28
+      },
+      "shape_ok": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      },
+      "unsupported": {
+        "ci95": [
+          0.0,
+          0.012195121951219513
+        ],
+        "delta": 0.0040650406504065045,
+        "discordant_p": 1.0,
+        "equal": 245,
+        "n": 246,
+        "negative": 0,
+        "positive": 1
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.21178637200736647,
+          0.285451197053407
+        ],
+        "delta": 0.24861878453038674,
+        "discordant_p": 4.591774807899561e-41,
+        "equal": 408,
+        "n": 543,
+        "negative": 0,
+        "positive": 135
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    },
+    "Q-E_Q-B": {
+      "adequate_ok": {
+        "ci95": [
+          0.0008333333333333334,
+          0.019166666666666665
+        ],
+        "delta": 0.01,
+        "discordant_p": 0.05761267291381955,
+        "equal": 1166,
+        "n": 1200,
+        "negative": 11,
+        "positive": 23
+      },
+      "alarm": {
+        "ci95": [
+          -0.03206997084548105,
+          -0.0058309037900874635
+        ],
+        "delta": -0.01749271137026239,
+        "discordant_p": 0.03125,
+        "equal": 337,
+        "n": 343,
+        "negative": 6,
+        "positive": 0
+      },
+      "ambiguous": {
+        "ci95": [
+          -0.003838771593090211,
+          0.009596928982725527
+        ],
+        "delta": 0.0019193857965451055,
+        "discordant_p": 1.0,
+        "equal": 518,
+        "n": 521,
+        "negative": 1,
+        "positive": 2
+      },
+      "branch_ok": {
+        "ci95": [
+          -0.0044444444444444444,
+          0.022222222222222223
+        ],
+        "delta": 0.008888888888888889,
+        "discordant_p": 0.34375,
+        "equal": 440,
+        "n": 450,
+        "negative": 3,
+        "positive": 7
+      },
+      "brier": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 450,
+        "n": 450,
+        "negative": 0,
+        "positive": 0
+      },
+      "direction_correct": {
+        "ci95": [
+          -0.00980392156862745,
+          0.049019607843137254
+        ],
+        "delta": 0.0196078431372549,
+        "discordant_p": 0.34375,
+        "equal": 194,
+        "n": 204,
+        "negative": 3,
+        "positive": 7
+      },
+      "field_rmse": {
+        "ci95": [
+          -0.000985920839098929,
+          0.010450187915653893
+        ],
+        "delta": 0.004368640827430563,
+        "equal": 188,
+        "n": 225,
+        "negative": 17,
+        "positive": 20
+      },
+      "identified": {
+        "ci95": [
+          -0.0213089802130898,
+          0.0273972602739726
+        ],
+        "delta": 0.0030441400304414,
+        "discordant_p": 0.9006532462520334,
+        "equal": 593,
+        "n": 657,
+        "negative": 31,
+        "positive": 33
+      },
+      "insufficient": {
+        "ci95": [
+          -0.09090909090909091,
+          0.18181818181818182
+        ],
+        "delta": 0.045454545454545456,
+        "discordant_p": 1.0,
+        "equal": 19,
+        "n": 22,
+        "negative": 1,
+        "positive": 2
+      },
+      "mechanism_ok": {
+        "ci95": [
+          -0.01,
+          0.016666666666666666
+        ],
+        "delta": 0.0033333333333333335,
+        "discordant_p": 0.7202027723528612,
+        "equal": 1130,
+        "n": 1200,
+        "negative": 33,
+        "positive": 37
+      },
+      "rmse": {
+        "ci95": [
+          -0.00023193499697297964,
+          0.0005604942733521138
+        ],
+        "delta": 0.00015455113992087844,
+        "equal": 1018,
+        "n": 1200,
+        "negative": 101,
+        "positive": 81
+      },
+      "seconds": {
+        "ci95": [
+          0.9012600191458334,
+          0.9241438853541667
+        ],
+        "delta": 0.9128230858333334,
+        "equal": 0,
+        "n": 1200,
+        "negative": 2,
+        "positive": 1198
+      },
+      "set_exact": {
+        "ci95": [
+          -0.01,
+          0.016666666666666666
+        ],
+        "delta": 0.0033333333333333335,
+        "discordant_p": 0.7202027723528612,
+        "equal": 1130,
+        "n": 1200,
+        "negative": 33,
+        "positive": 37
+      },
+      "shape_ok": {
+        "ci95": [
+          -0.004166666666666667,
+          0.016666666666666666
+        ],
+        "delta": 0.006666666666666667,
+        "discordant_p": 0.27995623852893914,
+        "equal": 1158,
+        "n": 1200,
+        "negative": 17,
+        "positive": 25
+      },
+      "unsupported": {
+        "ci95": [
+          -0.10975609756097561,
+          0.016260162601626018
+        ],
+        "delta": -0.04878048780487805,
+        "discordant_p": 0.16188140552559763,
+        "equal": 184,
+        "n": 246,
+        "negative": 37,
+        "positive": 25
+      },
+      "unsupported_mechanism": {
+        "ci95": [
+          0.001841620626151013,
+          0.058931860036832415
+        ],
+        "delta": 0.029465930018416207,
+        "discordant_p": 0.05589722669971112,
+        "equal": 481,
+        "n": 543,
+        "negative": 23,
+        "positive": 39
+      },
+      "valid": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "discordant_p": 1.0,
+        "equal": 1200,
+        "n": 1200,
+        "negative": 0,
+        "positive": 0
+      }
+    }
+  },
+  "primary": {
+    "bridge_interaction": {
+      "ci95": [
+        -0.34110787172011664,
+        -0.239067055393586
+      ],
+      "delta": -0.2886297376093295,
+      "discordant_p": 6.612717750057298e-26,
+      "equal": 236,
+      "excludes_zero": true,
+      "n": 343,
+      "negative": 103,
+      "positive": 4,
+      "simultaneous": [
+        -0.35276967930029157,
+        -0.22448979591836735
+      ]
+    },
+    "bridge_q": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0,
+      "discordant_p": 1.0,
+      "equal": 343,
+      "excludes_zero": false,
+      "n": 343,
+      "negative": 0,
+      "positive": 0,
+      "simultaneous": [
+        0.0,
+        0.0
+      ]
+    },
+    "bridge_rule": {
+      "ci95": [
+        0.239067055393586,
+        0.34110787172011664
+      ],
+      "delta": 0.2886297376093295,
+      "discordant_p": 6.612717750057298e-26,
+      "equal": 236,
+      "n": 343,
+      "negative": 4,
+      "positive": 103
+    },
+    "evidence_echo": {
+      "ci95": [
+        0.023333333333333334,
+        0.08666666666666667
+      ],
+      "delta": 0.055,
+      "discordant_p": 0.0007799697295312523,
+      "equal": 824,
+      "excludes_zero": true,
+      "n": 1200,
+      "negative": 155,
+      "positive": 221,
+      "simultaneous": [
+        0.015833333333333335,
+        0.09583333333333334
+      ]
+    },
+    "observation": {
+      "ci95": [
+        0.119533527696793,
+        0.17055393586005832
+      ],
+      "delta": 0.14431486880466474,
+      "equal": 236,
+      "n": 343,
+      "negative": 4,
+      "positive": 103
+    },
+    "terminal": {
+      "ci95": [
+        -0.8483965014577259,
+        -0.793002915451895
+      ],
+      "delta": -0.8206997084548106,
+      "equal": 8,
+      "n": 343,
+      "negative": 335,
+      "positive": 0
+    },
+    "tool_rule": {
+      "ci95": [
+        -0.29333333333333333,
+        -0.23166666666666666
+      ],
+      "delta": -0.2625,
+      "discordant_p": 4.3729006267807985e-57,
+      "equal": 767,
+      "excludes_zero": true,
+      "n": 1200,
+      "negative": 374,
+      "positive": 59,
+      "simultaneous": [
+        -0.3025,
+        -0.22333333333333333
+      ]
+    }
+  }
+}
