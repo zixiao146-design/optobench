@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "development": 2000,
+    "pilot": 80,
+    "sealed": 5000
+  },
+  "engine": {
+    "disjoint_test_coordinates": 97,
+    "grid_points": 2001,
+    "max_forward_plus_backward_power": 0.9999393047357622,
+    "max_independent_field_diff": 8.038620870235299e-14,
+    "max_swapped_power_diff": 3.9968028886505635e-15
+  },
+  "explicit_seeds": {
+    "development": 7683204543,
+    "pilot": 51874294571
+  },
+  "frozen": {
+    "analysis.py": "4825f0aefd0cbeff0bf0802063ae080b3734ece65080a5cdf817b83197fcfb39",
+    "experiment.py": "87500cd3ef8da28c750a44d8607d67c1c6d5b686848e6d07523043f8a4e267a4",
+    "matrix.py": "2235a550316bdef98f2f44b8edf7a499b53effceac0c6c6c00db32b2838d2c01",
+    "preregistration.md": "692915f2e26e65ffcb8e3c37d7f6af8fdac7b1a0f41bafdaf4459ad521cade76",
+    "reader.py": "a52864a2089a9c0b2affcdfbd8b61db1b26f4eeccbd5528732f128e11cc182fd",
+    "refit.py": "41c7cfe6ab5fb61ad7739df41e4d8c4279aa6e251f6bcb24f408b7d4661dacb5",
+    "results/development.csv.gz": "ae20399d29e6ee2adb403e9e2453a816326414bb4a044a8db12a1ac13d4856b4",
+    "sampling.py": "43249a6d080e9294eb7baa2bd0d3a11eaa9357a7f9e387a90aeeaf80a4e6d55d",
+    "simulation.py": "3ae52384b79ca4462648ae0cc6fcfa52b9ca5da37b6d0f1e78be4ebf505dc841"
+  },
+  "seed_sha256": "6cf3bb1e57edc02a9a0077e885d2590c6f5b8ba918a8406beca49d49166e1a8c"
+}
