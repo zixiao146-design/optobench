@@ -5,3 +5,7 @@
 ## 12 月 12 日 23:30 起 · 来源
 
 原树 b320efc 与冻结 2d3fcc6 的 git merge-base --is-ancestor 退出 0。创建 optobench-r31-offline-audit 独立工作树。原树未跟踪 figures.zip 保留。offline -m "$P.independent" --out "$T/independent.json" 和 cmp 均为 0，原清单 94/94 相符。正式目录 33960 个账本文件，5480 个封存和 2000 个开发分片各配摘要。未发现文件级阻塞，尚未作行级归因。下一条命令为 git add -- evaluations/microring_r31_audit 并提交分析口径，随后实现并运行 offline -m "$M" --public-only --out "$T/public"。
+
+## 23:40 · 公开配对
+
+口径提交 7641ed5。offline -m "$M" --public-only --out "$T/public" 退出 0，12 份表。核对 86000 开发、219480 封存数值行及 17800 评分行，分组与排程哈希一致。1200 主组无重漏，480 压力另列。C 对固定背散射独对 208 比 175。开发众数单模加背散射命中 458，C 命中 391。原文“列出”需区分严格二元和包含三选。无阻塞。下一条命令为 offline -m "$M" --state "$S" --out "$T/full"，先以只读分片调试分解。
