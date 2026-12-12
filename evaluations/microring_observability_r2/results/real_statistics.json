@@ -1,0 +1,4398 @@
+{
+  "schemes": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "pool",
+    "M7"
+  ],
+  "clustered_column_order": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "pool",
+    "M7",
+    "M1-M0",
+    "M2-M0",
+    "M3-M0",
+    "M4-M0"
+  ],
+  "paired_cells": "both, method only, M0 only, neither",
+  "test": "retrospective paired team bootstrap, 10000 draws",
+  "seed": 64312,
+  "pattern": "M7,pool,M5-all,M0",
+  "statuses": {
+    "ok": 94514,
+    "short": 9422,
+    "insufficient_wings": 406
+  },
+  "exclusions": {
+    "duplicate of published local window": 3,
+    "incomplete acquisition edge": 6,
+    "与图 3d 共振重合": 3,
+    "原始采集覆盖不足": 96,
+    "元数据审计探针所在区块": 1,
+    "与开发用 Fig. 4d 频段重叠": 2,
+    "invalid visible normalization": 1
+  },
+  "wang49": {
+    "left_mhz": -278.5859957039356,
+    "right_mhz": -3.9269729554653168,
+    "separation_mhz": 274.6590227484703,
+    "max_gap_mhz": 145.3500099480152,
+    "rise_sigma": 5.261027923917421,
+    "n": 49,
+    "removed_indices": [
+      4,
+      6,
+      7,
+      14,
+      15,
+      41,
+      42,
+      44
+    ]
+  },
+  "cohorts": {
+    "Wang": {
+      "total": 208,
+      "common_49": 208,
+      "patterns": {
+        "0000": 189,
+        "0001": 3,
+        "0100": 5,
+        "0110": 2,
+        "0111": 1,
+        "1000": 2,
+        "1100": 3,
+        "1110": 2,
+        "1111": 1
+      },
+      "dense_yes": {
+        "n": 8,
+        "counts": [
+          1,
+          2,
+          3,
+          1,
+          3,
+          3,
+          6,
+          8
+        ],
+        "same_pair_neighborhood": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          5,
+          8
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            1,
+            0,
+            0,
+            7
+          ],
+          "M1": [
+            1,
+            1,
+            0,
+            6
+          ],
+          "M2": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "M3": [
+            0,
+            1,
+            1,
+            6
+          ],
+          "M4": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "M5": [
+            1,
+            2,
+            0,
+            5
+          ],
+          "pool": [
+            1,
+            5,
+            0,
+            2
+          ],
+          "M7": [
+            1,
+            7,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 8
+          },
+          "mean": [
+            0.125,
+            0.25,
+            0.375,
+            0.125,
+            0.375,
+            0.375,
+            0.75,
+            1.0,
+            0.125,
+            0.25,
+            0.0,
+            0.25
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "dense_no": {
+        "n": 200,
+        "counts": [
+          4,
+          11,
+          7,
+          7,
+          7,
+          3,
+          8,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            4,
+            0,
+            0,
+            196
+          ],
+          "M1": [
+            0,
+            11,
+            4,
+            185
+          ],
+          "M2": [
+            1,
+            6,
+            3,
+            190
+          ],
+          "M3": [
+            1,
+            6,
+            3,
+            190
+          ],
+          "M4": [
+            0,
+            7,
+            4,
+            189
+          ],
+          "M5": [
+            1,
+            2,
+            3,
+            194
+          ],
+          "pool": [
+            1,
+            7,
+            3,
+            189
+          ],
+          "M7": [
+            0,
+            0,
+            4,
+            196
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 200
+          },
+          "mean": [
+            0.02,
+            0.055,
+            0.035,
+            0.035,
+            0.035,
+            0.015,
+            0.04,
+            0.0,
+            0.035,
+            0.015,
+            0.015,
+            0.015
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            208,
+            4.058481782674789
+          ],
+          "power_min_error": [
+            208,
+            0.008040858876865759
+          ],
+          "width_mhz_error": [
+            208,
+            84.49081538435574
+          ],
+          "separation_mhz_error": [
+            1,
+            88.79400569200521
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.05360285705005244
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            208,
+            6.3785456866025925
+          ],
+          "power_min_error": [
+            208,
+            0.015547728455537257
+          ],
+          "width_mhz_error": [
+            208,
+            8.64287509318666
+          ],
+          "separation_mhz_error": [
+            2,
+            63.33773936331269
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.10347304761177209
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            208,
+            4.1282059997320175
+          ],
+          "power_min_error": [
+            208,
+            0.007952317713273926
+          ],
+          "width_mhz_error": [
+            208,
+            4.969233231525706
+          ],
+          "separation_mhz_error": [
+            3,
+            36.76413094997406
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.07197049072315534
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            208,
+            4.141404777765274
+          ],
+          "power_min_error": [
+            208,
+            0.008090376623801576
+          ],
+          "width_mhz_error": [
+            208,
+            5.9515884673548385
+          ],
+          "separation_mhz_error": [
+            1,
+            11.542840361595154
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.07778172576060123
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            208,
+            4.079391822218895
+          ],
+          "power_min_error": [
+            208,
+            0.007696094944417087
+          ],
+          "width_mhz_error": [
+            208,
+            7.134268938444421
+          ],
+          "separation_mhz_error": [
+            3,
+            23.720872551202774
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.08180849926726233
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            208,
+            0.0
+          ],
+          "power_min_error": [
+            208,
+            0.0
+          ],
+          "width_mhz_error": [
+            208,
+            75.4983975187622
+          ],
+          "separation_mhz_error": [
+            3,
+            144.261995613575
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.013415033644572562
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            208,
+            0.0
+          ],
+          "power_min_error": [
+            208,
+            0.0
+          ],
+          "width_mhz_error": [
+            208,
+            0.2725042303322027
+          ],
+          "separation_mhz_error": [
+            6,
+            2.5048103034496307
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.013454029562699584
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            208,
+            0.0
+          ],
+          "power_min_error": [
+            208,
+            0.0
+          ],
+          "width_mhz_error": [
+            208,
+            0.0
+          ],
+          "separation_mhz_error": [
+            8,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            208,
+            0.01319873384842789
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 9,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 85,
+          "valid": 10192,
+          "attempts": 10192
+        },
+        "adjacent": {
+          "windows_with_any_flip": 20,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 160,
+          "valid": 19710,
+          "attempts": 19710
+        },
+        "grid": {
+          "windows_with_any_flip": 14,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 19,
+          "valid": 416,
+          "attempts": 416
+        },
+        "center": {
+          "windows_with_any_flip": 16,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 29,
+          "valid": 832,
+          "attempts": 832
+        },
+        "axis": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 2,
+          "valid": 2496,
+          "attempts": 2496
+        },
+        "random_missing": {
+          "windows_with_any_flip": 13,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 35,
+          "valid": 2496,
+          "attempts": 2496
+        },
+        "quantization": {
+          "windows_with_any_flip": 5,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 20,
+          "valid": 2496,
+          "attempts": 2496
+        },
+        "noise": {
+          "windows_with_any_flip": 23,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 64,
+          "valid": 2496,
+          "attempts": 2496
+        },
+        "coarsen": {
+          "windows_with_any_flip": 8,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 8,
+          "valid": 416,
+          "attempts": 416
+        },
+        "wings": {
+          "windows_with_any_flip": 21,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 21,
+          "valid": 416,
+          "attempts": 416
+        },
+        "block_missing": {
+          "windows_with_any_flip": 20,
+          "windows_tested": 208,
+          "windows_not_tested": 0,
+          "flipped": 114,
+          "valid": 9776,
+          "attempts": 9776
+        }
+      }
+    },
+    "all": {
+      "total": 3598,
+      "common_49": 3145,
+      "patterns": {
+        "0000": 2247,
+        "0001": 13,
+        "0100": 5,
+        "0110": 4,
+        "0111": 2,
+        "1000": 4,
+        "1100": 85,
+        "1101": 3,
+        "1110": 606,
+        "1111": 176
+      },
+      "dense_yes": {
+        "n": 874,
+        "counts": [
+          179,
+          273,
+          296,
+          298,
+          267,
+          782,
+          870,
+          874
+        ],
+        "same_pair_neighborhood": [
+          30,
+          76,
+          77,
+          76,
+          82,
+          466,
+          862,
+          874
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            179,
+            0,
+            0,
+            695
+          ],
+          "M1": [
+            117,
+            156,
+            62,
+            539
+          ],
+          "M2": [
+            82,
+            214,
+            97,
+            481
+          ],
+          "M3": [
+            92,
+            206,
+            87,
+            489
+          ],
+          "M4": [
+            107,
+            160,
+            72,
+            535
+          ],
+          "M5": [
+            176,
+            606,
+            3,
+            89
+          ],
+          "pool": [
+            179,
+            691,
+            0,
+            4
+          ],
+          "M7": [
+            179,
+            695,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 7,
+            "chip_groups": 12,
+            "devices": 18,
+            "centers": 855
+          },
+          "mean": [
+            0.1681491209121011,
+            0.4226241389412908,
+            0.591886178693089,
+            0.4940932325311077,
+            0.6028465255149679,
+            0.5013409198386315,
+            0.9571428571428572,
+            1.0,
+            0.2544750180291897,
+            0.42373705778098786,
+            0.3259441116190066,
+            0.43469740460286677
+          ],
+          "lower": [
+            0.03945952007176497,
+            0.22318802521008405,
+            0.41326576647142377,
+            0.23623258827340463,
+            0.3190071266601879,
+            0.28534585171064764,
+            0.8857142857142858,
+            1.0,
+            0.04093181949977794,
+            0.14597776610644259,
+            0.04022982590472086,
+            0.16899362309026175
+          ],
+          "upper": [
+            0.31095063025210085,
+            0.6428571428571429,
+            0.7857142857142857,
+            0.7657212885154061,
+            0.8571428571428571,
+            0.7176864495798319,
+            0.9976190476190476,
+            1.0,
+            0.5394277491216267,
+            0.733703168767507,
+            0.6336865836078022,
+            0.7361154718297576
+          ]
+        }
+      },
+      "dense_no": {
+        "n": 2271,
+        "counts": [
+          15,
+          32,
+          29,
+          23,
+          73,
+          6,
+          11,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            15,
+            0,
+            0,
+            2256
+          ],
+          "M1": [
+            3,
+            29,
+            12,
+            2227
+          ],
+          "M2": [
+            3,
+            26,
+            12,
+            2230
+          ],
+          "M3": [
+            3,
+            20,
+            12,
+            2236
+          ],
+          "M4": [
+            3,
+            70,
+            12,
+            2186
+          ],
+          "M5": [
+            2,
+            4,
+            13,
+            2252
+          ],
+          "pool": [
+            2,
+            9,
+            13,
+            2247
+          ],
+          "M7": [
+            0,
+            0,
+            15,
+            2256
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 6,
+            "chip_groups": 12,
+            "devices": 20,
+            "centers": 2241
+          },
+          "mean": [
+            0.002692020879940343,
+            0.010629392373230498,
+            0.011977126161878066,
+            0.04082300427044896,
+            0.015313073424283586,
+            0.001529642058165548,
+            0.0036129753914988815,
+            0.0,
+            0.007937371493290156,
+            0.009285105281937723,
+            0.03813098339050862,
+            0.012621052544343245
+          ],
+          "lower": [
+            0.0,
+            0.0025738368176749433,
+            0.0023160374535972626,
+            0.004031506338553318,
+            0.006388888888888888,
+            0.0,
+            0.0,
+            0.0,
+            0.0016097090365383875,
+            0.0010233029481879277,
+            0.0008221476510067112,
+            0.004311103771526073
+          ],
+          "upper": [
+            0.006025354213273677,
+            0.019240626194628612,
+            0.024707996323968324,
+            0.10638888888888891,
+            0.023935280967335732,
+            0.004029642058165548,
+            0.010279642058165549,
+            0.0,
+            0.01463251697502096,
+            0.023149370786930593,
+            0.10438657623167193,
+            0.020519882866464268
+          ]
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            3145,
+            8.211006969213482
+          ],
+          "power_min_error": [
+            3145,
+            0.005570349378348577
+          ],
+          "width_mhz_error": [
+            3081,
+            76.41770234473071
+          ],
+          "separation_mhz_error": [
+            179,
+            70.35035416483886
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.12455916252280322
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            3145,
+            11.167080134153366
+          ],
+          "power_min_error": [
+            3145,
+            0.008130081300812997
+          ],
+          "width_mhz_error": [
+            3077,
+            17.710555186259437
+          ],
+          "separation_mhz_error": [
+            273,
+            174.59973484277725
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.24879486585285931
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            3145,
+            6.760185807943343
+          ],
+          "power_min_error": [
+            3145,
+            0.00507557652398373
+          ],
+          "width_mhz_error": [
+            3077,
+            12.03863836079563
+          ],
+          "separation_mhz_error": [
+            296,
+            83.39585567372797
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.1657747354209675
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            3145,
+            7.319314897060394
+          ],
+          "power_min_error": [
+            3145,
+            0.005404764046104571
+          ],
+          "width_mhz_error": [
+            3073,
+            11.476686293156119
+          ],
+          "separation_mhz_error": [
+            298,
+            94.21681331585599
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.1904881982542757
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            3145,
+            6.272648125886917
+          ],
+          "power_min_error": [
+            3145,
+            0.0019501202574158535
+          ],
+          "width_mhz_error": [
+            3071,
+            11.48730468864624
+          ],
+          "separation_mhz_error": [
+            267,
+            166.065278875
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.19127311046746054
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            3145,
+            0.0
+          ],
+          "power_min_error": [
+            3145,
+            0.0
+          ],
+          "width_mhz_error": [
+            3124,
+            9.96376025372491
+          ],
+          "separation_mhz_error": [
+            782,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.006469099495086837
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            3145,
+            0.0
+          ],
+          "power_min_error": [
+            3145,
+            0.0
+          ],
+          "width_mhz_error": [
+            3128,
+            0.0
+          ],
+          "separation_mhz_error": [
+            870,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.006493992240440704
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            3145,
+            0.0
+          ],
+          "power_min_error": [
+            3145,
+            0.0
+          ],
+          "width_mhz_error": [
+            3128,
+            0.0
+          ],
+          "separation_mhz_error": [
+            874,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            3128,
+            0.006387665128884495
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 210,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 1841,
+          "valid": 172096,
+          "attempts": 172096
+        },
+        "adjacent": {
+          "windows_with_any_flip": 240,
+          "windows_tested": 3078,
+          "windows_not_tested": 520,
+          "flipped": 1191,
+          "valid": 292213,
+          "attempts": 292213
+        },
+        "grid": {
+          "windows_with_any_flip": 227,
+          "windows_tested": 3046,
+          "windows_not_tested": 552,
+          "flipped": 290,
+          "valid": 6092,
+          "attempts": 6092
+        },
+        "center": {
+          "windows_with_any_flip": 270,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 448,
+          "valid": 14392,
+          "attempts": 14392
+        },
+        "axis": {
+          "windows_with_any_flip": 5,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 8,
+          "valid": 43176,
+          "attempts": 43176
+        },
+        "random_missing": {
+          "windows_with_any_flip": 269,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 823,
+          "valid": 43176,
+          "attempts": 43176
+        },
+        "quantization": {
+          "windows_with_any_flip": 173,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 1642,
+          "valid": 43176,
+          "attempts": 43176
+        },
+        "noise": {
+          "windows_with_any_flip": 249,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 705,
+          "valid": 43176,
+          "attempts": 43176
+        },
+        "coarsen": {
+          "windows_with_any_flip": 431,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 509,
+          "valid": 7196,
+          "attempts": 7196
+        },
+        "wings": {
+          "windows_with_any_flip": 163,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 163,
+          "valid": 7196,
+          "attempts": 7196
+        },
+        "block_missing": {
+          "windows_with_any_flip": 453,
+          "windows_tested": 3598,
+          "windows_not_tested": 0,
+          "flipped": 3245,
+          "valid": 164900,
+          "attempts": 164900
+        }
+      }
+    },
+    "viewer": {
+      "total": 524,
+      "common_49": 524,
+      "patterns": {
+        "0000": 413,
+        "0001": 3,
+        "0100": 5,
+        "0110": 2,
+        "0111": 1,
+        "1000": 3,
+        "1100": 46,
+        "1101": 3,
+        "1110": 17,
+        "1111": 31
+      },
+      "dense_yes": {
+        "n": 100,
+        "counts": [
+          34,
+          70,
+          70,
+          69,
+          73,
+          48,
+          97,
+          100
+        ],
+        "same_pair_neighborhood": [
+          19,
+          58,
+          55,
+          55,
+          58,
+          35,
+          93,
+          100
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            34,
+            0,
+            0,
+            66
+          ],
+          "M1": [
+            29,
+            41,
+            5,
+            25
+          ],
+          "M2": [
+            27,
+            43,
+            7,
+            23
+          ],
+          "M3": [
+            30,
+            39,
+            4,
+            27
+          ],
+          "M4": [
+            28,
+            45,
+            6,
+            21
+          ],
+          "M5": [
+            31,
+            17,
+            3,
+            49
+          ],
+          "pool": [
+            34,
+            63,
+            0,
+            3
+          ],
+          "M7": [
+            34,
+            66,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 6,
+            "chip_groups": 10,
+            "devices": 13,
+            "centers": 100
+          },
+          "mean": [
+            0.13164016318778224,
+            0.4357961703199799,
+            0.6341223811461907,
+            0.4988630637440161,
+            0.5652210884353742,
+            0.4246247359342597,
+            0.9527777777777778,
+            1.0,
+            0.3041560071321976,
+            0.5024822179584084,
+            0.3672229005562339,
+            0.4335809252475919
+          ],
+          "lower": [
+            0.020833333333333332,
+            0.20833333333333334,
+            0.4398148148148148,
+            0.19441602103804484,
+            0.2916666666666667,
+            0.2301802914898153,
+            0.8694444444444445,
+            1.0,
+            0.05415600713219761,
+            0.2132977692501502,
+            0.033889567222900555,
+            0.12339574006240672
+          ],
+          "upper": [
+            0.24305555555555555,
+            0.6996850592088687,
+            0.8333333333333334,
+            0.8113630637440162,
+            0.8360544217687075,
+            0.5624999999999999,
+            1.0,
+            1.0,
+            0.6166560071321976,
+            0.8333333333333334,
+            0.7005562338895673,
+            0.7483957400624067
+          ]
+        }
+      },
+      "dense_no": {
+        "n": 424,
+        "counts": [
+          4,
+          14,
+          10,
+          8,
+          12,
+          3,
+          8,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            4,
+            0,
+            0,
+            420
+          ],
+          "M1": [
+            0,
+            14,
+            4,
+            406
+          ],
+          "M2": [
+            1,
+            9,
+            3,
+            411
+          ],
+          "M3": [
+            1,
+            7,
+            3,
+            413
+          ],
+          "M4": [
+            0,
+            12,
+            4,
+            408
+          ],
+          "M5": [
+            1,
+            2,
+            3,
+            418
+          ],
+          "pool": [
+            1,
+            7,
+            3,
+            413
+          ],
+          "M7": [
+            0,
+            0,
+            4,
+            420
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 6,
+            "chip_groups": 12,
+            "devices": 20,
+            "centers": 424
+          },
+          "mean": [
+            0.0016666666666666668,
+            0.006478251507321275,
+            0.01821597760551249,
+            0.036250000000000004,
+            0.009783950617283951,
+            0.00125,
+            0.0033333333333333335,
+            0.0,
+            0.004811584840654608,
+            0.01654931093884582,
+            0.034583333333333334,
+            0.008117283950617284
+          ],
+          "lower": [
+            0.0,
+            0.000925925925925926,
+            0.0014534883720930232,
+            0.0,
+            0.002916666666666667,
+            0.0,
+            0.0,
+            0.0,
+            0.000925925925925926,
+            0.0014104220499569335,
+            0.0,
+            0.00125
+          ],
+          "upper": [
+            0.005,
+            0.015601851851851851,
+            0.04506782945736434,
+            0.10291666666666667,
+            0.01712962962962963,
+            0.00375,
+            0.01,
+            0.0,
+            0.010601851851851854,
+            0.04384259259259258,
+            0.10125,
+            0.01506365740740738
+          ]
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            524,
+            4.213623583316796
+          ],
+          "power_min_error": [
+            524,
+            0.006105955274876285
+          ],
+          "width_mhz_error": [
+            517,
+            83.55946089114803
+          ],
+          "separation_mhz_error": [
+            34,
+            66.59855587780478
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.08780571468293837
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            524,
+            6.8355229794979095
+          ],
+          "power_min_error": [
+            524,
+            0.010824254433628711
+          ],
+          "width_mhz_error": [
+            519,
+            5.942753675408994
+          ],
+          "separation_mhz_error": [
+            70,
+            12.118466794490814
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.17563006893385602
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            524,
+            3.9406932890415196
+          ],
+          "power_min_error": [
+            524,
+            0.003927458483383021
+          ],
+          "width_mhz_error": [
+            519,
+            3.2555446049996988
+          ],
+          "separation_mhz_error": [
+            70,
+            6.434950649738312
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.12001750813248324
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            524,
+            3.986451789736746
+          ],
+          "power_min_error": [
+            524,
+            0.004837069472039917
+          ],
+          "width_mhz_error": [
+            519,
+            3.3644603157821393
+          ],
+          "separation_mhz_error": [
+            69,
+            7.411972254514723
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.13377987586633697
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            524,
+            2.90348732471466
+          ],
+          "power_min_error": [
+            524,
+            0.001955036081213307
+          ],
+          "width_mhz_error": [
+            519,
+            4.131670554972487
+          ],
+          "separation_mhz_error": [
+            73,
+            6.661682426929502
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.13518402318246675
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            524,
+            0.0
+          ],
+          "power_min_error": [
+            524,
+            0.0
+          ],
+          "width_mhz_error": [
+            518,
+            68.87489595069908
+          ],
+          "separation_mhz_error": [
+            48,
+            32.14749191701413
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.013356057855040312
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            524,
+            0.0
+          ],
+          "power_min_error": [
+            524,
+            0.0
+          ],
+          "width_mhz_error": [
+            519,
+            0.0009058117865947679
+          ],
+          "separation_mhz_error": [
+            97,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.013450026526663997
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            524,
+            0.0
+          ],
+          "power_min_error": [
+            524,
+            0.0
+          ],
+          "width_mhz_error": [
+            519,
+            0.0
+          ],
+          "separation_mhz_error": [
+            100,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            519,
+            0.013191265810178687
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 29,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 261,
+          "valid": 25676,
+          "attempts": 25676
+        },
+        "adjacent": {
+          "windows_with_any_flip": 43,
+          "windows_tested": 523,
+          "windows_not_tested": 1,
+          "flipped": 248,
+          "valid": 49780,
+          "attempts": 49780
+        },
+        "grid": {
+          "windows_with_any_flip": 44,
+          "windows_tested": 519,
+          "windows_not_tested": 5,
+          "flipped": 53,
+          "valid": 1038,
+          "attempts": 1038
+        },
+        "center": {
+          "windows_with_any_flip": 38,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 69,
+          "valid": 2096,
+          "attempts": 2096
+        },
+        "axis": {
+          "windows_with_any_flip": 2,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 3,
+          "valid": 6288,
+          "attempts": 6288
+        },
+        "random_missing": {
+          "windows_with_any_flip": 33,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 100,
+          "valid": 6288,
+          "attempts": 6288
+        },
+        "quantization": {
+          "windows_with_any_flip": 36,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 265,
+          "valid": 6288,
+          "attempts": 6288
+        },
+        "noise": {
+          "windows_with_any_flip": 41,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 143,
+          "valid": 6288,
+          "attempts": 6288
+        },
+        "coarsen": {
+          "windows_with_any_flip": 88,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 112,
+          "valid": 1048,
+          "attempts": 1048
+        },
+        "wings": {
+          "windows_with_any_flip": 31,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 31,
+          "valid": 1048,
+          "attempts": 1048
+        },
+        "block_missing": {
+          "windows_with_any_flip": 71,
+          "windows_tested": 524,
+          "windows_not_tested": 0,
+          "flipped": 446,
+          "valid": 24628,
+          "attempts": 24628
+        }
+      }
+    },
+    "publication": {
+      "total": 8,
+      "common_49": 8,
+      "patterns": {
+        "0000": 5,
+        "1100": 1,
+        "1110": 1,
+        "1111": 1
+      },
+      "dense_yes": {
+        "n": 3,
+        "counts": [
+          1,
+          1,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3
+        ],
+        "same_pair_neighborhood": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "M1": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "M2": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "M3": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "M4": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "M5": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "pool": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "M7": [
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 2,
+            "chip_groups": 2,
+            "devices": 2,
+            "centers": 3
+          },
+          "mean": [
+            0.5,
+            0.25,
+            1.0,
+            1.0,
+            0.5,
+            0.75,
+            1.0,
+            1.0,
+            -0.25,
+            0.5,
+            0.5,
+            0.0
+          ],
+          "lower": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "upper": [
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "dense_no": {
+        "n": 5,
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "M1": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "M2": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "M3": [
+            0,
+            1,
+            0,
+            4
+          ],
+          "M4": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "M5": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "pool": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "M7": [
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 5
+          },
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.0
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            8,
+            0.04184691733787913
+          ],
+          "power_min_error": [
+            8,
+            0.002567737023190131
+          ],
+          "width_mhz_error": [
+            8,
+            0.13471622512129722
+          ],
+          "separation_mhz_error": [
+            1,
+            1218.8510705600006
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.14927193053911794
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.10901587366146609
+          ],
+          "separation_mhz_error": [
+            1,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.2745129636659277
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.028366777238686858
+          ],
+          "separation_mhz_error": [
+            3,
+            0.04506032970923579
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.18300864244395199
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.08108120441473571
+          ],
+          "separation_mhz_error": [
+            3,
+            0.11265082427308859
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.21294437168403507
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.11499452479233307
+          ],
+          "separation_mhz_error": [
+            2,
+            0.026430154451318355
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.26764386619782476
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.0
+          ],
+          "separation_mhz_error": [
+            2,
+            0.19822615838488566
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.055715876672683004
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.0
+          ],
+          "separation_mhz_error": [
+            3,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.055715876672683004
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            8,
+            0.0
+          ],
+          "power_min_error": [
+            8,
+            0.0
+          ],
+          "width_mhz_error": [
+            8,
+            0.0
+          ],
+          "separation_mhz_error": [
+            3,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            8,
+            0.055715876672683004
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 392,
+          "attempts": 392
+        },
+        "adjacent": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 6,
+          "valid": 662,
+          "attempts": 662
+        },
+        "grid": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 4,
+          "windows_not_tested": 4,
+          "flipped": 1,
+          "valid": 8,
+          "attempts": 8
+        },
+        "center": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 1,
+          "valid": 32,
+          "attempts": 32
+        },
+        "axis": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 96,
+          "attempts": 96
+        },
+        "random_missing": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 96,
+          "attempts": 96
+        },
+        "quantization": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 12,
+          "valid": 96,
+          "attempts": 96
+        },
+        "noise": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 96,
+          "attempts": 96
+        },
+        "coarsen": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 16,
+          "attempts": 16
+        },
+        "wings": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 16,
+          "attempts": 16
+        },
+        "block_missing": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 8,
+          "windows_not_tested": 0,
+          "flipped": 3,
+          "valid": 376,
+          "attempts": 376
+        }
+      }
+    },
+    "R1": {
+      "total": 304,
+      "common_49": 304,
+      "patterns": {
+        "0000": 216,
+        "1000": 1,
+        "1100": 42,
+        "1101": 3,
+        "1110": 13,
+        "1111": 29
+      },
+      "dense_yes": {
+        "n": 88,
+        "counts": [
+          32,
+          67,
+          64,
+          65,
+          67,
+          42,
+          87,
+          88
+        ],
+        "same_pair_neighborhood": [
+          18,
+          55,
+          52,
+          52,
+          55,
+          30,
+          84,
+          88
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            32,
+            0,
+            0,
+            56
+          ],
+          "M1": [
+            28,
+            39,
+            4,
+            17
+          ],
+          "M2": [
+            26,
+            38,
+            6,
+            18
+          ],
+          "M3": [
+            29,
+            36,
+            3,
+            20
+          ],
+          "M4": [
+            28,
+            39,
+            4,
+            17
+          ],
+          "M5": [
+            29,
+            13,
+            3,
+            43
+          ],
+          "pool": [
+            32,
+            55,
+            0,
+            1
+          ],
+          "M7": [
+            32,
+            56,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 4,
+            "chip_groups": 6,
+            "devices": 9,
+            "centers": 88
+          },
+          "mean": [
+            0.08287691144834002,
+            0.6328609221466365,
+            0.5796557939415082,
+            0.38371126228269087,
+            0.47630385487528343,
+            0.25152043723472295,
+            0.9916666666666667,
+            1.0,
+            0.5499840106982964,
+            0.4967788824931682,
+            0.30083435083435084,
+            0.3934269434269434
+          ],
+          "lower": [
+            0.0,
+            0.25,
+            0.37499999999999994,
+            0.0,
+            0.1429705215419501,
+            0.0,
+            0.9750000000000001,
+            1.0,
+            0.09996802139659283,
+            0.2403366474795046,
+            0.0,
+            0.08333333333333333
+          ],
+          "upper": [
+            0.24863073434502003,
+            1.0,
+            0.8713224606081749,
+            0.7674225245653817,
+            0.8333333333333334,
+            0.5030408744694459,
+            1.0,
+            1.0,
+            1.0,
+            0.8333333333333334,
+            0.75,
+            0.8100936100936101
+          ]
+        }
+      },
+      "dense_no": {
+        "n": 216,
+        "counts": [
+          0,
+          3,
+          3,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            216
+          ],
+          "M1": [
+            0,
+            3,
+            0,
+            213
+          ],
+          "M2": [
+            0,
+            3,
+            0,
+            213
+          ],
+          "M3": [
+            0,
+            0,
+            0,
+            216
+          ],
+          "M4": [
+            0,
+            5,
+            0,
+            211
+          ],
+          "M5": [
+            0,
+            0,
+            0,
+            216
+          ],
+          "pool": [
+            0,
+            0,
+            0,
+            216
+          ],
+          "M7": [
+            0,
+            0,
+            0,
+            216
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 5,
+            "chip_groups": 8,
+            "devices": 16,
+            "centers": 216
+          },
+          "mean": [
+            0.0,
+            0.004496124031007752,
+            0.020581395348837208,
+            0.0,
+            0.01638888888888889,
+            0.0,
+            0.0,
+            0.0,
+            0.004496124031007752,
+            0.020581395348837208,
+            0.0,
+            0.01638888888888889
+          ],
+          "lower": [
+            0.0,
+            0.0,
+            0.0005813953488372093,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0005813953488372093,
+            0.0,
+            0.0
+          ],
+          "upper": [
+            0.0,
+            0.011162790697674419,
+            0.05333333333333333,
+            0.0,
+            0.04083333333333333,
+            0.0,
+            0.0,
+            0.0,
+            0.011162790697674419,
+            0.05333333333333333,
+            0.0,
+            0.04083333333333333
+          ]
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            304,
+            5.011513039469719
+          ],
+          "power_min_error": [
+            304,
+            0.005577322732047233
+          ],
+          "width_mhz_error": [
+            297,
+            82.96703954774368
+          ],
+          "separation_mhz_error": [
+            32,
+            58.11210057139397
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.13009860280099728
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            304,
+            7.1775426268577505
+          ],
+          "power_min_error": [
+            304,
+            0.006355414436229896
+          ],
+          "width_mhz_error": [
+            299,
+            4.358656273221982
+          ],
+          "separation_mhz_error": [
+            67,
+            12.058360636234283
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.26062094812561387
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            304,
+            3.9406932890415196
+          ],
+          "power_min_error": [
+            304,
+            0.0027824189097871953
+          ],
+          "width_mhz_error": [
+            299,
+            1.5563999970454745
+          ],
+          "separation_mhz_error": [
+            64,
+            6.283683821558952
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.17204681869821725
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            304,
+            3.9790215194225302
+          ],
+          "power_min_error": [
+            304,
+            0.004214332928041464
+          ],
+          "width_mhz_error": [
+            299,
+            1.5519863706496437
+          ],
+          "separation_mhz_error": [
+            65,
+            7.411972254514723
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.19952981217440094
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            304,
+            2.6882309168577194
+          ],
+          "power_min_error": [
+            304,
+            0.0010989118284203169
+          ],
+          "width_mhz_error": [
+            299,
+            2.285246156717207
+          ],
+          "separation_mhz_error": [
+            67,
+            6.307267338037434
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.19731319419714452
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            304,
+            0.0
+          ],
+          "power_min_error": [
+            304,
+            0.0
+          ],
+          "width_mhz_error": [
+            298,
+            47.605554400875945
+          ],
+          "separation_mhz_error": [
+            42,
+            37.30203564465045
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.01297541012075004
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            304,
+            0.0
+          ],
+          "power_min_error": [
+            304,
+            0.0
+          ],
+          "width_mhz_error": [
+            299,
+            0.0
+          ],
+          "separation_mhz_error": [
+            87,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.013071986797118497
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            304,
+            0.0
+          ],
+          "power_min_error": [
+            304,
+            0.0
+          ],
+          "width_mhz_error": [
+            299,
+            0.0
+          ],
+          "separation_mhz_error": [
+            88,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            299,
+            0.012866090961584824
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 20,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 176,
+          "valid": 14896,
+          "attempts": 14896
+        },
+        "adjacent": {
+          "windows_with_any_flip": 22,
+          "windows_tested": 303,
+          "windows_not_tested": 1,
+          "flipped": 82,
+          "valid": 29024,
+          "attempts": 29024
+        },
+        "grid": {
+          "windows_with_any_flip": 29,
+          "windows_tested": 303,
+          "windows_not_tested": 1,
+          "flipped": 33,
+          "valid": 606,
+          "attempts": 606
+        },
+        "center": {
+          "windows_with_any_flip": 21,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 39,
+          "valid": 1216,
+          "attempts": 1216
+        },
+        "axis": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 1,
+          "valid": 3648,
+          "attempts": 3648
+        },
+        "random_missing": {
+          "windows_with_any_flip": 20,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 65,
+          "valid": 3648,
+          "attempts": 3648
+        },
+        "quantization": {
+          "windows_with_any_flip": 30,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 233,
+          "valid": 3648,
+          "attempts": 3648
+        },
+        "noise": {
+          "windows_with_any_flip": 18,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 79,
+          "valid": 3648,
+          "attempts": 3648
+        },
+        "coarsen": {
+          "windows_with_any_flip": 77,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 101,
+          "valid": 608,
+          "attempts": 608
+        },
+        "wings": {
+          "windows_with_any_flip": 10,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 10,
+          "valid": 608,
+          "attempts": 608
+        },
+        "block_missing": {
+          "windows_with_any_flip": 50,
+          "windows_tested": 304,
+          "windows_not_tested": 0,
+          "flipped": 329,
+          "valid": 14288,
+          "attempts": 14288
+        }
+      }
+    },
+    "engineering": {
+      "total": 2,
+      "common_49": 2,
+      "patterns": {
+        "1100": 2
+      },
+      "dense_yes": {
+        "n": 2,
+        "counts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        "same_pair_neighborhood": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "M1": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "M2": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "M3": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "M4": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "M5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "pool": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "M7": [
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 2
+          },
+          "mean": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "dense_no": {
+        "n": 0
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            2,
+            5086.500000014901
+          ],
+          "power_min_error": [
+            2,
+            0.9013830278166018
+          ],
+          "width_mhz_error": [
+            1,
+            2580.2375320676088
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.5396349557691134
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            2,
+            265.0
+          ],
+          "power_min_error": [
+            2,
+            0.4847641569867981
+          ],
+          "width_mhz_error": [
+            2,
+            591.8773612601783
+          ],
+          "separation_mhz_error": [
+            2,
+            296.9999999701977
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            1.0749700314443622
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            2,
+            122.50000001490139
+          ],
+          "power_min_error": [
+            2,
+            0.23782740862326818
+          ],
+          "width_mhz_error": [
+            2,
+            249.51027515486618
+          ],
+          "separation_mhz_error": [
+            2,
+            265.0000000149016
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.7186153781176643
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            2,
+            2768.5
+          ],
+          "power_min_error": [
+            2,
+            0.19696078812248535
+          ],
+          "width_mhz_error": [
+            2,
+            171.34122718842366
+          ],
+          "separation_mhz_error": [
+            2,
+            251.0
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.8234270440863811
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            2,
+            2776.0
+          ],
+          "power_min_error": [
+            2,
+            0.019942877809596044
+          ],
+          "width_mhz_error": [
+            2,
+            26.36011840426488
+          ],
+          "separation_mhz_error": [
+            2,
+            62.49999998509884
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.9065096418313598
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            2,
+            4855.5
+          ],
+          "power_min_error": [
+            2,
+            0.892089564955888
+          ],
+          "width_mhz_error": [
+            2,
+            1934.8162823208552
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.0021499400628893824
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            2,
+            0.0
+          ],
+          "power_min_error": [
+            2,
+            0.0
+          ],
+          "width_mhz_error": [
+            2,
+            0.8037196302932728
+          ],
+          "separation_mhz_error": [
+            2,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.0021499400628893824
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            2,
+            0.0
+          ],
+          "power_min_error": [
+            2,
+            0.0
+          ],
+          "width_mhz_error": [
+            2,
+            0.0
+          ],
+          "separation_mhz_error": [
+            2,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            2,
+            0.0021499400628893824
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 98,
+          "attempts": 98
+        },
+        "adjacent": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 192,
+          "attempts": 192
+        },
+        "grid": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 4,
+          "attempts": 4
+        },
+        "center": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 8,
+          "attempts": 8
+        },
+        "axis": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 24,
+          "attempts": 24
+        },
+        "random_missing": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 24,
+          "attempts": 24
+        },
+        "quantization": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 24,
+          "attempts": 24
+        },
+        "noise": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 24,
+          "attempts": 24
+        },
+        "coarsen": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 4,
+          "attempts": 4
+        },
+        "wings": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 4,
+          "attempts": 4
+        },
+        "block_missing": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 2,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 94,
+          "attempts": 94
+        }
+      }
+    },
+    "reserve": {
+      "total": 1451,
+      "common_49": 1451,
+      "patterns": {
+        "0000": 1227,
+        "0001": 10,
+        "0110": 2,
+        "0111": 1,
+        "1000": 1,
+        "1100": 9,
+        "1110": 86,
+        "1111": 115
+      },
+      "dense_yes": {
+        "n": 211,
+        "counts": [
+          115,
+          104,
+          70,
+          69,
+          99,
+          201,
+          210,
+          211
+        ],
+        "same_pair_neighborhood": [
+          10,
+          13,
+          15,
+          15,
+          17,
+          130,
+          206,
+          211
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            115,
+            0,
+            0,
+            96
+          ],
+          "M1": [
+            78,
+            26,
+            37,
+            70
+          ],
+          "M2": [
+            49,
+            21,
+            66,
+            75
+          ],
+          "M3": [
+            53,
+            16,
+            62,
+            80
+          ],
+          "M4": [
+            70,
+            29,
+            45,
+            67
+          ],
+          "M5": [
+            115,
+            86,
+            0,
+            10
+          ],
+          "pool": [
+            115,
+            95,
+            0,
+            1
+          ],
+          "M7": [
+            115,
+            96,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 3,
+            "chip_groups": 3,
+            "devices": 7,
+            "centers": 211
+          },
+          "mean": [
+            0.28814262023217246,
+            0.552653399668325,
+            0.37417081260364843,
+            0.44112769485903813,
+            0.6057213930348259,
+            0.5522388059701493,
+            0.9583333333333334,
+            1.0,
+            0.2645107794361526,
+            0.08602819237147596,
+            0.1529850746268657,
+            0.3175787728026534
+          ],
+          "lower": [
+            0.08333333333333333,
+            0.24129353233830844,
+            0.16417910447761194,
+            0.15671641791044777,
+            0.2338308457711443,
+            0.16666666666666666,
+            0.875,
+            1.0,
+            -0.03980099502487562,
+            -0.11691542288557215,
+            -0.12437810945273632,
+            -0.0472636815920398
+          ],
+          "upper": [
+            0.5,
+            0.9166666666666666,
+            0.5,
+            0.6666666666666666,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8333333333333334,
+            0.375,
+            0.5833333333333334,
+            0.5
+          ]
+        }
+      },
+      "dense_no": {
+        "n": 1240,
+        "counts": [
+          11,
+          16,
+          15,
+          10,
+          59,
+          3,
+          3,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            11,
+            0,
+            0,
+            1229
+          ],
+          "M1": [
+            3,
+            13,
+            8,
+            1216
+          ],
+          "M2": [
+            2,
+            13,
+            9,
+            1216
+          ],
+          "M3": [
+            2,
+            8,
+            9,
+            1221
+          ],
+          "M4": [
+            3,
+            56,
+            8,
+            1173
+          ],
+          "M5": [
+            1,
+            2,
+            10,
+            1227
+          ],
+          "pool": [
+            1,
+            2,
+            10,
+            1227
+          ],
+          "M7": [
+            0,
+            0,
+            11,
+            1229
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 3,
+            "chip_groups": 4,
+            "devices": 11,
+            "centers": 1240
+          },
+          "mean": [
+            0.004185692541856925,
+            0.016080718085149995,
+            0.016040412964936197,
+            0.013780559056546163,
+            0.038772024013823216,
+            0.001141552511415525,
+            0.001141552511415525,
+            0.0,
+            0.011895025543293069,
+            0.011854720423079272,
+            0.009594866514689238,
+            0.03458633147196629
+          ],
+          "lower": [
+            0.0,
+            0.009646807440925088,
+            0.005888961368413423,
+            0.00228310502283105,
+            0.014242226570993693,
+            0.0,
+            0.0,
+            0.0,
+            -0.0017395085888236572,
+            -0.006668116257157353,
+            -0.010273972602739725,
+            0.001685148945422918
+          ],
+          "upper": [
+            0.012557077625570776,
+            0.027777777777777776,
+            0.027777777777777776,
+            0.027777777777777776,
+            0.07429606769269818,
+            0.003424657534246575,
+            0.003424657534246575,
+            0.0,
+            0.027777777777777776,
+            0.027777777777777776,
+            0.027777777777777776,
+            0.07429606769269818
+          ]
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            1451,
+            9.557669013738632
+          ],
+          "power_min_error": [
+            1451,
+            0.004732995500349696
+          ],
+          "width_mhz_error": [
+            1438,
+            109.16400959236151
+          ],
+          "separation_mhz_error": [
+            115,
+            69.60054641962054
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.1277008230579625
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            1451,
+            13.92579519748688
+          ],
+          "power_min_error": [
+            1451,
+            0.0070166008241635165
+          ],
+          "width_mhz_error": [
+            1439,
+            16.991828691063347
+          ],
+          "separation_mhz_error": [
+            104,
+            309.24002762138855
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.25446633932803175
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            1451,
+            8.295817166566847
+          ],
+          "power_min_error": [
+            1451,
+            0.005009799581708321
+          ],
+          "width_mhz_error": [
+            1440,
+            9.899734383723722
+          ],
+          "separation_mhz_error": [
+            70,
+            219.12729880213743
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.17006880572653302
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            1451,
+            8.887868016958235
+          ],
+          "power_min_error": [
+            1451,
+            0.005290390790370081
+          ],
+          "width_mhz_error": [
+            1439,
+            9.358002503023645
+          ],
+          "separation_mhz_error": [
+            69,
+            224.5652692615986
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.1949369887853044
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            1451,
+            8.044079571962357
+          ],
+          "power_min_error": [
+            1451,
+            0.0014852578126568483
+          ],
+          "width_mhz_error": [
+            1440,
+            11.401425895457493
+          ],
+          "separation_mhz_error": [
+            99,
+            318.8249842226505
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.1941884170472022
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            1451,
+            0.0
+          ],
+          "power_min_error": [
+            1451,
+            0.0
+          ],
+          "width_mhz_error": [
+            1439,
+            0.4016238710955804
+          ],
+          "separation_mhz_error": [
+            201,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.0026777270854786307
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            1451,
+            0.0
+          ],
+          "power_min_error": [
+            1451,
+            0.0
+          ],
+          "width_mhz_error": [
+            1440,
+            0.0
+          ],
+          "separation_mhz_error": [
+            210,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.002682019355769872
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            1451,
+            0.0
+          ],
+          "power_min_error": [
+            1451,
+            0.0
+          ],
+          "width_mhz_error": [
+            1440,
+            0.0
+          ],
+          "separation_mhz_error": [
+            211,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1440,
+            0.002655388637602069
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 112,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 1047,
+          "valid": 71099,
+          "attempts": 71099
+        },
+        "adjacent": {
+          "windows_with_any_flip": 94,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 259,
+          "valid": 139111,
+          "attempts": 139111
+        },
+        "grid": {
+          "windows_with_any_flip": 105,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 130,
+          "valid": 2902,
+          "attempts": 2902
+        },
+        "center": {
+          "windows_with_any_flip": 106,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 175,
+          "valid": 5804,
+          "attempts": 5804
+        },
+        "axis": {
+          "windows_with_any_flip": 2,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 4,
+          "valid": 17412,
+          "attempts": 17412
+        },
+        "random_missing": {
+          "windows_with_any_flip": 146,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 463,
+          "valid": 17412,
+          "attempts": 17412
+        },
+        "quantization": {
+          "windows_with_any_flip": 121,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 1336,
+          "valid": 17412,
+          "attempts": 17412
+        },
+        "noise": {
+          "windows_with_any_flip": 55,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 193,
+          "valid": 17412,
+          "attempts": 17412
+        },
+        "coarsen": {
+          "windows_with_any_flip": 247,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 289,
+          "valid": 2902,
+          "attempts": 2902
+        },
+        "wings": {
+          "windows_with_any_flip": 14,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 14,
+          "valid": 2902,
+          "attempts": 2902
+        },
+        "block_missing": {
+          "windows_with_any_flip": 219,
+          "windows_tested": 1451,
+          "windows_not_tested": 0,
+          "flipped": 1935,
+          "valid": 68197,
+          "attempts": 68197
+        }
+      }
+    },
+    "AB-fig": {
+      "total": 4,
+      "common_49": 4,
+      "patterns": {
+        "0000": 3,
+        "1110": 1
+      },
+      "dense_yes": {
+        "n": 1,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "same_pair_neighborhood": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "M1": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "M2": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "M3": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "M4": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "M5": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "pool": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "M7": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 1
+          },
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "dense_no": {
+        "n": 3,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M1": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M2": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M3": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M4": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M5": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "pool": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "M7": [
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 2,
+            "devices": 2,
+            "centers": 3
+          },
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            4,
+            2.5364403750000015
+          ],
+          "power_min_error": [
+            4,
+            0.0035314681120664493
+          ],
+          "width_mhz_error": [
+            4,
+            44.19239901073122
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.10142225733458171
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            4,
+            0.692430140624999
+          ],
+          "power_min_error": [
+            4,
+            0.003094029329078027
+          ],
+          "width_mhz_error": [
+            4,
+            1.2642915026305737
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.20139410804775637
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            4,
+            1.2172108906249997
+          ],
+          "power_min_error": [
+            4,
+            0.003199168884052042
+          ],
+          "width_mhz_error": [
+            4,
+            0.4030367423074246
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.13460095856842275
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            4,
+            0.692430125
+          ],
+          "power_min_error": [
+            4,
+            0.003706564375228927
+          ],
+          "width_mhz_error": [
+            4,
+            0.49565623945339965
+          ],
+          "separation_mhz_error": [
+            0,
+            null
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.15503107544945252
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            4,
+            0.5045352500000002
+          ],
+          "power_min_error": [
+            4,
+            0.00207478488688273
+          ],
+          "width_mhz_error": [
+            4,
+            0.7123336606881878
+          ],
+          "separation_mhz_error": [
+            1,
+            12.069957562500003
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.1562013973750921
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            4,
+            0.0
+          ],
+          "power_min_error": [
+            4,
+            0.0
+          ],
+          "width_mhz_error": [
+            4,
+            26.572512881688308
+          ],
+          "separation_mhz_error": [
+            1,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.0024958235638321306
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            4,
+            0.0
+          ],
+          "power_min_error": [
+            4,
+            0.0
+          ],
+          "width_mhz_error": [
+            4,
+            0.0
+          ],
+          "separation_mhz_error": [
+            1,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.0024958235638321306
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            4,
+            0.0
+          ],
+          "power_min_error": [
+            4,
+            0.0
+          ],
+          "width_mhz_error": [
+            4,
+            0.0
+          ],
+          "separation_mhz_error": [
+            1,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            4,
+            0.0024958235638321306
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 196,
+          "attempts": 196
+        },
+        "adjacent": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 384,
+          "attempts": 384
+        },
+        "grid": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 8,
+          "attempts": 8
+        },
+        "center": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 16,
+          "attempts": 16
+        },
+        "axis": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 48,
+          "attempts": 48
+        },
+        "random_missing": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 48,
+          "attempts": 48
+        },
+        "quantization": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 48,
+          "attempts": 48
+        },
+        "noise": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 48,
+          "attempts": 48
+        },
+        "coarsen": {
+          "windows_with_any_flip": 3,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 3,
+          "valid": 8,
+          "attempts": 8
+        },
+        "wings": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 8,
+          "attempts": 8
+        },
+        "block_missing": {
+          "windows_with_any_flip": 0,
+          "windows_tested": 4,
+          "windows_not_tested": 0,
+          "flipped": 0,
+          "valid": 188,
+          "attempts": 188
+        }
+      }
+    },
+    "AB-scan": {
+      "total": 1623,
+      "common_49": 1170,
+      "patterns": {
+        "0000": 607,
+        "1100": 30,
+        "1110": 503,
+        "1111": 30
+      },
+      "dense_yes": {
+        "n": 563,
+        "counts": [
+          30,
+          99,
+          156,
+          160,
+          95,
+          533,
+          563,
+          563
+        ],
+        "same_pair_neighborhood": [
+          1,
+          5,
+          7,
+          6,
+          7,
+          301,
+          563,
+          563
+        ],
+        "paired_vs_m0": {
+          "M0": [
+            30,
+            0,
+            0,
+            533
+          ],
+          "M1": [
+            10,
+            89,
+            20,
+            444
+          ],
+          "M2": [
+            6,
+            150,
+            24,
+            383
+          ],
+          "M3": [
+            9,
+            151,
+            21,
+            382
+          ],
+          "M4": [
+            9,
+            86,
+            21,
+            447
+          ],
+          "M5": [
+            30,
+            503,
+            0,
+            30
+          ],
+          "pool": [
+            30,
+            533,
+            0,
+            0
+          ],
+          "M7": [
+            30,
+            533,
+            0,
+            0
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 1,
+            "devices": 1,
+            "centers": 544
+          },
+          "mean": [
+            0.05330882352941176,
+            0.17463235294117646,
+            0.2803308823529412,
+            0.2867647058823529,
+            0.1636029411764706,
+            0.9476102941176471,
+            1.0,
+            1.0,
+            0.1213235294117647,
+            0.2270220588235294,
+            0.23345588235294118,
+            0.11029411764705882
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "dense_no": {
+        "n": 607,
+        "counts": [
+          0,
+          2,
+          4,
+          5,
+          2,
+          0,
+          0,
+          0
+        ],
+        "same_pair_neighborhood": null,
+        "paired_vs_m0": {
+          "M0": [
+            0,
+            0,
+            0,
+            607
+          ],
+          "M1": [
+            0,
+            2,
+            0,
+            605
+          ],
+          "M2": [
+            0,
+            4,
+            0,
+            603
+          ],
+          "M3": [
+            0,
+            5,
+            0,
+            602
+          ],
+          "M4": [
+            0,
+            2,
+            0,
+            605
+          ],
+          "M5": [
+            0,
+            0,
+            0,
+            607
+          ],
+          "pool": [
+            0,
+            0,
+            0,
+            607
+          ],
+          "M7": [
+            0,
+            0,
+            0,
+            607
+          ]
+        },
+        "clustered": {
+          "by_cluster": {
+            "teams": 1,
+            "chip_groups": 2,
+            "devices": 2,
+            "centers": 577
+          },
+          "mean": [
+            0.0,
+            0.0015527950310559005,
+            0.003105590062111801,
+            0.003105590062111801,
+            0.002070393374741201,
+            0.0,
+            0.0,
+            0.0,
+            0.0015527950310559005,
+            0.003105590062111801,
+            0.003105590062111801,
+            0.002070393374741201
+          ],
+          "lower": null,
+          "upper": null
+        }
+      },
+      "errors": {
+        "M0": {
+          "trough_mhz_error": [
+            1170,
+            11.339402000000003
+          ],
+          "power_min_error": [
+            1170,
+            0.008606444786811884
+          ],
+          "width_mhz_error": [
+            1126,
+            32.93121741682697
+          ],
+          "separation_mhz_error": [
+            30,
+            103.91037609374996
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            13.450729773475958
+          ]
+        },
+        "M1": {
+          "trough_mhz_error": [
+            1170,
+            6.5206503437499705
+          ],
+          "power_min_error": [
+            1170,
+            0.008661661537148424
+          ],
+          "width_mhz_error": [
+            1119,
+            22.43794593769951
+          ],
+          "separation_mhz_error": [
+            99,
+            208.39965337499999
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            26.746156124897205
+          ]
+        },
+        "M2": {
+          "trough_mhz_error": [
+            1170,
+            9.557397968750003
+          ],
+          "power_min_error": [
+            1170,
+            0.007299229783319372
+          ],
+          "width_mhz_error": [
+            1118,
+            19.208147796347923
+          ],
+          "separation_mhz_error": [
+            156,
+            91.67161184375003
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            17.8882720914817
+          ]
+        },
+        "M3": {
+          "trough_mhz_error": [
+            1170,
+            11.724474968749995
+          ],
+          "power_min_error": [
+            1170,
+            0.007962190047583528
+          ],
+          "width_mhz_error": [
+            1115,
+            17.182547910829527
+          ],
+          "separation_mhz_error": [
+            160,
+            99.24201703124999
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            20.49584417140197
+          ]
+        },
+        "M4": {
+          "trough_mhz_error": [
+            1170,
+            6.2651010937499665
+          ],
+          "power_min_error": [
+            1170,
+            0.007558288919574552
+          ],
+          "width_mhz_error": [
+            1112,
+            18.112536476526387
+          ],
+          "separation_mhz_error": [
+            95,
+            201.6645206875
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            26.728298991533872
+          ]
+        },
+        "M5": {
+          "trough_mhz_error": [
+            1170,
+            0.0
+          ],
+          "power_min_error": [
+            1170,
+            0.0
+          ],
+          "width_mhz_error": [
+            1167,
+            0.09466032224088056
+          ],
+          "separation_mhz_error": [
+            533,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            0.1494137273756812
+          ]
+        },
+        "pool": {
+          "trough_mhz_error": [
+            1170,
+            0.0
+          ],
+          "power_min_error": [
+            1170,
+            0.0
+          ],
+          "width_mhz_error": [
+            1169,
+            0.0
+          ],
+          "separation_mhz_error": [
+            563,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            0.14942689885544555
+          ]
+        },
+        "M7": {
+          "trough_mhz_error": [
+            1170,
+            0.0
+          ],
+          "power_min_error": [
+            1170,
+            0.0
+          ],
+          "width_mhz_error": [
+            1169,
+            0.0
+          ],
+          "separation_mhz_error": [
+            563,
+            0.0
+          ],
+          "spacing_dense_width_ratio": [
+            1169,
+            0.14942689885544555
+          ]
+        }
+      },
+      "sensitivity_all_openings": {
+        "loo": {
+          "windows_with_any_flip": 69,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 533,
+          "valid": 75321,
+          "attempts": 75321
+        },
+        "adjacent": {
+          "windows_with_any_flip": 103,
+          "windows_tested": 1104,
+          "windows_not_tested": 519,
+          "flipped": 684,
+          "valid": 103322,
+          "attempts": 103322
+        },
+        "grid": {
+          "windows_with_any_flip": 78,
+          "windows_tested": 1076,
+          "windows_not_tested": 547,
+          "flipped": 107,
+          "valid": 2152,
+          "attempts": 2152
+        },
+        "center": {
+          "windows_with_any_flip": 126,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 204,
+          "valid": 6492,
+          "attempts": 6492
+        },
+        "axis": {
+          "windows_with_any_flip": 1,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 1,
+          "valid": 19476,
+          "attempts": 19476
+        },
+        "random_missing": {
+          "windows_with_any_flip": 90,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 260,
+          "valid": 19476,
+          "attempts": 19476
+        },
+        "quantization": {
+          "windows_with_any_flip": 16,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 41,
+          "valid": 19476,
+          "attempts": 19476
+        },
+        "noise": {
+          "windows_with_any_flip": 153,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 369,
+          "valid": 19476,
+          "attempts": 19476
+        },
+        "coarsen": {
+          "windows_with_any_flip": 96,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 108,
+          "valid": 3246,
+          "attempts": 3246
+        },
+        "wings": {
+          "windows_with_any_flip": 118,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 118,
+          "valid": 3246,
+          "attempts": 3246
+        },
+        "block_missing": {
+          "windows_with_any_flip": 163,
+          "windows_tested": 1623,
+          "windows_not_tested": 0,
+          "flipped": 864,
+          "valid": 72075,
+          "attempts": 72075
+        }
+      }
+    }
+  }
+}

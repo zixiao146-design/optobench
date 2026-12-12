@@ -1,0 +1,19 @@
+[
+  {
+    "file": "index.html",
+    "windows": 524,
+    "plans": 13202,
+    "sensitivity_rows": 5764,
+    "point_deletions": 25676,
+    "flip_markers": 261
+  },
+  {
+    "file": "all-windows.html",
+    "windows": 3598,
+    "plans": 91322,
+    "sensitivity_rows": 39578,
+    "point_deletions": 172096,
+    "flip_markers": 1841,
+    "identical_shared_windows": 524
+  }
+]

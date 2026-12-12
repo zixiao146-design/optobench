@@ -1,0 +1,1342 @@
+{
+  "Wang": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 208,
+      "common": 208,
+      "results": {
+        "dense_yes": {
+          "n": 8,
+          "seen": [
+            6,
+            5,
+            3,
+            1
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            1,
+            2,
+            2
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 8
+            },
+            "mean": [
+              -0.125,
+              -0.25,
+              -0.25
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 200,
+          "seen": [
+            8,
+            5,
+            3,
+            4
+          ],
+          "gained": [
+            0,
+            0,
+            3
+          ],
+          "lost": [
+            3,
+            2,
+            2
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 200
+            },
+            "mean": [
+              -0.015,
+              -0.01,
+              0.005
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 208,
+      "common": 208,
+      "results": {
+        "dense_yes": {
+          "n": 8,
+          "seen": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            1,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 8
+            },
+            "mean": [
+              0.0,
+              -0.125,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 200,
+          "seen": [
+            11,
+            7,
+            2,
+            4
+          ],
+          "gained": [
+            0,
+            0,
+            4
+          ],
+          "lost": [
+            4,
+            5,
+            2
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 200
+            },
+            "mean": [
+              -0.02,
+              -0.025,
+              0.01
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    }
+  },
+  "all": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 3598,
+      "common": 3145,
+      "results": {
+        "dense_yes": {
+          "n": 874,
+          "seen": [
+            870,
+            838,
+            782,
+            179
+          ],
+          "gained": [
+            0,
+            0,
+            3
+          ],
+          "lost": [
+            32,
+            56,
+            606
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 7,
+              "chip_groups": 12,
+              "devices": 18,
+              "centers": 855
+            },
+            "mean": [
+              -0.2141774234877101,
+              -0.24162451381651562,
+              -0.33319179892653034
+            ],
+            "lower": [
+              -0.49989170920199577,
+              -0.39742094640053827,
+              -0.4642857142857143
+            ],
+            "upper": [
+              -0.03571428571428571,
+              -0.085828081232493,
+              -0.17036206423961525
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 2271,
+          "seen": [
+            11,
+            8,
+            6,
+            15
+          ],
+          "gained": [
+            0,
+            0,
+            13
+          ],
+          "lost": [
+            3,
+            2,
+            4
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 6,
+              "chip_groups": 12,
+              "devices": 20,
+              "centers": 2241
+            },
+            "mean": [
+              -0.00125,
+              -0.0008333333333333334,
+              0.001162378821774795
+            ],
+            "lower": [
+              -0.00375,
+              -0.0025,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0026538031319910515
+            ]
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 3598,
+      "common": 3145,
+      "results": {
+        "dense_yes": {
+          "n": 874,
+          "seen": [
+            273,
+            206,
+            127,
+            179
+          ],
+          "gained": [
+            0,
+            0,
+            92
+          ],
+          "lost": [
+            67,
+            79,
+            40
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 7,
+              "chip_groups": 12,
+              "devices": 18,
+              "centers": 855
+            },
+            "mean": [
+              -0.2498339388411042,
+              -0.12684808241061993,
+              0.12220700322253444
+            ],
+            "lower": [
+              -0.5355482245553899,
+              -0.26915265991927906,
+              0.013606688096484016
+            ],
+            "upper": [
+              -0.035548224555389925,
+              -0.03460915501731828,
+              0.2650641460796773
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 2271,
+          "seen": [
+            32,
+            20,
+            10,
+            15
+          ],
+          "gained": [
+            0,
+            0,
+            12
+          ],
+          "lost": [
+            12,
+            10,
+            7
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 6,
+              "chip_groups": 12,
+              "devices": 20,
+              "centers": 2241
+            },
+            "mean": [
+              -0.0026973347134644937,
+              -0.0029696858242179228,
+              -0.00227035095560774
+            ],
+            "lower": [
+              -0.005968992248062016,
+              -0.007021568285191293,
+              -0.010048128733385517
+            ],
+            "upper": [
+              -0.00048449612403100775,
+              -0.0001147842056932966,
+              0.00263817289714576
+            ]
+          }
+        }
+      }
+    }
+  },
+  "publication": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 8,
+      "common": 8,
+      "results": {
+        "dense_yes": {
+          "n": 3,
+          "seen": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            1,
+            1
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 2,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 3
+            },
+            "mean": [
+              0.0,
+              -0.25,
+              -0.25
+            ],
+            "lower": [
+              0.0,
+              -0.5,
+              -0.5
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 5,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 5
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 8,
+      "common": 8,
+      "results": {
+        "dense_yes": {
+          "n": 3,
+          "seen": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "gained": [
+            0,
+            0,
+            1
+          ],
+          "lost": [
+            1,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 2,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 3
+            },
+            "mean": [
+              -0.25,
+              0.0,
+              0.5
+            ],
+            "lower": [
+              -0.5,
+              0.0,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 5,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 5
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    }
+  },
+  "R1": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 304,
+      "common": 304,
+      "results": {
+        "dense_yes": {
+          "n": 88,
+          "seen": [
+            87,
+            70,
+            42,
+            32
+          ],
+          "gained": [
+            0,
+            0,
+            3
+          ],
+          "lost": [
+            17,
+            28,
+            13
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 4,
+              "chip_groups": 6,
+              "devices": 9,
+              "centers": 88
+            },
+            "mean": [
+              -0.46707221350078487,
+              -0.27307401593115876,
+              -0.16864352578638292
+            ],
+            "lower": [
+              -0.8333333333333333,
+              -0.43974068259782545,
+              -0.375
+            ],
+            "upper": [
+              -0.10081109366823653,
+              -0.08333333333333333,
+              0.0
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 216,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 5,
+              "chip_groups": 8,
+              "devices": 16,
+              "centers": 216
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 304,
+      "common": 304,
+      "results": {
+        "dense_yes": {
+          "n": 88,
+          "seen": [
+            67,
+            44,
+            26,
+            32
+          ],
+          "gained": [
+            0,
+            0,
+            8
+          ],
+          "lost": [
+            23,
+            18,
+            2
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 4,
+              "chip_groups": 6,
+              "devices": 9,
+              "centers": 88
+            },
+            "mean": [
+              -0.4469518576661433,
+              -0.12638089423803708,
+              0.023348741205884066
+            ],
+            "lower": [
+              -0.8333333333333333,
+              -0.25276178847607417,
+              0.0
+            ],
+            "upper": [
+              -0.060570381998953426,
+              0.0,
+              0.0700462236176522
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 216,
+          "seen": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            2,
+            1,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 5,
+              "chip_groups": 8,
+              "devices": 16,
+              "centers": 216
+            },
+            "mean": [
+              -0.003914728682170543,
+              -0.0005813953488372093,
+              0.0
+            ],
+            "lower": [
+              -0.010581395348837208,
+              -0.0017441860465116279,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "engineering": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 2,
+      "common": 2,
+      "results": {
+        "dense_yes": {
+          "n": 2,
+          "seen": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 2
+            },
+            "mean": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 2,
+      "common": 2,
+      "results": {
+        "dense_yes": {
+          "n": 2,
+          "seen": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 2
+            },
+            "mean": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    }
+  },
+  "reserve": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 1451,
+      "common": 1451,
+      "results": {
+        "dense_yes": {
+          "n": 211,
+          "seen": [
+            210,
+            206,
+            201,
+            115
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            4,
+            5,
+            86
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 3,
+              "chip_groups": 3,
+              "devices": 7,
+              "centers": 211
+            },
+            "mean": [
+              -0.1683250414593698,
+              -0.23776948590381428,
+              -0.2640961857379768
+            ],
+            "lower": [
+              -0.5,
+              -0.5049751243781094,
+              -0.5
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              -0.08333333333333333
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 1240,
+          "seen": [
+            3,
+            3,
+            3,
+            11
+          ],
+          "gained": [
+            0,
+            0,
+            10
+          ],
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 3,
+              "chip_groups": 4,
+              "devices": 11,
+              "centers": 1240
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0030441400304414
+            ],
+            "lower": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.0091324200913242
+            ]
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 1451,
+      "common": 1451,
+      "results": {
+        "dense_yes": {
+          "n": 211,
+          "seen": [
+            104,
+            96,
+            65,
+            115
+          ],
+          "gained": [
+            0,
+            0,
+            58
+          ],
+          "lost": [
+            8,
+            31,
+            8
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 3,
+              "chip_groups": 3,
+              "devices": 7,
+              "centers": 211
+            },
+            "mean": [
+              -0.15692371475953565,
+              -0.34183250414593697,
+              0.23424543946932008
+            ],
+            "lower": [
+              -0.4583333333333333,
+              -0.5,
+              0.08333333333333333
+            ],
+            "upper": [
+              0.0,
+              -0.06716417910447761,
+              0.5
+            ]
+          }
+        },
+        "dense_no": {
+          "n": 1240,
+          "seen": [
+            16,
+            11,
+            8,
+            11
+          ],
+          "gained": [
+            0,
+            0,
+            8
+          ],
+          "lost": [
+            5,
+            3,
+            5
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 3,
+              "chip_groups": 4,
+              "devices": 11,
+              "centers": 1240
+            },
+            "mean": [
+              -0.0026709401709401714,
+              -0.0012019521151941243,
+              -0.008022133257158774
+            ],
+            "lower": [
+              -0.008012820512820514,
+              -0.0036058563455823728,
+              -0.027777777777777776
+            ],
+            "upper": [
+              0.0,
+              0.0,
+              0.00534536493440603
+            ]
+          }
+        }
+      }
+    }
+  },
+  "AB-fig": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 4,
+      "common": 4,
+      "results": {
+        "dense_yes": {
+          "n": 1,
+          "seen": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            1
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 1
+            },
+            "mean": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 3,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 3
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 4,
+      "common": 4,
+      "results": {
+        "dense_yes": {
+          "n": 1,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 1
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 3,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 3
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    }
+  },
+  "AB-scan": {
+    "pool": {
+      "order": [
+        "pool-full",
+        "pool-blocks",
+        "pool-guard",
+        "M0"
+      ],
+      "total": 1623,
+      "common": 1170,
+      "results": {
+        "dense_yes": {
+          "n": 563,
+          "seen": [
+            563,
+            553,
+            533,
+            30
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            10,
+            20,
+            503
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 544
+            },
+            "mean": [
+              -0.017463235294117647,
+              -0.034926470588235295,
+              -0.8943014705882353
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 607,
+          "seen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 577
+            },
+            "mean": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    },
+    "49": {
+      "order": [
+        "49-full",
+        "49-blocks",
+        "49-guard",
+        "M0"
+      ],
+      "total": 1623,
+      "common": 1170,
+      "results": {
+        "dense_yes": {
+          "n": 563,
+          "seen": [
+            99,
+            64,
+            35,
+            30
+          ],
+          "gained": [
+            0,
+            0,
+            25
+          ],
+          "lost": [
+            35,
+            29,
+            30
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 1,
+              "devices": 1,
+              "centers": 544
+            },
+            "mean": [
+              -0.06158088235294118,
+              -0.050551470588235295,
+              -0.009191176470588236
+            ],
+            "lower": null,
+            "upper": null
+          }
+        },
+        "dense_no": {
+          "n": 607,
+          "seen": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            1,
+            1,
+            0
+          ],
+          "clustered_changes": {
+            "by_cluster": {
+              "teams": 1,
+              "chip_groups": 2,
+              "devices": 2,
+              "centers": 577
+            },
+            "mean": [
+              -0.0005175983436853002,
+              -0.0010351966873706005,
+              0.0
+            ],
+            "lower": null,
+            "upper": null
+          }
+        }
+      }
+    }
+  }
+}

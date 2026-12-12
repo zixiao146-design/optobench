@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微环实测谱 · OptoBench R2</title>
+<style>
+:root {
+  --paper:#f4f5f1; --ink:#172d34; --muted:#597075; --line:#d9e0dc; --soft:#f4f7f6;
+  --teal:#005c59; --orange:#bc4a1a; --slate:#497c8a; --mark:#e0eae9;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cdd9d6;border-radius:7px;background:#fff}
+button{line-height:1.35;padding:8px 12px}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{color:#a2afaf;background:#f7f8f7;border-color:#e0e6e3;cursor:default}
+:focus-visible{outline:3px solid #ce722a;outline-offset:3px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+.brand,.links,.titlebar,.group,.controls,.surfaceHead,.key,.metricHead,.pillrow,.actions,.belowHeader,.heading,.bottom{display:flex;align-items:center}
+.brand,.links,.group,.key,.pillrow,.actions{gap:10px}
+.site{background:#103039;color:#fff}
+.titlebar,.page{margin:auto;width:min(94%,1440px)}
+.titlebar{justify-content:space-between;height:64px}
+.brand{font-size:21px;letter-spacing:-.8px;font-weight:680}
+.brand i{display:inline-block;position:relative;width:28px;height:26px}
+.brand i::before{content:"";position:absolute;border:3px solid #7ee1c7;border-radius:50%;width:15px;height:15px;left:3px;top:0}
+.brand i::after{content:"";position:absolute;width:100%;height:3px;background:#7ee1c7;bottom:0;border-radius:2px}
+.brand small{margin-left:8px;padding-left:18px;border-left:1px solid #567476;color:#d0e6e3;font-size:13px;letter-spacing:1px;font-weight:480}
+.links{gap:24px}
+.links a{color:#effaf8;text-decoration:none;font-size:13px}
+.links a:hover{text-decoration:underline}
+.heading{margin:28px 0 21px;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,2.45vw,35px);font-weight:670;line-height:1.35;letter-spacing:-.9px}
+.heading p{font-size:14px;margin-top:6px;color:var(--muted)}
+.actions{flex-wrap:wrap;gap:7px}
+.actions button{font-size:13px;border-color:#c3d4cf;color:var(--teal);background:none;padding:7px 11px}
+.actions button[aria-pressed=true]{border-color:#236e6a;background:#e4f1ed}
+.panel{border:1px solid var(--line);background:white;border-radius:13px;min-width:0}
+.controls{padding:15px 20px 17px;gap:16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr minmax(215px,1.3fr) minmax(205px,1.35fr) minmax(290px,1.7fr)}
+label.form,fieldset{min-width:0;display:block}
+fieldset{padding:0;margin:0;border:none}
+legend,.label{display:block;padding:0;font-size:12px;margin-bottom:6px;font-weight:550;color:var(--muted)}
+select{width:100%;height:38px;padding:0 29px 0 10px;appearance:none;background:linear-gradient(45deg, transparent 50%, #476367 50%) calc(100% - 15px) 16px / 5px 5px no-repeat,linear-gradient(135deg,#476367 50%,transparent 50%) calc(100% - 10px) 16px / 5px 5px no-repeat}
+.group{gap:5px}
+.group button{flex:0 0 33px;padding:0;height:38px;font-size:19px}
+.group select{min-width:0}
+#budgets{display:flex;gap:4px}
+#budgets button{flex:1;height:38px;min-width:0;padding:0 4px;font-size:13px}
+#budgets [aria-pressed=true],.primary{color:white;background:var(--teal);border-color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 328px}
+.main{padding:21px 23px 16px;min-width:0}
+.surfaceHead,.metricHead,.belowHeader,.bottom{justify-content:space-between;gap:12px}
+h2{font-size:18px;font-weight:640;letter-spacing:-.35px}
+h3{font-size:15px;font-weight:620}
+#subtitle{overflow-wrap:anywhere;font-size:13px;color:var(--muted);margin-top:3px}
+.pillrow{flex-wrap:wrap;gap:6px 17px;margin:13px 0 7px}
+.pillrow label{display:flex;align-items:center;gap:6px;color:#425c60;cursor:pointer;font-size:13px}
+.pillrow input{margin:0;accent-color:var(--teal);width:13px;height:13px;cursor:pointer}
+.swatch{display:inline-block;width:16px;height:3px;background:var(--slate)}
+.swatch.sample{border-radius:50%;width:9px;height:9px;background:var(--orange)}
+.swatch.mask{width:12px;height:11px;background:#f7e1c0;border:1px solid #dbb77e;border-radius:2px}
+.swatch.guard{width:12px;height:11px;background:repeating-linear-gradient(-45deg,#fff8eb,#fff8eb 3px,#dfc9a9 3px,#dfc9a9 4px);border:1px solid #decaa7;border-radius:2px}
+.textOnly{border:none;font-size:13px;color:var(--teal);white-space:nowrap;padding:7px 9px;background:#edf5f2}
+.textOnly:hover{background:#d5ebe5}
+.chart{position:relative;height:clamp(315px,37vh,485px);margin:0 -3px;cursor:crosshair;touch-action:pan-y}
+canvas{width:100%;height:100%;display:block}
+.tip{position:absolute;pointer-events:none;background:#102d36;color:white;box-shadow:0 4px 14px #1839412a;border-radius:7px;font-size:12px;padding:9px 12px;line-height:1.7;white-space:nowrap;}
+.tip b{font-family:var(--mono);font-size:12px}
+#hint{color:var(--muted);font-size:12px}
+#scheme{padding:11px 13px;min-height:46px;font-size:13px;background:var(--soft);border-radius:6px;margin-top:10px;color:#405c5f}
+.aside{padding:21px 20px 17px;background:#fbfcfa;border-left:1px solid var(--line);border-radius:0 0 13px}
+.status{color:var(--teal);background:#dfeee9;font-size:12px;font-weight:600;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.status.changed{color:#923d1b;background:#fae8d8}
+#verdict{font-size:14px;margin:12px 0 15px;line-height:1.8}
+table{border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:7px 0;border-block-end:1px solid #e0e8e4;font-size:12px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+th,td:first-child{color:var(--muted)}
+td:not(:first-child){font-family:var(--mono);font-size:12px}
+th:last-child,td:last-child{color:#9f3f1a}
+table tr:last-child td{border:0}
+.small{font-size:12px;color:var(--muted);margin-top:9px}
+#evidence{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:#40595d;overflow-wrap:anywhere}
+#evidence strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+#evidence details{margin-top:7px;font-size:12px}
+#evidence summary{cursor:pointer;color:var(--teal)}
+#evidence details p{margin-top:5px}
+#evidence details p:last-child{font-family:var(--mono);font-size:11px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.extras article{padding:20px 22px}
+#tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:16px}
+.check{font-size:12px;display:grid;align-items:center;grid-template-columns:6.3em 1fr auto;gap:8px}
+.check span:last-child{font-family:var(--mono);font-size:11px;color:#7e421f}
+.track{background:#e9efeb;height:7px;border-radius:4px;overflow:hidden}
+.track span{background:#ba572b;display:block;height:100%;border-radius:4px}
+#counts{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0 13px}
+.count{font-size:13px;color:var(--muted);padding-left:16px;border-left:1px solid var(--line)}
+.count:first-child{padding-left:0;border:0}
+.count strong{display:block;font-size:25px;color:var(--teal);font-weight:600;line-height:1.3;margin:5px 0}
+.count small{font-size:12px}
+#funnel{font-size:13px;color:#40595d}
+.category{color:var(--muted);font-size:12px}
+.bottom{align-items:flex-start;padding:18px 2px 25px;font-size:12px;color:var(--muted)}
+.bottom p{max-width:940px}
+.bottom a{margin-left:12px;white-space:nowrap}
+#failure{padding:15px;color:#952e13;background:#fff3e4;border:1px solid #f1cda8}
+[hidden]{display:none!important}
+@media(max-width:1120px){
+  .controls{grid-template-columns:1fr 1.1fr 1.1fr 1.4fr;gap:10px;padding:13px 15px}
+  #budgets{gap:2px}
+  .grid{grid-template-columns:minmax(0,1fr) 297px}
+  .main,.aside,.extras article{padding:16px}
+  .heading{margin:22px 0 16px}
+  #tests{column-gap:14px}
+  .check{grid-template-columns:5.8em 1fr auto;gap:6px}
+}
+@media(max-width:930px){
+  .controls{grid-template-columns:1fr 1.3fr}
+  .grid,.extras{grid-template-columns:1fr}
+  .aside{border:0;border-top:1px solid var(--line);border-radius:0 0 13px 13px}
+  .aside table{max-width:640px}
+  .heading{gap:13px}
+  .bottom{display:block}
+  .bottom div{margin-top:10px}
+  .bottom a{margin-left:0;margin-right:12px}
+}
+@media(max-width:560px){
+  .page,.titlebar{width:94%}
+  .links{gap:12px}.links a{font-size:12px}
+  .brand{font-size:18px}.brand small{font-size:12px;padding-left:9px;margin-left:0}
+  .brand i{display:none}
+  .heading p{font-size:13px}
+  .actions{gap:5px}
+  .actions button{font-size:12px;padding:7px 9px}
+  .controls{grid-template-columns:1fr 1.45fr;padding:12px;gap:10px 9px}
+  .controls > :nth-child(3),.controls > :last-child{grid-column:span 2}
+  .group button{flex-basis:26px}
+  select{font-size:13px;padding-left:7px}
+  .main,.aside,.extras article{padding:14px}
+  .pillrow{gap:7px 12px}
+  .pillrow label{font-size:12px}
+  .chart{height:300px}
+  .bottom{margin:0 4px}
+  .count{padding-left:10px}
+  .count strong{font-size:21px}
+  #tests{grid-template-columns:1fr}
+  .belowHeader{flex-wrap:wrap;gap:4px}
+  .surfaceHead h2{font-size:16px}
+  .key{gap:5px}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body,.paper{background:white}
+  .page,.titlebar{width:100%}
+  .grid{grid-template-columns:1fr 280px}
+  .extras{grid-template-columns:1fr 1fr}
+  .site,.actions,.controls,.textOnly,.bottom,#hint,.tip{display:none!important}
+  .chart{height:270px}
+  .panel{break-inside:avoid}
+  .heading{margin-top:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="titlebar">
+    <div class="brand"><i aria-hidden="true"></i>OptoBench<small>R2 · 微环</small></div>
+    <nav class="links" aria-label="研究文档"><a href="../report.md">研究报告 ↗</a><a href="../data-card.md">数据卡 ↗</a></nav>
+  </div>
+</header>
+<main class="page">
+  <div class="heading">
+    <div><h1>抽样后，微环谱保留了什么？</h1>
+    <p id="intro">对照同一窗口的完整实测谱与开局测点。</p></div>
+    <nav class="actions" id="cases" aria-label="重点窗口"></nav>
+  </div>
+  <noscript>请开启 JavaScript 后查看内嵌实测数据。</noscript>
+  <p id="failure" role="alert" hidden></p>
+  <div class="panel">
+    <div class="controls">
+      <label class="form"><span class="label">实测来源</span><select id="source"></select></label>
+      <div><label for="window" class="label">共振窗口</label><div class="group">
+        <button type="button" id="prev" aria-label="上一个窗口">‹</button>
+        <select id="window"></select><button type="button" id="next" aria-label="下一个窗口">›</button>
+      </div></div>
+      <label class="form"><span class="label">观测方案</span><select id="method"></select></label>
+      <fieldset><legend>采样预算 · 点</legend><div id="budgets"></div></fieldset>
+    </div>
+    <div class="grid">
+      <section class="main" aria-labelledby="title">
+        <div class="surfaceHead">
+          <h2 id="title">直通功率谱</h2>
+          <div class="key"><button type="button" class="textOnly" id="reset">复位</button><button type="button" class="textOnly" id="download">导出测点 ↓</button></div>
+        </div>
+        <p id="subtitle"></p>
+        <div class="pillrow">
+          <label><input type="checkbox" id="showFull" checked><i class="swatch"></i><span id="fullLegend">完整谱</span></label>
+          <label><input type="checkbox" id="showSample" checked><i class="swatch sample"></i><span id="sampleLegend">采样点</span></label>
+          <label><input type="checkbox" id="showMask" checked><i class="swatch mask"></i>R1 留出区</label>
+          <label><input type="checkbox" id="showGuard" checked><i class="swatch guard"></i>隔离带</label>
+          <label hidden><input type="checkbox" id="highlight"><i style="display:inline-block;border-radius:50%;width:10px;height:10px;border:2px solid #7b2787"></i>删去后翻转</label>
+        </div>
+        <div class="chart"><canvas id="plot" tabindex="0" aria-label="频率失谐与归一化直通功率。左右方向键可逐点查看当前方案，Esc 恢复。"></canvas><div class="tip" id="tooltip" hidden></div></div>
+        <p id="hint">悬停查看读数，拖动选区放大，双击复位。键盘可用左右键逐点查看。</p>
+        <div id="scheme"></div>
+      </section>
+      <aside class="aside">
+        <div class="metricHead"><h2>双谷形态</h2><span class="status" id="status" aria-live="polite"></span></div>
+        <p id="verdict"></p>
+        <table><thead><tr><th>特征</th><th>完整谱</th><th id="col">当前方案</th></tr></thead><tbody id="metrics"></tbody></table>
+        <p class="small">频率量单位为 MHz。空缺表示无法在当前点集估计。</p>
+        <p id="evidence"></p>
+      </aside>
+    </div>
+  </div>
+  <div class="extras">
+    <article class="panel">
+      <div class="belowHeader"><h2>同一来源的形态变化</h2><span class="category" id="sourceName"></span></div>
+      <div id="counts"></div>
+      <p id="funnel"></p>
+      <p class="small">保留与丢失以完整谱出现双谷的窗口为分母，新增以完整谱未出现双谷的窗口为分母。形态保留允许谷位发生变化。</p>
+    </article>
+    <article class="panel">
+      <div class="belowHeader"><h2>开局判定对扰动有多敏感？</h2><span class="category">固定 M0 · R1 开局</span></div>
+      <div id="tests"></div>
+      <p class="small" id="testHint"></p>
+    </article>
+  </div>
+  <footer class="bottom"><p>本页回顾实测功率。双谷判据考察翼部噪声、谷间回升和点距。自然分裂归因需要独立证据。各来源缺少同模配准证明，M6 复扫只在模拟中评估。</p>
+    <div><a href="../preregistration.md">预注册</a><a href="../README.md">复核命令</a></div></footer>
+</main>
+<script type="application/json" id="index">__R2_INDEX__</script>
+__R2_DATA__
+<script>
+"use strict";
+__R2_JS__
+</script>
+</body>
+</html>

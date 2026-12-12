@@ -1,0 +1,2624 @@
+{
+  "exclusions": [
+    [
+      "5083349",
+      "OE_open_access_final/Figure 2/Fig. 2b 2c/Fig. 2(b) 2(c) Amplitude and phase response.fig",
+      3,
+      "duplicate of published local window"
+    ],
+    [
+      "5083349",
+      "OE_open_access_final/Figure 2/Fig. 2b 2c/Fig. 2(b) 2(c) Amplitude and phase response.fig",
+      25,
+      "duplicate of published local window"
+    ],
+    [
+      "5083349",
+      "OE_open_access_final/Figure 2/Fig. 2b 2c/Fig. 2(b) 2(c) Amplitude and phase response.fig",
+      89,
+      "duplicate of published local window"
+    ],
+    [
+      "14922369",
+      "1-3/EO1/1-3-1520nm-6nm per sec-1580nm-EO1-0V-1.txt",
+      113,
+      "incomplete acquisition edge"
+    ],
+    [
+      "14922369",
+      "1-4/EO1/1-4-1520nm-6nm per sec-1580nm-EO1-0V-1.txt",
+      0,
+      "incomplete acquisition edge"
+    ],
+    [
+      "14922369",
+      "1-5/EO1/1-5-1520nm-6nm per sec-1580nm-EO1-0V-1.txt",
+      0,
+      "incomplete acquisition edge"
+    ],
+    [
+      "14922369",
+      "1-5/EO1/1-5-1520nm-6nm per sec-1580nm-EO1-0V-1.txt",
+      117,
+      "incomplete acquisition edge"
+    ],
+    [
+      "14922369",
+      "EO/1-1-1520nm-6nm per sec-1580nm-EO-0V-1.txt",
+      0,
+      "incomplete acquisition edge"
+    ],
+    [
+      "14922369",
+      "EO/1-1-1520nm-6nm per sec-1580nm-EO-0V-1.txt",
+      115,
+      "incomplete acquisition edge"
+    ],
+    [
+      "A",
+      "A-wide-2-001",
+      null,
+      "与图 3d 共振重合"
+    ],
+    [
+      "A",
+      "A-wide-3-058",
+      null,
+      "与图 3d 共振重合"
+    ],
+    [
+      "A",
+      "A-wide-3-088",
+      null,
+      "与图 3d 共振重合"
+    ],
+    [
+      "B",
+      "B-frequency-001",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-002",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-003",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-004",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-005",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-006",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-007",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-008",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-009",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-010",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-011",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-012",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-013",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-014",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-015",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-016",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-017",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-018",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-019",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-020",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-021",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-022",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-023",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-024",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-025",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-026",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-027",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-028",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-029",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-030",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-031",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-032",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-033",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-034",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-035",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-036",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-037",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-038",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-039",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-040",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-041",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-042",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-043",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-044",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-045",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-046",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-047",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-048",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-049",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-050",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-051",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-052",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-053",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-054",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-055",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-056",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-057",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-058",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-059",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-060",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-061",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-062",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-063",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-064",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-065",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-066",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-067",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-068",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-069",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-070",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-071",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-072",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-073",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-074",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-075",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-076",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-077",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-078",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-079",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-080",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-081",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-082",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-083",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-084",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-085",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-086",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-087",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-088",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-089",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-090",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-091",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-092",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-093",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-094",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-095",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-096",
+      null,
+      "原始采集覆盖不足"
+    ],
+    [
+      "B",
+      "B-frequency-219",
+      null,
+      "元数据审计探针所在区块"
+    ],
+    [
+      "B",
+      "B-frequency-387",
+      null,
+      "与开发用 Fig. 4d 频段重叠"
+    ],
+    [
+      "B",
+      "B-relative_phase-387",
+      null,
+      "与开发用 Fig. 4d 频段重叠"
+    ],
+    [
+      "B",
+      "B-relative_phase-487",
+      null,
+      "invalid visible normalization"
+    ]
+  ],
+  "wang_bands": [
+    {
+      "rollback_steps": 0,
+      "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser1_calibData.mat",
+      "points": 7847986,
+      "estimated_axis_mhz": [
+        184089259.07075986,
+        200375699.19211116
+      ],
+      "wavelength_command_nm": [
+        1500.0,
+        1630.0
+      ],
+      "median_step_mhz": 2.0707772374153137,
+      "resolution_mhz": null,
+      "laser_power_native": 6.0,
+      "refl": {
+        "finite": 7847986,
+        "range": [
+          -0.002166748046875,
+          0.010498046875
+        ]
+      },
+      "phase": {
+        "finite": 7847986,
+        "range": [
+          -0.06593492531568917,
+          0.06590101218431083
+        ]
+      },
+      "input": {
+        "finite": 7847986,
+        "range": [
+          0.051422119140625,
+          0.081329345703125
+        ]
+      },
+      "sha256": "49f2ef6b226704b8cb99a674cc6298e69a975d111cf9d51468c3ef6d011b6c0a",
+      "metadata": {
+        "#refs#/a": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/b": {
+          "shape": [
+            1,
+            368
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "4756124004f76ee34a333c3eac00f4352fd438e966ccfb780d614a4242f2ce64"
+        },
+        "#refs#/c": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/d": {
+          "shape": [
+            11,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "e8c2482e2cb0686ddfa866302cde4a94436a076bd9a3856a53d21092a271efd1"
+        },
+        "#refs#/e/location": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BaudRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "da4db7bc8f60af62beced0892a810af8328e3d48bce8a98cba076cdc6728c4bc"
+        },
+        "#refs#/e/props/BreakInterruptFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/ByteOrder": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "aa704c62bddb5a8729436dea136d2353eacf4e5fadb5fc22bd07c1ebab268c22"
+        },
+        "#refs#/e/props/BytesAvailableFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BytesAvailableFcnCount": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "a24bdf11de84ffe725eb73b09bf6885651f35425491c211bbad9735bcae67967"
+        },
+        "#refs#/e/props/BytesAvailableFcnMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af51c46fe310d9ba6eb44d16355cc326f436fb8bca5458d9dd6296335b0422cf"
+        },
+        "#refs#/e/props/ConstructorArgs": {
+          "shape": [
+            52,
+            1
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "5b6d28fee12e2a2e7c2a0959c96a3deccf8fc265bf3e09fd0bdbb0c8ceb0eea2"
+        },
+        "#refs#/e/props/CreationTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "adf874b9dced08c0e8ccf33c7c00188735678cabc47ddacaadf6a2a10f87e461"
+        },
+        "#refs#/e/props/DataBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "2d311251337c35e4d3628720f349d4133233ed476372432e57314e0ab316bc35"
+        },
+        "#refs#/e/props/DataTerminalReady": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/ErrorFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/FlowControl": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/InputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/Name": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "ab501147b52e2b671ef3bcd9917c20ca7a2ebca2205b0e70ee05dd6312caa15a"
+        },
+        "#refs#/e/props/ObjectVisibility": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/OutputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/OutputEmptyFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Parity": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/PinStatusFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Port": {
+          "shape": [
+            5,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "3d71775b61142c5253e2a1a6391486c4d850ca63427a959361ad496adee3042b"
+        },
+        "#refs#/e/props/ReadAsyncMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "d2b054788ad475446109776d9479ebcb31c5289475d31a64e67327af53d83fb1"
+        },
+        "#refs#/e/props/RecordDetail": {
+          "shape": [
+            7,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "75b5311194c46936237a6d7c2a6a2e1716565124ee66e481d02339fab5eca3ff"
+        },
+        "#refs#/e/props/RecordMode": {
+          "shape": [
+            9,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "c1a950987dd3e8da5b804f52acc9362d67326264d200e9d311b20ec2a3df9e38"
+        },
+        "#refs#/e/props/RecordName": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af716c3b39024723c43f9848114b3339c193b0b83646102af33bf7ac6b854d33"
+        },
+        "#refs#/e/props/RequestToSend": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/StopBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Tag": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Terminator": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "91b7f4b8db577f949073650a02162be210f46d3bda3838cb8d399abdcb5980bd"
+        },
+        "#refs#/e/props/Timeout": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "161f4c0b1a18a0501127332c387e782b5acc10c6c7a9f7e494c1e3394c49bad5"
+        },
+        "#refs#/e/props/TimerFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/TimerPeriod": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Type": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/e/props/UserData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/f": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "payload_sha256": "7a1bbc4091fb3aca26f0b20d2526bd2e19662b88ba94eb3825f38f463728d2fb"
+        },
+        "#refs#/g": {
+          "shape": [
+            120,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "9e3f7b33e493f4273293d370934599179b22c40f400f047705cddf97198cec90"
+        },
+        "#refs#/h": {
+          "shape": [
+            118,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "708c646dd110896153c882217a2172c4d29ff01952ab95997d6b02eae884ba3c"
+        },
+        "#refs#/i": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "object"
+        },
+        "#refs#/j": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/k": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/l": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "int32",
+          "payload_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        "#refs#/m": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "object"
+        },
+        "#refs#/n": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "4cbbd8ca5215b8d161aec181a74b694f4e24b001d5b081dc0030ed797a8973e0"
+        },
+        "#refs#/o/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#subsystem#/MCOS": {
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "object"
+        },
+        "#subsystem#/java": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "DarkLevel": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.0
+        },
+        "input": {
+          "shape": [
+            1,
+            7847986
+          ],
+          "dtype": "float64"
+        },
+        "laser/Connected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/Selected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/calibrationSNR": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.65
+        },
+        "laser/combRepRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 250.0
+        },
+        "laser/instr": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "value": [
+            3707764736,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "laser/laserPower": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 6.0
+        },
+        "laser/markerFilterFreq": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.7
+        },
+        "laser/maxPeakWidth": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 9.0
+        },
+        "laser/memschannel": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "value": [
+            48,
+            49
+          ]
+        },
+        "laser/samplePoints": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.0
+        },
+        "laser/scanTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 5.0
+        },
+        "laser/slewRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 26.0
+        },
+        "laser/startWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1500.0
+        },
+        "laser/stopWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1630.0
+        },
+        "laser/topticaB": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.0
+        },
+        "offsetFrequency": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 200375699.19211116
+        },
+        "offsetIndexInValidData": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1048799.0
+        },
+        "phase": {
+          "shape": [
+            1,
+            7847986
+          ],
+          "dtype": "float64"
+        },
+        "refl": {
+          "shape": [
+            1,
+            7847986
+          ],
+          "dtype": "float64"
+        },
+        "trans": {
+          "shape": [
+            1,
+            7847986
+          ],
+          "dtype": "float64"
+        },
+        "xAxis": {
+          "shape": [
+            1,
+            7847986
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "rollback_steps": 251,
+      "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser2_calibData.mat",
+      "points": 7771538,
+      "estimated_axis_mhz": [
+        199323279.04325056,
+        221620632.2731568
+      ],
+      "wavelength_command_nm": [
+        1355.0,
+        1505.0
+      ],
+      "median_step_mhz": 2.8539792895317078,
+      "resolution_mhz": null,
+      "laser_power_native": 5.0,
+      "refl": {
+        "finite": 7771538,
+        "range": [
+          -0.002166748046875,
+          0.00677490234375
+        ]
+      },
+      "phase": {
+        "finite": 7771538,
+        "range": [
+          -0.05577515448994303,
+          0.05576659355693197
+        ]
+      },
+      "input": {
+        "finite": 7771538,
+        "range": [
+          0.047454833984375,
+          0.074005126953125
+        ]
+      },
+      "sha256": "6e78ae62db235c0f2cea14246a9951c7663cb87a4537584659717cf54d736221",
+      "metadata": {
+        "#refs#/a": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/b": {
+          "shape": [
+            1,
+            368
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "4756124004f76ee34a333c3eac00f4352fd438e966ccfb780d614a4242f2ce64"
+        },
+        "#refs#/c": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/d": {
+          "shape": [
+            11,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "e8c2482e2cb0686ddfa866302cde4a94436a076bd9a3856a53d21092a271efd1"
+        },
+        "#refs#/e/location": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BaudRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "da4db7bc8f60af62beced0892a810af8328e3d48bce8a98cba076cdc6728c4bc"
+        },
+        "#refs#/e/props/BreakInterruptFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/ByteOrder": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "aa704c62bddb5a8729436dea136d2353eacf4e5fadb5fc22bd07c1ebab268c22"
+        },
+        "#refs#/e/props/BytesAvailableFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BytesAvailableFcnCount": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "a24bdf11de84ffe725eb73b09bf6885651f35425491c211bbad9735bcae67967"
+        },
+        "#refs#/e/props/BytesAvailableFcnMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af51c46fe310d9ba6eb44d16355cc326f436fb8bca5458d9dd6296335b0422cf"
+        },
+        "#refs#/e/props/ConstructorArgs": {
+          "shape": [
+            52,
+            1
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "ef0e7e58f1c8dfad6e002b7447048e0c8c07ccfb286bba42f71ee74256c8b262"
+        },
+        "#refs#/e/props/CreationTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "56db8b9b50bd78571af28ab80038263060cbc46afce8cca82b33ddb9ae93644f"
+        },
+        "#refs#/e/props/DataBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "2d311251337c35e4d3628720f349d4133233ed476372432e57314e0ab316bc35"
+        },
+        "#refs#/e/props/DataTerminalReady": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/ErrorFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/FlowControl": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/InputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/Name": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "fd5cc44dd564fc81ed8e771f63e93c40e77fce1f0c527ff392744ce11f443d72"
+        },
+        "#refs#/e/props/ObjectVisibility": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/OutputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/OutputEmptyFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Parity": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/PinStatusFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Port": {
+          "shape": [
+            5,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f07a1ea13a60b30568c177a90edafb70c95a562e81a39357a4a631f0cd9fa438"
+        },
+        "#refs#/e/props/ReadAsyncMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "d2b054788ad475446109776d9479ebcb31c5289475d31a64e67327af53d83fb1"
+        },
+        "#refs#/e/props/RecordDetail": {
+          "shape": [
+            7,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "75b5311194c46936237a6d7c2a6a2e1716565124ee66e481d02339fab5eca3ff"
+        },
+        "#refs#/e/props/RecordMode": {
+          "shape": [
+            9,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "c1a950987dd3e8da5b804f52acc9362d67326264d200e9d311b20ec2a3df9e38"
+        },
+        "#refs#/e/props/RecordName": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af716c3b39024723c43f9848114b3339c193b0b83646102af33bf7ac6b854d33"
+        },
+        "#refs#/e/props/RequestToSend": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/StopBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Tag": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Terminator": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "91b7f4b8db577f949073650a02162be210f46d3bda3838cb8d399abdcb5980bd"
+        },
+        "#refs#/e/props/Timeout": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "161f4c0b1a18a0501127332c387e782b5acc10c6c7a9f7e494c1e3394c49bad5"
+        },
+        "#refs#/e/props/TimerFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/TimerPeriod": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Type": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/e/props/UserData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/f": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "payload_sha256": "7a1bbc4091fb3aca26f0b20d2526bd2e19662b88ba94eb3825f38f463728d2fb"
+        },
+        "#refs#/g": {
+          "shape": [
+            120,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "9e3f7b33e493f4273293d370934599179b22c40f400f047705cddf97198cec90"
+        },
+        "#refs#/h": {
+          "shape": [
+            118,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "708c646dd110896153c882217a2172c4d29ff01952ab95997d6b02eae884ba3c"
+        },
+        "#refs#/i": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "object"
+        },
+        "#refs#/j": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/k": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/l": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "int32",
+          "payload_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        "#refs#/m": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "object"
+        },
+        "#refs#/n": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "4cbbd8ca5215b8d161aec181a74b694f4e24b001d5b081dc0030ed797a8973e0"
+        },
+        "#refs#/o/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#subsystem#/MCOS": {
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "object"
+        },
+        "#subsystem#/java": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "DarkLevel": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.0
+        },
+        "input": {
+          "shape": [
+            1,
+            7771538
+          ],
+          "dtype": "float64"
+        },
+        "laser/Connected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/Selected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/calibrationSNR": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.65
+        },
+        "laser/combRepRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 250.0
+        },
+        "laser/instr": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "value": [
+            3707764736,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "laser/laserPower": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 5.0
+        },
+        "laser/markerFilterFreq": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.7
+        },
+        "laser/maxPeakWidth": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 9.0
+        },
+        "laser/memschannel": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "value": [
+            48,
+            50
+          ]
+        },
+        "laser/samplePoints": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.0
+        },
+        "laser/scanTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 5.0
+        },
+        "laser/slewRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 30.0
+        },
+        "laser/startWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1355.0
+        },
+        "laser/stopWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1505.0
+        },
+        "laser/topticaB": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.0
+        },
+        "offsetFrequency": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 221620632.2731568
+        },
+        "offsetIndexInValidData": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 608698.0
+        },
+        "phase": {
+          "shape": [
+            1,
+            7771538
+          ],
+          "dtype": "float64"
+        },
+        "refl": {
+          "shape": [
+            1,
+            7771538
+          ],
+          "dtype": "float64"
+        },
+        "trans": {
+          "shape": [
+            1,
+            7771538
+          ],
+          "dtype": "float64"
+        },
+        "xAxis": {
+          "shape": [
+            1,
+            7771538
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "rollback_steps": 0,
+      "file": "Zenodo_LTOI_PIC__Figure2__2a__F1__D101_LT_A2_F1_C4_02_WG004_pol1_laser3_calibData.mat",
+      "points": 7792877,
+      "estimated_axis_mhz": [
+        220505321.59136373,
+        238238086.1408191
+      ],
+      "wavelength_command_nm": [
+        1260.0,
+        1360.0
+      ],
+      "median_step_mhz": 2.268193855881691,
+      "resolution_mhz": null,
+      "laser_power_native": 6.0,
+      "refl": {
+        "finite": 7792877,
+        "range": [
+          -0.002410888671875,
+          0.003936767578125
+        ]
+      },
+      "phase": {
+        "finite": 7792877,
+        "range": [
+          -0.03606883355125937,
+          0.03650196722999063
+        ]
+      },
+      "input": {
+        "finite": 7792877,
+        "range": [
+          0.028076171875,
+          0.070037841796875
+        ]
+      },
+      "sha256": "973f240bdaa68cb9f294dddcf4ace5d941b5fa3fb044d13a996af36181efd0a6",
+      "metadata": {
+        "#refs#/a": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/b": {
+          "shape": [
+            1,
+            368
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "4756124004f76ee34a333c3eac00f4352fd438e966ccfb780d614a4242f2ce64"
+        },
+        "#refs#/c": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/d": {
+          "shape": [
+            11,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "e8c2482e2cb0686ddfa866302cde4a94436a076bd9a3856a53d21092a271efd1"
+        },
+        "#refs#/e/location": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BaudRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "da4db7bc8f60af62beced0892a810af8328e3d48bce8a98cba076cdc6728c4bc"
+        },
+        "#refs#/e/props/BreakInterruptFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/ByteOrder": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "aa704c62bddb5a8729436dea136d2353eacf4e5fadb5fc22bd07c1ebab268c22"
+        },
+        "#refs#/e/props/BytesAvailableFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/BytesAvailableFcnCount": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "a24bdf11de84ffe725eb73b09bf6885651f35425491c211bbad9735bcae67967"
+        },
+        "#refs#/e/props/BytesAvailableFcnMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af51c46fe310d9ba6eb44d16355cc326f436fb8bca5458d9dd6296335b0422cf"
+        },
+        "#refs#/e/props/ConstructorArgs": {
+          "shape": [
+            52,
+            1
+          ],
+          "dtype": "uint8",
+          "payload_sha256": "f234a65b91a3665cca80d6ef8cade86255c71d5165145169c0a2b11c354f11bc"
+        },
+        "#refs#/e/props/CreationTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "a3b85189dd3ba5132ad43fa42b2fe4bcd20216158aed8c6bf0f50a7ec137af2c"
+        },
+        "#refs#/e/props/DataBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "2d311251337c35e4d3628720f349d4133233ed476372432e57314e0ab316bc35"
+        },
+        "#refs#/e/props/DataTerminalReady": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/ErrorFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/FlowControl": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/InputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/Name": {
+          "shape": [
+            12,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f15d8c91d2f1736628a363c21779b25f57cef8766a8d494e34a7fe9815b059f1"
+        },
+        "#refs#/e/props/ObjectVisibility": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/OutputBufferSize": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "eb89417ee201ab20c91e0a7a9e6e492cbacf22dd9bca8cb18b61dfc6505eeae7"
+        },
+        "#refs#/e/props/OutputEmptyFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Parity": {
+          "shape": [
+            4,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "87ca59087f334b5d3007334828accf0037d6b4fccc0f42de76524946bb2f1d60"
+        },
+        "#refs#/e/props/PinStatusFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Port": {
+          "shape": [
+            5,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "3a4571b1bc45c8f77ed313d7d7c6aa93080c5f7a820b2c0ebdc3c9c520ab82d8"
+        },
+        "#refs#/e/props/ReadAsyncMode": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "d2b054788ad475446109776d9479ebcb31c5289475d31a64e67327af53d83fb1"
+        },
+        "#refs#/e/props/RecordDetail": {
+          "shape": [
+            7,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "75b5311194c46936237a6d7c2a6a2e1716565124ee66e481d02339fab5eca3ff"
+        },
+        "#refs#/e/props/RecordMode": {
+          "shape": [
+            9,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "c1a950987dd3e8da5b804f52acc9362d67326264d200e9d311b20ec2a3df9e38"
+        },
+        "#refs#/e/props/RecordName": {
+          "shape": [
+            10,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "af716c3b39024723c43f9848114b3339c193b0b83646102af33bf7ac6b854d33"
+        },
+        "#refs#/e/props/RequestToSend": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        "#refs#/e/props/StopBits": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Tag": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/Terminator": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "91b7f4b8db577f949073650a02162be210f46d3bda3838cb8d399abdcb5980bd"
+        },
+        "#refs#/e/props/Timeout": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "161f4c0b1a18a0501127332c387e782b5acc10c6c7a9f7e494c1e3394c49bad5"
+        },
+        "#refs#/e/props/TimerFcn": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/e/props/TimerPeriod": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/e/props/Type": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/e/props/UserData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/f": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "payload_sha256": "7a1bbc4091fb3aca26f0b20d2526bd2e19662b88ba94eb3825f38f463728d2fb"
+        },
+        "#refs#/g": {
+          "shape": [
+            120,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "9e3f7b33e493f4273293d370934599179b22c40f400f047705cddf97198cec90"
+        },
+        "#refs#/h": {
+          "shape": [
+            118,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "708c646dd110896153c882217a2172c4d29ff01952ab95997d6b02eae884ba3c"
+        },
+        "#refs#/i": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "object"
+        },
+        "#refs#/j": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "payload_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+        },
+        "#refs#/k": {
+          "shape": [
+            6,
+            1
+          ],
+          "dtype": "uint16",
+          "payload_sha256": "1f542bd52f6bef095b938e4b24f2846c0a7201f64667a311c1c173bdb954acb7"
+        },
+        "#refs#/l": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "int32",
+          "payload_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        "#refs#/m": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "object"
+        },
+        "#refs#/n": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "4cbbd8ca5215b8d161aec181a74b694f4e24b001d5b081dc0030ed797a8973e0"
+        },
+        "#refs#/o/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/o/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDNoData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/DocIDSomeData": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#refs#/p/store": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "#subsystem#/MCOS": {
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "object"
+        },
+        "#subsystem#/java": {
+          "shape": [
+            2
+          ],
+          "dtype": "uint64",
+          "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "DarkLevel": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.0
+        },
+        "input": {
+          "shape": [
+            1,
+            7792877
+          ],
+          "dtype": "float64"
+        },
+        "laser/Connected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/Selected": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "uint8",
+          "value": 1
+        },
+        "laser/calibrationSNR": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 0.65
+        },
+        "laser/combRepRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 250.0
+        },
+        "laser/instr": {
+          "shape": [
+            1,
+            6
+          ],
+          "dtype": "uint32",
+          "value": [
+            3707764736,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "laser/laserPower": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 6.0
+        },
+        "laser/markerFilterFreq": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.7
+        },
+        "laser/maxPeakWidth": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 9.0
+        },
+        "laser/memschannel": {
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "uint16",
+          "value": [
+            48,
+            51
+          ]
+        },
+        "laser/samplePoints": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 10.0
+        },
+        "laser/scanTime": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 5.0
+        },
+        "laser/slewRate": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 20.0
+        },
+        "laser/startWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1260.0
+        },
+        "laser/stopWavelength": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 1360.0
+        },
+        "offsetFrequency": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 238238086.1408191
+        },
+        "offsetIndexInValidData": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float64",
+          "value": 7454248.0
+        },
+        "phase": {
+          "shape": [
+            1,
+            7792877
+          ],
+          "dtype": "float64"
+        },
+        "refl": {
+          "shape": [
+            1,
+            7792877
+          ],
+          "dtype": "float64"
+        },
+        "trans": {
+          "shape": [
+            1,
+            7792877
+          ],
+          "dtype": "float64"
+        },
+        "xAxis": {
+          "shape": [
+            1,
+            7792877
+          ],
+          "dtype": "float64"
+        }
+      }
+    }
+  ],
+  "cohorts": {
+    "Wang": 208,
+    "publication": 8,
+    "R1": 304,
+    "reserve": 1451,
+    "AB-fig": 4,
+    "AB-scan": 1623
+  },
+  "viewer_windows": 524,
+  "processed": 3598,
+  "plans": 104342,
+  "loo": 172096,
+  "tests": 39578
+}
