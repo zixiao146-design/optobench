@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>微环逐题对照 · OptoBench R3</title>
+<style>
+:root{
+ --ink:#182e38;--muted:#556a73;--line:#d6dfdf;--soft:#f5f8f7;--brand:#026868;
+ --orange:#ae4815;--blue:#255796;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;background:#f2f5f3;color:var(--ink)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.5vw,36px);font-weight:670;line-height:1.32;letter-spacing:-.7px}
+h2{font-size:17px;font-weight:640;letter-spacing:-.2px}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:var(--ink);border:1px solid #c7d5d5;background:white;border-radius:7px}
+button{line-height:1.4;padding:7px 12px}
+button:disabled{background:#f7f8f8;border-color:#dee6e4;color:#879898;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:var(--brand)}
+:focus-visible{outline:3px solid #cc741e;outline-offset:3px}
+select{min-width:0;width:100%;height:38px;padding:0 25px 0 10px;appearance:none;background:linear-gradient(45deg, transparent 50%, #586f75 50%) calc(100% - 14px) 16px / 5px 5px no-repeat,linear-gradient(135deg,#586f75 50%,transparent 50%) calc(100% - 9px) 16px / 5px 5px no-repeat}
+.frame{width:min(94%,1400px);margin:auto}
+header{background:#102f39;color:white}
+.row,.between,.brand,.segments,nav,.legend,.flex{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between;gap:15px}
+header .frame{height:62px}.brand{font-size:20px;letter-spacing:-.6px;font-weight:690}
+.brand small{font-size:13px;font-weight:540;color:#c9e8e3;letter-spacing:.6px;border-left:1px solid #56767a;margin-left:6px;padding-left:16px}
+nav{gap:23px;font-size:13px}nav a{color:#ecf6f2;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{margin:26px 0 21px;flex-wrap:wrap}
+.hero p{margin-top:5px;color:var(--muted)}
+.segments{padding:4px;background:#e2e9e6;border-radius:10px;gap:4px}
+.segments button{border-color:transparent;white-space:nowrap;background:none;padding:9px 17px}
+.segments button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #192e3c1f;color:#005f5c;font-weight:650}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;min-width:0}
+.guide{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:-3px 0 15px;font-size:13px}
+.guide select{flex:0 1 428px;height:35px}
+.guide span{font-size:12px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1.36fr 1.03fr 1fr 1fr;gap:14px;padding:14px 22px 16px;border-bottom:1px solid var(--line)}
+.controls>*{min-width:0}
+.label{display:block;font-size:12px;font-weight:560;color:#516970;margin-bottom:6px}
+.controls .row{gap:5px}
+.controls .row button{flex:0 0 34px;padding:0;height:38px;font-size:18px}
+.left,.a{color:var(--brand)}.right,.b{color:var(--blue)}
+.chip{display:inline-grid;place-items:center;min-width:19px;padding:0 4px;height:18px;background:#e0f2ec;color:var(--brand);font:650 12px var(--mono);border-radius:4px;margin-right:5px}
+.chip.b{background:#e5eefb;color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 345px}
+article,aside{min-width:0;padding:19px 22px}
+aside{background:#fbfcfb;border-left:1px solid var(--line);border-bottom-right-radius:13px}
+#plotTitle{overflow-wrap:anywhere}
+#subtitle,#instrument,#scope,.small,footer,summary span{font-size:12px;color:var(--muted)}
+#subtitle{margin-top:2px;overflow-wrap:anywhere}
+.subtle{font-size:12px;background:#f1f6f4;border-color:#e4edea;color:var(--brand);white-space:nowrap;padding:7px 10px}
+.legend{gap:7px 15px;flex-wrap:wrap;margin:13px 0 5px}
+.legend label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#37515a}
+input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:#086b68}
+.dot{width:8px;height:8px;border-radius:50%;background:#006662;display:inline-block}
+.diamond{width:7px;height:7px;transform:rotate(45deg);background:#d46823}
+.trail{height:2px;width:14px;background:#7c8f9f}
+.square{height:8px;width:8px;border:1.4px solid #6869a5}
+.band{height:10px;width:12px;background:#f9edd6;border:1px solid #e5c084;border-radius:1px}
+.chart{height:clamp(270px,32vh,410px);position:relative;margin:0 -5px}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.tooltip{position:absolute;pointer-events:none;white-space:pre-line;line-height:1.65;font-size:12px;background:#102e37;color:white;box-shadow:0 5px 16px #102e3733;border-radius:8px;padding:8px 11px}
+#instrument{border-top:1px solid #e5ebe9;padding-top:9px}
+#scope{margin-top:6px}
+.pill{font-size:12px;color:#09645f;background:#e5f2ee;padding:3px 9px;border-radius:6px;white-space:nowrap}
+#basis{margin-top:11px}
+.fact{display:grid;gap:8px;grid-template-columns:5.2em minmax(0,1fr);padding:8px 0;border-bottom:1px solid #e0e7e5;font-size:13px}
+.fact span{color:var(--muted)}.fact strong{font-weight:570;overflow-wrap:anywhere}
+#why{font-size:13px;line-height:1.68;margin:13px 0 9px}
+#limit{font-size:12px;color:var(--muted)}
+#linkBox{font-size:12px;margin-top:11px;display:flex;gap:13px;flex-wrap:wrap}
+.comparison{margin-top:16px;overflow:hidden}
+.comparison .between,#pairs .between{padding:15px 21px}
+#difference{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}
+th,td{padding:8px 18px 8px 22px;border-top:1px solid #e0e7e6;overflow-wrap:anywhere;vertical-align:middle}
+th{font-size:13px;font-weight:590;background:#f3f7f5}
+td{font-size:13px}td:first-child{color:var(--muted)}
+#scores td:last-child{color:#465f67;font-size:12px}
+#scores td:first-child,#scores th:first-child{width:18%}
+#scores .different{background:#fff9ed}
+#scores .different td:first-child{color:#8c4916}
+.tick{color:#007555;font-weight:650;margin-left:6px}
+.cross{color:#b03614;font-weight:680;margin-left:6px}
+#legendNote{font-size:12px;color:var(--muted);padding:11px 21px;border-top:1px solid #e0e7e6}
+#pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+#pairs section{overflow:hidden}
+#pairs h2{font-size:16px}
+.reply{margin:0;padding:0 21px 18px}
+.reply .small{margin-bottom:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.62 var(--mono);margin:0;padding:14px 16px;border-radius:8px;background:#eff4f2;color:#143e45;max-height:265px;overflow:auto}
+#right pre{background:#f1f4fa;color:#23406c}
+.reply p:last-child{margin-top:11px;font-size:13px}
+.problem{color:#913b15}
+details{margin-top:14px;overflow:hidden}
+summary{padding:16px 21px;cursor:pointer;font-weight:610;list-style:none;display:flex;gap:8px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";font:18px/1 var(--mono);color:var(--brand)}
+details[open] summary:before{content:"−"}
+summary span{font-weight:420;margin-left:auto}
+.detailsBody{padding:0 21px 15px}
+.detailsBody .small{margin-bottom:10px}
+.detailsBody pre{margin-top:10px}
+.detailsBody details summary{font-size:13px;color:var(--brand);padding:0}
+#candidates table{border-bottom:1px solid var(--line);min-width:560px}
+#candidates th,#candidates td{padding:8px 10px;font-size:12px}
+#candidates tbody td:not(:first-child){font-family:var(--mono)}
+.scroll{overflow:auto}
+#rawData{max-height:330px}
+footer{padding:19px 3px 32px;gap:18px}
+footer a{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:1080px){
+ .controls{grid-template-columns:1.3fr 1fr}
+ .grid{grid-template-columns:minmax(0,1fr) 296px}
+ article,aside{padding:16px}
+}
+@media(max-width:805px){
+ .grid,#pairs{grid-template-columns:1fr}
+ aside{border-left:0;border-top:1px solid var(--line);border-radius:0 0 13px 13px}
+ th,td{padding:7px 10px}
+ .hero{gap:14px}
+}
+@media(max-width:580px){
+ header .frame{height:52px}
+ .brand{font-size:17px}.brand small{margin:0;padding-left:9px;font-size:11px}
+ nav{gap:12px;font-size:12px}nav .optional,.brand svg{display:none}
+ .hero{margin:19px 0 14px}.hero p{font-size:13px}
+ .segments{width:100%;justify-content:space-between}.segments button{flex:1;padding:8px 4px}
+ .controls{grid-template-columns:1fr 1fr;padding:14px;gap:10px 8px}
+ .controls > :first-child{grid-column:1/3}.controls > :nth-child(2){grid-column:1/3}
+ .controls select{font-size:13px;padding-left:6px}
+ .chart{height:270px}
+ .legend{gap:6px 12px}.legend label{font-size:12px}
+ .between{flex-wrap:wrap;gap:6px}
+ h2{font-size:16px}
+ .comparison .between,#pairs .between,summary{padding:12px 14px}
+ .detailsBody,.reply{padding:0 14px 14px}
+ .comparison th,.comparison td,#scores td:last-child{padding:7px 5px;font-size:11.5px}
+ #scores td:first-child,#scores th:first-child{width:19%}
+ .chip{min-width:15px;font-size:11px;padding:0 2px;margin-right:3px}
+ .tick,.cross{margin-left:3px}
+ summary span{display:none}
+}
+@media print{
+ body{background:white}
+ header,.controls,.segments,.subtle,footer,.tooltip{display:none}
+ .frame{width:100%}
+ .panel,pre{break-inside:avoid}
+ .chart{height:230px}
+ pre{max-height:none}
+}
+</style>
+</head>
+<body>
+<header><div class="frame between">
+  <div class="brand">
+    <svg width="30" height="27" viewBox="0 0 30 27" aria-hidden="true"><g fill="none" stroke="#83e1c9" stroke-width="2.7"><circle cx="15" cy="10.5" r="8.75"/><path d="M1 24h28"/></g></svg>
+    OptoBench<small>R3 · 微环</small>
+  </div>
+  <nav aria-label="配套文档"><a href="../report.md">研究报告</a><a href="../scoring.md">计分口径</a><a class="optional" href="../model-card.md">模型卡</a></nav>
+</div></header>
+<main class="frame">
+  <div class="hero between">
+    <div><h1>同一条微环谱，两种判断</h1><p id="intro">查看测点、终端原答与裁判证据。</p></div>
+    <div class="segments" id="origins" role="group" aria-label="数据范围"></div>
+  </div>
+  <noscript>请启用 JavaScript 查看本页内嵌的测点与答卷。</noscript>
+  <div class="guide" id="guide" hidden>
+    <label for="example">典型案例</label><select id="example"></select><span id="guideText"></span>
+  </div>
+  <section class="panel">
+    <div class="controls">
+      <div><label for="device" class="label">器件 / 窗口</label><div class="row">
+        <button id="prev" aria-label="上一题">‹</button><select id="device"></select><button id="next" aria-label="下一题">›</button>
+      </div></div>
+      <label><span class="label">参评观测</span><select id="plan"></select></label>
+      <label><span class="label left"><span class="chip">A</span>第一终端</span><select id="one"></select></label>
+      <label><span class="label right"><span class="chip b">B</span>对照终端</span><select id="two"></select></label>
+    </div>
+    <div class="grid">
+      <article aria-labelledby="plotTitle">
+        <div class="between">
+          <h2 id="plotTitle">实际采样点</h2>
+          <div class="row"><button class="subtle" id="isolate">只看参评点</button><button class="subtle" id="reset">复位</button><button class="subtle" id="download">导出测点 ↓</button></div>
+        </div>
+        <p id="subtitle"></p>
+        <div class="legend" id="legend"></div>
+        <div class="chart"><canvas id="plot" tabindex="0" aria-label="归一化直通功率谱。拖动缩放，方向键逐点阅读，Esc 复位。"></canvas><div id="tip" class="tooltip" hidden></div></div>
+        <p id="instrument"></p>
+        <p id="scope"></p>
+      </article>
+      <aside aria-labelledby="basisTitle">
+        <div class="between"><h2 id="basisTitle">裁判依据</h2><span id="tier" class="pill"></span></div>
+        <div id="basis"></div><p id="why"></p><p id="limit"></p><div id="linkBox"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="comparison panel" aria-labelledby="compareTitle">
+    <div class="between"><h2 id="compareTitle">逐项对照</h2><span id="difference"></span></div>
+    <table id="scores"><thead><tr><th>判读项</th><th class="a" id="aTitle"></th><th class="b" id="bTitle"></th><th>核对依据</th></tr></thead><tbody id="answers"></tbody></table>
+    <p id="legendNote"></p>
+  </section>
+  <div id="pairs"><section id="left" class="panel"></section><section id="right" class="panel"></section></div>
+  <details class="panel" id="evidence" open>
+    <summary>候选物理解释与拟合证据<span id="available"></span></summary>
+    <div class="detailsBody"><p class="small" id="candidateNote"></p><div class="scroll" id="candidates"></div><details><summary>展开候选数值明细</summary><pre id="candidateRaw"></pre></details></div>
+  </details>
+  <details class="panel"><summary>公开观测与数据来源<span>保留原坐标、单位和测量精度</span></summary>
+    <div class="detailsBody"><pre id="rawData"></pre></div>
+  </details>
+  <footer class="between"><p id="foot"></p><a href="../error-taxonomy.md">错误分类说明 ↗</a></footer>
+</main>
+<script id="catalog" type="application/json">__CATALOG__</script>
+<script id="cases" type="application/json">__CASES__</script>
+<script>
+"use strict";
+__VIEWER_JS__
+</script>
+</body>
+</html>

@@ -4,6 +4,10 @@
 
 [微环诊断卷定稿](docs/microring-exam/README.md) · [真实芯片外部验证](evaluations/microring_real_chips/README.md) · [同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
 
+## R3 微环物理推理
+
+给同一器件换一组测点，能否改变终端对单模失效的判断？用新模拟器件配对比较本机 Qwen、物理公式、候选拟合、工具与数值规则。三条历史实测仅作回放。[中文研究报告](evaluations/microring_physical_reasoning_r3/report.md) · [交互诊断页](evaluations/microring_physical_reasoning_r3/results/index.html) · [参评与独立复核](evaluations/microring_physical_reasoning_r3/README.md)
+
 ## R2 微环观测信息与可辨识性
 
 在 R1 的 88 个密谱双谷窗中，历史开局保留 32 个，全窗均匀 49 点保留 67 个。实测回顾与 5,000 组独立模拟的结论分开报告。[八问报告](evaluations/microring_observability_r2/report.md) · [本地交互页](evaluations/microring_observability_r2/results/index.html) · [运行与复核](evaluations/microring_observability_r2/README.md)
