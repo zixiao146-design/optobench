@@ -14,6 +14,10 @@ M4 Max 64 GB，macOS 26.6.2，空间 477 GiB，Ollama 0.40.21，已有 Qwen 2590
 
 本机 .venv/bin/python -m pip install . 退出 0。首版合同 f7c1b35，Qwen 12 个直接和 12 个工具开发会话共 28 请求，其中工具参数非法 6/12。保存初答。冻结前统一使用区分操作的格式和明确空参数说明，另一组开发预检 24/24 合法，38 次生成。累计 66/8000。默认数值 demo 12/12，第三方 MZI 客户端 2/2，独立 score、verify 通过。初次只用源路径，老版清空环境的子进程无法导包。改用已安装解释器后 python -m unittest discover -s tests -v 16/16 及 python benchmarks/microring/run.py --suite smoke 退出 0。中断与 OpenAI-compatible 测试用注入的模拟传输，未调用付费服务。下一条命令为 python -m benchmarks.v1.models gemma。
 
+## 16:52 · 冻结前技术检查
+
+Gemma 3 4B 已下载约 3.35 GB，正式候选配置在独立开发题完成 24 会话、36 请求。直接 12/12 合法，工具 8/12 合法，4 个 check 参数越界均保留。累计 102/8000。R3 independent 与历史收据逐字节一致。六格预注册、科学协议、排程、仪器与成本核查逻辑已落实在 v1 入口和研究脚本。Llama 3.2 3B 下载中，未接触正式结果。下一条命令为 python -m benchmarks.v1.models llama。
+
 <!-- V1-NEXT -->
 
 ---
