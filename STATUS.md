@@ -6,6 +6,10 @@
 
 M4 Max 64 GB，macOS 26.6.2，空间 477 GiB，Ollama 0.40.21，已有 Qwen 2590105c1e3f 与 R3 匹配。初始 ollama list、ps、tags、show 已核验。模型生成 0/8000，正式 0/2304 会话。计划下载 Gemma 3 4B、Llama 3.2 3B，各族顺序运行。现有微环公式和独立展开式可复用。缺统一协议、两套设计验证、MZI、首答复算和报告。下一条命令为 ollama pull gemma3:4b。
 
+## 16:41 · 物理和开发对照
+
+用 Python 3.13.13 调用 bank.load、methods.baseline 和 judge.grade。192 个开发组的解析参考六格各 32/32，简单预测微环和 MZI 各 0/32，最近单选 12/32、8/32，四方案菜单 14/32、9/32。三种诊断证据层均出现。生成预算仍为 0/8000，模型下载中。下一条命令为 python -m optobench run --suite demo --participant numerical --out .optobench-runs/demo。
+
 <!-- V1-NEXT -->
 
 ---
