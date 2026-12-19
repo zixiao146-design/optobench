@@ -1,3 +1,13 @@
+# OptoBench v1.1 求解器使用评测
+
+## 2026-12-19 17:58 上海时间 · 起点
+
+17:57:37 开始。独立工作树及分支 optobench-v1.1-solver-use，原树干净，基线 6dcc4f63eccf18d8ef767ff7bf5d7cb17dd03a8e，历史冻结 6be8e21fce146ad41930dd87558db1ff87a23ac6 为其祖先。原始账本齐全，基线干净检出 sandbox-exec 禁网只读运行 python -B scripts/verify_v1.py --full 返回 0，v1.0 的 3840 行和全部 9 个产物一致。三模型本机摘要均匹配，无新增下载。六格 12 型，24 展示、192 开发、384 测试题面，诊断均配对。计划 1152 工具会话和 144 直接会话，0/8000 次生成。无阻塞。下一条命令为 python -m benchmarks.v11.history。
+
+<!-- V11-NEXT -->
+
+---
+
 # OptoBench v1.0 本地记录
 
 ## 2026-12-19 16:37 上海时间 · 起点
