@@ -23,3 +23,6 @@ dist/
 .optobench-evidence-controls/
 .optobench-real-chips/
 .venv-real/
+
+# Local v1 sessions and model replies
+/results/

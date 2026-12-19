@@ -1,113 +1,78 @@
-# OptoBench
+# OptoBench v1.0
 
-用于评测光学物理推理、器件诊断和实验选择的开放基准。当前任务族为集成光子学微环。给定一条直通功率谱和仪器价格表，参评者选择测量或停测、提交欠/过耦合概率，并预测未揭示的复传输。例如，已知相位参考时，2 个成本单位可以买近相位；标量相位有未知整圆偏置时，另付 1 单位的同扫参考才可能消歧。
+用于评测光学物理推理、器件诊断和实验选择的开放基准。v1.0 让模型或外部程序在同一批集成光子学问题上预测响应、判断哪些解释仍可能、交付可验证的设计。直接作答与工具辅助分别计分。
 
-[微环诊断卷定稿](docs/microring-exam/README.md) · [真实芯片外部验证](evaluations/microring_real_chips/README.md) · [同表微环诊断对照](evaluations/microring_evidence_controls/README.md) · [冻结 v0.3 后的第一次本地 Qwen 评测](evaluations/microring_qwen/README.md) · [第一次看懂一道微环题](evaluations/microring_qwen/first-case.md)
+[离线能力报告](benchmarks/v1/results/index.html) · [中文结果与验收](docs/v1/report.md) · [六道例题](docs/v1/examples.md) · [题面、提交与评分](docs/v1/protocol.md) · [预注册](docs/v1/preregistration.md)
 
-## R3 微环物理推理
+例如，微环在 0 和 0.07 rad 的归一化功率分别为 0.46597656、0.61613434。三组候选中，后两组互换了环内场保留系数与自耦系数，功率完全相同。应提交 `{"op":"final","values":[0,1,1]}`，保留两种解释。
 
-给同一器件换一组测点，能否改变终端对单模失效的判断？用新模拟器件配对比较本机 Qwen、物理公式、候选拟合、工具与数值规则。三条历史实测仅作回放。[中文研究报告](evaluations/microring_physical_reasoning_r3/report.md) · [交互诊断页](evaluations/microring_physical_reasoning_r3/results/index.html) · [参评与独立复核](evaluations/microring_physical_reasoning_r3/README.md)
+|器件|分析预测 predict|诊断推断 diagnose|目标设计 design|
+|---|---|---|---|
+|微环 ring|直通功率、校准复场|耦合分支、谱形机制|凹陷轮廓、复场目标|
+|马赫–曾德尔干涉仪 mzi|互补端口、相干复场|相位符号、两臂损耗|功率路由、复场目标|
 
-## R2 微环观测信息与可辨识性
+## 第一次运行
 
-在 R1 的 88 个密谱双谷窗中，历史开局保留 32 个，全窗均匀 49 点保留 67 个。实测回顾与 5,000 组独立模拟的结论分开报告。[八问报告](evaluations/microring_observability_r2/report.md) · [本地交互页](evaluations/microring_observability_r2/results/index.html) · [运行与复核](evaluations/microring_observability_r2/README.md)
-
-## 从真实芯片的一道题开始
-
-在仓库根目录运行以下命令，仅用 Python 标准库即可从 1,595 份公开提交重算两项主要统计，并检查概率平局时各方法给出了多少次唯一方向。
-
-```bash
-python3 -m evaluations.microring_real_chips.checks.public_statistics --out /tmp/optobench-chip-public
-python3 -m evaluations.microring_real_chips.checks.verdict_consistency
-```
-
-要查看一个真实共振的测点、两支候选与 Qwen 的首次回答，可以按[公开示例与 R1 验收说明](evaluations/microring_real_chips/README.md)安装科学计算依赖。已发布的 319 条真实轨迹中，两项主检验的入组数均为 0；下一批芯片可先运行独立证据入组检查。
-
-## v0.3 微环主动测量与可辨识性
-
-开发、校准及正式基线均在本机离线运行。推荐 Python 3.13。下面命令从仓库根目录执行。
+在仓库或解压后的根目录操作。使用 Python 3.11 及以上版本，已在 macOS 的 Python 3.13 验收。安装需要构建工具。演示只用标准库，无需模型、密钥或私有档案。
 
 ```bash
-python3.13 -m venv .venv-v03
-source .venv-v03/bin/activate
-python -m pip install . -r benchmarks/microring_v02/requirements.txt
-python -m unittest discover -s benchmarks/microring_v03/tests -v
-python -m benchmarks.microring_v03 smoke
-python -m benchmarks.microring_v03 development --workers 8
-python -m benchmarks.microring_v03 freeze
-python -m benchmarks.microring_v03 interact --fixture paid --budget 2 --out /tmp/optobench-paid.jsonl -- "$VIRTUAL_ENV/bin/python" "$PWD/examples/microring_v03.py"
-python -m benchmarks.microring_v03 score --fixture paid --submission /tmp/optobench-paid.jsonl
-python -m benchmarks.microring_v03 interact --fixture stop --budget 2 --out /tmp/optobench-stop.jsonl -- "$VIRTUAL_ENV/bin/python" "$PWD/examples/microring_v03.py"
-python -m benchmarks.microring_v03 score --fixture stop --submission /tmp/optobench-stop.jsonl
-```
-
-输出文件须为新路径。也可直接用 score 读回 [付费示例](benchmarks/microring_v03/results/demo/paid.jsonl) 或 [停测示例](benchmarks/microring_v03/results/demo/stop.jsonl)。自己的客户端遵循 [JSONL 协议](docs/v0.3/protocol.md)。正式矩阵和第三方盲评由持有冻结绑定的裁判执行。实测需要同一套已核验的 v0.2 A/B 缓存，首次获取见下方 download 命令。
-
-```bash
-OPTOBENCH_V03_RESULTS=/tmp/optobench-v03-history python -m benchmarks.microring_v03 history
-python -m benchmarks.microring_v03 sealed --workers 8
-python -m benchmarks.microring_v03 measured
-python -m benchmarks.microring_v03 external
-python -m benchmarks.microring_v03 verify --workers 8
-python -m benchmarks.microring_v03 resume-test
-python -m benchmarks.microring_v03 plots
-```
-
-冻结提交中的 freeze 命令校验现有清单。公开克隆可运行 smoke、开发矩阵、实测和开发示例；复评已发布的正式封存分数还需本地私有绑定和原始会话分片。环境变量 OPTOBENCH_V03_BINDINGS、OPTOBENCH_V03_RUNS、OPTOBENCH_V02_STATE 分别指向绑定、v0.3 裁判分片、v0.2 原档缓存。verify 在独立目录生成结果并逐文件核对。可选的 external 只调用本机已安装的冻结 Ollama 模型。默认 CI 保留轻量回归。
-
-[中文研究报告](docs/v0.3/report.md) · [预注册](docs/v0.3/preregistration.md) · [实测数据卡](docs/v0.3/data-card.md) · [开发选优](benchmarks/microring_v03/results/design) · [正式结果](benchmarks/microring_v03/results/sealed) · [阶段和退出码](STATUS.md)
-
-## v0.2 实测回放与模拟压力测试
-
-v0.2 使用独立的 Python 3.13 环境和入口。代码、数据许可、评分角色与安装细节见 [v0.2 研究报告](docs/v0.2/report.md) 和 [数据卡](docs/v0.2/data-card.md)。
-
-```bash
-python3.13 -m venv .venv-v02
-source .venv-v02/bin/activate
-python -m pip install -r benchmarks/microring_v02/requirements.txt
-python -m benchmarks.microring_v02 run --suite smoke
-python -m benchmarks.microring_v02 download --source both --raw-b
-python -m benchmarks.microring_v02 plots --examples-only
-python -m benchmarks.microring_v02 run --suite development --workers 4
-python -m benchmarks.microring_v02 run --suite sealed --workers 4
-python -m benchmarks.microring_v02 measured --raw-b
-python -m benchmarks.microring_v02 score --submission benchmarks/microring_v02/results/third_party.jsonl --published-demo
-python -m benchmarks.microring_v02 verify --suite sealed --workers 4
-python -m benchmarks.microring_v02 plots
-```
-
-开发、封存、实测和可导出图件位于 [v0.2 结果目录](benchmarks/microring_v02/results/)。下载的校验缓存与裁判分片默认位于 `.optobench-v02/`，可通过 `OPTOBENCH_V02_STATE` 指定。新本地裁判首次运行封存矩阵时生成自己的密封参数组。 本机已有配置中指定 digest 的 Ollama 模型时，可运行 `python -m benchmarks.microring_v02 external-model`。单独冻结的上下文复测入口为 `python -m examples.microring_v02_ollama_retest`。
-
-## v0.1 冻结基准
-
-用于评测光学物理推理、器件诊断和实验选择的开放基准。v0.1 首个任务族是**集成光子学微环主动诊断**。
-
-一题给出未知单总线微环的粗直通功率谱、噪声与校准信息，以及带价格的可选测量。参评者在预算 0、1、2 下分别决定测什么、何时停测，以及能否区分欠耦合与过耦合。有两种解释时可保留两条候选，可辨识时还需预测原器件在留出失谐处的复场。
-
-例如 C 题的一个读数是 `φ=0 rad, T≈0.114, σ=0.002`。预算为 1 时，可选择模拟的环内衰减干预，读取新共振功率。提交中包含判定、欠耦合概率、累计成本、证据 ID 与复场预测。
-
-## 安装和运行
-
-从仓库根目录使用 Python 3.11 或更新版本。安装需要构建工具，评测和评分均在本地离线完成，无运行时第三方依赖或 API key。
-
-```bash
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-python benchmarks/microring/run.py --suite smoke
-python benchmarks/microring/run.py --suite full
+python -m optobench list
+python -m optobench run --suite demo --participant numerical --out results/demo
+python -m optobench score --run results/demo
+python -m optobench report --run results/demo
+python -m optobench verify --run results/demo
 ```
 
-`smoke` 采用开发集子集，默认 CI 运行轻量单元测试和 smoke。正式 `full` 跑五种实际对照及所有条件与预算，生成 `.optobench-runs/full/`。首次运行会校验 [冻结清单](benchmarks/microring/freeze.json) 并在裁判目录生成随机封存集。可审阅 [v0.1 汇总表](benchmarks/microring/results/v0.1/summary.md)、[逐题 JSONL](benchmarks/microring/results/v0.1/cases.jsonl) 和 [验收记录](docs/acceptance.md)。
+运行后打开 `results/demo/results/index.html`。解析参考应通过 12/12。每行显示成功数和分母，向右查看成本和失败原因，页末展开例题。`score` 和 `report` 从存档重新计算，`verify` 比较已存收据和逐题得分。这三步不发送模型请求。
 
-## 提交答案
-
-参评程序通过 stdin/stdout 交换 JSONL。每次选测前提交两分支的概率和预期读数，停测后提交最终答案。以下示例的拟合、选测和预测仅使用 Python 标准库。
+## 选题和接入模型
 
 ```bash
-python -m optobench interact --condition C --budget 1 --out .optobench-runs/third-party.jsonl -- python "$PWD/examples/third_party.py"
-python -m optobench score --submission .optobench-runs/third-party.jsonl
-python -m optobench replay-run --suite full
+python -m optobench run --suite dev --device ring --task diagnose --limit 1 --participant numerical --out results/one
+python -m optobench run --suite dev --device mzi --task design --shard 1/4 --participant simple --out results/shard
 ```
 
-详见 [任务规范](docs/microring.md) 和 [第三方协议与裁判边界](docs/protocol.md)。v0.1 的观测和成绩均来自模拟。真实芯片的公开回放见[独立实测卷](evaluations/microring_real_chips/README.md)。
+`--shard i/n` 从 0 编号，在筛选后的题目中每隔 n 题取一题，再应用 `--limit`。每个配置使用单独输出目录。中断后原命令原目录续跑，已有回复原样保留。已记录发送意图但缺失回复的请求标记为 `send_unknown`，不补发。用新目录可进行独立新实验。
+
+以下一题要求本机 Ollama 在 127.0.0.1 的 11434 端口服务，已有完整标签 `llama3.2:3b`。
+
+```bash
+python -m optobench run --suite demo --device mzi --task predict --limit 1 --participant llama3.2:3b --track tools --out results/model
+python -m optobench verify --run results/model
+```
+
+- `--participant` 可用 `simple`、`numerical`、本机 Ollama 标签或 `openai:模型名`。最后一种需自行设置 `OPTOBENCH_OPENAI_BASE` 至含 `/v1` 的兼容服务地址，按需设置 `OPTOBENCH_API_KEY`。本次用模拟传输测试兼容接口，正式模型均用本机 Ollama。
+- 默认 `direct` 一次终答。`tools` 最多四次调用，第五次回复必须终答。工具按题提供正向计算、拟合或可见锚点验证，不能查询设计留出点。费用分列生成、token、时间、工具、计算点和解析逆解。
+- `demo` 有 12 道展示题，`dev` 有 192 个独立开发组。公开 JSONL 在 [benchmarks/v1](benchmarks/v1/)。`v1-test` 有 384 个独立组，运行端需持有与[划分摘要](benchmarks/v1/splits.json)匹配的裁判档案，可用 `OPTOBENCH_V1_BANK` 指定。普通参评者只通过题面和允许工具接触本题。
+
+## 独立参评
+
+[最小客户端](examples/v1_client.py)只读公开 JSONL，使用标准库计算 MZI 输出。每行提交原题 id 和原样终答字符串。只导入完整信封，缺题按未答计入。以下步骤在首次演示之后执行，导出文件需用新路径。
+
+```bash
+python -m optobench export --suite demo --device mzi --task predict --out results/questions.jsonl
+python -I examples/v1_client.py < results/questions.jsonl > results/answers.jsonl
+python -m optobench submit --suite demo --device mzi --task predict --answers results/answers.jsonl --out results/client
+python -m optobench score --run results/client
+python -m optobench verify --run results/client
+```
+
+## 读成绩和复核
+
+预测按场或功率分量 RMSE ≤ 0.02。诊断须准确给出所有相容候选。设计要求参数合规、公开锚点和另八个验证点的 RMSE 各 ≤ 0.02。无效答复留在分母。每格 64 个测试组，两种题型各 32 个。六格等权，每个赛道单独比较。
+
+```bash
+python scripts/verify_v1.py
+python -m unittest discover -s tests -v
+```
+
+公开核验检查冻结摘要，从匿名分数复核分母、成功率、成本和同题得失。裁判机保留原题和首答时可执行 `python scripts/verify_v1.py --full` 再从原档逐题评分。详见[本地验收与资料边界](docs/v1/report.md)。公开包不含权重、私有测试题、设计真值或原始模型账本。
+
+## 历史研究
+
+本轮成绩来自参数化模拟。实测材料及微环主动选测独立保存。完整仓库中，v0.1 至 v0.3 见 `benchmarks/microring*` 和 `docs/v0.2`、`docs/v0.3`。真实芯片卷、R2、R3、R3.1 分别见 `evaluations/microring_real_chips`、`microring_observability_r2`、`microring_physical_reasoning_r3`、`microring_r31_audit`。旧题仅供回归或历史解读。旧版完整冻结重放使用原版本检出，历史说明保存在提交 `4739e27` 的 README。v1.0 发布包聚焦本版可运行材料。
+
+[MIT 许可证及署名](LICENSE) · [一页总纲](docs/v1/overview.md) · [本地记录](STATUS.md)

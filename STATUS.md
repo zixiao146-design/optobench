@@ -24,6 +24,18 @@ Llama 3.2 3B 完成开发 24 会话、39 次请求，直接 11/12、工具 9/12 
 
 按开发计时估计 Qwen 直接 498 秒、工具 669 秒，Gemma 213 和 351 秒，Llama 135 和 299 秒，共约 36 分钟。下一条命令为 python -m benchmarks.v1.study collect，随后 python -m benchmarks.v1.study review。
 
+- 2026-12-19 16:59:34　qwen/direct 完成 384/384，全矩阵 384/2304（16.7%）。正式生成 384，含开发 525/8000。近期 69.0 会话/分，估计余 27.8 分钟。后续 qwen/tools、gemma/direct、gemma/tools、llama/direct、llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+## 17:01 · 安装与公开参评验收
+
+冻结提交 6be8e21fce146ad41930dd87558db1ff87a23ac6 的独立干净检出已在新虚拟环境安装。清除源路径与私有档案环境变量，按 README 执行 list、run、score、report、verify。演示 12/12、微环开发单题 1/1、MZI 设计开发分片 simple 4/8；标准库外部程序经 export、submit 与 score 得 2/2。16 项测试通过，v0.1 smoke 退出 0。公开复核脚本先行核对 40 项冻结文件和 204 道公开题。全矩阵最近记录为 424/2304 会话、474 次正式生成，含开发 615/8000。暂无阻塞。下一条命令为 python -m benchmarks.v1.study review，等待正式收集完成。
+
+## 17:04 · 公共边界与兼容性
+
+在干净检出用 Python 3.11.15 重装，16 个原有测试、demo 和 verify 均返回 0。与 3.13.13 的演示题面、分数、收据逐字节一致。WebKit 已打开离线演示页，读出 6 行、6 个可展开案例、18 段题面或回答或分数，无外部资源。另以本机 loopback 模拟兼容协议的两次 HTTP 响应，验证了一题工具回传、提交和停止服务后的评分，不计为模型推理。当次临时目录已移除。新增 3 个边界测试覆盖 204 道公开题的消息、各类有限精度诊断与外部提交变造，全套 19/19 通过。冻结代码不变。
+
+最近进度为 524/2304 会话，706 次正式请求，含开发 847/8000。等待其余模型和赛道。下一条命令为 python -m benchmarks.v1.study review。
+
 <!-- V1-NEXT -->
 
 ---
