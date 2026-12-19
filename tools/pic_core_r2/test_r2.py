@@ -16,6 +16,30 @@ DATA = a.ROOT / "artifacts/pic_core_r2/fresh/data"
 
 
 class Regression(unittest.TestCase):
+    def test_install_prefix(self):
+        from recheck import installed_in
+
+        with TemporaryDirectory() as td:
+            d = Path(td)
+            env = d / "venv"
+            env.mkdir()
+            alias = d / "alias"
+            alias.symlink_to(env, target_is_directory=True)
+            for name in ("pic_models", "pic_core"):
+                (env / name).mkdir()
+            paths = {
+                name: (env / name).resolve() for name in ("pic_core", "pic_models")
+            }
+            self.assertTrue(installed_in(alias, paths))
+            other = d / "outside" / "pic_models"
+            other.mkdir(parents=True)
+            (env / "untrusted").symlink_to(other.parent, target_is_directory=True)
+            self.assertFalse(
+                installed_in(
+                    alias, {**paths, "pic_models": env / "untrusted" / "pic_models"}
+                )
+            )
+
     def test_export(self):
         table = DATA.parents[1] / "devices.csv"
         scores = a.read(DATA / "measured/score.json")

@@ -52,5 +52,18 @@
   "old_sealed_reads": 0,
   "model_requests": 0,
   "cloud_runs": 0,
-  "paid_api": 0
+  "paid_api": 0,
+  "all_runs_including_rehearsal_and_release": {
+    "scope": "one probe, development demo, formal fresh, first rehearsal demo/study, final demo/study; final run subject to outer receipt",
+    "sax_calls": 40,
+    "leaf_executions": 80,
+    "sax_ad": 5,
+    "r1_beta_ad": 6,
+    "central_endpoints": 20,
+    "measured_solves": 3,
+    "synthetic_forward": 4,
+    "synthetic_fits": 8,
+    "synthetic_residual_calls": 168,
+    "independent_test_groups": 5
+  }
 }

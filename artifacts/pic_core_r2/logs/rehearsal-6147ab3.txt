@@ -1,0 +1,28 @@
+['shasum', '-a', '256', '-c'] 0 0.038
+['/bin/zsh', '-efc', '(cd ../PIC-Core-R1-rev1-wheels-macos-arm64-cp313 && shasum -a 256 -c SHA256SUMS.txt)'] 0 0.244
+['python3.13', '-m', 'venv', '../pic-r2-env'] 0 1.017
+['python', '-m', 'pip', 'install'] 0 13.687
+['python', '-m', 'pip', 'check'] 0 0.15
+['python', '-I', '-m', 'pic_models'] 0 5.109
+['python', '-I', '-m', 'pic_models'] 0 27.294
+['python', '-I', 'tools/pic_core_r2/verify_r2.py', '--records'] 0 0.909
+['python', '-I', '-m', 'pic_models'] 0 1.358
+['/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-r2-replay.12zzoake/pic-r2-env/bin/python', '-I', 'tools/pic_core_r2/test_r2.py'] 0 2.073
+['/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-r2-replay.12zzoake/pic-r2-env/bin/python', '-I', '-c', "import sys, pathlib\nsys.path.insert(0,str(pathlib.Path('tools/pic_core_r2').resolve()))\nimport audit as a\np=pathlib.Path('results/demo')\na.sources(p/'instruments')\na.external(p/'external')\na.ring(a.read(p/'synthetic/ring.json'))\ns=a.study(pathlib.Path('results/study/measured'))\nf=a.read(pathlib.Path('artifacts/pic_core_r2/fresh/verification.json'))\na.close(s['effective_ng'],f['B']['ng'],'refit')\nfor method in ('A0','B0'):\n    a.close(s['mape_pct'][method],f['C']['mape_pct'][method],'pilot')\nprint(s)"] 0 0.567
+Traceback (most recent call last):
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r2/tools/pic_core_r2/recheck.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r2/tools/pic_core_r2/recheck.py", line 148, in main
+    check(
+    ~~~~~^
+        all(
+        ^^^^
+    ...<3 lines>...
+        "install prefix",
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r2/tools/pic_core_r2/recheck.py", line 18, in check
+    raise ValueError(label)
+ValueError: install prefix

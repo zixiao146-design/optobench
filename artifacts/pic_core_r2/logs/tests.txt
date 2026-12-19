@@ -1,6 +1,7 @@
 test_db_per_cm (__main__.Regression.test_db_per_cm) ... ok
 test_early_rejection (__main__.Regression.test_early_rejection) ... ok
 test_export (__main__.Regression.test_export) ... ok
+test_install_prefix (__main__.Regression.test_install_prefix) ... ok
 test_no_absolute_field_claim (__main__.Regression.test_no_absolute_field_claim) ... ok
 test_perturbed_input_cannot_keep_identity (__main__.Regression.test_perturbed_input_cannot_keep_identity) ... ok
 test_phase_slope_and_delay (__main__.Regression.test_phase_slope_and_delay) ... ok
@@ -8,6 +9,6 @@ test_pre_score_isolation (__main__.Regression.test_pre_score_isolation) ... ok
 test_records (__main__.Regression.test_records) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 1.324s
+Ran 9 tests in 1.344s
 
 OK

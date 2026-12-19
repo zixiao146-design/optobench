@@ -39,10 +39,19 @@ def prepare(z, dst):
         arc.extractall(dst)
 
 
+def installed_in(prefix, locations):
+    env = Path(prefix).resolve(strict=True)
+    return set(locations) == {"pic_core", "pic_models"} and all(
+        Path(v).resolve(strict=True).is_relative_to(env)
+        and Path(v).resolve(strict=True).name == name
+        for name, v in locations.items()
+    )
+
+
 def main():
     start = time.perf_counter()
     archive = Path(sys.argv[1]).resolve()
-    scratch = Path(tempfile.mkdtemp(prefix="ob-r2-replay."))
+    scratch = Path(tempfile.mkdtemp(prefix="ob-r2-replay.")).resolve()
     prepare(archive, scratch)
     root = scratch / archive.stem
     build = get(root / "BUILD.json")
@@ -145,13 +154,7 @@ print(s)""",
         ]
     )
     r = get(live / "review/verification.json")
-    check(
-        all(
-            Path(v).is_relative_to(py.parents[1])
-            for v in r["installed"]["location"].values()
-        ),
-        "install prefix",
-    )
+    check(installed_in(py.parents[1], r["installed"]["location"]), "install prefix")
     check(
         not r["backend_executed"] and r["exit_code"] == 0 and r["mode"] == "records",
         "offline verification",
@@ -189,6 +192,8 @@ print(s)""",
         offline_study=get(live / "study/execution.json"),
         pointwise_replay="PASS",
         primary_budget=r["production_cost"],
+        total_R2=get(art / "budget.json")["all_runs_including_rehearsal_and_release"],
+        prior_rehearsal="6147ab3: numeric replay completed, failed prefix check before receipt; see STATUS.md",
         model_requests=0,
         paid_api=0,
         cloud_simulations=0,

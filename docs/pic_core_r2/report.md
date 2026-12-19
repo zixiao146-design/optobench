@@ -56,7 +56,7 @@
 
 ## 4　验收与预算
 
-[执行](../../artifacts/pic_core_r2/fresh/verification.json) 和[复核](../../artifacts/pic_core_r2/records/verification.json) 的 G0–G6 全部通过。G6 检查安装、原回归及版本绑定，最终 ZIP 的全新安装由外置收据另证。13 个输入/导数反例、17 个直接语义变异和 8 个定向测试均符合预期。包括交换非对称端口、反相、功率因子当场因子、虚构参考、错误分组、伪造独立验证、错改统计及错误数量级。保留 1 ULP 摘要变化的接受对照。未修改旧 R1 任何文件或门槛。
+[执行](../../artifacts/pic_core_r2/fresh/verification.json) 和[复核](../../artifacts/pic_core_r2/records/verification.json) 的 G0–G6 全部通过。G6 检查安装、原回归及版本绑定，最终 ZIP 的全新安装由外置收据另证。13 个输入/导数反例、17 个直接语义变异和 9 个定向测试均符合预期。包括交换非对称端口、反相、功率因子当场因子、虚构参考、错误分组、伪造独立验证、错改统计及错误数量级。保留 1 ULP 摘要变化的接受对照。未修改旧 R1 任何文件或门槛。
 
 macOS 26.6.2、Apple M4 Max、Python 3.13.13，CPU x64，JAX 0.8.2。正式 fresh 6.45 秒，records 0.44 秒。主轮 8 次 SAX，16 次叶调用，1 次长度 AD、4 个差分端点，另有两次 R1 斜率求导、一次实测精确求解。合成环一次正向、两次拟合合计 42 次残差调用。R1 公开兼容另计 540 次题内调用，12 次预热、4 次额外接口检查。R1 原生及双梯度成本见[原验收](../../artifacts/pic_core_r2/r1/fresh/verification.json)。开发和发布复演不增加独立器件数。HTTP 落盘正文 8,790,405 字节，Git 元数据包 266,027 字节。新增模型请求、收费 API、云仿真和旧封存读取均为 0。未在 Linux 完整重跑。
 

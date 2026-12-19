@@ -28,3 +28,9 @@ python -I tools/pic_core_r1/probe_portability.py --out "$OUT/portability"
 在副本中用缓存的 setuptools 82.0.1（SHA-256 a59e362652f08dcd477c78bb6e7bd9d80a7995bc73ce773050228a348ce2e5bb）和 pip 26.0.1 隔离构建。设置 SOURCE_DATE_EPOCH=1797688500，执行 python -m pip wheel --no-index --no-deps --find-links <本地构建缓存> --wheel-dir <输出> <源码副本>。运行仅需已构建 wheel 与原依赖包。包文件可用 requirements.lock 核对。构建工具不作为运行时依赖分发。
 
 开发阶段 1 次单独 SAX 探针和 1 次 wheel demo。正式阶段 1 次 R2 fresh 与 1 次 records，另单列 R1 原版回归。发布复演按 README 运行 1 次 demo、1 次 study 及默认 records。单独 SAX 探针、每个 demo 和 R2 fresh 各 8 次 SAX、16 次叶执行、1 次 AD 和 4 个差分端点。除单独探针外，各有合成环 2 拟合、42 次残差。每个 study 和 R2 fresh 各 2 次 R1 beta 求导与 1 次真实器件参数求解。复核与字段反例不再执行求解器。复演完成与否以外置记录为准。
+
+## 发行预演与路径核验
+
+22:03–22:04，初版打包 6147ab3（未交付，主 ZIP 摘要 0eb69ab6d47acf85292675976854231bb9b2c2509a8559f6a2532d3efe046995）在禁网环境完成新装、demo、默认 records、study、8 个测试和逐项比对。收据脚本最后的前缀比较退出 1，详见 artifacts/pic_core_r2/logs/rehearsal-6147ab3.txt。用 samefile 验证临时目录 /var 与 /private/var 指向相同位置。改用两端严格解析后的路径并校验包名。新增合法前缀别名与环境外跳转反例。保留原记录及首轮成本。协议、核心和冻结核验程序无变化。
+
+下一条为 python3.13 -I tools/pic_core_r2/recheck.py <最终发行 ZIP>。最终收据成功时，含开发、首次预演及最终复演，R2 合计 40 次 SAX、80 次实际叶调用、5 次 SAX 目标求导、6 次斜率求导、3 次实测解析求解、8 次合成拟合共 168 次残差。独立留出器件始终为 5。
