@@ -1,0 +1,147 @@
+{
+  "suite": "dev",
+  "source": "legacy ZIP wheel (temporary extraction)",
+  "core": "1.0.1",
+  "passed": 192,
+  "n": 192,
+  "unique": 192,
+  "method": "B1 / engine.act(backend=PublicAdapter.compute)",
+  "probe": "pic_core.simulate with frozen solver/field/judge/loader blocked",
+  "legacy_design": "v1.methods.invert fixed public power anchors",
+  "atol": 1e-12,
+  "rtol": 1e-10,
+  "tool_timeout_s": 2,
+  "warm_up_seconds": 0.13155020773410797,
+  "warm_up": [
+    {
+      "device": "ring",
+      "n": 2,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 2,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.028720000758767128,
+        "execute_seconds": 0.00020316708832979202,
+        "elapsed_seconds": 0.03466424997895956,
+        "flops": null
+      }
+    },
+    {
+      "device": "ring",
+      "n": 3,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 3,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.019227332435548306,
+        "execute_seconds": 0.00017195753753185272,
+        "elapsed_seconds": 0.01950295828282833,
+        "flops": null
+      }
+    },
+    {
+      "device": "ring",
+      "n": 5,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 5,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.01910649985074997,
+        "execute_seconds": 0.000162624754011631,
+        "elapsed_seconds": 0.01936350017786026,
+        "flops": null
+      }
+    },
+    {
+      "device": "mzi",
+      "n": 2,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 2,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.01876266673207283,
+        "execute_seconds": 0.00015300046652555466,
+        "elapsed_seconds": 0.01901108305901289,
+        "flops": null
+      }
+    },
+    {
+      "device": "mzi",
+      "n": 3,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 3,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.018738708458840847,
+        "execute_seconds": 0.00018520839512348175,
+        "elapsed_seconds": 0.01901987474411726,
+        "flops": null
+      }
+    },
+    {
+      "device": "mzi",
+      "n": 4,
+      "cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 4,
+        "wavelength_samples": 0,
+        "gradient_requests": 0,
+        "jit_executable_reused": false,
+        "compile_seconds": 0.019679208286106586,
+        "execute_seconds": 0.00015175063163042068,
+        "elapsed_seconds": 0.01992974989116192,
+        "flops": null
+      }
+    }
+  ],
+  "elapsed_s": 0.05957579053938389,
+  "max_abs": {
+    "real": 9.992007221626409e-16,
+    "imag": 1.2212453270876722e-15,
+    "complex": 1.2658490090568385e-15,
+    "power": 1.4432899320127035e-15
+  },
+  "max_scaled_error": 0.00035080016183979153,
+  "field_columns": [
+    "port_index",
+    "actual_re",
+    "actual_im",
+    "reference_re",
+    "reference_im"
+  ],
+  "totals": {
+    "probes": 480,
+    "old_units": 1288,
+    "samples": 1448,
+    "comparisons": 1904,
+    "inverse": 64
+  },
+  "operations": {
+    "forward": 64,
+    "test": 64,
+    "design": 64
+  },
+  "extra_interface_checks": 0,
+  "measured_models_including_checks": {
+    "single": 320,
+    "mzi": 96,
+    "neighbor": 16,
+    "split": 16
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "G1": {
+    "state": "PASS",
+    "evidence": {
+      "wheel_import": true,
+      "isolated": true,
+      "optobench": false,
+      "python": "3.13.13",
+      "versions": {
+        "pic-core": "1.0.1",
+        "jax": "0.8.2",
+        "jaxlib": "0.8.2",
+        "numpy": "2.3.5",
+        "sax": "0.18.2"
+      },
+      "cpu": "cpu",
+      "x64": true,
+      "through_points": 101
+    }
+  },
+  "G3": {
+    "state": "PASS",
+    "evidence": {
+      "n": 101,
+      "max_reference": 1.3153520439780786e-13,
+      "max_power": 7.260858581048524e-14,
+      "max_phase": 1.3153520439780786e-13,
+      "unit_errors": {
+        "m": 0.0,
+        "um": 0.0
+      },
+      "K_to_t": 0.0,
+      "arm_error": 2.1806569262561084e-13,
+      "power_loss_error": 3.3306690738754696e-16,
+      "ng_calc": 4.199999999985147,
+      "beta_slope": -10984132483415.307,
+      "beta_slope_expected": -10984132482894.594,
+      "slope_rel": 4.740585701767941e-11,
+      "step_m": 1e-11,
+      "ng_effect": 0.024782475498510478,
+      "lossless_power_error": 4.440892098500626e-16,
+      "critical_abs": 1.1137840362771721e-13,
+      "critical_order": 96,
+      "repeated_shape_cost": {
+        "api_calls": 1,
+        "backend_evaluations": 1,
+        "samples": 101,
+        "wavelength_samples": 101,
+        "gradient_requests": 0,
+        "jit_executable_reused": true,
+        "compile_seconds": null,
+        "execute_seconds": 2.8374604880809784e-05,
+        "elapsed_seconds": 0.00022641662508249283,
+        "flops": null
+      }
+    }
+  },
+  "G4": {
+    "state": "PASS",
+    "evidence": {
+      "lossy": {
+        "max_abs": 1.0166965473303722e-13,
+        "max_singular": 0.9595892026574728,
+        "reciprocity": 0.0,
+        "unity_residual": 0.11717089381304324,
+        "unitarity_required": false,
+        "legacy_phase_error": 1.3082107035755052e-13,
+        "complex_elements": 80
+      },
+      "lossless": {
+        "max_abs": 1.0816508423924167e-13,
+        "max_singular": 1.0000000000000002,
+        "reciprocity": 0.0,
+        "unity_residual": 4.440892098500626e-16,
+        "unitarity_required": true,
+        "legacy_phase_error": 1.4037715416840761e-13,
+        "complex_elements": 80
+      },
+      "asymmetric_fixture": true,
+      "backend": "filipsson_gunnar",
+      "sax": "0.18.2"
+    }
+  },
+  "G5": {
+    "state": "PASS",
+    "evidence": {
+      "backend": "sax.filipsson_gunnar",
+      "objective": "power[out0,in0]",
+      "lambda_m": 1.55e-06,
+      "value": 0.7183692459969963,
+      "gradient": [
+        0.3337819466240115,
+        -0.19652524052554238
+      ],
+      "checks": [
+        {
+          "parameter": "length2_m",
+          "scale": 1e-07,
+          "step": 0.001,
+          "plus": 0.7187028967726512,
+          "minus": 0.7180353329846871,
+          "autodiff": 0.3337819466240115,
+          "central": 0.3337818939820325,
+          "abs_error": 5.264197899812473e-08,
+          "relative_error": 1.577137045095635e-07
+        },
+        {
+          "parameter": "length2_m",
+          "scale": 1e-07,
+          "step": 0.0001,
+          "plus": 0.7184026228804312,
+          "minus": 0.7183358664911943,
+          "autodiff": 0.3337819466240115,
+          "central": 0.3337819461846081,
+          "abs_error": 4.394034025523297e-10,
+          "relative_error": 1.316438493978055e-09
+        },
+        {
+          "parameter": "alpha2_per_m",
+          "scale": 10000.0,
+          "step": 0.001,
+          "plus": 0.7181727650384818,
+          "minus": 0.7185658155340784,
+          "autodiff": -0.19652524052554238,
+          "central": -0.19652524779828484,
+          "abs_error": 7.272742463815263e-09,
+          "relative_error": 3.7006657135881424e-08
+        },
+        {
+          "parameter": "alpha2_per_m",
+          "scale": 10000.0,
+          "step": 0.0001,
+          "plus": 0.7183495939158291,
+          "minus": 0.7183888989639488,
+          "autodiff": -0.19652524052554238,
+          "central": -0.196525240598322,
+          "abs_error": 7.277961566742874e-11,
+          "relative_error": 3.7033215400653306e-10
+        }
+      ],
+      "cost": {
+        "compile_seconds": 2.552859166637063,
+        "execute_seconds": 0.05349333304911852,
+        "gradient_requests": 1,
+        "backend_evaluations": 9,
+        "wavelength_samples": 9,
+        "flops": null
+      }
+    }
+  },
+  "G6": {
+    "state": "PASS",
+    "evidence": {
+      "rejected": 26,
+      "targeted": {
+        "contexts": 4,
+        "unit_identity": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+        "precision_cases": 10,
+        "risks": [
+          "edge_reject",
+          "long_critical_near_t1",
+          "long_lossless_near_t1",
+          "mixed_sweep",
+          "phase_of_rounded_long_wavelength",
+          "power_only"
+        ],
+        "max_reference_delta": 4.394529623823814e-76,
+        "cli_exit": 4
+      },
+      "json_round_trip": true,
+      "port_permutation": true,
+      "models": [
+        "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+        "f2749c4e2b7ccf1d7f3f483815eea687298326ec76bcd24c72fbbcaceb504da2"
+      ],
+      "input_identities": [
+        "5f3fb23aea83f4b653ab5a66262dc3fdd7524a18786a91c261492c6acbf2ce75",
+        "ccd77cc624641b16ab71559cd78248504e409b886a40ff2c8301f446c5b27a11",
+        "7ce92d20e3c06c4eeccce7580dd9888212c698b861591c8d6604a7017fc36aae",
+        "8ac5bce396932486adbafa023048b95a4a527967d9e343a7cf348d8af599ae43"
+      ],
+      "physical_validation": "NOT_VALIDATED"
+    }
+  }
+}

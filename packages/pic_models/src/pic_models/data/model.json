@@ -1,0 +1,22 @@
+{
+  "model_id": "SiEPIC-TE500x220-dispersion",
+  "version": "2.0.0",
+  "parameter_source": "SiEPIC_EBeam_PDK compact, pdk/pdk.txt via files.json",
+  "column_order": ["lambda0_m","ne_TE","ne_TM","ng_TE","ng_TM","nd_TE","nd_TM"],
+  "source_fit": "unknown",
+  "geometry": {"width_nm": 500, "height_nm": 220, "mode": "TE", "status":"design, discrete", "process":"EBeam SOI strip"},
+  "temperature": "unknown for coefficient, 25 C directory label for measurement",
+  "bias": "passive",
+  "die": "unknown", "wafer":"unknown",
+  "domain": {"wavelength_nm":[1520,1580],"length_um":[10,800],"loss_db_cm":[0,10],"basis":"software pilot window, no source accuracy guarantee"},
+  "source_field": "exp(+i K L), loss in dB/cm",
+  "field": "exp(+i omega t), exp(-i K L), unit modal power, leaf end planes",
+  "circuit": "R1 Hadamard split/join, reciprocal reflectionless arms, no fitted reflection",
+  "axes": ["wavelength","out","in"],
+  "ports":["in0","in1","out0","out1"],
+  "derivatives": {"length2_m":"power[out0,in0] AD", "lambda":"UNSUPPORTED", "width":"UNSUPPORTED","height":"UNSUPPORTED","loss":"UNSUPPORTED"},
+  "interpolation":"none, frequency Taylor law",
+  "data_role":"source model, no EM or measured S reference",
+  "uncertainty":"coefficient, calibration and continuous-band errors unknown",
+  "validation":"composition only"
+}
