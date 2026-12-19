@@ -210,7 +210,7 @@ def run(suite, out, tmp):
             require(checked["meets_config"], "explicit check")
     require(len(check_seen) == (2 if suite == "demo" else 0), "check coverage")
     require(not any(hidden.iterdir()), "private home touched")
-    require({"split", "neighbor", "single"} <= set(mechanisms), "effective models missing")
+    require({"split", "neighbor", "single", "mzi"} <= set(mechanisms), "effective models missing")
     result = dict(
         suite=suite,
         source=source,

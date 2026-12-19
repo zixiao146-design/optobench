@@ -9,3 +9,11 @@
 G0 首检通过。Git 树 719 份旧受管文件未变。原始 ZIP 解压后 140/140 与清单相符。两处 python scripts/verify_v11.py 退出 0，旧版相关 8 个测试通过。旧核验器打印的生成次数属于既有统计，本轮无新增。
 
 官方文档、PyPI 元数据及本机 wheel 标签核验后，选用 CPython 3.13.13、JAX 与 jaxlib 0.8.2、SAX 0.18.2。39 个运行依赖均解析为二进制或纯 Python wheel，未禁用依赖解析。新环境 pip check 返回 0。SAX 首次组件连接和非对称字典索引探针成功。禁网安装原型并在源码外运行 python -I -m pic_core demo 成功。将版本身份与 JSON 数组显式化并重建独立 wheel。兼容入口使用冻结 act 的 backend 参数，裁判留在验收进程。下一条命令为 python integrations/pic_core_v11/verify_public.py --suite demo --out artifacts/pic_core_r1/demo。
+
+## 19:35　G2 实测与修复
+
+首次 demo 在公开题 16d92e32665d8139ffd2 返回 tool_error，外置候选分支未接受 MZI 的 mzi 名称，退出 1。只修适配器，增加四类候选确实走过的断言。非法 suite 在参数检查阶段退出 2，未调用加载器。禁网运行 python integrations/pic_core_v11/verify_public.py --suite demo --out artifacts/pic_core_r1/demo 得 24/24；同命令 --suite dev --out artifacts/pic_core_r1/dev 得 192/192，均退出 0。共 540 次新核调用，另有两次独立 check、4 次新核调用。无旧资产改动。下一条命令为 python -I packages/pic_core/tests/validate_native.py --inputs examples/pic_core_r1 --out artifacts/pic_core_r1/native。
+
+## 19:37–19:39　G1、G3–G6 原生实测
+
+从源码外在独立虚拟环境中执行上述已安装 wheel 的验收脚本，参数路径展开为绝对路径。禁网，pip check 退出 0。101 点微环、两套 4×4 复矩阵、两项非零导数和 19 个失败或拒绝案例通过。CLI 的 ring 与 mzi 返回 0，outside 按约定退出 2，demo 返回 0。39 个第三方 wheel 的元数据与 SHA-256 已保存。scikit-rf 1.13.0 的 wheel 和源包根目录缺许可正文，按上游同版标签取得 LICENSE.txt，Git blob ddfd40848d4b5d3e7c4e129f514e6d41c8322546。下一条命令为 python tools/pic_core_r1/verify_r1.py --records --out results/pic-core-r1。

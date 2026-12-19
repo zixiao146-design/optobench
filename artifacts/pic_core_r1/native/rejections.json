@@ -1,0 +1,116 @@
+[
+  {
+    "case": "outside",
+    "execution": "INPUT_ERROR",
+    "scope": "OUT_OF_DOMAIN",
+    "reason": "wavelength band"
+  },
+  {
+    "case": "unit",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "invalid unit"
+  },
+  {
+    "case": "unsupported_unit",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "invalid unit"
+  },
+  {
+    "case": "kind",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "coordinate kind mismatch"
+  },
+  {
+    "case": "dimension",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "finite real scalar required"
+  },
+  {
+    "case": "nan",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "finite real scalar required"
+  },
+  {
+    "case": "infinite",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "finite real scalar required"
+  },
+  {
+    "case": "undefined_port",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "unknown or repeated port"
+  },
+  {
+    "case": "unknown_parameter",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "missing or unknown parameter"
+  },
+  {
+    "case": "conflicting_coupling",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "provide t or K, not both"
+  },
+  {
+    "case": "mode",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "unsupported mode"
+  },
+  {
+    "case": "unknown_model",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "unsupported model"
+  },
+  {
+    "case": "unsupported_observable",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "unknown or repeated observable"
+  },
+  {
+    "case": "extra_context",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "missing or unsupported top-level field"
+  },
+  {
+    "case": "singular",
+    "execution": "INPUT_ERROR",
+    "scope": "OUT_OF_DOMAIN",
+    "reason": "t=1 excluded, no singular endpoint"
+  },
+  {
+    "case": "gain",
+    "execution": "INPUT_ERROR",
+    "scope": "OUT_OF_DOMAIN",
+    "reason": "power attenuation outside [0,1e5] /m"
+  },
+  {
+    "case": "K>1",
+    "execution": "INPUT_ERROR",
+    "scope": "OUT_OF_DOMAIN",
+    "reason": "power coupling outside (0,1]"
+  },
+  {
+    "case": "unsupported_version",
+    "execution": "INPUT_ERROR",
+    "scope": "NOT_CHECKED",
+    "reason": "unsupported model or version"
+  },
+  {
+    "case": "injected_backend",
+    "execution": "BACKEND_ERROR",
+    "scope": "IN_DOMAIN",
+    "reason": "RuntimeError: injected test fault"
+  }
+]

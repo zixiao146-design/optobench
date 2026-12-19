@@ -57,7 +57,7 @@ class PublicAdapter:
 
     def measure(self, d, p, channel, port, x, model="single"):
         # Legacy effective spectra. No additional native mechanism claims.
-        if model == "single":
+        if model == "single" or (d == "mzi" and model == "mzi"):
             fields = self._field(d, p, x)
         elif d == "ring" and model == "split":
             lo = self._field(d, p[:2], [v - p[2] for v in x])
