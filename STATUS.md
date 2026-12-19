@@ -18,6 +18,14 @@ python -m benchmarks.v11.study development 成功。展示 24/20、开发 192/16
 
 freeze 和 check 均退出 0。384 道测试题、320 个母组，64 个诊断配对，64 个唯一、24 个等价、40 个有限精度多解。设计见证和 B1 全题构卷检查通过。工具 1152、直接 144 个会话，预计 37 分钟，尚未发出正式生成。下一条命令为 python -m benchmarks.v11.study collect。
 
+- 2026-12-19 18:17:50 qwen/tools 已完成 109/384，累计 109/1296（8.4%），正式已预占 272 次，累计 627/8000。最近回复落盘 2026-12-19 18:17:49，近期 25.2 题/分。估计余 30.5 分，后续 qwen/direct、gemma/tools、gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:22:10 qwen/tools 已完成 213/384，累计 213/1296（16.4%），正式已预占 534 次，累计 889/8000。最近回复落盘 2026-12-19 18:22:09，近期 24.0 题/分。估计余 26.7 分，后续 qwen/direct、gemma/tools、gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+## 18:24 · 工程预验收（采集进行中）
+
+旧版与本版分别跑完展示题，旧版数值流程 12/12，本版 B1 24/24。安装 wheel 后运行 python -m unittest discover -s tests -v 共 25 项、python benchmarks/microring/run.py --suite smoke、客户端交互、单独评分与验证均退出 0。WebKit 展开 24 题、120 个题面与轨迹区块。读取 60 项冻结摘要与 38 项历史源码、开发输入和说明文件一致。只读回放 B1 正式全 384 题通过。缺少私有档案的负测试按预期退出 2，列出必需材料。采集进程持有互斥锁时另一控制命令被拒绝，改用只读函数检查，无重复生成。采集完成后下一条命令为 python -m optobench.v11 run --suite dev --device mzi --task predict --limit 1 --participant llama3.2:3b --track tools --out results/v11-model。
+
 <!-- V11-NEXT -->
 
 ---

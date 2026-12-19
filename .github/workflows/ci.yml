@@ -18,11 +18,14 @@ jobs:
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
       - run: python benchmarks/microring/run.py --suite smoke
-      - name: Replay the public v1 demo and recount the published scores offline
+      - name: Replay v1.0 and v1.1 demos and verify aggregated results offline
         run: |
           python -m optobench run --suite demo --participant numerical --out results/demo
           python -m optobench verify --run results/demo
-          python scripts/verify_v1.py
+          python -m optobench.v11 run --suite demo --participant B1 --out results/v11-demo
+          python -m optobench.v11 verify --run results/v11-demo
+          python -m optobench.v11 interact --suite demo --client examples/v11_client.py --out results/v11-client
+          python scripts/verify_v11.py
 
   real-chip-public:
     strategy:

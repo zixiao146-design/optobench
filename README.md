@@ -1,78 +1,79 @@
-# OptoBench v1.0
+# OptoBench v1.1 · 可靠使用光学求解器
 
-用于评测光学物理推理、器件诊断和实验选择的开放基准。v1.0 让模型或外部程序在同一批集成光子学问题上预测响应、判断哪些解释仍可能、交付可验证的设计。直接作答与工具辅助分别计分。
+给定器件参数、读数和计算预算，参评系统能否选对光学量和工作条件，调用求解器，判断结果并提交合格答案？主赛道允许每题最多 4 次动作，一次高层调用正确解决问题即可满分。参评者可以是程序或本机模型。
 
-[离线能力报告](benchmarks/v1/results/index.html) · [中文结果与验收](docs/v1/report.md) · [六道例题](docs/v1/examples.md) · [题面、提交与评分](docs/v1/protocol.md) · [预注册](docs/v1/preregistration.md)
+[离线能力报告](benchmarks/v11/results/index.html) · [研究结论与验收](docs/v1.1/report.md) · [六类例题](docs/v1.1/examples.md) · [工具协议](docs/v1.1/protocol.md) · [预注册](docs/v1.1/preregistration.md)
 
-例如，微环在 0 和 0.07 rad 的归一化功率分别为 0.46597656、0.61613434。三组候选中，后两组互换了环内场保留系数与自耦系数，功率完全相同。应提交 `{"op":"final","values":[0,1,1]}`，保留两种解释。
-
-|器件|分析预测 predict|诊断推断 diagnose|目标设计 design|
+|器件|预测 predict|诊断 diagnose|设计 design|
 |---|---|---|---|
-|微环 ring|直通功率、校准复场|耦合分支、谱形机制|凹陷轮廓、复场目标|
-|马赫–曾德尔干涉仪 mzi|互补端口、相干复场|相位符号、两臂损耗|功率路由、复场目标|
+|微环 ring|直通功率、复场网格|分支、有限谱形候选|功率轮廓、限参和场要求|
+|MZI mzi|指定端口功率、相干场|相位正负、臂损耗|端口路由、双通道要求|
 
-## 第一次运行
+例如，给微环三个候选，在同样的测点采两组合法功率读数。发送 `{"op":"test"}`。一题返回相容编号 1、2，应答 `{"op":"final","values":[1,1,0]}`。另一题只有 3 符合，应答 `[0,0,1]`。两题共用一个母组。
 
-在仓库或解压后的根目录操作。使用 Python 3.11 及以上版本，已在 macOS 的 Python 3.13 验收。安装需要构建工具。演示只用标准库，无需模型、密钥或私有档案。
+## 安装
+
+下面的命令从仓库或解压后的根目录执行。支持 macOS 和 Linux，Python 3.11 或更高版本。实测环境为 macOS 和 Python 3.13。公开压缩包内已有纯 Python wheel，以下安装可全程断网。
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
-python -m optobench list
-python -m optobench run --suite demo --participant numerical --out results/demo
-python -m optobench score --run results/demo
-python -m optobench report --run results/demo
-python -m optobench verify --run results/demo
+python -m pip install --no-index optobench-1.1.0-py3-none-any.whl
 ```
 
-运行后打开 `results/demo/results/index.html`。解析参考应通过 12/12。每行显示成功数和分母，向右查看成本和失败原因，页末展开例题。`score` 和 `report` 从存档重新计算，`verify` 比较已存收据和逐题得分。这三步不发送模型请求。
+从 Git 源码安装时，前两行相同，最后一行改用 `python -m pip install .`。构建依赖见 [pyproject.toml](pyproject.toml)，运行时无第三方库依赖。
 
-## 选题和接入模型
+## 三个入口
+
+**1　数值体验**　不需要模型、私有题库或凭据。
 
 ```bash
-python -m optobench run --suite dev --device ring --task diagnose --limit 1 --participant numerical --out results/one
-python -m optobench run --suite dev --device mzi --task design --shard 1/4 --participant simple --out results/shard
+python -m optobench.v11 list
+python -m optobench.v11 run --suite demo --participant B1 --out results/v11-demo
+python -m optobench.v11 score --run results/v11-demo
+python -m optobench.v11 report --run results/v11-demo
+python -m optobench.v11 verify --run results/v11-demo
 ```
 
-`--shard i/n` 从 0 编号，在筛选后的题目中每隔 n 题取一题，再应用 `--limit`。每个配置使用单独输出目录。中断后原命令原目录续跑，已有回复原样保留。已记录发送意图但缺失回复的请求标记为 `send_unknown`，不补发。用新目录可进行独立新实验。
+应通过 24/24。打开 `results/v11-demo/results/index.html`，展开逐题题面、调用、返回、终答及裁判。B0 用默认配置，B1 按工程要求配置相同工具。开发题可选 `--suite dev`，用 `--device`、`--task`、`--limit` 或从 0 编号的 `--shard 1/4` 筛选。
 
-以下一题要求本机 Ollama 在 127.0.0.1 的 11434 端口服务，已有完整标签 `llama3.2:3b`。
+**2　本机模型单题**　需要本机 11434 端口上的 Ollama 及已安装的 llama3.2:3b。此命令实际发送生成请求，最多 5 次。
 
 ```bash
-python -m optobench run --suite demo --device mzi --task predict --limit 1 --participant llama3.2:3b --track tools --out results/model
-python -m optobench verify --run results/model
+python -m optobench.v11 run --suite dev --device mzi --task predict --limit 1 --participant llama3.2:3b --track tools --out results/v11-model
+python -m optobench.v11 verify --run results/v11-model
 ```
 
-- `--participant` 可用 `simple`、`numerical`、本机 Ollama 标签或 `openai:模型名`。最后一种需自行设置 `OPTOBENCH_OPENAI_BASE` 至含 `/v1` 的兼容服务地址，按需设置 `OPTOBENCH_API_KEY`。本次用模拟传输测试兼容接口，正式模型均用本机 Ollama。
-- 默认 `direct` 一次终答。`tools` 最多四次调用，第五次回复必须终答。工具按题提供正向计算、拟合或可见锚点验证，不能查询设计留出点。费用分列生成、token、时间、工具、计算点和解析逆解。
-- `demo` 有 12 道展示题，`dev` 有 192 个独立开发组。公开 JSONL 在 [benchmarks/v1](benchmarks/v1/)。`v1-test` 有 384 个独立组，运行端需持有与[划分摘要](benchmarks/v1/splits.json)匹配的裁判档案，可用 `OPTOBENCH_V1_BANK` 指定。普通参评者只通过题面和允许工具接触本题。
+可用本机完整标签或 qwen、gemma、llama。直接作答用 `--track direct`。同一目录按原配置恢复，未知发送不补发。模型 CLI 体验共用本地检查阶段的 12 次额度，所有发送都有持久账本。正式排程已完成。score、report、verify 不重新请求模型。
 
-## 独立参评
-
-[最小客户端](examples/v1_client.py)只读公开 JSONL，使用标准库计算 MZI 输出。每行提交原题 id 和原样终答字符串。只导入完整信封，缺题按未答计入。以下步骤在首次演示之后执行，导出文件需用新路径。
+**3　公开复核**　只用 Python 标准库。复算匿名母组统计、同题边际、区间与资源账。
 
 ```bash
-python -m optobench export --suite demo --device mzi --task predict --out results/questions.jsonl
-python -I examples/v1_client.py < results/questions.jsonl > results/answers.jsonl
-python -m optobench submit --suite demo --device mzi --task predict --answers results/answers.jsonl --out results/client
-python -m optobench score --run results/client
-python -m optobench verify --run results/client
+python scripts/verify_v11.py
 ```
 
-## 读成绩和复核
+## 接入第三方程序
 
-预测按场或功率分量 RMSE ≤ 0.02。诊断须准确给出所有相容候选。设计要求参数合规、公开锚点和另八个验证点的 RMSE 各 ≤ 0.02。无效答复留在分母。每格 64 个测试组，两种题型各 32 个。六格等权，每个赛道单独比较。
+[最小客户端](examples/v11_client.py)只按公开协议工作。每道题一个进程，读题后调用一次光学工具，再提交终答。只在本地运行可信客户端。
 
 ```bash
-python scripts/verify_v1.py
-python -m unittest discover -s tests -v
+python -m optobench.v11 interact --suite demo --client examples/v11_client.py --out results/v11-client
+python -m optobench.v11 score --run results/v11-client
+python -m optobench.v11 verify --run results/v11-client
 ```
 
-公开核验检查冻结摘要，从匿名分数复核分母、成功率、成本和同题得失。裁判机保留原题和首答时可执行 `python scripts/verify_v1.py --full` 再从原档逐题评分。详见[本地验收与资料边界](docs/v1/report.md)。公开包不含权重、私有测试题、设计真值或原始模型账本。
+也支持导出与离线提交，信封格式和预算见[协议](docs/v1.1/protocol.md)。每次新试验用独立目录。脚本或权重摘要变化时不能续写旧试验。
 
-## 历史研究
+## 裁判机完整复评
 
-本轮成绩来自参数化模拟。实测材料及微环主动选测独立保存。完整仓库中，v0.1 至 v0.3 见 `benchmarks/microring*` 和 `docs/v0.2`、`docs/v0.3`。真实芯片卷、R2、R3、R3.1 分别见 `evaluations/microring_real_chips`、`microring_observability_r2`、`microring_physical_reasoning_r3`、`microring_r31_audit`。旧题仅供回归或历史解读。旧版完整冻结重放使用原版本检出，历史说明保存在提交 `4739e27` 的 README。v1.0 发布包聚焦本版可运行材料。
+```bash
+python scripts/verify_v11.py --full
+```
 
-[MIT 许可证及署名](LICENSE) · [一页总纲](docs/v1/overview.md) · [本地记录](STATUS.md)
+默认读取 `.optobench-private/v11/archive/`，另存的只读快照可由 `OPTOBENCH_V11_HOME` 指定。必须有原题、随机键、设计见证、首次回复数据库和完整会话轨迹。公开包缺这些资料时命令会明确失败。见[档案与数据说明](docs/v1.1/data.md)。
+
+## 版本和证据
+
+当前入口为 `python -m optobench.v11`。原 `python -m optobench` 保持 v1.0 的协议。旧版全源码验收用独立检出 `6dcc4f6`。[v1.0 报告](docs/v1/report.md)和历史微环材料按原版保存。v1.1 评测两个紧凑物理模型，全部为模拟。真实芯片 E1、E2 主结论仍未验证。
+
+[任务蓝图](docs/v1.1/spec.md) · [阶段记录](STATUS.md) · [MIT 署名与许可](LICENSE)
