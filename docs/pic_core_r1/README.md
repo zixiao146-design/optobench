@@ -20,7 +20,7 @@ python tools/pic_core_r1/verify_r1.py --records --out results/pic-core-r1
 
 demo 输出 ring、mzi、outside 三个 JSON。最后一项是故意输入的域外波长。单独运行 `simulate --spec examples/pic_core_r1/outside.json` 时仍需给 --out，预期退出码 2。命令返回值 0 表示完成，失败状态和数据有效性各自记录。核心可在任意目录使用。Python 调用见[接口](architecture.md)。
 
-`--records` 校验 wheel、原包和凭据摘要，逐行复核题数与调用探针，从公开数值重算关键误差和矩阵、梯度检查，收据为 results/pic-core-r1/verification.json。它保留原数值记录并重跑旧公开核验。去掉此选项并给新的 --out 目录将重新执行原生验收和两组公开兼容回归。失败和环境缺项用 FAIL 与 BLOCKED 表示。不要把旧 optobench 装入新核环境。
+`--records` 校验 wheel、原包和证据摘要，另在隔离进程检查解包后的旧协议导入，逐行复核题数与调用探针，从公开数值重算关键误差和矩阵、梯度检查，收据为 results/pic-core-r1/verification.json。它保留原数值记录并重跑旧公开核验。去掉此选项并给新的 --out 目录将重新执行原生验收和两组公开兼容回归。失败和环境缺项用 FAIL 与 BLOCKED 表示。不要把旧 optobench 装入新核环境。
 
 ## 单独重跑公开兼容或原生检查
 
@@ -30,7 +30,7 @@ python integrations/pic_core_v11/verify_public.py --suite dev --out results/r1-d
 python -I packages/pic_core/tests/validate_native.py --inputs examples/pic_core_r1 --out results/r1-native
 ```
 
-兼容程序只接受 demo/dev，均使用原 B1 和新核。Git 中使用旧 src，解包版只临时导入旧 ZIP 的 wheel。开发者在 Git 根目录复核时，在工作树旁保留原 OptoBench-v1.1-82dbbf718.zip 和解压的依赖目录，从 venv 创建步骤开始执行。Git 比对只在工作树中执行。发布物已保存该次比对结果。
+兼容程序只接受 demo/dev，均使用原 B1 和新核。Git 中使用旧 src，解包版在临时目录解开并导入旧 ZIP 的 wheel。开发者在 Git 根目录复核时，在工作树旁保留原 OptoBench-v1.1-82dbbf718.zip 和解压的依赖目录，从 venv 创建步骤开始执行。Git 比对只在工作树中执行。发布物已保存该次比对结果。
 
 [物理约定](conventions.md) · [模型卡](model_cards.md) · [预定计划](validation_plan.md) · [验收明细](validation.md) · [运行记录](STATUS.md) · [可复算证据](../../artifacts/pic_core_r1/verification.json)
 

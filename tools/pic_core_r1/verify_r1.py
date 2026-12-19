@@ -261,6 +261,8 @@ def main():
         )
         entry["command"] = (
             "python scripts/verify_v11.py (snapshot & Git)"
+            if i == 0 and (ROOT / ".git").exists()
+            else "python scripts/verify_v11.py (snapshot)"
             if i == 0
             else [
                 "python integrations/pic_core_v11/verify_public.py --suite " + s + " --out " + s
@@ -277,6 +279,7 @@ def main():
                         h, path = line.split("  ", 1)
                         require(sha(ROOT / path) == h, path)
             elif i == 2:
+                run([Path(__file__).with_name("check_bundle.py")])
                 if not args.records:
                     for suite in ("demo", "dev"):
                         run([ADAPTER, "--suite", suite, "--out", dst / suite])

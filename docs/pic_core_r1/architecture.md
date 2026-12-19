@@ -24,7 +24,7 @@ print(r.quantities["complex"]["real"][1][0][0])
 
 ## v1.1 的边界
 
-`integrations/pic_core_v11/verify_public.py` 在导入旧协议前拒绝 demo、dev 之外的套件，设置新空目录。Git 运行取旧树 src，解压交付物运行取经哈希检查的原始 ZIP 内的旧 wheel，临时放入本进程导入路径。它不会安装到独立核心环境。
+`integrations/pic_core_v11/verify_public.py` 在导入旧协议前拒绝 demo、dev 之外的套件，设置新空目录。Git 运行取旧树 src，解压交付物运行取经哈希检查的原始 ZIP 内的旧 wheel，先解开到临时目录，再放入本进程导入路径以便旧加载器能从磁盘读取公开 config.json。它不会安装到独立核心环境。
 
 验收侧保留键和评分资料。B1 先从 packet 选择动作，engine.act 使用 backend 参数执行 PublicAdapter.compute。适配器仅取普通参数、坐标和端口。求值期间屏蔽旧 solver.compute、field、response、judge、bank.load 并监测 pic_core.simulate。旧工具独立运行于对照侧。逐题对照返回语义、每个端口复响应、相容索引、判分与旧工作量。两次额外 check 不进入分母。新调用与采样量详见 sidecar.jsonl。
 

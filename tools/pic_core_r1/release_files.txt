@@ -47,6 +47,7 @@ packages/pic_core/src/pic_core/physics.py
 packages/pic_core/src/pic_core/samples.py
 packages/pic_core/tests/validate_native.py
 packages/pic_core/wheels.csv
+tools/pic_core_r1/check_bundle.py
 tools/pic_core_r1/frozen.py
 tools/pic_core_r1/package_r1.py
 tools/pic_core_r1/release_files.txt

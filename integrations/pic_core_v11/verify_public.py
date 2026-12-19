@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from collections import Counter
 import csv
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -41,11 +42,16 @@ def bootstrap(tmp):
         == "3746d8a35b66638c7e558e491ad289459b6caebf22a54840e1f4855258022fbb",
         "legacy ZIP",
     )
+    # The frozen config loader uses Path(__file__).with_name("config.json").
+    # zipimport can import its Python but cannot supply a filesystem sibling.
+    site = Path(tmp) / "v11-wheel"
+    site.mkdir()
     with ZipFile(legacy) as z:
-        wheel = Path(tmp) / "optobench-1.1.0-py3-none-any.whl"
-        wheel.write_bytes(z.read(legacy.stem + "/" + wheel.name))
-        sys.path.insert(0, str(wheel))
-    return "legacy ZIP wheel"
+        data = z.read(legacy.stem + "/optobench-1.1.0-py3-none-any.whl")
+    with ZipFile(BytesIO(data)) as wheel:
+        wheel.extractall(site)
+    sys.path.insert(0, str(site))
+    return "legacy ZIP wheel (temporary extraction)"
 
 
 def compare(a, b, scale=1.0):

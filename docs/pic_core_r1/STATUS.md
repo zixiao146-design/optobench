@@ -24,3 +24,11 @@ G0 首检通过。Git 树 719 份旧受管文件未变。原始 ZIP 解压后 14
 - 独立旧环境使用原发布 wheel，`python -m unittest discover -s tests -v` 和 `python benchmarks/microring/run.py --suite smoke` 均退出 0。旧套件 27/27，含 v1.1 的 8 项。先前仅设置 PYTHONPATH 的尝试有两个子进程导入失败。旧环境的 SQLite ResourceWarning 如实保留，不修改旧实现。
 - `python tools/pic_core_r1/render.py` 生成离线报告。WebKit 实际切换 5 个波长成功，80 个复数单元、3 条光谱折线、7 项验收状态均在页面内，无外部脚本或图片。架构文档示例在源码外使用 -I 执行，退出 0。中文结果、模型卡和复核说明已写入本目录。
 - 下一条命令为 `python3.13 tools/pic_core_r1/package_r1.py --wheelhouse ../PIC-Core-R1-wheels-macos-arm64-cp313 --dest ../r1-repack`。首次发布从新建临时 wheelhouse 取件。主包和依赖包并排解压后按 README 执行断网安装和验证。最终提交号在 BUILD.json，最终交付哈希及安装验收另存于包外，避免自引用。
+
+## 19:49–19:52　压缩包安装与旧配置导入修复
+
+第一次打包候选 759555462 在临时目录解压。按主包 README 的首段命令新建 venv，在禁止网络访问的进程中完成哈希安装、pip check、原生 CLI、--records。均退出 0。解包版 3 例与源码外 -I 调用的数值、状态与来源逐项相同，旧快照 140/140，Git 外明确标注不能在此重验 Git。首次 SAX 加载创建本机字体缓存。
+
+另行检查旧版兼容程序的导入时退出 1，报告 NotADirectoryError。旧 wheel 内的 microring/config.py 使用 Path 寻找相邻 config.json，压缩导入无法提供这个目录。仅修正交付包的载入方式，在原 ZIP 校验后把其 wheel 解压至临时目录，退出即移除。旧 ZIP、适配器计算、原始逐题文件和全部门槛保持不变。R1 证据索引只更新 verify_public.py 这一文件的哈希。新回归 `python -I tools/pic_core_r1/check_bundle.py` 模拟无 Git 发布布局，独立载入配置和协议，已退出 0，纳入 G2。再核对七项收据与 Git 原收据逐字节相同，退出 0。
+
+交付核验按 README 在新目录再次断网安装。针对发布版路径修复，另执行 `python integrations/pic_core_v11/verify_public.py --suite demo --out results/r1-demo`，对照原 24 行公共 CSV。此次只复查导入修复，不追加独立题。最终状态以与主 ZIP 同名前缀的 .receipt.json 为准。无新模型调用、付费接口、云求解和封存题或首答读取。
