@@ -1,0 +1,5 @@
+No broken requirements found.
+SiEPIC → SAX MZI · synthetic two-branch check
+Committed predictions 929928502abf1161dd1c888f48a93c5d0d229658907fb54557ce7eee336ccff6
+Measured FSR pilot 5 / 5 {'A0': {'mae_GHz': 2.139968452308369, 'mape_pct': 0.30373713496161475}, 'B0': {'mae_GHz': 0.8924538891596512, 'mape_pct': 0.08272740319255664}, 'B0_minus_A0_pp': -0.2210097317690581}
+fresh ENGINEERING_VERIFIED {'status': 'CONDITIONAL_EFFECTIVE_NG', 'groups': 3, 'ng': 4.181610078587975} {'calibration': 3, 'effective_ng': 4.181610078587975, 'holdout': 5, 'attempted': 5, 'mape_pct': {'A0': 0.3037371349616147, 'B0': 0.08272740319255666}, 'level': 'MEASURED_MZI_FSR_PILOT', 'threshold': 'UNDETERMINED', 'independent_chips': 0} {'sax_calls': 8, 'leaf_executions': 16, 'sax_ad': 1, 'central_endpoints': 4, 'r1_beta_ad': 2, 'exact_calibrations': 1, 'synthetic_forward': 1, 'synthetic_fits': 2, 'residual_calls': 42, 'compute_seconds': 3.7974310843273997}

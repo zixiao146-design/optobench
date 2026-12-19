@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "name": "development_probe",
+      "sax_calls": 8,
+      "leaf_calls": 16,
+      "sax_seconds": 1.799672918394208,
+      "ad": 1
+    },
+    {
+      "name": "wheel_demo",
+      "sax_calls": 8,
+      "leaf_calls": 16,
+      "sax_seconds": 1.8109714156016707,
+      "ad": 1
+    },
+    {
+      "name": "formal",
+      "sax_calls": 8,
+      "leaf_calls": 16,
+      "sax_seconds": 1.8728432077914476,
+      "ad": 1
+    }
+  ],
+  "first_demo": {
+    "mode": "demo",
+    "seconds": 3.4832652090117335,
+    "protocol_sha256": "a85cc7d6f2b2aea2f75f62d610a1dc47c83c19e6dcbd4bc558a7dd67e42b73b4",
+    "version": "2.0.0"
+  },
+  "formal": {
+    "sax_calls": 8,
+    "leaf_executions": 16,
+    "sax_ad": 1,
+    "central_endpoints": 4,
+    "r1_beta_ad": 2,
+    "exact_calibrations": 1,
+    "synthetic_forward": 1,
+    "synthetic_fits": 2,
+    "residual_calls": 42,
+    "compute_seconds": 3.7974310843273997
+  },
+  "formal_records_backend_calls": 0,
+  "r1_public": {
+    "scored_calls": 540,
+    "warmup": 12,
+    "extra_checks": 4,
+    "gradient_backend_evaluations": 9
+  },
+  "request_sha256": "b453ac4f380c30cb76a5d76a71f2e67ee2031e0611cfebeaad2d0fa5a8bf62b8",
+  "external_assembly": "recheck.py records archive replay separately",
+  "old_sealed_reads": 0,
+  "model_requests": 0,
+  "cloud_runs": 0,
+  "paid_api": 0
+}

@@ -1,0 +1,202 @@
+{
+  "dataset": "openEBL_MZIa",
+  "unit": "GHz",
+  "protocol_sha256": "a85cc7d6f2b2aea2f75f62d610a1dc47c83c19e6dcbd4bc558a7dd67e42b73b4",
+  "roles": {
+    "development": [
+      "MZIa25",
+      "MZIa150"
+    ],
+    "calibration": [
+      "MZIa75",
+      "MZIa200",
+      "MZIa400"
+    ],
+    "holdout": [
+      "MZIa50",
+      "MZIa100",
+      "MZIa250",
+      "MZIa300",
+      "MZIa500"
+    ]
+  },
+  "geometry": {
+    "MZIa100": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa100",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$14": 0.000259999
+      },
+      "delta_m": 9.999800000000001e-05
+    },
+    "MZIa150": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa150",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$12": 0.000309999
+      },
+      "delta_m": 0.00014999799999999998
+    },
+    "MZIa200": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa200",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$18": 0.000360001
+      },
+      "delta_m": 0.00019999999999999998
+    },
+    "MZIa25": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa25",
+      "arms_m": {
+        "Waveguide$7": 0.000135001,
+        "Waveguide$8": 0.000160001
+      },
+      "delta_m": 2.500000000000001e-05
+    },
+    "MZIa250": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa250",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$20": 0.00041
+      },
+      "delta_m": 0.000249999
+    },
+    "MZIa300": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa300",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$16": 0.00046
+      },
+      "delta_m": 0.000299999
+    },
+    "MZIa400": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa400",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$21": 0.000560001
+      },
+      "delta_m": 0.00039999999999999996
+    },
+    "MZIa50": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa50",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$9": 0.00021
+      },
+      "delta_m": 4.999900000000001e-05
+    },
+    "MZIa500": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa500",
+      "arms_m": {
+        "Waveguide$27": 0.000175,
+        "Waveguide$22": 0.000675001
+      },
+      "delta_m": 0.000500001
+    },
+    "MZIa75": {
+      "label": "opt_in_TE_1550_device_AnandaMajid_MZIa75",
+      "arms_m": {
+        "Waveguide$8": 0.000160001,
+        "Waveguide$11": 0.000235001
+      },
+      "delta_m": 7.500000000000001e-05
+    }
+  },
+  "fit": {
+    "parameter": "effective_ng",
+    "bounds": [
+      3,
+      6
+    ],
+    "value": 4.181610078587975,
+    "ids": [
+      "MZIa75",
+      "MZIa200",
+      "MZIa400"
+    ],
+    "q": [
+      4.188023934499633,
+      4.176817773618732,
+      4.179988527645559
+    ],
+    "residual_q": [
+      0.006413855911657329,
+      -0.004792304969242878,
+      -0.0016215509424162278
+    ],
+    "sse": 6.67331620325826e-05,
+    "optimizer": "EXACT_BOUNDED_MEAN",
+    "solves": 1,
+    "seconds": 2.520717680454254e-05,
+    "objective_evaluations": 1,
+    "initial": null,
+    "seed": null,
+    "at_bound": false,
+    "sensitivity_dng_dq": 0.3333333333333333,
+    "leave_one_out": [
+      4.178403150632146,
+      4.184006231072596,
+      4.182420854059183
+    ],
+    "identified": "CONDITIONAL_ON_LAYOUT",
+    "not_identified": [
+      "loss",
+      "absolute_neff",
+      "phase",
+      "fabricated_delta_L",
+      "splitter_delay"
+    ],
+    "equivalence": "ng * delta_L invariant under (k ng, delta_L / k)",
+    "state": "FIT_COMPLETE"
+  },
+  "rate_s_per_m": {
+    "A0": 1.3979270952840317e-08,
+    "B0": 1.3948349823356714e-08
+  },
+  "nominal_ng": 4.19088,
+  "predictions": {
+    "MZIa100": {
+      "A0": 715.3591941765914,
+      "B0": 716.9450243680151
+    },
+    "MZIa150": {
+      "A0": 476.9029500344725,
+      "B0": 477.9601631138601
+    },
+    "MZIa200": {
+      "A0": 357.672443496354,
+      "B0": 358.465342733764
+    },
+    "MZIa25": {
+      "A0": 2861.37954797083,
+      "B0": 2867.7227418701104
+    },
+    "MZIa250": {
+      "A0": 286.1390993534806,
+      "B0": 286.7734212806963
+    },
+    "MZIa300": {
+      "A0": 238.4490904945376,
+      "B0": 238.97769174814846
+    },
+    "MZIa400": {
+      "A0": 178.836221748177,
+      "B0": 179.232671366882
+    },
+    "MZIa50": {
+      "A0": 1430.7183883531827,
+      "B0": 1433.8900487360302
+    },
+    "MZIa500": {
+      "A0": 143.06869126115907,
+      "B0": 143.38585032180492
+    },
+    "MZIa75": {
+      "A0": 953.7931826569437,
+      "B0": 955.9075806233704
+    }
+  },
+  "holdout_responses_read": 0,
+  "r1_beta_derivatives": 2,
+  "seconds": 0.17152129113674164
+}

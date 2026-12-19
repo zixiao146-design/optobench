@@ -1,0 +1,281 @@
+{
+  "schema": "R2-receipt-1",
+  "mode": "records",
+  "command": [
+    "/private/tmp/obR2.jqrsIuJ3/venv/bin/python",
+    "-I",
+    "tools/pic_core_r2/verify_r2.py",
+    "--records",
+    "--out",
+    "artifacts/pic_core_r2/records"
+  ],
+  "python": "3.13.13",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "started": "2026-12-19T21:56:26+0800",
+  "production": [],
+  "backend_executed": false,
+  "gates": {
+    "G0": {
+      "status": "PASS",
+      "result": {
+        "base": "ddd70342460626aa071301432963fcc9f65b6e27",
+        "git": {
+          "head": "e9237771026aa8770a5f37738ef7958249031f76",
+          "branch": "pic-core-r2"
+        },
+        "baseline": {
+          "OptoBench-PIC-Core-R1-records-ddd703424.zip": "be6e3adfb803e4534f82f5bbfb9af22067c380e5c9da706ed291ec5335fa68aa",
+          "OptoBench-PIC-Core-R1-rev1-wheels-macos-arm64-cp313-89fd9ac29.zip": "65045d3213c5f26023810b5294405957e038268a01415b3fa08fbd3e4d93f9d0",
+          "artifacts/pic_core_r1_1/wheels/pic_core-1.0.1-py3-none-any.whl": "78cb6da82a61a880ba627ad46af940a142888ac72b0339ca63443a67f83595b7",
+          "OptoBench-v1.1-82dbbf718.zip": "3746d8a35b66638c7e558e491ad289459b6caebf22a54840e1f4855258022fbb"
+        },
+        "preregistration": "a85cc7d6f2b2aea2f75f62d610a1dc47c83c19e6dcbd4bc558a7dd67e42b73b4"
+      }
+    },
+    "G1": {
+      "status": "PASS",
+      "result": {
+        "rows": 6,
+        "shape": [
+          4,
+          20000
+        ],
+        "missing": {
+          "complex_field": "NO_PHASE",
+          "deembedded_power": "NO_REFERENCE_PLANE",
+          "chip_test": "NO_INDEPENDENT_CHIP"
+        }
+      }
+    },
+    "G2": {
+      "status": "PASS",
+      "result": {
+        "matrix": {
+          "mzi": {
+            "elements": 96,
+            "max_complex": 2.787854076152038e-13,
+            "max_power": 1.5759615834554097e-13,
+            "peak_singular": 0.9980906794487721,
+            "reciprocity": 0.0,
+            "unity_residual": 0.006315820637242897
+          },
+          "probe": {
+            "elements": 96,
+            "max_complex": 2.6204709079861414e-13,
+            "max_power": 1.1268763699945339e-13,
+            "peak_singular": 0.998090679448772,
+            "reciprocity": 0.0,
+            "unity_residual": 0.006315820637242786
+          },
+          "lossless": {
+            "elements": 96,
+            "max_complex": 2.7985093402467543e-13,
+            "max_power": 1.5898393712632242e-13,
+            "peak_singular": 1.0000000000000002,
+            "reciprocity": 0.0,
+            "unity_residual": 5.551115123125783e-16
+          }
+        },
+        "probe_change": 0.05507063187513652,
+        "ad": 2083809.4492736163
+      }
+    },
+    "G3": {
+      "status": "PASS",
+      "result": {
+        "rejections": 13,
+        "axis": "asymmetric round trip",
+        "source": "production probes plus recomputed fields"
+      }
+    },
+    "G4": {
+      "status": "PASS",
+      "result": {
+        "ad": 2083809.4492736163,
+        "ring": {
+          "power_branches": 2,
+          "known_coherent_branches": 1
+        }
+      }
+    },
+    "G5": {
+      "status": "PASS",
+      "result": {
+        "rejected": 17,
+        "one_ulp": true
+      }
+    },
+    "G6": {
+      "status": "PASS",
+      "result": {
+        "demo": 24,
+        "dev": 192,
+        "contexts": 4,
+        "precision": 10,
+        "rejections": 17,
+        "mode": "verified original archived rerun; no new R1 production in R2 command"
+      }
+    }
+  },
+  "exit_code": 0,
+  "installed": {
+    "location": {
+      "pic_core": "/private/tmp/obR2.jqrsIuJ3/venv/lib/python3.13/site-packages/pic_core",
+      "pic_models": "/private/tmp/obR2.jqrsIuJ3/venv/lib/python3.13/site-packages/pic_models"
+    },
+    "versions": {
+      "absl-py": "2.5.1",
+      "annotated-types": "0.8.0",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "jax": "0.8.2",
+      "jaxellip": "0.0.1",
+      "jaxlib": "0.8.2",
+      "jaxtyping": "0.3.11",
+      "kiwisolver": "1.5.1",
+      "klujax": "0.5.0",
+      "lark": "1.3.1",
+      "matplotlib": "3.11.2",
+      "ml_dtypes": "0.7.0",
+      "mpmath": "1.3.0",
+      "natsort": "8.4.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "opt_einsum": "3.4.0",
+      "optax": "0.2.7",
+      "orjson": "3.13.0",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pic-core": "1.0.1",
+      "pillow": "13.0.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "PyYAML": "6.0.5",
+      "sax": "0.18.2",
+      "scikit-rf": "1.13.0",
+      "scipy": "1.18.1",
+      "sympy": "1.14.0",
+      "tqdm": "4.70.2",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "wadler_lindig": "0.1.8",
+      "xarray": "2026.12.0",
+      "pic-models": "2.0.0"
+    },
+    "pip_check": 0
+  },
+  "inputs": {
+    "artifacts/pic_core_r2/wheels/pic_models-2.0.0-py3-none-any.whl": "b38a7f546c1cc7961ef8bc286f3d25f2501cfd30bff7e151b077fb3b2117d53b",
+    "examples/pic_core_r2/public_sample.json": "af9af4ab2f99c8d9c384f71f2b3dde9bada2ea8ff9af9d819a6003992b893bbd",
+    "packages/pic_models/requirements.lock": "74f700c6458d4b89226413e2b916dbd8dfb3f37dcdaf47da4f1d1fe430b91580",
+    "packages/pic_models/src/pic_models/__init__.py": "0d12a8d4d2f1487dee32ddd5af3482d523e73f63d1a8bb45bb31c76cf1f10fd5",
+    "packages/pic_models/src/pic_models/__main__.py": "01c47f0521c5923ab027f55960f054cf9bb3884aa0e25fedefa9d9e2d34c918c",
+    "packages/pic_models/src/pic_models/ambiguity.py": "095990b79a466ed3e9d6b201ac923aea1abeea602370b86ac4aef4f58843d488",
+    "packages/pic_models/src/pic_models/data/preregistration.json": "a85cc7d6f2b2aea2f75f62d610a1dc47c83c19e6dcbd4bc558a7dd67e42b73b4",
+    "packages/pic_models/src/pic_models/leaf.py": "6df84ab8b6040e36d56425ec10a031e0b9b3b00a1f6024cc56a55db92201d663",
+    "packages/pic_models/src/pic_models/source.py": "452d8d2255ae90ff299bd747a11e84f54aa3c684d5ed97e8ac9c8a0b405fb1fc",
+    "packages/pic_models/src/pic_models/study.py": "a03f90be26fd106c5f0755d4bd28632e87e1d055943719b3d60aa003e9a51a37",
+    "tools/pic_core_r2/audit.py": "e9d3510aea661c5335c59b5cf5814f06a6888e2fbf9a6ee4a8928b1572a7bbf5",
+    "tools/pic_core_r2/probes.py": "e2cc00d3ed3912f06a0184576728be99da469876cfb0e855557d40205652b37a",
+    "tools/pic_core_r2/verify_r2.py": "95709363447a9b92914d6c59b2bf1c433b506a3fc01e5dacceb824ffa960e93e",
+    "r1_runs": {
+      "fresh/demo/questions.csv": "c67fbb4973bf9fa7580432efced92691f8d1374780d8e9b480f0e8270c282dbe",
+      "fresh/demo/sidecar.jsonl": "a584e2f8b5be47372e68ee05e57d1c15eb1ab9693dd6dd0fcc49a5b0da398451",
+      "fresh/demo/summary.json": "21510feaec6e2c167bf9d87ac3d9664f1044a758503cdc21d154c0643c5fe8eb",
+      "fresh/dev/questions.csv": "07c0e58b0eba14aefdfda5022a4f4009347725d001a222343a9dade192c847fe",
+      "fresh/dev/sidecar.jsonl": "83ea3f8743deb130a92709217331bfa2384758844b766c35c4f6dad6643324f4",
+      "fresh/dev/summary.json": "c96361acdfd3987052af33f8108f2ea702a647c67a900c5a97f35b022ad1eef7",
+      "fresh/manifest.sha256": "81ae7ae485e786de9a6e6425ffcb3a4a2bf577ee54e4028f045796e79b541056",
+      "fresh/native/arm.json": "e46a25a181ae827f0cef5317f23bbcd1f27f692156ba657d9172f3d2bce5a077",
+      "fresh/native/format.json": "0ad8edd0e180ae40abdaecf356aaf89c8f36d4c09d37fa9ef4f6dcc1d847f012",
+      "fresh/native/gradient.csv": "480b46200dce6be486981d0feb3d2879c1a9ad189dcff73a49df0ae4994ee541",
+      "fresh/native/gradient.json": "a8ad4405edd5c8b7481bc7fda8fddedbc96be6008d983b8949899ba6575a50d0",
+      "fresh/native/lossless.json": "c47afa30b2d94b3c2215ee5d70be2a4e168f1787fff23dfafbeccc22ee8146a3",
+      "fresh/native/mzi.json": "156fec4b7fa3b3888784602a2c9902105431591c65c696a5fcb409fba74507d4",
+      "fresh/native/native.json": "81b758b1c37b94316f1b2484547459253b5b0dc21860f1f93ab9a66c1ca0fc79",
+      "fresh/native/netlist.json": "6db25a0e80e0c9c3ac6b5f532f1d6e91fd9fbeb705d936e79691647cfb5e389f",
+      "fresh/native/outside.json": "22abd7cae71907076976c7fe775c2df51d672d8bdbbf1cad749d8230c1c7d684",
+      "fresh/native/rejections.json": "12bea5be7ca1146da8e699a127d5eaad1f2c1376c976612162fe8e164e1f67ad",
+      "fresh/native/ring.csv": "ca3c1c1085950869e203bb8d9206b4523b900e82603db1fc89fa904d2ca0f2a2",
+      "fresh/native/ring.json": "8a347c026f86a4118c8dd5a71cf83f21287cdd170a8df346f1104694638a2acf",
+      "fresh/native/risk.json": "109f7c6e7e452d2bdbb23c9eb2da99be6f747ed594396f3cb48349c11cc77016",
+      "fresh/native/scattering.csv": "b73fb606ee03843c0bbbb52b4931dd4c03f6b1ee691a525c77a83b50dc559498",
+      "fresh/native/targeted.json": "2f75d4cf105ad6e96e210925ba74f89d3ed5c837dcb657a688b250e8cfe01cfe",
+      "fresh/verification.json": "07834b46e7137c90982d4870bfe10099d66fb9799215103dc2f0ec7c4be67e77",
+      "mutations/probes.json": "3d2c749dd2208ddc2799022379248cd7ecf622f778eef9e2196d38c79890f840",
+      "portability/portability.json": "a568825cc137b74111630d4a8927521c9ae2fcdd9cc8c451521cb9c2d06b121a",
+      "records/verification.json": "e3b4d137bca61b8fd76b274157605ecdaa3ad858d0c095a3eac7ed3fda16dbb5"
+    }
+  },
+  "producer_command": [
+    "/private/tmp/obR2.jqrsIuJ3/venv/bin/python",
+    "-I",
+    "tools/pic_core_r2/verify_r2.py",
+    "--fresh",
+    "--out",
+    "artifacts/pic_core_r2/fresh"
+  ],
+  "producer_sha256": "c670ec63049a5f29e2dbf727886a421a3d8d5363fd908bf4cf2d18796e799996",
+  "B": {
+    "status": "CONDITIONAL_EFFECTIVE_NG",
+    "groups": 3,
+    "ng": 4.181610078587975
+  },
+  "C": {
+    "calibration": 3,
+    "effective_ng": 4.181610078587975,
+    "holdout": 5,
+    "attempted": 5,
+    "mape_pct": {
+      "A0": 0.3037371349616147,
+      "B0": 0.08272740319255666
+    },
+    "level": "MEASURED_MZI_FSR_PILOT",
+    "threshold": "UNDETERMINED",
+    "independent_chips": 0
+  },
+  "production_cost": {
+    "sax_calls": 8,
+    "leaf_executions": 16,
+    "sax_ad": 1,
+    "central_endpoints": 4,
+    "r1_beta_ad": 2,
+    "exact_calibrations": 1,
+    "synthetic_forward": 1,
+    "synthetic_fits": 2,
+    "residual_calls": 42,
+    "compute_seconds": 3.7974310843273997
+  },
+  "outputs": {
+    "execution.json": "f42bfc59092f6bbfd33ea4f1a928ef8bb43bbd047ad55acf86a5a4034cfb5401",
+    "external/axis.json": "9f0f6a69d7659af91d043bfaf94dbe27a522186de05225765741d34e3867af17",
+    "external/lossless.json": "094b4e26e58def791fa26296ba7efb58a64b5fb1e6e1f1b8e0ddadf4d46abe79",
+    "external/mzi.json": "601096c637f239a1d878af6fdca9a0e27c3f0487683bc1e1a0dfd9f1a0decac1",
+    "external/perturbed.txt": "8b637605ae2745af00087baa296d711570ff0d0d1ec0ae3dfc766abbfec2a413",
+    "external/probe.json": "68c41ceca92fb013f20653bb0ea75f84a03667e01eaf03d5c7bba356ec0daa55",
+    "input_tests.json": "e34ab6869e67e03ace42213830fcab02869e47adb10afb47d6b8285d61181936",
+    "instruments/inspection.json": "0127e2b7844f435d53c79967874950703a35fcf4686bad967c2548b409814247",
+    "instruments/observation.npz": "444b79df80b0457f9394298e0fb8cefba9f2a07c79a1b14437479e2e18fbbcf6",
+    "instruments/other_sources.json": "b59b18ec8b7d718b2b92f1ef05c37d7a84e9d4e159ded2f0c3911cc507d11cc7",
+    "measured/MZIa100.npz": "cc4960b48fe7b84aac9c94a3ea2161a7c8ba4dc5bb08e0246233b82e922aabe0",
+    "measured/MZIa150.npz": "0239abb23c8ddf170b060b1fe68b41064c4cf18cecee6b5c7a42ba3bebc83a79",
+    "measured/MZIa200.npz": "8f5fc477544f72cc145c6d196466f5995fa3105687980124727d4cfd36681546",
+    "measured/MZIa25.npz": "c2d091e3f8907da414e92bba3a39f27c29f9c7db01076e1cc37ebe2a7442fde7",
+    "measured/MZIa250.npz": "2e7483976c67bd8fa5aff5bce09b09731b516e99ce92b3ac81988490573cbc67",
+    "measured/MZIa300.npz": "474341fc0a8bac6f525f5192866f24d30c3fed7ef8a9d7ac8572c17a5ba891fe",
+    "measured/MZIa400.npz": "3ad6f818dad65ce63509101733eedc7d3e5108baaf45af01e7ffa6dfedbfaf12",
+    "measured/MZIa50.npz": "7a68a825d1044b8a793875606015e9754de4a1e1104b348c25014011bc5b38e2",
+    "measured/MZIa500.npz": "1ee518ca2ee78e745cf44756a2f7e305cb820a1dedc27ef2d359fe650e4970a9",
+    "measured/MZIa75.npz": "070d45baccc287b01de54870fc0b9e5d531ac77c6bd122660e81f7e35baf1d6a",
+    "measured/calibration.json": "d2702320327067f3197d7abb98fde6c019ec440c729774df6ce210c2347a415a",
+    "measured/predictions.json": "929928502abf1161dd1c888f48a93c5d0d229658907fb54557ce7eee336ccff6",
+    "measured/score.json": "4229d7e20f67418e00d1e09ee5bce75175243bed0fa9632418efddc95128ce1c",
+    "synthetic/ring.json": "ca2447cc685786d3bf7476cfc3cf22372de51adb7f346722d343abbb23eba954"
+  },
+  "A": "ENGINEERING_VERIFIED",
+  "wall_seconds": 0.4444511253386736
+}

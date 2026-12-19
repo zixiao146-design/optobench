@@ -1,0 +1,16 @@
+G0 PASS
+No broken requirements found.
+G1 PASS
+G3 PASS
+G4 PASS
+G5 PASS
+G6 PASS
+G1 PASS
+原 ZIP 的 wheel、配置与公开协议导入通过
+demo 24 / 24 {'probes': 60, 'old_units': 158, 'samples': 178, 'comparisons': 232, 'inverse': 8} {'real': 8.881784197001252e-16, 'imag': 7.771561172376096e-16, 'complex': 9.930136612989092e-16, 'power': 1.1102230246251565e-15}
+dev 192 / 192 {'probes': 480, 'old_units': 1288, 'samples': 1448, 'comparisons': 1904, 'inverse': 64} {'real': 9.992007221626409e-16, 'imag': 1.2212453270876722e-15, 'complex': 1.2658490090568385e-15, 'power': 1.4432899320127035e-15}
+G2 PASS
+G3 PASS
+G4 PASS
+G5 PASS
+G6 PASS

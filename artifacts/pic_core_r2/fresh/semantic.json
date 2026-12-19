@@ -1,0 +1,91 @@
+{
+  "manifest_used": false,
+  "one_ulp_accepted": true,
+  "rejected": [
+    {
+      "case": "transposed",
+      "reason": "transpose or permutation",
+      "new_digest": "464712c23093429013be92f2657e397b7e8b79d08e8be7b7687149f830023b4a"
+    },
+    {
+      "case": "relabel_ports",
+      "reason": "port identity",
+      "new_digest": "fdcbeb25bff110691e03a096ac2641102cf83da68149253d34dd8ab561856a2f"
+    },
+    {
+      "case": "phase_sign",
+      "reason": "pointwise complex transfer",
+      "new_digest": "975556a908951bd898664927f24fcaaf00c49368c1f7b1c7f54d8968f4756332"
+    },
+    {
+      "case": "attenuation",
+      "reason": "pointwise complex transfer",
+      "new_digest": "da30cec632d383d2e57ab7ad284bc44e06e7f7a7ab2a9fe0472eddbd10128a6b"
+    },
+    {
+      "case": "power_only",
+      "reason": "field-power inconsistency",
+      "new_digest": "3738d6d47c3c0ed49ce827131d5603127c79f6cb6751207ac54af8090a488425"
+    },
+    {
+      "case": "status",
+      "reason": "matrix status",
+      "new_digest": "92326cd689961876d5662905f7eeee556d04a35cd5964344ce58c23670000add"
+    },
+    {
+      "case": "level",
+      "reason": "evidence level",
+      "new_digest": "789538a630cdc2440cfde3710a87d61452f9f87f753a59a8433e91a6456da62c"
+    },
+    {
+      "case": "derivative",
+      "reason": "gradient not resolved",
+      "new_digest": "806c7e1c02541e7d457b87568f259c9b44f886a97f335abd18768d870d16f426"
+    },
+    {
+      "case": "endpoints",
+      "reason": "gradient endpoints",
+      "new_digest": "12c4c003aa1b3f74bd227213fb8b9c13fe797e02537ea7b02891e5570a766eb3"
+    },
+    {
+      "case": "fabricated_phase",
+      "reason": "observable",
+      "new_digest": "51a3bf2250b82dc4c9046e3eb97e2aaef5ac66d4680e58b046285658ecaa15b8"
+    },
+    {
+      "case": "reference",
+      "reason": "false reference",
+      "new_digest": "5e676270d47bb897da561274b7d0c165b203eab866272684f447f1ecedaf9a90"
+    },
+    {
+      "case": "discard_branch",
+      "reason": "compatibility",
+      "new_digest": "5b7184246cb49157f437469bddc5ac358f02c14cbffad944d19c4de700640bd5"
+    },
+    {
+      "case": "group_overlap",
+      "reason": "group overlap",
+      "new_digest": "31b914ffc31d2b44c151ce6cfccc037c1f9c86150425a3506a82782b48ac4b5a"
+    },
+    {
+      "case": "seen_as_blind",
+      "reason": "development reuse",
+      "new_digest": "3913053bc9c6746b35e8060d7276cb70b9f1c2ddbc2218f4f325f4290b2c82dd"
+    },
+    {
+      "case": "chip_claim",
+      "reason": "measurement level",
+      "new_digest": "376da2164d513330d7a857b99b7fe73b5bb71a9005558aa5adbbb3b6be164119"
+    },
+    {
+      "case": "stats",
+      "reason": "MAPE",
+      "new_digest": "472c0b75c6ad96b31a371184f7c73ef00944e08f8039e0c09294b480eea8a5c4"
+    },
+    {
+      "case": "residual",
+      "reason": "FSR residual",
+      "new_digest": "dd8b659ed64d929580eae67614f6cb91e2cfc807fe3a58fb5a22b6128f1becdb"
+    }
+  ]
+}
