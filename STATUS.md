@@ -1,3 +1,14 @@
+# OptoBench v1.0 本地记录
+
+## 2026-12-19 16:37 上海时间 · 起点
+
+从 4739e27ff1bee25dfc76d8c209a2971280a3fdc5 新建独立分支和工作树 optobench-v1.0。基线干净，MIT 署名和研究档案保留。见[一页总纲](docs/v1/overview.md)。原阶段记录在本页下方。
+
+M4 Max 64 GB，macOS 26.6.2，空间 477 GiB，Ollama 0.40.21，已有 Qwen 2590105c1e3f 与 R3 匹配。初始 ollama list、ps、tags、show 已核验。模型生成 0/8000，正式 0/2304 会话。计划下载 Gemma 3 4B、Llama 3.2 3B，各族顺序运行。现有微环公式和独立展开式可复用。缺统一协议、两套设计验证、MZI、首答复算和报告。下一条命令为 ollama pull gemma3:4b。
+
+<!-- V1-NEXT -->
+
+---
 # OptoBench v0.2 阶段状态
 
 | 阶段 | 状态与结果 | 阻塞 | 下一条命令 |
