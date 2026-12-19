@@ -58,6 +58,12 @@ python -m benchmarks.v11.study collect 退出 0。正式发送 3909 次均有回
 
 首次发布退出 0。首次公开核验报 CSV disagrees with JSON blind 并退出 2，定位为 JSON 键排序与 CSV 表头顺序不同。仅更正公开核验器，按表头次序核对全量字段和值，增加重复列、错值、多行少行和归档链接回归。原表、首答、配置与冻结口径不变。python scripts/verify_v11.py、python scripts/verify_v11.py --full 及 python -m benchmarks.v11.review 已通过。2448 行逐题分数摘要一致，15 个正式文件逐字节一致。事后附表由 python -m benchmarks.v11.review.traces 重建。384 个封存题号及随机键全部未出现在本版公开数据内，快照无写位。B1 384、Qwen 373、Gemma 245、B0 164、Llama 157，共同分母 384。下一条命令为 python -m unittest discover -s tests -v，在独立禁网检出运行。
 
+## 18:54 · 独立检出与中文交付
+
+12b953a 干净独立检出，Apple M4 Max、64 GiB、macOS 26.6.2、Python 3.13.13。sandbox-exec 禁网，构建借用本机缓存 setuptools 82.0.1，python -m pip install . 成功。27 项单元测试、v0.1 smoke 专家门槛、v1.0 数值 12/12、v1.1 B1 展示 24/24、第三方 interact 和导出信封 submit 各 24/24，均退出 0。缺原档的 --full 预期退出 2。另设 OPTOBENCH_V11_HOME 指向只读快照，系统禁写检出和原树，python -B -m benchmarks.v11.review --private-report 指定新输出目录，python -B scripts/verify_v11.py --full 再次退出 0。私有目录 diff -rq 返回 0，含表头的 scores.csv 共 2449 行。收据和 15 份公开产物一致。
+
+开发与复查合计 355 次，正式 3909 次，抽查 4 次，全部 Ollama 等待合计 2288.68 秒。中文研究报告见 docs/v1.1/report.md。无阻塞。下一条命令为 python3.13 scripts/package_v11.py "$T/wheels/optobench-1.1.0-py3-none-any.whl" "$T"（T 为本机独立构建的临时目录）。
+
 <!-- V11-NEXT -->
 
 ---
