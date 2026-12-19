@@ -62,7 +62,13 @@ python -m benchmarks.v11.study collect 退出 0。正式发送 3909 次均有回
 
 12b953a 干净独立检出，Apple M4 Max、64 GiB、macOS 26.6.2、Python 3.13.13。sandbox-exec 禁网，构建借用本机缓存 setuptools 82.0.1，python -m pip install . 成功。27 项单元测试、v0.1 smoke 专家门槛、v1.0 数值 12/12、v1.1 B1 展示 24/24、第三方 interact 和导出信封 submit 各 24/24，均退出 0。缺原档的 --full 预期退出 2。另设 OPTOBENCH_V11_HOME 指向只读快照，系统禁写检出和原树，python -B -m benchmarks.v11.review --private-report 指定新输出目录，python -B scripts/verify_v11.py --full 再次退出 0。私有目录 diff -rq 返回 0，含表头的 scores.csv 共 2449 行。收据和 15 份公开产物一致。
 
-开发与复查合计 355 次，正式 3909 次，抽查 4 次，全部 Ollama 等待合计 2288.68 秒。中文研究报告见 docs/v1.1/report.md。无阻塞。下一条命令为 python3.13 scripts/package_v11.py "$T/wheels/optobench-1.1.0-py3-none-any.whl" "$T"（T 为本机独立构建的临时目录）。
+开发与复查合计 355 次，正式 3909 次，抽查 4 次，全部 Ollama 等待合计 2288.68 秒。中文研究报告见 docs/v1.1/report.md。无阻塞。下一条命令为 `python3.13 scripts/package_v11.py "$T/wheels/optobench-1.1.0-py3-none-any.whl" "$T"`（T 为本机独立构建的临时目录）。
+
+## 18:54 · 离线发行预验收
+
+候选提交 4741a22 的 ZIP 退出 0。校验表通过 140/140。干净解压目录在系统禁网下使用 python -m pip install --no-index optobench-1.1.0-py3-none-any.whl 安装成功。27 项单测、历史 smoke、旧版与本版展示、独立客户端交互和信封提交、公开复算均返回 0。缺档完整复评返回 2。WebKit 实开首页与正式 HTML，均有 9 行成绩、24 道公开题、展开后 120 个区块，无远端依赖。修正本页打包命令在网页中的代码排版。执行到此约 57 分钟，无任务阻塞。
+
+冻结提交 561c2056873157456b76f397e7494386c447ce0d。最终提交由 ZIP 根目录首页标明，包外同名校验文件记录最终哈希。私有快照和完整裁判报告只留本机。交付后从解压目录复核的下一条命令为 python scripts/verify_v11.py。裁判机原仓库用 python scripts/verify_v11.py --full。
 
 <!-- V11-NEXT -->
 
