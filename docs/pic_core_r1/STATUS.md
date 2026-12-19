@@ -17,3 +17,10 @@ G0 首检通过。Git 树 719 份旧受管文件未变。原始 ZIP 解压后 14
 ## 19:37–19:39　G1、G3–G6 原生实测
 
 从源码外在独立虚拟环境中执行上述已安装 wheel 的验收脚本，参数路径展开为绝对路径。禁网，pip check 退出 0。101 点微环、两套 4×4 复矩阵、两项非零导数和 19 个失败或拒绝案例通过。CLI 的 ring 与 mzi 返回 0，outside 按约定退出 2，demo 返回 0。39 个第三方 wheel 的元数据与 SHA-256 已保存。scikit-rf 1.13.0 的 wheel 和源包根目录缺许可正文，按上游同版标签取得 LICENSE.txt，Git blob ddfd40848d4b5d3e7c4e129f514e6d41c8322546。下一条命令为 python tools/pic_core_r1/verify_r1.py --records --out results/pic-core-r1。
+
+## 19:40–19:49　复算、回归与交付预检
+
+- `python tools/pic_core_r1/verify_r1.py --records --out results/pic-core-r1` 退出 0，G0–G6 均通过。38 项输入与原始证据的哈希另存于 artifacts/pic_core_r1/evidence.sha256。评分侧的复核用逐题表、探针和逐点数字，未重复运行 216 题。收据保存在 artifacts/pic_core_r1/verification.json。
+- 独立旧环境使用原发布 wheel，`python -m unittest discover -s tests -v` 和 `python benchmarks/microring/run.py --suite smoke` 均退出 0。旧套件 27/27，含 v1.1 的 8 项。先前仅设置 PYTHONPATH 的尝试有两个子进程导入失败。旧环境的 SQLite ResourceWarning 如实保留，不修改旧实现。
+- `python tools/pic_core_r1/render.py` 生成离线报告。WebKit 实际切换 5 个波长成功，80 个复数单元、3 条光谱折线、7 项验收状态均在页面内，无外部脚本或图片。架构文档示例在源码外使用 -I 执行，退出 0。中文结果、模型卡和复核说明已写入本目录。
+- 下一条命令为 `python3.13 tools/pic_core_r1/package_r1.py --wheelhouse ../PIC-Core-R1-wheels-macos-arm64-cp313 --dest ../r1-repack`。首次发布从新建临时 wheelhouse 取件。主包和依赖包并排解压后按 README 执行断网安装和验证。最终提交号在 BUILD.json，最终交付哈希及安装验收另存于包外，避免自引用。
