@@ -31,11 +31,11 @@ def inventory(key):
 
 def pilot(key):
     model=inventory(key)
-    dest=ROOT/"pilot"/key
+    dest=ROOT/"preflight"/key
     stable(dest/"model.json",model)
     config=participant(model["name"])
     qs,_=select("dev","direct")
-    ids=list({(q["device"],q["task"],q["variant"]):q["id"] for q in qs}.values())
+    ids=list({(q["device"],q["task"],q["variant"]):q["id"] for q in reversed(qs)}.values())
     require(len(ids)==12,"pilot coverage")
     for track in TRACKS:
         out=dest/track

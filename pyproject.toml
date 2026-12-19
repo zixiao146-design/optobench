@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optobench"
-version = "0.1.0"
-description = "用于评测光学物理推理、器件诊断和实验选择的开放基准"
+version = "1.0.0"
+description = "集成光子学器件分析、诊断与目标设计开放基准"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -18,10 +18,12 @@ Repository = "https://github.com/zixiao146-design/optobench"
 Issues = "https://github.com/zixiao146-design/optobench/issues"
 
 [project.scripts]
-optobench = "optobench.cli:main"
+optobench = "optobench.v1.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 "optobench.microring" = ["config.json"]
+
+"optobench.v1" = ["binding.json"]

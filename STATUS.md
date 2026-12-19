@@ -10,6 +10,10 @@ M4 Max 64 GB，macOS 26.6.2，空间 477 GiB，Ollama 0.40.21，已有 Qwen 2590
 
 用 Python 3.13.13 调用 bank.load、methods.baseline 和 judge.grade。192 个开发组的解析参考六格各 32/32，简单预测微环和 MZI 各 0/32，最近单选 12/32、8/32，四方案菜单 14/32、9/32。三种诊断证据层均出现。生成预算仍为 0/8000，模型下载中。下一条命令为 python -m optobench run --suite demo --participant numerical --out .optobench-runs/demo。
 
+## 16:47 · 接口、开发请求和安装
+
+本机 .venv/bin/python -m pip install . 退出 0。首版合同 f7c1b35，Qwen 12 个直接和 12 个工具开发会话共 28 请求，其中工具参数非法 6/12。保存初答。冻结前统一使用区分操作的格式和明确空参数说明，另一组开发预检 24/24 合法，38 次生成。累计 66/8000。默认数值 demo 12/12，第三方 MZI 客户端 2/2，独立 score、verify 通过。初次只用源路径，老版清空环境的子进程无法导包。改用已安装解释器后 python -m unittest discover -s tests -v 16/16 及 python benchmarks/microring/run.py --suite smoke 退出 0。中断与 OpenAI-compatible 测试用注入的模拟传输，未调用付费服务。下一条命令为 python -m benchmarks.v1.models gemma。
+
 <!-- V1-NEXT -->
 
 ---

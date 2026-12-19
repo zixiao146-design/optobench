@@ -15,7 +15,7 @@ TOOLS={
 "fit":"fit with [] gives ordered max absolute errors divided by bound for candidates, or an analytic parameter estimate for design",
 "check":"check with parameters returns visible design performance"
 }
-INSTR="Passive photonics. Answer with just a JSON object with keys op and values. For final set op to final, values to a flat list of length length, numbers only. No text."
+INSTR="Passive photonics. Answer with just a JSON object with keys op and values. For final set op to final, values to a flat list with exactly the specified number of entries (length), numbers only. No text."
 
 
 def instructions(q):
@@ -24,15 +24,18 @@ def instructions(q):
         info+=" single uses H. split [a,t,g] uses (H(x-g)+H(x+g))/2. neighbor [a,t,a2,t2,d] uses H(a,t,x)*H(a2,t2,x-d). Take squared magnitude."
     desc=INSTR+" "+info+" "+GOALS[q["task"]]
     if q["budget"]:
-        desc+=" Optional operations: "+". ".join(TOOLS[k] for k in q["allowed_tools"])+". Use op for the name and values for arguments. Use a tool if helpful, then submit final when ready."
+        desc+=" Optional operations: "+". ".join(TOOLS[k] for k in q["allowed_tools"])+". For solve or fit always send exactly two keys, op and values, with an EMPTY array [] as values. Never put readings or guesses there. Use a tool if helpful. After the tool, submit final when ready."
     return desc
 
 
 def contract(q,remaining):
-    choices=["final"]+ (q["allowed_tools"] if remaining else [])
-    return {"type":"object","properties":{"op":{"type":"string","enum":choices},
-        "values":{"type":"array","items":{"type":"number"},"maxItems":4}},
-        "required":["op","values"],"additionalProperties":False}
+    options=[]
+    for op in ["final"] + (q["allowed_tools"] if remaining else []):
+        n=q["length"] if op in ("final","check") else 0
+        values={"type":"array","items":{"type":"number"},"minItems":n,"maxItems":n} if n else {"const":[]}
+        options.append({"type":"object","properties":{"op":{"type":"string","enum":[op]},
+            "values":values},"required":["op","values"],"additionalProperties":False})
+    return {"oneOf":options} if len(options)>1 else options[0]
 
 
 def messages(q,history):
