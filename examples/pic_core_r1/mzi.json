@@ -1,0 +1,35 @@
+{
+  "model": "sax_mzi",
+  "version": "1.0.0",
+  "mode": "TE0",
+  "parameters": {
+    "lambda0_m": 1.55e-06,
+    "n0": 2.4,
+    "ng0": 4.2,
+    "length1_m": 5.5e-05,
+    "alpha1_per_m": 1500.0,
+    "length2_m": 5.62e-05,
+    "alpha2_per_m": 3000.0
+  },
+  "sweep": {
+    "kind": "wavelength",
+    "unit": "nm",
+    "values": [
+      1530,
+      1540,
+      1550,
+      1560,
+      1570
+    ]
+  },
+  "requested_ports": [
+    "in0",
+    "in1",
+    "out0",
+    "out1"
+  ],
+  "observables": [
+    "complex",
+    "power"
+  ]
+}
