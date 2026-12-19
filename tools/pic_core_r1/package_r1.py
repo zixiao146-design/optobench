@@ -1,4 +1,4 @@
-"""从经过审核的 Git 路径和已锁定的 wheel 生成两个可独立校验的离线包。"""
+"""生成记录核验主包并校验沿用的 1.0.1 离线依赖包。"""
 
 import argparse
 import csv
@@ -28,10 +28,13 @@ from frozen import (  # noqa: E402
 )
 from render import render  # noqa: E402
 
-DOC = "docs/pic_core_r1_1/"
-ART = "artifacts/pic_core_r1_1/"
+DOC = "docs/pic_core_r1_records/"
+ART = "artifacts/pic_core_r1_records/"
+OLD = "artifacts/pic_core_r1_1/"
 MANIFEST = "tools/pic_core_r1/release_files.txt"
 DEPS = "PIC-Core-R1-rev1-wheels-macos-arm64-cp313"
+DEPS_ARCHIVE = "OptoBench-" + DEPS + "-89fd9ac29.zip"
+DEPS_SHA = "65045d3213c5f26023810b5294405957e038268a01415b3fa08fbd3e4d93f9d0"
 
 
 def digest(data):
@@ -79,14 +82,26 @@ def check_links(files):
     return count
 
 
-def gather(head, wheels):
+def gather(head, dependencies):
     require(not git("status", "--porcelain"), "仅打包干净的 R1 提交")
     audit = git_check()
     names = (ROOT / MANIFEST).read_text().splitlines()
-    current = [
-        d for d in ALLOWED if d not in ("artifacts/pic_core_r1/", "docs/pic_core_r1/")
-    ]
-    current.extend(["docs/pic_core_r1/licenses/", "docs/pic_core_r1/conventions.md"])
+    historical = (
+        "artifacts/pic_core_r1/",
+        "docs/pic_core_r1/",
+        OLD,
+        "docs/pic_core_r1_1/",
+    )
+    current = [d for d in ALLOWED if d not in historical]
+    current.extend(
+        [
+            "docs/pic_core_r1/licenses/",
+            "docs/pic_core_r1/conventions.md",
+            "docs/pic_core_r1_1/plan.md",
+            OLD + "fresh/",
+            OLD + "wheels/",
+        ]
+    )
     tracked = git("ls-tree", "-r", "--name-only", head, "--", *current).splitlines()
     require(sorted(set(names)) == names == sorted(tracked), "请逐项审查发布清单")
     files = {}
@@ -115,6 +130,10 @@ def gather(head, wheels):
         and proof["manifest_sha256"] == digest(files[ART + "fresh/manifest.sha256"]),
         "receipt binding",
     )
+    require(
+        proof["inputs"] == fresh["inputs"] and proof["evidence"] == fresh["evidence"],
+        "records binding",
+    )
     for name, h in fresh["inputs"].items():
         require(digest(files[name]) == h, name)
     for name, h in fresh["evidence"].items():
@@ -125,6 +144,37 @@ def gather(head, wheels):
         and mutations["checks"] == len(mutations["rejections"]) == 17
         and all(m["rejected"] for m in mutations["rejections"]),
         "semantic tests",
+    )
+    portability = json.loads(files[ART + "portability/portability.json"])
+    source = json.loads(files[ART + "fixtures/origin.json"])
+    require(
+        source["mac_commit"] == audit["records_base"]
+        and source["mac_manifest"] == digest(files[OLD + "fresh/manifest.sha256"])
+        and source["audit_validation"]
+        == digest(files[ART + "fixtures/audit_validation.json"])
+        and source["candidate"]
+        == portability["helper_sha256"]
+        == digest(files["tools/pic_core_r1/record_checks.py"]),
+        "portability inputs",
+    )
+    for name, h in source["linux_files"].items():
+        require(digest(files[ART + "fixtures/linux/" + name]) == h, name)
+    for host in ("mac", "linux"):
+        suites = portability[host]
+        require(
+            (suites["demo"]["passed"], suites["dev"]["passed"]) == (24, 192)
+            and sum(v["physical_comparisons"] for v in suites.values()) == 8612,
+            host,
+        )
+    controls = portability["controls"]
+    require(
+        portability["mac_preflight"] == mutations
+        and controls["half_budget_accepted"]
+        and controls["shift"] > 4 * controls["power_budget"] > 0
+        and controls["five_budgets_rejected"]
+        and controls["ratio_rejected"]
+        and controls["half_budget_csv_mismatch_rejected"],
+        "portability controls",
     )
     require(list(proof["gates"]) == ["G" + str(i) for i in range(7)], "missing gates")
     require(all(v["state"] == "PASS" for v in proof["gates"].values()), "verification")
@@ -148,27 +198,26 @@ def gather(head, wheels):
         files[DOC + "README.md"].decode(),
     ).encode()
     inventory = files["packages/pic_core/wheels.csv"]
-    deps = {"wheels.csv": inventory}
-    for row in csv.DictReader(StringIO(inventory.decode())):
-        name = row["wheel"]
-        require(Path(name).name == name and name.endswith(".whl"), name)
-        if row["name"] == "pic-core":
-            data = files[ART + "wheels/" + name]
-        else:
-            require(not (wheels / name).is_symlink(), name)
-            data = deps[name] = (wheels / name).read_bytes()
-        require(len(data) == int(row["bytes"]) and digest(data) == row["sha256"], name)
-    require(len(deps) == 40, "需要 39 个第三方 wheel")
-    notice = "docs/pic_core_r1/licenses/scikit-rf-1.13.0.txt"
-    deps[notice] = files[notice]
-    deps["README.md"] = (
-        "# R1 修订版 1.0.1 运行依赖\n\n仅验收 macOS arm64 CPython 3.13.13。"
-        "与主包并排解压，在主包中按 README.md 安装。"
-        "39 个第三方 wheel 保留原始许可和声明。wheels.csv 还列出位于主包的 pic-core。"
-        "另见 docs/pic_core_r1/licenses/scikit-rf-1.13.0.txt。\n"
-    ).encode()
+    require(sha(dependencies) == DEPS_SHA, "1.0.1 依赖包已改变")
+    with ZipFile(dependencies) as z:
+        require(z.read(DEPS + "/wheels.csv") == inventory, "wheel inventory")
+        rows = list(csv.DictReader(StringIO(inventory.decode())))
+        require(len({r["name"] for r in rows}) == len(rows) == 40, "wheel count")
+        for row in rows:
+            name = row["wheel"]
+            require(Path(name).name == name and name.endswith(".whl"), name)
+            if row["name"] == "pic-core":
+                data = files[OLD + "wheels/" + name]
+            else:
+                data = z.read(DEPS + "/" + name)
+            require(
+                len(data) == int(row["bytes"]) and digest(data) == row["sha256"], name
+            )
     meta = dict(
-        project="OptoBench PIC Core R1 修订版",
+        project="OptoBench PIC Core R1 记录核验修订",
+        records_base=audit["records_base"],
+        dependency_archive=DEPS_ARCHIVE,
+        dependency_sha256=DEPS_SHA,
         revision_base=audit["revision_base"],
         pic_core="1.0.1",
         commit=head,
@@ -186,7 +235,7 @@ def gather(head, wheels):
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n"
     ).encode()
     print(json.dumps(meta, ensure_ascii=False))
-    return files, deps
+    return files
 
 
 def archive(path, folder, files, stamp):
@@ -209,7 +258,7 @@ def archive(path, folder, files, stamp):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--wheelhouse", type=Path, required=True)
+    p.add_argument("--dependencies", type=Path, default=ROOT.parent / DEPS_ARCHIVE)
     p.add_argument("--dest", type=Path, required=True)
     args = p.parse_args()
     head = git("rev-parse", "HEAD")
@@ -217,16 +266,13 @@ def main():
     dest = args.dest.resolve()
     require(not dest.is_relative_to(ROOT), "选择工作树外的发布目录")
     dest.mkdir(exist_ok=True, parents=True)
-    folder = "OptoBench-PIC-Core-R1-rev1-" + head[:9]
+    folder = "OptoBench-PIC-Core-R1-records-" + head[:9]
     main_zip = dest / (folder + ".zip")
-    dep_zip = dest / ("OptoBench-" + DEPS + "-" + head[:9] + ".zip")
     hashes = dest / (folder + ".sha256")
-    for dst in (main_zip, dep_zip, hashes):
+    for dst in (main_zip, hashes):
         require(not dst.exists() and not dst.is_symlink(), dst)
-    files, deps = gather(head, args.wheelhouse.resolve())
-    lines = archive(main_zip, folder, files, stamp) + archive(
-        dep_zip, DEPS, deps, stamp
-    )
+    files = gather(head, args.dependencies.resolve())
+    lines = archive(main_zip, folder, files, stamp) + f"{DEPS_SHA}  {DEPS_ARCHIVE}\n"
     with hashes.open("x") as f:
         f.write(lines)
     print(lines, end="")

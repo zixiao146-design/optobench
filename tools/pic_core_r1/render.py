@@ -5,7 +5,7 @@ import csv
 import json
 
 ROOT = Path(__file__).resolve().parents[2]
-A = ROOT / "artifacts/pic_core_r1_1"
+A = ROOT / "artifacts/pic_core_r1_records"
 
 
 def get(name):
@@ -181,16 +181,16 @@ def render():
         for r in g5["checks"]
     )
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PIC Core R1 修订版 · 数值与记录核验</title><style>{STYLE}{style}</style></head><body><main>
+<title>PIC Core R1 · 记录核验修订</title><style>{STYLE}{style}</style></head><body><main>
 <nav><strong>OptoBench　/　PIC Core</strong><a href="#ring">微环光谱</a><a href="#s">复矩阵</a><a href="#grad">梯度</a><a href="#compat">兼容性</a><a href="#gates">验收证据</a></nav>
-<header><div><small>R1 · 1.0.1　 /　 ANALYTIC　 /　 2026.12.19</small><h1>微环复场的数值使用范围</h1>
-<p>同一波长跨单位和宿主精度保持一致。微环求值前检查传播相位舍入可能放大的复场误差。参数由用户声明，尚无工艺标定或实测验证。</p></div>{SCHEMATIC}</header>
+<header><div><small>R1 · 1.0.1　 /　 ANALYTIC　 /　 2026.12.19</small><h1>微环复场与跨平台记录核验</h1>
+<p>在 Mac 回读两地公开记录，每份 8,612 项逐点比较均通过。仅重算摘要使用舍入预算，逐点容差和保存副本核对保持不变。参数由用户声明，尚无工艺标定或实测验证。</p></div>{SCHEMATIC}</header>
 <div class="stats"><div><span>工程验收</span><b>{sum(x["state"] == "PASS" for x in gates.values())} / 7</b></div><div><span>旧版公开兼容</span><b>{total} / 216</b></div><div><span>复矩阵最大误差</span><b>{mx:.2e}</b></div><div><span>新增模型请求</span><b>0</b></div></div>
-<section><div class="title"><h2>修订结果　从单位换算到风险拒绝</h2><a href="fresh/native/targeted.json">90 / 120 位对照 ↗</a></div>
+<section><div class="title"><h2>1.0.1 原生回归　从单位换算到风险拒绝</h2><a href="fresh/native/targeted.json">90 / 120 位对照 ↗</a></div>
 <p>四种 Decimal 设置下，1549.99 nm 恒为 1.54999 × 10⁻⁶ m，1519.9991 nm 均在后端调用前拒绝。</p>
 <p>在 1550 nm 的 6.2 mm 无损微环上，t = 0.978 时估算 {bounds[0]:.4e}，允许计算。t = 0.979 时估算 {bounds[1]:.4e}，超过 1e−8 预算。两例极端长环都返回 NUMERICAL_RISK，不提供场或功率。</p>
 <p class="note">这是保守的最坏相位预算，可能拒绝部分安全点。{probes["checks"]} 次记录矛盾测试均由字段检查拒绝。原历史成绩保持冻结。</p>
-<div class="links"><a href="fresh/native/risk.json">数值风险 JSON</a><a href="mutations/probes.json">拒绝理由</a><a href="baseline_comparison.json">原包复现</a></div></section>
+<div class="links"><a href="fresh/native/risk.json">数值风险 JSON</a><a href="mutations/probes.json">拒绝理由</a><a href="portability/portability.json">跨平台回读</a></div></section>
 <section id="ring"><div class="title"><h2>微环　直通功率和复场</h2><a href="fresh/native/ring.csv">逐点 CSV ↗</a></div>
 <p class="note">环长 62 μm，功率耦合率 0.09，功率损耗系数 1350 m⁻¹。n₀ = 2.4，nɡ₀ = 4.2。波长 1545–1555 nm，101 点。直通响应 H 不表示反射项。</p>
 <div class="panels"><figure><figcaption>直通功率 |H|²</figcaption>{ring}</figure>
@@ -209,7 +209,7 @@ def render():
 <p class="note">通过原 act 的 backend 参数接线。每个公开前向与诊断候选使用新核。设计保留 v1.1 专用锚点反演，候选再交给新核验证。两次额外 check 与预热单计。没有读取封存题面或重新评测模型。</p>
 <div class="links"><a href="fresh/demo/questions.csv">24 道展示题</a><a href="fresh/dev/questions.csv">192 道开发题</a><a href="fresh/dev/summary.json">开发汇总</a></div></section>
 <section id="gates"><h2>G0–G6　验收记录</h2><div class="scroll"><table><tr><th>范围</th><th>状态</th><th class="l">核验依据</th></tr>{gate_rows}</table></div>
-<div class="links"><a href="fresh/verification.json">新求值收据</a><a href="records/verification.json">记录复算收据</a><a href="fresh/native/ring.json">微环 JSON</a><a href="fresh/native/mzi.json">MZI JSON</a><a href="fresh/native/rejections.json">异常清单</a><a href="../../docs/pic_core_r1_1/report.md">中文报告</a></div></section>
+<div class="links"><a href="fresh/verification.json">新求值收据</a><a href="records/verification.json">记录复算收据</a><a href="fresh/native/ring.json">微环 JSON</a><a href="fresh/native/mzi.json">MZI JSON</a><a href="fresh/native/rejections.json">异常清单</a><a href="../../docs/pic_core_r1_records/report.md">中文报告</a></div></section>
 <footer>解析模型 · 声明参数 · calibration = none · physical_validation = NOT_VALIDATED<br>结果限于声明波段内的有限输入。未验证真实芯片、连续频带指标、制造工艺或自动设计收益。</footer></main></body></html>
 """
 

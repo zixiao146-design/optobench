@@ -1,0 +1,166 @@
+{
+  "scope": "Candidate helper only; not the original full CLI, not a new release",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "original_source_unchanged": true,
+  "mac_record_mutations": {
+    "clean": [
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ],
+    "manifest_used": false,
+    "checks": 17,
+    "rejections": [
+      {
+        "gate": "G2",
+        "mutation": "V1",
+        "rejected": true,
+        "reason": "V1 最大绝对差与逐点场不一致: real"
+      },
+      {
+        "gate": "G2",
+        "mutation": "V1-ratio",
+        "rejected": true,
+        "reason": "V1 最大归一化误差不符或超限"
+      },
+      {
+        "gate": "G2",
+        "mutation": "V1-field",
+        "rejected": true,
+        "reason": "V1 real 超过逐点混合容差"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2",
+        "rejected": true,
+        "reason": "V2 目标、后端或工作波长不符"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-top",
+        "rejected": true,
+        "reason": "V2 顶层梯度与分项 AD 不一致"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-workpoint",
+        "rejected": true,
+        "reason": "V2 工作点与命名端口功率不符"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-scale",
+        "rejected": true,
+        "reason": "V2 参数、尺度或步长不匹配"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-plus",
+        "rejected": true,
+        "reason": "V2 差分端点 plus"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-central",
+        "rejected": true,
+        "reason": "V2 差分与误差列"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-relative_error",
+        "rejected": true,
+        "reason": "V2 差分与误差列"
+      },
+      {
+        "gate": "G5",
+        "mutation": "V2-csv",
+        "rejected": true,
+        "reason": "V2 CSV 与 JSON 不一致"
+      },
+      {
+        "gate": "G3",
+        "mutation": "V3",
+        "rejected": true,
+        "reason": "V3 功率与复场模平方不符"
+      },
+      {
+        "gate": "G3",
+        "mutation": "V3-valid",
+        "rejected": true,
+        "reason": "V3 输出有效性或单位"
+      },
+      {
+        "gate": "G3",
+        "mutation": "V3-shape",
+        "rejected": true,
+        "reason": "V3 形状或非有限值"
+      },
+      {
+        "gate": "G6",
+        "mutation": "V3",
+        "rejected": true,
+        "reason": "V3 功率与复场模平方不符"
+      },
+      {
+        "gate": "G6",
+        "mutation": "V4",
+        "rejected": true,
+        "reason": "V4 unit 应为 INPUT_ERROR/NOT_CHECKED"
+      },
+      {
+        "gate": "G6",
+        "mutation": "V4-risk",
+        "rejected": true,
+        "reason": "rejected request contract"
+      }
+    ]
+  },
+  "linux_clean_public": {
+    "demo": {
+      "n": 24,
+      "passed": 24,
+      "totals": {
+        "probes": 60,
+        "old_units": 158,
+        "samples": 178,
+        "comparisons": 232,
+        "inverse": 8
+      },
+      "max_abs": {
+        "real": 8.881784197001252e-16,
+        "imag": 7.771561172376096e-16,
+        "complex": 1.0190492755571723e-15,
+        "power": 1.1102230246251565e-15
+      },
+      "max_scaled_error": 5.927352442271095e-05,
+      "extra_interface_checks": 2
+    },
+    "dev": {
+      "n": 192,
+      "passed": 192,
+      "totals": {
+        "probes": 480,
+        "old_units": 1288,
+        "samples": 1448,
+        "comparisons": 1904,
+        "inverse": 64
+      },
+      "max_abs": {
+        "real": 9.992007221626409e-16,
+        "imag": 1.2212453270876722e-15,
+        "complex": 1.2658490090568385e-15,
+        "power": 1.4432899320127035e-15
+      },
+      "max_scaled_error": 0.00033368795882321575,
+      "extra_interface_checks": 0
+    }
+  },
+  "additional_summary_control": {
+    "mutation": "power summary shifted by four rounding budgets",
+    "rejected": true,
+    "rounding_budget": 1.691941036074951e-15,
+    "reason": "V1 最大绝对差与逐点场不一致: power"
+  }
+}

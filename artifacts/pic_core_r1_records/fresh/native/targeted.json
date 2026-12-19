@@ -1,0 +1,4638 @@
+{
+  "contexts": [
+    {
+      "before": {
+        "prec": 28,
+        "rounding": "ROUND_FLOOR",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [],
+        "traps": [
+          "DivisionByZero",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "after": {
+        "prec": 28,
+        "rounding": "ROUND_FLOOR",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [],
+        "traps": [
+          "DivisionByZero",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "readings": [
+        {
+          "unit": "nm",
+          "x": 1549.99,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 3.895815461874008e-05,
+              "elapsed_seconds": 0.00016233325004577637,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "um",
+          "x": 1.54999,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 1.2665987014770508e-05,
+              "elapsed_seconds": 6.487499922513962e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "m",
+          "x": 1.54999e-06,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 1.0541640222072601e-05,
+              "elapsed_seconds": 5.3540803492069244e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "nm",
+          "x": 1519.9991,
+          "result": {
+            "execution": "INPUT_ERROR",
+            "model_scope": "OUT_OF_DOMAIN",
+            "scope_basis": "wavelength band",
+            "numerical_checks": {
+              "finite": "NOT_CHECKED",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE"
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {},
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc"
+            },
+            "diagnostics": [
+              "wavelength band"
+            ],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 0,
+              "samples": 0,
+              "wavelength_samples": 0,
+              "gradient_requests": 0,
+              "jit_executable_reused": null,
+              "compile_seconds": null,
+              "execute_seconds": null,
+              "elapsed_seconds": 1.983344554901123e-05,
+              "flops": null
+            }
+          }
+        }
+      ],
+      "fault": {
+        "execution": "BACKEND_ERROR",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.546560924585429e-11,
+            "denominator_floor": 0.08437951584494346,
+            "perturbation": 1.0742380012870978e-12,
+            "phase_scale_rad": 603.2003827879751,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 6.2e-05,
+              "alpha_power_per_m": 1350.0,
+              "t": 0.9539392014169457
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.54999e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "RuntimeError: injected test fault"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 5.258433520793915e-05,
+          "flops": null
+        }
+      }
+    },
+    {
+      "before": {
+        "prec": 5,
+        "rounding": "ROUND_CEILING",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [
+          "Rounded"
+        ],
+        "traps": [
+          "DivisionByZero",
+          "Inexact",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "after": {
+        "prec": 5,
+        "rounding": "ROUND_CEILING",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [
+          "Rounded"
+        ],
+        "traps": [
+          "DivisionByZero",
+          "Inexact",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "readings": [
+        {
+          "unit": "nm",
+          "x": 1549.99,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 1.0750256478786469e-05,
+              "elapsed_seconds": 5.349982529878616e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "um",
+          "x": 1.54999,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 9.999610483646393e-06,
+              "elapsed_seconds": 4.941597580909729e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "m",
+          "x": 1.54999e-06,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 9.000301361083984e-06,
+              "elapsed_seconds": 4.529207944869995e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "nm",
+          "x": 1519.9991,
+          "result": {
+            "execution": "INPUT_ERROR",
+            "model_scope": "OUT_OF_DOMAIN",
+            "scope_basis": "wavelength band",
+            "numerical_checks": {
+              "finite": "NOT_CHECKED",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE"
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {},
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc"
+            },
+            "diagnostics": [
+              "wavelength band"
+            ],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 0,
+              "samples": 0,
+              "wavelength_samples": 0,
+              "gradient_requests": 0,
+              "jit_executable_reused": null,
+              "compile_seconds": null,
+              "execute_seconds": null,
+              "elapsed_seconds": 1.4333054423332214e-05,
+              "flops": null
+            }
+          }
+        }
+      ],
+      "fault": {
+        "execution": "BACKEND_ERROR",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.546560924585429e-11,
+            "denominator_floor": 0.08437951584494346,
+            "perturbation": 1.0742380012870978e-12,
+            "phase_scale_rad": 603.2003827879751,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 6.2e-05,
+              "alpha_power_per_m": 1350.0,
+              "t": 0.9539392014169457
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.54999e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "RuntimeError: injected test fault"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 4.204176366329193e-05,
+          "flops": null
+        }
+      }
+    },
+    {
+      "before": {
+        "prec": 5,
+        "rounding": "ROUND_FLOOR",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [],
+        "traps": [
+          "DivisionByZero",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "after": {
+        "prec": 5,
+        "rounding": "ROUND_FLOOR",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [],
+        "traps": [
+          "DivisionByZero",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "readings": [
+        {
+          "unit": "nm",
+          "x": 1549.99,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 9.957700967788696e-06,
+              "elapsed_seconds": 5.0541944801807404e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "um",
+          "x": 1.54999,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 9.249895811080933e-06,
+              "elapsed_seconds": 4.741642624139786e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "m",
+          "x": 1.54999e-06,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 8.665956556797028e-06,
+              "elapsed_seconds": 4.358310252428055e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "nm",
+          "x": 1519.9991,
+          "result": {
+            "execution": "INPUT_ERROR",
+            "model_scope": "OUT_OF_DOMAIN",
+            "scope_basis": "wavelength band",
+            "numerical_checks": {
+              "finite": "NOT_CHECKED",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE"
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {},
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc"
+            },
+            "diagnostics": [
+              "wavelength band"
+            ],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 0,
+              "samples": 0,
+              "wavelength_samples": 0,
+              "gradient_requests": 0,
+              "jit_executable_reused": null,
+              "compile_seconds": null,
+              "execute_seconds": null,
+              "elapsed_seconds": 1.2625008821487427e-05,
+              "flops": null
+            }
+          }
+        }
+      ],
+      "fault": {
+        "execution": "BACKEND_ERROR",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.546560924585429e-11,
+            "denominator_floor": 0.08437951584494346,
+            "perturbation": 1.0742380012870978e-12,
+            "phase_scale_rad": 603.2003827879751,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 6.2e-05,
+              "alpha_power_per_m": 1350.0,
+              "t": 0.9539392014169457
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.54999e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "RuntimeError: injected test fault"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.78340482711792e-05,
+          "flops": null
+        }
+      }
+    },
+    {
+      "before": {
+        "prec": 28,
+        "rounding": "ROUND_CEILING",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [
+          "Rounded"
+        ],
+        "traps": [
+          "DivisionByZero",
+          "Inexact",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "after": {
+        "prec": 28,
+        "rounding": "ROUND_CEILING",
+        "Emin": -999999,
+        "Emax": 999999,
+        "clamp": 0,
+        "capitals": 1,
+        "flags": [
+          "Rounded"
+        ],
+        "traps": [
+          "DivisionByZero",
+          "Inexact",
+          "InvalidOperation",
+          "Overflow"
+        ]
+      },
+      "readings": [
+        {
+          "unit": "nm",
+          "x": 1549.99,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 8.959323167800903e-06,
+              "elapsed_seconds": 4.612468183040619e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "um",
+          "x": 1.54999,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 8.582137525081635e-06,
+              "elapsed_seconds": 4.4041313230991364e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "m",
+          "x": 1.54999e-06,
+          "result": {
+            "execution": "COMPLETED",
+            "model_scope": "IN_DOMAIN",
+            "scope_basis": "declared intervals, units, single-mode ports",
+            "numerical_checks": {
+              "finite": "PASS",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE",
+              "field_accuracy": {
+                "policy": "ring-binary64-v1",
+                "status": "PASS",
+                "target_abs": 1e-08,
+                "estimated_abs": 2.546560924585429e-11,
+                "denominator_floor": 0.08437951584494346,
+                "perturbation": 1.0742380012870978e-12,
+                "phase_scale_rad": 603.2003827879751,
+                "worst_index": 0
+              }
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {
+              "complex": {
+                "valid": true,
+                "unit": "normalized_field",
+                "real": [
+                  [
+                    [
+                      -0.053417755480008294
+                    ]
+                  ]
+                ],
+                "imag": [
+                  [
+                    [
+                      0.0805798440461531
+                    ]
+                  ]
+                ]
+              },
+              "power": {
+                "valid": true,
+                "unit": "normalized_power",
+                "values": [
+                  [
+                    [
+                      0.009346567867024314
+                    ]
+                  ]
+                ]
+              }
+            },
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+              "normalized": {
+                "model": {
+                  "name": "ring",
+                  "coordinate": "wavelength",
+                  "parameters": [
+                    "lambda0_m",
+                    "n0",
+                    "ng0",
+                    "length_m",
+                    "alpha_power_per_m",
+                    "t"
+                  ],
+                  "outputs": [
+                    "through"
+                  ],
+                  "version": "1.0.0",
+                  "parameter_source": "DECLARED"
+                },
+                "parameters": {
+                  "lambda0_m": 1.55e-06,
+                  "n0": 2.4,
+                  "ng0": 4.2,
+                  "length_m": 6.2e-05,
+                  "alpha_power_per_m": 1350.0,
+                  "t": 0.9539392014169457
+                },
+                "sweep": {
+                  "kind": "wavelength",
+                  "unit": "m",
+                  "values": [
+                    1.54999e-06
+                  ]
+                },
+                "ports": [
+                  {
+                    "name": "in",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  },
+                  {
+                    "name": "through",
+                    "mode": "TE0",
+                    "reference_plane": "component boundary"
+                  }
+                ],
+                "observables": [
+                  "complex",
+                  "power"
+                ],
+                "domain": {
+                  "wavelength_m": [
+                    1.52e-06,
+                    1.58e-06
+                  ],
+                  "dispersion": "local first order"
+                },
+                "axes": {
+                  "order": [
+                    "sample",
+                    "outgoing",
+                    "incident"
+                  ],
+                  "outgoing": [
+                    "through"
+                  ],
+                  "incident": [
+                    "in"
+                  ]
+                },
+                "phase_convention": "exp(+i omega t)",
+                "normalization": "unit incident power"
+              },
+              "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+              "dtype": "float64/complex128",
+              "backend": "jax",
+              "platform": "cpu"
+            },
+            "diagnostics": [],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 1,
+              "samples": 1,
+              "wavelength_samples": 1,
+              "gradient_requests": 0,
+              "jit_executable_reused": true,
+              "compile_seconds": null,
+              "execute_seconds": 8.500181138515472e-06,
+              "elapsed_seconds": 4.3042004108428955e-05,
+              "flops": null
+            }
+          }
+        },
+        {
+          "unit": "nm",
+          "x": 1519.9991,
+          "result": {
+            "execution": "INPUT_ERROR",
+            "model_scope": "OUT_OF_DOMAIN",
+            "scope_basis": "wavelength band",
+            "numerical_checks": {
+              "finite": "NOT_CHECKED",
+              "reference": "NOT_CHECKED",
+              "iteration": "NOT_APPLICABLE"
+            },
+            "physical_validation": "NOT_VALIDATED",
+            "quantities": {},
+            "provenance": {
+              "versions": {
+                "pic-core": "1.0.1",
+                "jax": "0.8.2",
+                "jaxlib": "0.8.2",
+                "numpy": "2.3.5",
+                "sax": "0.18.2"
+              },
+              "parameter_source": "DECLARED",
+              "calibration": "none",
+              "level": "ANALYTIC",
+              "jax_x64": true,
+              "model": "ring",
+              "version": "1.0.0",
+              "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc"
+            },
+            "diagnostics": [
+              "wavelength band"
+            ],
+            "cost": {
+              "api_calls": 1,
+              "backend_evaluations": 0,
+              "samples": 0,
+              "wavelength_samples": 0,
+              "gradient_requests": 0,
+              "jit_executable_reused": null,
+              "compile_seconds": null,
+              "execute_seconds": null,
+              "elapsed_seconds": 1.2082979083061218e-05,
+              "flops": null
+            }
+          }
+        }
+      ],
+      "fault": {
+        "execution": "BACKEND_ERROR",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.546560924585429e-11,
+            "denominator_floor": 0.08437951584494346,
+            "perturbation": 1.0742380012870978e-12,
+            "phase_scale_rad": 603.2003827879751,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 6.2e-05,
+              "alpha_power_per_m": 1350.0,
+              "t": 0.9539392014169457
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.54999e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "RuntimeError: injected test fault"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.8333237171173096e-05,
+          "flops": null
+        }
+      }
+    }
+  ],
+  "precision": {
+    "phase_regular_control": {
+      "request": {
+        "model": "ring_phase",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "a": 0.96,
+          "t": 0.98
+        },
+        "sweep": {
+          "kind": "phase",
+          "unit": "rad",
+          "values": [
+            0.0,
+            0.03
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "COMPLETED",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "PASS",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 9.357079675651987e-14,
+            "denominator_floor": 0.05920000000000005,
+            "perturbation": 2.6645352591003757e-15,
+            "phase_scale_rad": 0.0,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {
+          "complex": {
+            "valid": true,
+            "unit": "normalized_field",
+            "real": [
+              [
+                [
+                  0.33783783783783794
+                ]
+              ],
+              [
+                [
+                  0.4667182036257954
+                ]
+              ]
+            ],
+            "imag": [
+              [
+                [
+                  0.0
+                ]
+              ],
+              [
+                [
+                  0.2620618788554333
+                ]
+              ]
+            ]
+          },
+          "power": {
+            "valid": true,
+            "unit": "normalized_power",
+            "values": [
+              [
+                [
+                  0.11413440467494529
+                ]
+              ],
+              [
+                [
+                  0.2865023099449292
+                ]
+              ]
+            ]
+          }
+        },
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring_phase",
+          "version": "1.0.0",
+          "model_sha256": "50268703916c8518979b3304e38ec65b0a74ee875ccc4869096fcbe5723f31ca",
+          "normalized": {
+            "model": {
+              "name": "ring_phase",
+              "coordinate": "phase",
+              "parameters": [
+                "a",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "a": 0.96,
+              "t": 0.98
+            },
+            "sweep": {
+              "kind": "phase",
+              "unit": "rad",
+              "values": [
+                0.0,
+                0.03
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "phase_rad": [
+                -100000.0,
+                100000.0
+              ],
+              "range": "passive single channel"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "b71b183e34ea2ff3301ee310b69c1f04b1e270b428dbf638ea7f3e9fb62dab6c",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 1,
+          "samples": 2,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": false,
+          "compile_seconds": 0.02006816677749157,
+          "execute_seconds": 0.00016608275473117828,
+          "elapsed_seconds": 0.02029566653072834,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "0.337837837837837841892706444942134966212508388692943740990256768007395098361824521733435517",
+            "0.0"
+          ],
+          "reference_120": [
+            "0.337837837837837841892706444942134966212508388692943740990256768007395098361824521733435517415731289318944747330190512316",
+            "0.0"
+          ],
+          "reference_delta": 4.1573128931894474e-91,
+          "absolute_complex_error": 9.796562554763982e-17
+        },
+        {
+          "reference_90": [
+            "0.466718203625795268374150112625866671005530822989836546439621440341686453226376702314639796",
+            "0.262061878855433223109553113432093241267551297476844210105528129332637886049117162180573002"
+          ],
+          "reference_120": [
+            "0.466718203625795268374150112625866671005530822989836546439621440341686453226376702314639796094808577977404751898353215301",
+            "0.262061878855433223109553113432093241267551297476844210105528129332637886049117162180573002251814924003952898461255517788"
+          ],
+          "reference_delta": 2.6907140763970853e-91,
+          "absolute_complex_error": 1.6706178787393818e-16
+        }
+      ]
+    },
+    "long_lossless_regular_t": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.9
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "COMPLETED",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "PASS",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.1430032508915886e-09,
+            "denominator_floor": 0.09999999999999998,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {
+          "complex": {
+            "valid": true,
+            "unit": "normalized_field",
+            "real": [
+              [
+                [
+                  -1.0
+                ]
+              ]
+            ],
+            "imag": [
+              [
+                [
+                  -2.001987092360662e-10
+                ]
+              ]
+            ]
+          },
+          "power": {
+            "valid": true,
+            "unit": "normalized_power",
+            "values": [
+              [
+                [
+                  1.0
+                ]
+              ]
+            ]
+          }
+        },
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.9
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "4f0c1c72c23757f098e65f0676f37f62b20d57df96d84bbfcd9832946b692351",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 1,
+          "samples": 1,
+          "wavelength_samples": 1,
+          "gradient_requests": 0,
+          "jit_executable_reused": true,
+          "compile_seconds": null,
+          "execute_seconds": 2.070888876914978e-05,
+          "elapsed_seconds": 9.899958968162537e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "-0.999999999999999999997552162293965222365931083854530709543512954952635204290694595449581271",
+            "-0.0000000000699691032675820082796524433544010601548716328243747637161746464422812939947816092757586572"
+          ],
+          "reference_120": [
+            "-0.99999999999999999999755216229396522236593108385453070954351295495263520429069459544958127046768221313740274382674884101",
+            "-0.0000000000699691032675820082796524433544010601548716328243747637161746464422812939947208148901000342201193265755218152800157140901"
+          ],
+          "reference_delta": 6.0794385660953476e-86,
+          "absolute_complex_error": 1.3022960596848418e-10
+        }
+      ]
+    },
+    "long_lossless_near_t1": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.999999999999
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": null,
+            "denominator_floor": 9.999778782798785e-13,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.999999999999
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "5e63502aca76e7e3a1b7e04268d830c074190f31ed09927c2b76155045562ce9",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 4.183407872915268e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "0.862656490347012126150196423197755043003773408210000047315669781417758468161563500776050284",
+            "-0.505790252636579953314340693195459315277748076914977359791997891089954543543378753404189937"
+          ],
+          "reference_120": [
+            "0.86265649034701212615019642319775504300377340821000004731566978141775846816134122962216491534427203603275183050721838473",
+            "-0.505790252636579953314340693195459315277748076914977359791997891089954543543757850278744604715580883415492731257263696204"
+          ],
+          "reference_delta": 4.394529623823814e-76,
+          "absolute_complex_error": null
+        }
+      ]
+    },
+    "long_critical_near_t1": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 3.2257350912270276e-10,
+          "t": 0.999999999999
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": null,
+            "denominator_floor": 1.999955756558257e-12,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 3.2257350912270276e-10,
+              "t": 0.999999999999
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "9894738783db18356da8b0c1b00f8d5a32affa0306cd091acf5fe799e4270fa7",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 4.191696643829346e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "0.772235868486680286406703850457172632164384118323474856494592266786863282804181229567555276",
+            "-0.419389594421825049439551476301015374728461603840114350866609832394803522882006382379465473"
+          ],
+          "reference_120": [
+            "0.772235868486680286406703850457172632164384118323474856494592266786863282803875579190485060585109560454543648435403467908",
+            "-0.419389594421825049439551476301015374728461603840114350866609832394803522882204791607193025329663687986680469064658625983"
+          ],
+          "reference_delta": 3.644013922182633e-76,
+          "absolute_complex_error": null
+        }
+      ]
+    },
+    "phase_of_rounded_long_wavelength": {
+      "request": {
+        "model": "ring_phase",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "a": 1.0,
+          "t": 0.999999999999
+        },
+        "sweep": {
+          "kind": "phase",
+          "unit": "rad",
+          "values": [
+            60318.57894892402
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": 0.005343426472228867,
+            "denominator_floor": 9.999778782798785e-13,
+            "perturbation": 2.6645352591003757e-15,
+            "phase_scale_rad": 0.0,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring_phase",
+          "version": "1.0.0",
+          "model_sha256": "50268703916c8518979b3304e38ec65b0a74ee875ccc4869096fcbe5723f31ca",
+          "normalized": {
+            "model": {
+              "name": "ring_phase",
+              "coordinate": "phase",
+              "parameters": [
+                "a",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "a": 1.0,
+              "t": 0.999999999999
+            },
+            "sweep": {
+              "kind": "phase",
+              "unit": "rad",
+              "values": [
+                60318.57894892402
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "phase_rad": [
+                -100000.0,
+                100000.0
+              ],
+              "range": "passive single channel"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f4335425ab65db94a63e6abda996c16e512a799193bd2d120e3fedbc79a94703",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.129243850708008e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "0.982147403521044212028882973249044964268277426910418518227834422095941772805666349388543582",
+            "-0.188112938834284207096338170439661090417803627813317409289923465164624061452564909536291374"
+          ],
+          "reference_120": [
+            "0.982147403521044212028882973249044964268277426910418518227834422095941772805666348057691348962294814328422205537413245951",
+            "-0.188112938834284207096338170439661090417803627813317409289923465164624061452564914381827050397999403853833150507780694232"
+          ],
+          "reference_delta": 5.024975985756276e-81,
+          "absolute_complex_error": null
+        }
+      ]
+    },
+    "decimal_default": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 6.2e-05,
+          "alpha_power_per_m": 1350.0,
+          "K": 0.09
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1549.99
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "COMPLETED",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "PASS",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 2.546560924585429e-11,
+            "denominator_floor": 0.08437951584494346,
+            "perturbation": 1.0742380012870978e-12,
+            "phase_scale_rad": 603.2003827879751,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {
+          "complex": {
+            "valid": true,
+            "unit": "normalized_field",
+            "real": [
+              [
+                [
+                  -0.053417755480008294
+                ]
+              ]
+            ],
+            "imag": [
+              [
+                [
+                  0.0805798440461531
+                ]
+              ]
+            ]
+          },
+          "power": {
+            "valid": true,
+            "unit": "normalized_power",
+            "values": [
+              [
+                [
+                  0.009346567867024314
+                ]
+              ]
+            ]
+          }
+        },
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 6.2e-05,
+              "alpha_power_per_m": 1350.0,
+              "t": 0.9539392014169457
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.54999e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 1,
+          "samples": 1,
+          "wavelength_samples": 1,
+          "gradient_requests": 0,
+          "jit_executable_reused": true,
+          "compile_seconds": null,
+          "execute_seconds": 1.3041310012340546e-05,
+          "elapsed_seconds": 6.258301436901093e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "-0.0534177554801290751934202641946206040389209452824368077395614130639243698846429899720954941",
+            "0.0805798440453790311369713093694866109325191523320461165137913819443517438732276338592706933"
+          ],
+          "reference_120": [
+            "-0.0534177554801290751934202641946206040389209452824368077395614130639243698846429899720953596954732507565671943027129085144",
+            "0.0805798440453790311369713093694866109325191523320461165137913819443517438732276338592715661723607865786880656231147935953"
+          ],
+          "reference_delta": 8.831595184539559e-88,
+          "absolute_complex_error": 7.83441868683861e-13
+        }
+      ]
+    },
+    "edge_accept": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.978
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "COMPLETED",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "PASS",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "PASS",
+            "target_abs": 1e-08,
+            "estimated_abs": 9.740911308709427e-09,
+            "denominator_floor": 0.02200000000000002,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {
+          "complex": {
+            "valid": true,
+            "unit": "normalized_field",
+            "real": [
+              [
+                [
+                  -1.0
+                ]
+              ]
+            ],
+            "imag": [
+              [
+                [
+                  -9.473517867677954e-10
+                ]
+              ]
+            ]
+          },
+          "power": {
+            "valid": true,
+            "unit": "normalized_power",
+            "values": [
+              [
+                [
+                  1.0
+                ]
+              ]
+            ]
+          }
+        },
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.978
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "4998d0a5ed9ba8947b7a7ca30a16683cf16935c8ab02a6a9642f71c61ab34390",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 1,
+          "samples": 1,
+          "wavelength_samples": 1,
+          "gradient_requests": 0,
+          "jit_executable_reused": true,
+          "compile_seconds": null,
+          "execute_seconds": 1.0958872735500336e-05,
+          "elapsed_seconds": 5.479250103235245e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "-0.999999999999999999945187118773278145772501411073899190707423278081404435550622260361437231",
+            "-0.000000000331097814026978602237562463830000235401666412459750549034018918131179333668646433731121661"
+          ],
+          "reference_120": [
+            "-0.999999999999999999945187118773278145772501411073899190707423278081404435550622260361437226339238669685805359603322181304",
+            "-0.000000000331097814026978602237562463830000235401666412459750549034018918131179333668358751207598318957142568451849547763322126542"
+          ],
+          "reference_delta": 2.876825235610967e-85,
+          "absolute_complex_error": 6.162539727408169e-10
+        }
+      ]
+    },
+    "edge_reject": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.979
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": 1.020476406136169e-08,
+            "denominator_floor": 0.02100000000000002,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.979
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "6a1e4953c8c2392ae8caabff68452fdabfab6293c5ce263085c677af33ab6f4b",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.883335739374161e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "-0.999999999999999999939781710207470249182524231716638234986241613738524791881479730380893113",
+            "-0.000000000347039737760763503074813859904642735442933242642186746548155720413829361858017480809046391"
+          ],
+          "reference_120": [
+            "-0.999999999999999999939781710207470249182524231716638234986241613738524791881479730380893111104611965692780111151800567329",
+            "-0.000000000347039737760763503074813859904642735442933242642186746548155720413829361857715946750854874733845719222686165159876811961"
+          ],
+          "reference_delta": 3.015340581974733e-85,
+          "absolute_complex_error": null
+        }
+      ]
+    },
+    "power_only": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.999999999999
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": null,
+            "denominator_floor": 9.999778782798785e-13,
+            "perturbation": 1.0714998479408427e-10,
+            "phase_scale_rad": 60318.57894892403,
+            "worst_index": 0
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.999999999999
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "de468b266edd837f84255f69bb3a85cc7f2cde2d02aa4fa0c1577c202218d377",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.333389759063721e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "0.862656490347012126150196423197755043003773408210000047315669781417758468161563500776050284",
+            "-0.505790252636579953314340693195459315277748076914977359791997891089954543543378753404189937"
+          ],
+          "reference_120": [
+            "0.86265649034701212615019642319775504300377340821000004731566978141775846816134122962216491534427203603275183050721838473",
+            "-0.505790252636579953314340693195459315277748076914977359791997891089954543543757850278744604715580883415492731257263696204"
+          ],
+          "reference_delta": 4.394529623823814e-76,
+          "absolute_complex_error": null
+        }
+      ]
+    },
+    "mixed_sweep": {
+      "request": {
+        "model": "ring",
+        "version": "1.0.0",
+        "mode": "TE0",
+        "parameters": {
+          "lambda0_m": 1.55e-06,
+          "n0": 2.4,
+          "ng0": 4.2,
+          "length_m": 0.0062,
+          "alpha_power_per_m": 0.0,
+          "t": 0.978
+        },
+        "sweep": {
+          "kind": "wavelength",
+          "unit": "nm",
+          "values": [
+            1550.0,
+            1520.0
+          ]
+        },
+        "requested_ports": [
+          "through"
+        ],
+        "observables": [
+          "complex",
+          "power"
+        ]
+      },
+      "result": {
+        "execution": "NUMERICAL_RISK",
+        "model_scope": "IN_DOMAIN",
+        "scope_basis": "declared intervals, units, single-mode ports",
+        "numerical_checks": {
+          "finite": "NOT_CHECKED",
+          "reference": "NOT_CHECKED",
+          "iteration": "NOT_APPLICABLE",
+          "field_accuracy": {
+            "policy": "ring-binary64-v1",
+            "status": "REJECT",
+            "target_abs": 1e-08,
+            "estimated_abs": 1.0461848728020463e-08,
+            "denominator_floor": 0.02200000000000002,
+            "perturbation": 1.1508029632639861e-10,
+            "phase_scale_rad": 64782.94745665688,
+            "worst_index": 1
+          }
+        },
+        "physical_validation": "NOT_VALIDATED",
+        "quantities": {},
+        "provenance": {
+          "versions": {
+            "pic-core": "1.0.1",
+            "jax": "0.8.2",
+            "jaxlib": "0.8.2",
+            "numpy": "2.3.5",
+            "sax": "0.18.2"
+          },
+          "parameter_source": "DECLARED",
+          "calibration": "none",
+          "level": "ANALYTIC",
+          "jax_x64": true,
+          "model": "ring",
+          "version": "1.0.0",
+          "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "normalized": {
+            "model": {
+              "name": "ring",
+              "coordinate": "wavelength",
+              "parameters": [
+                "lambda0_m",
+                "n0",
+                "ng0",
+                "length_m",
+                "alpha_power_per_m",
+                "t"
+              ],
+              "outputs": [
+                "through"
+              ],
+              "version": "1.0.0",
+              "parameter_source": "DECLARED"
+            },
+            "parameters": {
+              "lambda0_m": 1.55e-06,
+              "n0": 2.4,
+              "ng0": 4.2,
+              "length_m": 0.0062,
+              "alpha_power_per_m": 0.0,
+              "t": 0.978
+            },
+            "sweep": {
+              "kind": "wavelength",
+              "unit": "m",
+              "values": [
+                1.55e-06,
+                1.52e-06
+              ]
+            },
+            "ports": [
+              {
+                "name": "in",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              },
+              {
+                "name": "through",
+                "mode": "TE0",
+                "reference_plane": "component boundary"
+              }
+            ],
+            "observables": [
+              "complex",
+              "power"
+            ],
+            "domain": {
+              "wavelength_m": [
+                1.52e-06,
+                1.58e-06
+              ],
+              "dispersion": "local first order"
+            },
+            "axes": {
+              "order": [
+                "sample",
+                "outgoing",
+                "incident"
+              ],
+              "outgoing": [
+                "through"
+              ],
+              "incident": [
+                "in"
+              ]
+            },
+            "phase_convention": "exp(+i omega t)",
+            "normalization": "unit incident power"
+          },
+          "input_sha256": "26057d1a7df8dfdbd2b9566a1f7db4687d2f8eb2ba35e1ae97d346a06a9901a3",
+          "dtype": "float64/complex128",
+          "backend": "jax",
+          "platform": "cpu"
+        },
+        "diagnostics": [
+          "ring field error budget exceeded before evaluation"
+        ],
+        "cost": {
+          "api_calls": 1,
+          "backend_evaluations": 0,
+          "samples": 0,
+          "wavelength_samples": 0,
+          "gradient_requests": 0,
+          "jit_executable_reused": null,
+          "compile_seconds": null,
+          "execute_seconds": null,
+          "elapsed_seconds": 3.7250109016895294e-05,
+          "flops": null
+        }
+      },
+      "reference": [
+        {
+          "reference_90": [
+            "-0.999999999999999999945187118773278145772501411073899190707423278081404435550622260361437231",
+            "-0.000000000331097814026978602237562463830000235401666412459750549034018918131179333668646433731121661"
+          ],
+          "reference_120": [
+            "-0.999999999999999999945187118773278145772501411073899190707423278081404435550622260361437226339238669685805359603322181304",
+            "-0.000000000331097814026978602237562463830000235401666412459750549034018918131179333668358751207598318957142568451849547763322126542"
+          ],
+          "reference_delta": 2.876825235610967e-85,
+          "absolute_complex_error": null
+        },
+        {
+          "reference_90": [
+            "0.999984134099996286019894625665203290273649404535049464649934950569251790505987923192809249",
+            "-0.0056330762715096475391052811353225025671847285050416315686927763068781567355370393584007721"
+          ],
+          "reference_120": [
+            "0.999984134099996286019894625665203290273649404535049464649934950569251790505987923192809248085593391211347118504091885428",
+            "-0.00563307627150964753910528113532250256718472850504163156869277630687815673553703935840092258134984500554061374603795519069"
+          ],
+          "reference_delta": 1.5048412803555444e-88,
+          "absolute_complex_error": null
+        }
+      ]
+    }
+  },
+  "cli": {
+    "exit_code": 4,
+    "stdout": "NUMERICAL_RISK IN_DOMAIN ring field error budget exceeded before evaluation"
+  },
+  "mpmath": "1.3.0",
+  "input": "exact normalized binary64",
+  "restored": true
+}

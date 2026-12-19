@@ -1,0 +1,478 @@
+{
+  "schema": "pic-core-1.0.1",
+  "mode": "fresh",
+  "started": "2026-12-19T21:03:37+0800",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13",
+  "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+  "cwd": "/private/tmp/ob_record.tDIAWk",
+  "producer_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+  "executed_backend": true,
+  "production": [
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-I",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py",
+        "--inputs",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1",
+        "--out",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native"
+      ],
+      "exit_code": 0,
+      "cwd": "empty temporary directory",
+      "seconds": 13.479243957437575
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-I",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/integrations/pic_core_v11/verify_public.py",
+        "--suite",
+        "demo",
+        "--out",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/demo"
+      ],
+      "exit_code": 0,
+      "cwd": "empty temporary directory",
+      "seconds": 0.7656243750825524
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-I",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/integrations/pic_core_v11/verify_public.py",
+        "--suite",
+        "dev",
+        "--out",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/dev"
+      ],
+      "exit_code": 0,
+      "cwd": "empty temporary directory",
+      "seconds": 0.8189268745481968
+    }
+  ],
+  "audit_processes": [
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "scripts/verify_v11.py"
+      ],
+      "cwd": "v1.1 ZIP snapshot",
+      "exit_code": 0,
+      "seconds": 0.5455131251364946
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "scripts/verify_v11.py"
+      ],
+      "cwd": "worktree",
+      "exit_code": 0,
+      "seconds": 0.5551781663671136
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_v11*.py"
+      ],
+      "cwd": "worktree",
+      "exit_code": 0,
+      "seconds": 0.1411274177953601
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "cwd": "empty temporary directory",
+      "seconds": 0.13837091717869043
+    },
+    {
+      "command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python",
+        "-I",
+        "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/check_bundle.py"
+      ],
+      "exit_code": 0,
+      "cwd": "empty temporary directory",
+      "seconds": 0.6296591255813837
+    }
+  ],
+  "gates": {
+    "G0": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "核对 v1.1 ZIP、140 项与旧公开测试。有 .git 时同时检查祖先与原资产。",
+      "producer_command": null,
+      "producer_executed": false,
+      "state": "PASS",
+      "result": {
+        "zip_sha256": "3746d8a35b66638c7e558e491ad289459b6caebf22a54840e1f4855258022fbb",
+        "manifest_verified": 140,
+        "release_public": "公开核验通过。v1.0 科学文件 38 项与原档一致。v1.1 有 320 母组、384 题、1296 模型会话、3909 次正式生成。\n已核对题单承诺、表格、成本、配对边际和两组 10000 次聚类区间。未在公开模式读取封存题与首答。",
+        "git_base": "82dbbf718ac5308122a4d491b5593cfa25e564b0",
+        "revision_base": "a83b173399017b496086233bc78d9a95b4dfec70",
+        "records_base": "89fd9ac29218c3a22c040cf85556f5c3cf1d98fe",
+        "unchanged_tracked": 719,
+        "unexpected_additions": 0,
+        "changed_or_deleted": 0,
+        "git_public": "公开核验通过。v1.0 科学文件 38 项与原档一致。v1.1 有 320 母组、384 题、1296 模型会话、3909 次正式生成。\n已核对题单承诺、表格、成本、配对边际和两组 10000 次聚类区间。未在公开模式读取封存题与首答。",
+        "v11_tests": 8
+      },
+      "seconds": 1.3814745834097266
+    },
+    "G1": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "安装文件、锁、wheel 与源文件逐字节核对并检查原生环境。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py' --inputs '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native'"
+      ],
+      "producer_executed": true,
+      "state": "PASS",
+      "result": {
+        "wheel_import": true,
+        "isolated": true,
+        "optobench": false,
+        "python": "3.13.13",
+        "versions": {
+          "pic-core": "1.0.1",
+          "jax": "0.8.2",
+          "jaxlib": "0.8.2",
+          "numpy": "2.3.5",
+          "sax": "0.18.2"
+        },
+        "cpu": "cpu",
+        "x64": true,
+        "through_points": 101,
+        "locked_wheels": 40,
+        "wheel_sha256": "78cb6da82a61a880ba627ad46af940a142888ac72b0339ca63443a67f83595b7",
+        "installed_sha256": {
+          "__init__.py": "1e8a8a91e3c8f0e63cf6a57065baf6a9b1616466e25a766344df942fb7beddec",
+          "__main__.py": "4b277f8fb574399f80d10ab377d0b88eb947a0b192bb20431d021cf5c29b2ddb",
+          "accuracy.py": "2dcf9bee17cd36341312def14d81ba70aeef4cf6d540cbcb66ecdebffe0716b5",
+          "api.py": "ff7435e95a760e075b4b2676e1a6b6ad9fa10ce3265b0afaabf47de126530ddb",
+          "circuit.py": "a7395ac34a7ffda2f352875d57f9e871ba4ee7dec5c426da95d60f748e5260da",
+          "contracts.py": "19c1be6ceac9570fccaa8ee43a44f52fe12975892763c3b5bb1fe1cd291f16b6",
+          "physics.py": "9a6d881b7626cef18c43e36b79f4772a55c63f642302c160102096a69369a783",
+          "samples.py": "d2144d6193a9d1869a175f2e9c4d23917a171dd0b9e1c14203656e28064199ac"
+        },
+        "imported": "/private/tmp/ob_r1fix.4HbqcK/finalenv/lib/python3.13/site-packages/pic_core/__init__.py"
+      },
+      "seconds": 14.17906624916941
+    },
+    "G2": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "公开协议导入，按端口逐点重算混合容差和计数。最终判分仅在生产时执行。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/integrations/pic_core_v11/verify_public.py' --suite demo --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/demo'",
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/integrations/pic_core_v11/verify_public.py' --suite dev --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/dev'"
+      ],
+      "producer_executed": true,
+      "state": "PASS",
+      "result": {
+        "demo": {
+          "n": 24,
+          "passed": 24,
+          "totals": {
+            "probes": 60,
+            "old_units": 158,
+            "samples": 178,
+            "comparisons": 232,
+            "inverse": 8
+          },
+          "max_abs": {
+            "real": 8.881784197001252e-16,
+            "imag": 7.771561172376096e-16,
+            "complex": 9.930136612989092e-16,
+            "power": 1.1102230246251565e-15
+          },
+          "max_scaled_error": 5.927352442271095e-05,
+          "extra_interface_checks": 2
+        },
+        "dev": {
+          "n": 192,
+          "passed": 192,
+          "totals": {
+            "probes": 480,
+            "old_units": 1288,
+            "samples": 1448,
+            "comparisons": 1904,
+            "inverse": 64
+          },
+          "max_abs": {
+            "real": 9.992007221626409e-16,
+            "imag": 1.2212453270876722e-15,
+            "complex": 1.2658490090568385e-15,
+            "power": 1.4432899320127035e-15
+          },
+          "max_scaled_error": 0.00035080016183979153,
+          "extra_interface_checks": 0
+        }
+      },
+      "seconds": 2.2244028756394982
+    },
+    "G3": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "核对环与传播臂的复场、功率及逐点独立参考，检查单位、色散和极限摘要。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py' --inputs '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native'"
+      ],
+      "producer_executed": true,
+      "shared_production": "G1",
+      "state": "PASS",
+      "result": {
+        "n": 101,
+        "max_reference": 1.3153520439780786e-13,
+        "max_power": 7.260858581048524e-14,
+        "max_phase": 1.3153520439780786e-13,
+        "unit_errors": {
+          "m": 0.0,
+          "um": 0.0
+        },
+        "K_to_t": 0.0,
+        "arm_error": 2.1806569262561084e-13,
+        "power_loss_error": 3.3306690738754696e-16,
+        "ng_calc": 4.199999999985147,
+        "beta_slope": -10984132483415.307,
+        "beta_slope_expected": -10984132482894.594,
+        "slope_rel": 4.740585701767941e-11,
+        "step_m": 1e-11,
+        "ng_effect": 0.024782475498510478,
+        "lossless_power_error": 4.440892098500626e-16,
+        "critical_abs": 1.1137840362771721e-13,
+        "critical_order": 96,
+        "repeated_shape_cost": {
+          "api_calls": 1,
+          "backend_evaluations": 1,
+          "samples": 101,
+          "wavelength_samples": 101,
+          "gradient_requests": 0,
+          "jit_executable_reused": true,
+          "compile_seconds": null,
+          "execute_seconds": 3.624986857175827e-05,
+          "elapsed_seconds": 0.00023841671645641327,
+          "flops": null
+        }
+      },
+      "seconds": 0.004339125007390976
+    },
+    "G4": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "从两组完整复数矩阵复算互易、被动性与无损幺正性，核对网表与参考。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py' --inputs '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native'"
+      ],
+      "producer_executed": true,
+      "shared_production": "G1",
+      "state": "PASS",
+      "result": {
+        "lossy": {
+          "max_abs": 1.0166965473303722e-13,
+          "max_singular": 0.9595892026574728,
+          "reciprocity": 0.0,
+          "unity_residual": 0.11717089381304324,
+          "unitarity_required": false,
+          "legacy_phase_error": 1.3082107035755052e-13,
+          "complex_elements": 80
+        },
+        "lossless": {
+          "max_abs": 1.0816508423924167e-13,
+          "max_singular": 1.0000000000000002,
+          "reciprocity": 0.0,
+          "unity_residual": 4.440892098500626e-16,
+          "unitarity_required": true,
+          "legacy_phase_error": 1.4037715416840761e-13,
+          "complex_elements": 80
+        },
+        "asymmetric_fixture": true,
+        "backend": "filipsson_gunnar",
+        "sax": "0.18.2"
+      },
+      "seconds": 0.0018338747322559357
+    },
+    "G5": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "按命名端口、波长和参数复算目标、解析导数、差分、误差和 CSV。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py' --inputs '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native'"
+      ],
+      "producer_executed": true,
+      "shared_production": "G1",
+      "state": "PASS",
+      "result": {
+        "backend": "sax.filipsson_gunnar",
+        "objective": "power[out0,in0]",
+        "lambda_m": 1.55e-06,
+        "value": 0.7183692459969963,
+        "gradient": [
+          0.3337819466240115,
+          -0.19652524052554238
+        ],
+        "checks": [
+          {
+            "parameter": "length2_m",
+            "scale": 1e-07,
+            "step": 0.001,
+            "plus": 0.7187028967726512,
+            "minus": 0.7180353329846871,
+            "autodiff": 0.3337819466240115,
+            "central": 0.3337818939820325,
+            "abs_error": 5.264197899812473e-08,
+            "relative_error": 1.577137045095635e-07
+          },
+          {
+            "parameter": "length2_m",
+            "scale": 1e-07,
+            "step": 0.0001,
+            "plus": 0.7184026228804312,
+            "minus": 0.7183358664911943,
+            "autodiff": 0.3337819466240115,
+            "central": 0.3337819461846081,
+            "abs_error": 4.394034025523297e-10,
+            "relative_error": 1.316438493978055e-09
+          },
+          {
+            "parameter": "alpha2_per_m",
+            "scale": 10000.0,
+            "step": 0.001,
+            "plus": 0.7181727650384818,
+            "minus": 0.7185658155340784,
+            "autodiff": -0.19652524052554238,
+            "central": -0.19652524779828484,
+            "abs_error": 7.272742463815263e-09,
+            "relative_error": 3.7006657135881424e-08
+          },
+          {
+            "parameter": "alpha2_per_m",
+            "scale": 10000.0,
+            "step": 0.0001,
+            "plus": 0.7183495939158291,
+            "minus": 0.7183888989639488,
+            "autodiff": -0.19652524052554238,
+            "central": -0.196525240598322,
+            "abs_error": 7.277961566742874e-11,
+            "relative_error": 3.7033215400653306e-10
+          }
+        ],
+        "cost": {
+          "compile_seconds": 2.520578084513545,
+          "execute_seconds": 0.05261162482202053,
+          "gradient_requests": 1,
+          "backend_evaluations": 9,
+          "wavelength_samples": 9,
+          "flops": null
+        }
+      },
+      "seconds": 0.00040183402597904205
+    },
+    "G6": {
+      "audit_command": "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/tools/pic_core_r1/verify_r1.py' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh'",
+      "checks": "逐例核对状态、数值许可、Decimal 记录和 90/120 位独立参考。",
+      "producer_command": [
+        "/private/tmp/ob_r1fix.4HbqcK/finalenv/bin/python -I '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/packages/pic_core/tests/validate_native.py' --inputs '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/examples/pic_core_r1' --out '/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh/native'"
+      ],
+      "producer_executed": true,
+      "shared_production": "G1",
+      "state": "PASS",
+      "result": {
+        "rejected": 26,
+        "targeted": {
+          "contexts": 4,
+          "unit_identity": "f478826276eb7e8cab63cfa3a7a620dc4543cab7e6bcd73ff7acff8cc402ee59",
+          "precision_cases": 10,
+          "risks": [
+            "edge_reject",
+            "long_critical_near_t1",
+            "long_lossless_near_t1",
+            "mixed_sweep",
+            "phase_of_rounded_long_wavelength",
+            "power_only"
+          ],
+          "max_reference_delta": 4.394529623823814e-76,
+          "cli_exit": 4
+        },
+        "json_round_trip": true,
+        "port_permutation": true,
+        "models": [
+          "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+          "f2749c4e2b7ccf1d7f3f483815eea687298326ec76bcd24c72fbbcaceb504da2"
+        ],
+        "input_identities": [
+          "5f3fb23aea83f4b653ab5a66262dc3fdd7524a18786a91c261492c6acbf2ce75",
+          "ccd77cc624641b16ab71559cd78248504e409b886a40ff2c8301f446c5b27a11",
+          "7ce92d20e3c06c4eeccce7580dd9888212c698b861591c8d6604a7017fc36aae",
+          "8ac5bce396932486adbafa023048b95a4a527967d9e343a7cf348d8af599ae43"
+        ],
+        "physical_validation": "NOT_VALIDATED"
+      },
+      "seconds": 0.005174165591597557
+    }
+  },
+  "evidence_root": "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r1-records/artifacts/pic_core_r1_records/fresh",
+  "exit_code": 0,
+  "inputs": {
+    "artifacts/pic_core_r1_1/wheels/pic_core-1.0.1-py3-none-any.whl": "78cb6da82a61a880ba627ad46af940a142888ac72b0339ca63443a67f83595b7",
+    "docs/pic_core_r1_1/plan.md": "de2ada70c8f6da6a3ba88461ca8bb72cd612c3c103a578fd42f6179fe02baab4",
+    "examples/pic_core_r1/mzi.json": "090302d948fa48f1dceedd0459f6b167f22ab4b5b45aba778f2abe2f2e31260d",
+    "examples/pic_core_r1/outside.json": "4807f291794c41161aa30754234cf7395143cce9b0f5beb7c1ddab8eacddd2de",
+    "examples/pic_core_r1/ring.json": "d62311b0715d2e4dc83c58ce02b115e7b77ce6c247d42303d0f2bc0967bf3a89",
+    "examples/pic_core_r1/risk.json": "4155e5c0041daee16cea2676801339870197593697d271fc3810702ffb1d0c62",
+    "integrations/pic_core_v11/adapter.py": "5e11745ab06ac6e4f4a5be37276b08e1eb9f6e0fedee9e48c75f1792a3548963",
+    "integrations/pic_core_v11/verify_public.py": "e20b85204d93ac24994a98008c6b7e3dd97ada7453905efa9dd8f98d2b48ed1e",
+    "packages/pic_core/pyproject.toml": "2189c1d09d29872f14f324f903ab4f0cc5db5b88e4aa81473d68878e8f752248",
+    "packages/pic_core/requirements.lock": "dac5e06f1b534c8b7698189a422e45771b0de643f374209432e38ead7ddaffe0",
+    "packages/pic_core/src/pic_core/__init__.py": "1e8a8a91e3c8f0e63cf6a57065baf6a9b1616466e25a766344df942fb7beddec",
+    "packages/pic_core/src/pic_core/__main__.py": "4b277f8fb574399f80d10ab377d0b88eb947a0b192bb20431d021cf5c29b2ddb",
+    "packages/pic_core/src/pic_core/accuracy.py": "2dcf9bee17cd36341312def14d81ba70aeef4cf6d540cbcb66ecdebffe0716b5",
+    "packages/pic_core/src/pic_core/api.py": "ff7435e95a760e075b4b2676e1a6b6ad9fa10ce3265b0afaabf47de126530ddb",
+    "packages/pic_core/src/pic_core/circuit.py": "a7395ac34a7ffda2f352875d57f9e871ba4ee7dec5c426da95d60f748e5260da",
+    "packages/pic_core/src/pic_core/contracts.py": "19c1be6ceac9570fccaa8ee43a44f52fe12975892763c3b5bb1fe1cd291f16b6",
+    "packages/pic_core/src/pic_core/physics.py": "9a6d881b7626cef18c43e36b79f4772a55c63f642302c160102096a69369a783",
+    "packages/pic_core/src/pic_core/samples.py": "d2144d6193a9d1869a175f2e9c4d23917a171dd0b9e1c14203656e28064199ac",
+    "packages/pic_core/tests/audit_cases.json": "b7f4264e8e48e1b285834462ecac3eeba23b19425e5b5cf44b2b0eab439ba3f1",
+    "packages/pic_core/tests/high_precision_review.py": "31d7e8c671ad5cfa46f55411418a41a727c2acaa9f570d7f148abc95835c3731",
+    "packages/pic_core/tests/regression.py": "cd97431f637faf52afc25ba252b0400f8f9dd04455022149ff4da21690157061",
+    "packages/pic_core/tests/validate_native.py": "eaa14e5c2618f30eefaad47ace22d96dd1521a2ee511809c0b44fbb4bd1fe0b8",
+    "packages/pic_core/wheels.csv": "04b25a52a4d74738534091b443b8787acabf75dce52f61e00d52f1b7e4fbb775",
+    "tools/pic_core_r1/check_bundle.py": "98b3d464ff2043154cbb3fd5dec851607cdfec0062cd9ba72530f52104b66f31",
+    "tools/pic_core_r1/frozen.py": "72e33f6897c583e4dc423d866ca20d12180fa299759d4a4ef69a3ffd7ec0a276",
+    "tools/pic_core_r1/probe_portability.py": "bd0f95678e29ff13a5e1b7860592d0d230dc60b7bfdc905fac50bca7d9bb062e",
+    "tools/pic_core_r1/probe_records.py": "f415c9f8cd3ad1a36713fbae9613136aed9bbf15a78338337689e5ae12dcf7f1",
+    "tools/pic_core_r1/record_checks.py": "3fd8e42204bf78d9dbc5a78d95c086fa0765d522a079b7123ccfe35e7f2b4a9d",
+    "tools/pic_core_r1/verify_r1.py": "8f78f96f75b31892df560216efabd418035b7365013ef616e81cf76afc8e41ca"
+  },
+  "evidence": {
+    "demo/questions.csv": "c67fbb4973bf9fa7580432efced92691f8d1374780d8e9b480f0e8270c282dbe",
+    "demo/sidecar.jsonl": "da92aff8717531b5368b5fd63886a7fb4129a85098fd33025fb319d55f40b1c1",
+    "demo/summary.json": "6c64e5c7c94d57f77c1c596ad3ee04b2c9ab84c5579d2cfa1194d78454be1ec0",
+    "dev/questions.csv": "07c0e58b0eba14aefdfda5022a4f4009347725d001a222343a9dade192c847fe",
+    "dev/sidecar.jsonl": "989ed06c1e1263c6a908b4ea65ca19e1fac7988140c3e12262ad101213a064f1",
+    "dev/summary.json": "64b38b50e5b554984a54a5b29e6961f7c2b06409b29f6160c5a459dbc04fc5ba",
+    "native/arm.json": "2f653e471b317b8797070517d280059c6a4b17ce69040859485b9b81fa13842a",
+    "native/format.json": "0ad8edd0e180ae40abdaecf356aaf89c8f36d4c09d37fa9ef4f6dcc1d847f012",
+    "native/gradient.csv": "480b46200dce6be486981d0feb3d2879c1a9ad189dcff73a49df0ae4994ee541",
+    "native/gradient.json": "299e74368167b474056c8732776d6b177376ef6ef94ade9acc0eee6fbe94d230",
+    "native/lossless.json": "41e9a1c28ee4d83378e0f9633daac2fdf51261e840a51ecd8906522be6093548",
+    "native/mzi.json": "1f7f53afc8002725f11ed1c878240f13ee499454a93136602b80df81c080bca4",
+    "native/native.json": "56945f4cf1cd46bdd13473a6a374e9126d93966ae7a572716bd50e9d1cc436ae",
+    "native/netlist.json": "6db25a0e80e0c9c3ac6b5f532f1d6e91fd9fbeb705d936e79691647cfb5e389f",
+    "native/outside.json": "bf44025dec40c95208ee6b5512b62b83911725e53b450335d7dd1c9c37a61b36",
+    "native/rejections.json": "f32df8a3dc3cb5bd2a09f377bd287329b4a542691782691f13cb27757e7ec022",
+    "native/ring.csv": "ca3c1c1085950869e203bb8d9206b4523b900e82603db1fc89fa904d2ca0f2a2",
+    "native/ring.json": "6b44bda994fa64ea523924405ee2a5b18ac59a71238179969b5b1d7c5375c61e",
+    "native/risk.json": "fb430f8db5d7be886d7c5bcec6d101712fe354075fe65266428649c639ca9270",
+    "native/scattering.csv": "b73fb606ee03843c0bbbb52b4931dd4c03f6b1ee691a525c77a83b50dc559498",
+    "native/targeted.json": "57299c4c7927301a38f3057e54aaba28a665378fa830a8689274c7270867e023"
+  },
+  "seconds": 17.80715987458825
+}
