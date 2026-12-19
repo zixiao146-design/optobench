@@ -27,3 +27,5 @@ where = ["src"]
 "optobench.microring" = ["config.json"]
 
 "optobench.v1" = ["binding.json"]
+
+"optobench.v11" = ["binding.json"]
