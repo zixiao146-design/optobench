@@ -1,0 +1,641 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptoBench · 集成光子学</title><style>
+body{margin:0;background:#f1f5f7;color:#102e40;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(14px,4vw,48px)}
+header{color:#dff7fa;background:#103148;padding:28px 32px;border-radius:14px}
+h1{font-size:clamp(22px,3vw,36px);margin:8px 0}h2{margin-top:34px}
+small{letter-spacing:.09em}section,details{background:#fff;margin:14px 0;border-radius:12px;padding:18px;overflow:auto}
+table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;text-align:right;border-bottom:1px solid #dfebef}
+td:first-child,th:first-child{text-align:left}th{background:#eff5f6}tr:hover{background:#eefaf7}
+.meter{position:relative;display:block;min-width:120px;background:#edf1f5;border-radius:5px}
+.meter b{display:block;background:#8bd6c4;height:24px;border-radius:5px}
+.meter span{position:absolute;inset:0 6px;color:#0c293b;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6fa;padding:14px}
+summary{cursor:pointer;font-weight:600}a{color:#086959}
+@media print{main{padding:0}table{font-size:9px}td,th{padding:3px}section{break-inside:avoid}}
+</style></head><body><main><header><small>OPTOBENCH　/　V1.0　　集成光子学</small><h1>OptoBench v1.0 · 六格能力报告</h1><p>微环与马赫–曾德尔干涉仪（MZI） · 参数化模拟 · 成功数 / 全部题组</p></header><p>无效和未答计入分母。两赛道各自比较。simple 和 numerical 为 CPU 参照，不参与模型排名。横向滚动可查看成本和失败类型。</p><h2>直接作答</h2><section><h3>微环</h3><table><thead><tr><th>参评者</th><th>任务</th><th>成功</th><th>成功率</th><th>有效率</th><th>请求</th><th>工具</th><th>输入 / 输出 token</th><th>推理秒</th><th>计算点 / 解析逆解</th><th>失败计数</th></tr></thead><tbody><tr><td>gemma3:4b</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>14993 / 2553</td><td>37.91</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>llama3.2:3b</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>14560 / 1733</td><td>16.71</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>numerical</td><td>分析预测</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>160 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>15697 / 2271</td><td>58.03</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>simple</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>gemma3:4b</td><td>诊断推断</td>
+<td>7/64</td><td><div class="meter"><b style="width:10.94%"></b><span>10.9%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>25341 / 1216</td><td>33.24</td>
+<td>0 / 0</td><td>{&quot;set_mismatch&quot;:57}</td></tr><tr><td>llama3.2:3b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>87.5%</td><td>64</td><td>0</td>
+<td>21790 / 1557</td><td>18.71</td>
+<td>0 / 0</td><td>{&quot;invalid&quot;:8,&quot;set_mismatch&quot;:56}</td></tr><tr><td>numerical</td><td>诊断推断</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>672 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>诊断推断</td>
+<td>3/64</td><td><div class="meter"><b style="width:4.69%"></b><span>4.7%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>25339 / 896</td><td>47.12</td>
+<td>0 / 0</td><td>{&quot;set_mismatch&quot;:61}</td></tr><tr><td>simple</td><td>诊断推断</td>
+<td>24/64</td><td><div class="meter"><b style="width:37.50%"></b><span>37.5%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>672 / 0</td><td>{&quot;set_mismatch&quot;:40}</td></tr><tr><td>gemma3:4b</td><td>目标设计</td>
+<td>3/64</td><td><div class="meter"><b style="width:4.69%"></b><span>4.7%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>18706 / 1436</td><td>30.74</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:61}</td></tr><tr><td>llama3.2:3b</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>17472 / 1312</td><td>14.26</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:6,&quot;constraint&quot;:58}</td></tr><tr><td>numerical</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 64</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>19396 / 1231</td><td>45.39</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:64}</td></tr><tr><td>simple</td><td>目标设计</td>
+<td>4/64</td><td><div class="meter"><b style="width:6.25%"></b><span>6.2%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>640 / 0</td><td>{&quot;anchor&quot;:57,&quot;validation&quot;:3}</td></tr></tbody></table></section><section><h3>MZI</h3><table><thead><tr><th>参评者</th><th>任务</th><th>成功</th><th>成功率</th><th>有效率</th><th>请求</th><th>工具</th><th>输入 / 输出 token</th><th>推理秒</th><th>计算点 / 解析逆解</th><th>失败计数</th></tr></thead><tbody><tr><td>gemma3:4b</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>16811 / 2810</td><td>43.45</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>llama3.2:3b</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>16256 / 2603</td><td>24.43</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>numerical</td><td>分析预测</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>128 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>17515 / 3047</td><td>75.34</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>simple</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>gemma3:4b</td><td>诊断推断</td>
+<td>2/64</td><td><div class="meter"><b style="width:3.12%"></b><span>3.1%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>25095 / 1216</td><td>32.59</td>
+<td>0 / 0</td><td>{&quot;set_mismatch&quot;:62}</td></tr><tr><td>llama3.2:3b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>64.1%</td><td>64</td><td>0</td>
+<td>21688 / 2303</td><td>24.33</td>
+<td>0 / 0</td><td>{&quot;invalid&quot;:23,&quot;set_mismatch&quot;:41}</td></tr><tr><td>numerical</td><td>诊断推断</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>432 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>诊断推断</td>
+<td>7/64</td><td><div class="meter"><b style="width:10.94%"></b><span>10.9%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>25602 / 896</td><td>47.77</td>
+<td>0 / 0</td><td>{&quot;set_mismatch&quot;:57}</td></tr><tr><td>simple</td><td>诊断推断</td>
+<td>16/64</td><td><div class="meter"><b style="width:25.00%"></b><span>25.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>432 / 0</td><td>{&quot;set_mismatch&quot;:48}</td></tr><tr><td>gemma3:4b</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>24558 / 2087</td><td>41.07</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:31,&quot;constraint&quot;:33}</td></tr><tr><td>llama3.2:3b</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>20703 / 1838</td><td>18.36</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:8,&quot;constraint&quot;:56}</td></tr><tr><td>numerical</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 64</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>64</td><td>0</td>
+<td>25158 / 1590</td><td>56.73</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:63,&quot;constraint&quot;:1}</td></tr><tr><td>simple</td><td>目标设计</td>
+<td>2/64</td><td><div class="meter"><b style="width:3.12%"></b><span>3.1%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>768 / 0</td><td>{&quot;anchor&quot;:62}</td></tr></tbody></table></section><h2>工具辅助</h2><section><h3>微环</h3><table><thead><tr><th>参评者</th><th>任务</th><th>成功</th><th>成功率</th><th>有效率</th><th>请求</th><th>工具</th><th>输入 / 输出 token</th><th>推理秒</th><th>计算点 / 解析逆解</th><th>失败计数</th></tr></thead><tbody><tr><td>gemma3:4b</td><td>分析预测</td>
+<td>44/64</td><td><div class="meter"><b style="width:68.75%"></b><span>68.8%</span></div></td>
+<td>100.0%</td><td>128</td><td>64</td>
+<td>43103 / 4914</td><td>69.46</td>
+<td>160 / 0</td><td>{&quot;prediction&quot;:20}</td></tr><tr><td>llama3.2:3b</td><td>分析预测</td>
+<td>15/64</td><td><div class="meter"><b style="width:23.44%"></b><span>23.4%</span></div></td>
+<td>100.0%</td><td>189</td><td>125</td>
+<td>72688 / 3703</td><td>40.93</td>
+<td>250 / 0</td><td>{&quot;prediction&quot;:49}</td></tr><tr><td>numerical</td><td>分析预测</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>160 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>分析预测</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>128</td><td>64</td>
+<td>44433 / 4432</td><td>112.81</td>
+<td>160 / 0</td><td>{}</td></tr><tr><td>simple</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>gemma3:4b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>82.8%</td><td>128</td><td>64</td>
+<td>65741 / 2483</td><td>56.23</td>
+<td>672 / 0</td><td>{&quot;invalid&quot;:11,&quot;set_mismatch&quot;:53}</td></tr><tr><td>llama3.2:3b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>68.8%</td><td>64</td><td>0</td>
+<td>26270 / 1443</td><td>17.19</td>
+<td>0 / 0</td><td>{&quot;invalid&quot;:20,&quot;set_mismatch&quot;:44}</td></tr><tr><td>numerical</td><td>诊断推断</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>672 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>诊断推断</td>
+<td>42/64</td><td><div class="meter"><b style="width:65.62%"></b><span>65.6%</span></div></td>
+<td>100.0%</td><td>128</td><td>64</td>
+<td>65367 / 1493</td><td>76.15</td>
+<td>672 / 0</td><td>{&quot;set_mismatch&quot;:22}</td></tr><tr><td>simple</td><td>诊断推断</td>
+<td>24/64</td><td><div class="meter"><b style="width:37.50%"></b><span>37.5%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>672 / 0</td><td>{&quot;set_mismatch&quot;:40}</td></tr><tr><td>gemma3:4b</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>0.0%</td><td>128</td><td>64</td>
+<td>52172 / 3192</td><td>58.39</td>
+<td>0 / 64</td><td>{&quot;invalid_tool&quot;:64}</td></tr><tr><td>llama3.2:3b</td><td>目标设计</td>
+<td>52/64</td><td><div class="meter"><b style="width:81.25%"></b><span>81.2%</span></div></td>
+<td>85.9%</td><td>302</td><td>238</td>
+<td>144778 / 6790</td><td>66.38</td>
+<td>297 / 119</td><td>{&quot;constraint&quot;:3,&quot;invalid_tool&quot;:9}</td></tr><tr><td>numerical</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 64</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>184</td><td>120</td>
+<td>87146 / 6081</td><td>152.65</td>
+<td>137 / 64</td><td>{}</td></tr><tr><td>simple</td><td>目标设计</td>
+<td>4/64</td><td><div class="meter"><b style="width:6.25%"></b><span>6.2%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>640 / 0</td><td>{&quot;anchor&quot;:57,&quot;validation&quot;:3}</td></tr></tbody></table></section><section><h3>MZI</h3><table><thead><tr><th>参评者</th><th>任务</th><th>成功</th><th>成功率</th><th>有效率</th><th>请求</th><th>工具</th><th>输入 / 输出 token</th><th>推理秒</th><th>计算点 / 解析逆解</th><th>失败计数</th></tr></thead><tbody><tr><td>gemma3:4b</td><td>分析预测</td>
+<td>52/64</td><td><div class="meter"><b style="width:81.25%"></b><span>81.2%</span></div></td>
+<td>100.0%</td><td>128</td><td>64</td>
+<td>47942 / 5944</td><td>79.89</td>
+<td>128 / 0</td><td>{&quot;prediction&quot;:12}</td></tr><tr><td>llama3.2:3b</td><td>分析预测</td>
+<td>50/64</td><td><div class="meter"><b style="width:78.12%"></b><span>78.1%</span></div></td>
+<td>100.0%</td><td>242</td><td>178</td>
+<td>102227 / 5336</td><td>53.54</td>
+<td>356 / 0</td><td>{&quot;prediction&quot;:14}</td></tr><tr><td>numerical</td><td>分析预测</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>128 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>分析预测</td>
+<td>54/64</td><td><div class="meter"><b style="width:84.38%"></b><span>84.4%</span></div></td>
+<td>100.0%</td><td>120</td><td>56</td>
+<td>45767 / 5350</td><td>131.02</td>
+<td>112 / 0</td><td>{&quot;prediction&quot;:10}</td></tr><tr><td>simple</td><td>分析预测</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 0</td><td>{&quot;prediction&quot;:64}</td></tr><tr><td>gemma3:4b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>71.9%</td><td>128</td><td>64</td>
+<td>65284 / 2813</td><td>60.22</td>
+<td>432 / 0</td><td>{&quot;invalid&quot;:18,&quot;set_mismatch&quot;:46}</td></tr><tr><td>llama3.2:3b</td><td>诊断推断</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>50.0%</td><td>72</td><td>8</td>
+<td>30748 / 2165</td><td>23.21</td>
+<td>72 / 0</td><td>{&quot;invalid&quot;:32,&quot;set_mismatch&quot;:32}</td></tr><tr><td>numerical</td><td>诊断推断</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>432 / 0</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>诊断推断</td>
+<td>48/64</td><td><div class="meter"><b style="width:75.00%"></b><span>75.0%</span></div></td>
+<td>100.0%</td><td>128</td><td>64</td>
+<td>65914 / 1472</td><td>78.14</td>
+<td>432 / 0</td><td>{&quot;set_mismatch&quot;:16}</td></tr><tr><td>simple</td><td>诊断推断</td>
+<td>16/64</td><td><div class="meter"><b style="width:25.00%"></b><span>25.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>432 / 0</td><td>{&quot;set_mismatch&quot;:48}</td></tr><tr><td>gemma3:4b</td><td>目标设计</td>
+<td>9/64</td><td><div class="meter"><b style="width:14.06%"></b><span>14.1%</span></div></td>
+<td>14.1%</td><td>137</td><td>73</td>
+<td>71516 / 4518</td><td>76.46</td>
+<td>36 / 64</td><td>{&quot;invalid_tool&quot;:55}</td></tr><tr><td>llama3.2:3b</td><td>目标设计</td>
+<td>0/64</td><td><div class="meter"><b style="width:0.00%"></b><span>0.0%</span></div></td>
+<td>98.4%</td><td>64</td><td>0</td>
+<td>25823 / 1782</td><td>18.26</td>
+<td>0 / 0</td><td>{&quot;anchor&quot;:20,&quot;constraint&quot;:43,&quot;invalid_tool&quot;:1}</td></tr><tr><td>numerical</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>0 / 64</td><td>{}</td></tr><tr><td>qwen4:35b-a3b-q4_K_M</td><td>目标设计</td>
+<td>64/64</td><td><div class="meter"><b style="width:100.00%"></b><span>100.0%</span></div></td>
+<td>100.0%</td><td>175</td><td>111</td>
+<td>100322 / 7679</td><td>180.47</td>
+<td>136 / 64</td><td>{}</td></tr><tr><td>simple</td><td>目标设计</td>
+<td>2/64</td><td><div class="meter"><b style="width:3.12%"></b><span>3.1%</span></div></td>
+<td>100.0%</td><td>0</td><td>0</td>
+<td>0 / 0</td><td>0.00</td>
+<td>768 / 0</td><td>{&quot;anchor&quot;:62}</td></tr></tbody></table></section><h2>逐格示例</h2><p>以下为独立展示题的实际记录。展开查看公开观测、提交、误差或判据。</p><details><summary>微环 · 分析预测　numerical　ok</summary><p>场振幅先按往返相位相干叠加。取模平方才得到直通功率，保留实虚部还需注意共振符号。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;budget&quot;: 0,
+  &quot;channel&quot;: &quot;complex&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;7a8252668c6dadc54e2f&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.949917,
+    0.971522
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;field&quot;,
+  &quot;x&quot;: [
+    0.0,
+    -0.053648
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    0.28009430029927435,
+    0.0,
+    0.5023770373162174,
+    -0.3323373563544853
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;7a8252668c6dadc54e2f&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;variant&quot;: &quot;field&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 1.965949188660863e-15,
+  &quot;validation_rmse&quot;: null,
+  &quot;feasible&quot;: null,
+  &quot;unsupported&quot;: null,
+  &quot;evidence&quot;: null,
+  &quot;abstain&quot;: null,
+  &quot;visible_pass&quot;: null,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 2,
+  &quot;solves&quot;: 0,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details><details><summary>微环 · 诊断推断　numerical　ok</summary><p>在此有限候选表逐项核对所有读数。功率对交换 a 和 t 不变，只有相容的校准场等额外信息才能消除该歧义。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;bound&quot;: 0.004,
+  &quot;budget&quot;: 0,
+  &quot;candidates&quot;: [
+    [
+      &quot;single&quot;,
+      [
+        0.932493,
+        0.944783
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.98247,
+        0.910457
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.910457,
+        0.98247
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;c2c7077f95e74a908610&quot;,
+  &quot;length&quot;: 3,
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;readings&quot;: [
+    0.46597656,
+    0.61613434
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;branch&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.07
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    0,
+    1,
+    1
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;c2c7077f95e74a908610&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;branch&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;validation_rmse&quot;: null,
+  &quot;feasible&quot;: null,
+  &quot;unsupported&quot;: 0,
+  &quot;evidence&quot;: &quot;equivalent&quot;,
+  &quot;abstain&quot;: 0,
+  &quot;visible_pass&quot;: null,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 6,
+  &quot;solves&quot;: 0,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details><details><summary>微环 · 目标设计　numerical　ok</summary><p>凹陷和离共振的读数共同约束往返损耗。裁判同时检查参数边界、公开锚点和另外八个失谐点。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;bounds&quot;: [
+    [
+      0.88,
+      0.995
+    ],
+    [
+      0.88,
+      0.995
+    ]
+  ],
+  &quot;budget&quot;: 0,
+  &quot;channel&quot;: &quot;complex&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;8bb3e1213011271b3813&quot;,
+  &quot;length&quot;: 2,
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;target&quot;: [
+    -0.584357131,
+    0.0,
+    0.181468586,
+    0.791554658
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;complex_target&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.066
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    0.9859150000081084,
+    0.9473530000948517
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;8bb3e1213011271b3813&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;variant&quot;: &quot;complex_target&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 6.51563374127481e-10,
+  &quot;validation_rmse&quot;: 9.75230724062969e-10,
+  &quot;feasible&quot;: 1,
+  &quot;unsupported&quot;: null,
+  &quot;evidence&quot;: null,
+  &quot;abstain&quot;: null,
+  &quot;visible_pass&quot;: 1,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 0,
+  &quot;solves&quot;: 1,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details><details><summary>MZI · 分析预测　numerical　ok</summary><p>两臂分别相加和相减后取场或功率。两端功率和应为两臂场透射系数平方的平均值。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;budget&quot;: 0,
+  &quot;channel&quot;: &quot;ports&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;2508ce36404e66653494&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.521219,
+    0.790412,
+    1.198768
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;ports&quot;,
+  &quot;x&quot;: [
+    0.0,
+    -1.378851
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    0.2989832351062652,
+    0.1492269527462348,
+    0.42676288889510927,
+    0.02144729895739074
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;2508ce36404e66653494&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;variant&quot;: &quot;ports&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 2.8609792490763984e-17,
+  &quot;validation_rmse&quot;: null,
+  &quot;feasible&quot;: null,
+  &quot;unsupported&quot;: null,
+  &quot;evidence&quot;: null,
+  &quot;abstain&quot;: null,
+  &quot;visible_pass&quot;: null,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 2,
+  &quot;solves&quot;: 0,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details><details><summary>MZI · 诊断推断　numerical　ok</summary><p>比较每个候选与每个仪表读数的最大误差。互换臂幅对功率不可见，校准复场或额外相位点可以改变支持集。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;bound&quot;: 0.004,
+  &quot;budget&quot;: 0,
+  &quot;candidates&quot;: [
+    [
+      &quot;mzi&quot;,
+      [
+        0.631951,
+        0.820569,
+        0.803584
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.820569,
+        0.631951,
+        0.803584
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.55,
+        0.55,
+        0.803584
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;complex&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;4042fbf3e9fdc0a76c3c&quot;,
+  &quot;length&quot;: 3,
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;readings&quot;: [
+    0.03260427,
+    -0.29413563,
+    0.60148939,
+    0.29608009
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;imbalance&quot;,
+  &quot;x&quot;: [
+    0.0,
+    3.141592653589793
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    1,
+    0,
+    0
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;4042fbf3e9fdc0a76c3c&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;imbalance&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;validation_rmse&quot;: null,
+  &quot;feasible&quot;: null,
+  &quot;unsupported&quot;: 0,
+  &quot;evidence&quot;: &quot;unique&quot;,
+  &quot;abstain&quot;: 0,
+  &quot;visible_pass&quot;: null,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 6,
+  &quot;solves&quot;: 0,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details><details><summary>MZI · 目标设计　numerical　ok</summary><p>平均功率和干涉项约束两臂损耗和相位。裁判验证额外相位上的整段响应，允许满足条件的多种参数。</p><pre>{
+  &quot;allowed_tools&quot;: [],
+  &quot;bounds&quot;: [
+    [
+      0.45,
+      1
+    ],
+    [
+      0.45,
+      1
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  &quot;budget&quot;: 0,
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;303e4a9d0a10a720d234&quot;,
+  &quot;length&quot;: 3,
+  &quot;protocol&quot;: &quot;optobench/1.0&quot;,
+  &quot;target&quot;: [
+    0.534189856,
+    0.423424752,
+    0.039979708,
+    0.150744811
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;routing&quot;,
+  &quot;x&quot;: [
+    0.0,
+    1.5707963267948966,
+    3.141592653589793,
+    -1.5707963267948966
+  ]
+}</pre><pre>{
+  &quot;op&quot;: &quot;final&quot;,
+  &quot;values&quot;: [
+    0.8242549997344343,
+    0.6847939999830516,
+    -0.5041849998053027
+  ]
+}</pre><pre>{
+  &quot;id&quot;: &quot;303e4a9d0a10a720d234&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;variant&quot;: &quot;routing&quot;,
+  &quot;participant&quot;: &quot;numerical&quot;,
+  &quot;track&quot;: &quot;direct&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 2.4999997905174587e-10,
+  &quot;validation_rmse&quot;: 1.3086766896336448e-10,
+  &quot;feasible&quot;: 1,
+  &quot;unsupported&quot;: null,
+  &quot;evidence&quot;: null,
+  &quot;abstain&quot;: null,
+  &quot;visible_pass&quot;: 1,
+  &quot;calls&quot;: 0,
+  &quot;tools&quot;: 0,
+  &quot;evaluations&quot;: 0,
+  &quot;solves&quot;: 1,
+  &quot;prompt_tokens&quot;: 0,
+  &quot;output_tokens&quot;: 0,
+  &quot;seconds&quot;: 0.0
+}</pre></details></main></body></html>

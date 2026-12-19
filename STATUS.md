@@ -36,6 +36,24 @@ Llama 3.2 3B 完成开发 24 会话、39 次请求，直接 11/12、工具 9/12 
 
 最近进度为 524/2304 会话，706 次正式请求，含开发 847/8000。等待其余模型和赛道。下一条命令为 python -m benchmarks.v1.study review。
 
+- 2026-12-19 17:09:36　qwen/tools 完成 321/384，全矩阵 705/2304（30.6%）。正式生成 1106，含开发 1247/8000。近期 32.0 会话/分，估计余 18.6 分钟。后续 gemma/direct、gemma/tools、llama/direct、llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+- 2026-12-19 17:11:51　qwen/tools 完成 384/384，全矩阵 768/2304（33.3%）。正式生成 1247，含开发 1388/8000。近期 28.0 会话/分，估计余 16.6 分钟。后续 gemma/direct、gemma/tools、llama/direct、llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+- 2026-12-19 17:15:33　gemma/direct 完成 384/384，全矩阵 1152/2304（50.0%）。正式生成 1631，含开发 1772/8000。近期 104.0 会话/分，估计余 13.1 分钟。后续 gemma/tools、llama/direct、llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+- 2026-12-19 17:22:19　gemma/tools 完成 384/384，全矩阵 1536/2304（66.7%）。正式生成 2408，含开发 2549/8000。近期 56.8 会话/分，估计余 7.2 分钟。后续 llama/direct、llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+- 2026-12-19 17:24:18　llama/direct 完成 384/384，全矩阵 1920/2304（83.3%）。正式生成 2792，含开发 2933/8000。近期 192.8 会话/分，估计余 5.0 分钟。后续 llama/tools。下一条命令为 python -m benchmarks.v1.study review。
+
+- 2026-12-19 17:28:04　llama/tools 完成 384/384，全矩阵 2304/2304（100.0%）。正式生成 3725，含开发 3866/8000。近期 102.1 会话/分，估计余 0.0 分钟。后续 独立复评。下一条命令为 python -m benchmarks.v1.study review。
+
+## 17:29 · 全矩阵与独立复评
+
+收集进程退出 0。正式生成从 16:54:01 到 17:28:04，三模型 2304/2304 个会话，3725 个意图文件与 3725 个响应文件逐条对应，另有 24 项正式元数据检查。两数值参照 1536 个会话。python -m benchmarks.v1.study review 返回 0，重算 3840 行。冻结点独立检出用安装包、禁网及只读 sandbox-exec 配置复评，同一 384 个参数组，diff -rq 对 9 份产物返回 0。逐题摘要 429186ee26e7545ecb3e4f8bdde129c94edda6fb2bcbe7e1bad524cd4edc10a3。WebKit 读取正式 HTML 的 60 行、60 根比例条和 6 个详情项，无外部资源。
+
+正式加开发 3866 次，随后按 README 用 llama3.2:3b 在独立公开 MZI 题检查 CLI，新生成 2 次、合法工具 1 次、1/1 通过，账本保存在本地 postflight。总计 3868/8000。没有补发正式题，没有重排或删题。公开复算在 3.11 和 3.13 通过，python scripts/verify_v1.py --full 在 3.13 的禁网只读环境返回 0。下一条命令为 python -m unittest discover -s tests -v，随后验收交付检出和离线压缩包。
+
 <!-- V1-NEXT -->
 
 ---
