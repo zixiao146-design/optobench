@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from zipfile import ZipFile
 
 BASE = "82dbbf718ac5308122a4d491b5593cfa25e564b0"
@@ -17,6 +18,8 @@ ALLOWED = (
     "packages/pic_core/",
     "tools/pic_core_r1/",
     "docs/pic_core_r1/",
+    "docs/pic_core_r1_1/",
+    "artifacts/pic_core_r1_1/",
     "examples/pic_core_r1/",
     "artifacts/pic_core_r1/",
     "integrations/pic_core_v11/",
@@ -62,6 +65,16 @@ def snapshot(target):
 
 
 def git_check():
+    previous = "a83b173399017b496086233bc78d9a95b4dfec70"
+    git("merge-base", "--is-ancestor", previous, "HEAD")
+    git(
+        "diff",
+        "--exit-code",
+        previous,
+        "--",
+        "docs/pic_core_r1",
+        "artifacts/pic_core_r1",
+    )
     git("merge-base", "--is-ancestor", FREEZE, BASE)
     git("merge-base", "--is-ancestor", BASE, "HEAD")
     git("diff", "--exit-code", "--no-renames", "--diff-filter=DMRTUXB", BASE, "--")
@@ -73,13 +86,16 @@ def git_check():
         require(path.startswith(ALLOWED), path)
     return {
         "git_base": BASE,
-        "unchanged_tracked": len(git("ls-tree", "-r", "--name-only", BASE).splitlines()),
+        "revision_base": previous,
+        "unchanged_tracked": len(
+            git("ls-tree", "-r", "--name-only", BASE).splitlines()
+        ),
         "unexpected_additions": 0,
         "changed_or_deleted": 0,
     }
 
 
-def run():
+def run(processes=None):
     with tempfile.TemporaryDirectory() as d:
         old = snapshot(d)
         env = {
@@ -94,6 +110,7 @@ def run():
             e = env.copy()
             if source:
                 e["PYTHONPATH"] = str(cwd / "src")
+            start = time.perf_counter()
             result = subprocess.run(
                 [sys.executable, *args],
                 cwd=cwd,
@@ -102,6 +119,15 @@ def run():
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
             )
+            if processes is not None:
+                processes.append(
+                    dict(
+                        command=list(result.args),
+                        cwd="worktree" if cwd == ROOT else "v1.1 ZIP snapshot",
+                        exit_code=result.returncode,
+                        seconds=time.perf_counter() - start,
+                    )
+                )
             require(result.returncode == 0, result.stdout[-1000:])
             return result.stdout.strip()
 
@@ -118,9 +144,19 @@ def run():
             data["git"] = "NOT_AVAILABLE_IN_RELEASE"
             testroot = old
         tests = execute(
-            testroot, "-m", "unittest", "discover", "-s", "tests", "-p", "test_v11*.py", source=True
+            testroot,
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_v11*.py",
+            source=True,
         )
         require("Ran 8 tests" in tests and tests.endswith("OK"), tests)
         data["v11_tests"] = 8
-        require(not any(Path(env["OPTOBENCH_V11_HOME"]).iterdir()), "private home changed")
+        require(
+            not any(Path(env["OPTOBENCH_V11_HOME"]).iterdir()), "private home changed"
+        )
         return data

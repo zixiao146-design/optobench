@@ -1,0 +1,27 @@
+{
+  "model": "ring",
+  "version": "1.0.0",
+  "mode": "TE0",
+  "parameters": {
+    "lambda0_m": 1.55e-06,
+    "n0": 2.4,
+    "ng0": 4.2,
+    "length_m": 0.0062,
+    "alpha_power_per_m": 0.0,
+    "t": 0.999999999999
+  },
+  "sweep": {
+    "kind": "wavelength",
+    "unit": "nm",
+    "values": [
+      1550.0
+    ]
+  },
+  "requested_ports": [
+    "through"
+  ],
+  "observables": [
+    "complex",
+    "power"
+  ]
+}

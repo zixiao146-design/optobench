@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pic-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "Analytic, unit-explicit transfer channels and a four-port SAX circuit"
 requires-python = ">=3.13,<3.14"
 authors = [{name="zixiao146-design"}]

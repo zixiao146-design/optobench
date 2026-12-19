@@ -1,0 +1,157 @@
+{
+  "phase_regular_control": {
+    "model": "ring_phase",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "a": 0.96,
+      "t": 0.98
+    },
+    "sweep": {
+      "kind": "phase",
+      "unit": "rad",
+      "values": [
+        0.0,
+        0.03
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  },
+  "long_lossless_regular_t": {
+    "model": "ring",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "lambda0_m": 1.55e-06,
+      "n0": 2.4,
+      "ng0": 4.2,
+      "length_m": 0.0062,
+      "alpha_power_per_m": 0.0,
+      "t": 0.9
+    },
+    "sweep": {
+      "kind": "wavelength",
+      "unit": "nm",
+      "values": [
+        1550.0
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  },
+  "long_lossless_near_t1": {
+    "model": "ring",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "lambda0_m": 1.55e-06,
+      "n0": 2.4,
+      "ng0": 4.2,
+      "length_m": 0.0062,
+      "alpha_power_per_m": 0.0,
+      "t": 0.999999999999
+    },
+    "sweep": {
+      "kind": "wavelength",
+      "unit": "nm",
+      "values": [
+        1550.0
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  },
+  "long_critical_near_t1": {
+    "model": "ring",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "lambda0_m": 1.55e-06,
+      "n0": 2.4,
+      "ng0": 4.2,
+      "length_m": 0.0062,
+      "alpha_power_per_m": 3.2257350912270276e-10,
+      "t": 0.999999999999
+    },
+    "sweep": {
+      "kind": "wavelength",
+      "unit": "nm",
+      "values": [
+        1550.0
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  },
+  "phase_of_rounded_long_wavelength": {
+    "model": "ring_phase",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "a": 1.0,
+      "t": 0.999999999999
+    },
+    "sweep": {
+      "kind": "phase",
+      "unit": "rad",
+      "values": [
+        60318.57894892402
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  },
+  "decimal_default": {
+    "model": "ring",
+    "version": "1.0.0",
+    "mode": "TE0",
+    "parameters": {
+      "lambda0_m": 1.55e-06,
+      "n0": 2.4,
+      "ng0": 4.2,
+      "length_m": 6.2e-05,
+      "alpha_power_per_m": 1350.0,
+      "K": 0.09
+    },
+    "sweep": {
+      "kind": "wavelength",
+      "unit": "nm",
+      "values": [
+        1549.99
+      ]
+    },
+    "requested_ports": [
+      "through"
+    ],
+    "observables": [
+      "complex",
+      "power"
+    ]
+  }
+}

@@ -61,7 +61,13 @@ def compare(a, b, scale=1.0):
             if k == "parameters":
                 # A valid equivalent inverse need not have identical coordinates.
                 require(len(a[k]) == len(b[k]), k)
-            elif k in ("compatible_indices", "dimension", "port", "in_bounds", "meets_config"):
+            elif k in (
+                "compatible_indices",
+                "dimension",
+                "port",
+                "in_bounds",
+                "meets_config",
+            ):
                 require(a[k] == b[k], k)
             else:
                 compare(a[k], b[k], scale if k == "max_ratio" else 1.0)
@@ -69,7 +75,9 @@ def compare(a, b, scale=1.0):
         for x, y in zip(a, b, strict=True):
             compare(x, y, scale)
     elif type(a) is float:
-        require(abs(a - b) <= ATOL * scale + RTOL * abs(b), ("numerical difference", a, b))
+        require(
+            abs(a - b) <= ATOL * scale + RTOL * abs(b), ("numerical difference", a, b)
+        )
     else:
         require(a == b, (a, b))
 
@@ -94,7 +102,10 @@ def run(suite, out, tmp):
     require(core.TIME["tool"] == 2, "tool timeout")
     start = time.perf_counter()
     warm = []
-    for d, p, sizes in [("ring", [0.96, 0.98], (2, 3, 5)), ("mzi", [0.7, 0.9, 0.4], (2, 3, 4))]:
+    for d, p, sizes in [
+        ("ring", [0.96, 0.98], (2, 3, 5)),
+        ("mzi", [0.7, 0.9, 0.4], (2, 3, 4)),
+    ]:
         for n in sizes:
             r = adapter.phase(d, p, [i * 0.01 for i in range(n)])
             warm.append(dict(device=d, n=n, cost=r.cost))
@@ -112,7 +123,9 @@ def run(suite, out, tmp):
         text = dumps(op)
         backend = adapter.PublicAdapter()
         with ExitStack() as stack:
-            spy = stack.enter_context(patch.object(pic_core, "simulate", wraps=pic_core.simulate))
+            spy = stack.enter_context(
+                patch.object(pic_core, "simulate", wraps=pic_core.simulate)
+            )
             for module, n in [
                 (physics, "field"),
                 (solver, "field"),
@@ -128,7 +141,9 @@ def run(suite, out, tmp):
             )
         require("error" not in new, (q["id"], new))
         require(spy.call_count == len(backend.calls) > 0, "core not reached")
-        require(all(c["cost"]["backend_evaluations"] == 1 for c in backend.calls), "backend")
+        require(
+            all(c["cost"]["backend_evaluations"] == 1 for c in backend.calls), "backend"
+        )
         _, old, original = engine.act(
             q, text, dict.fromkeys(core.LIMITS, 0), 4, backend=solver.compute
         )
@@ -138,6 +153,8 @@ def run(suite, out, tmp):
         )
         compare(new, old, 1 / q.get("bound", 1.0))
         diff = dict(real=0.0, imag=0.0, complex=0.0, power=0.0)
+        max_scaled = 0.0
+        comparisons = []
         ports = 0
         points = 0
         for d, p, x, m, port, fields in backend.channels:
@@ -146,8 +163,9 @@ def run(suite, out, tmp):
             require(port in ([0, 1] if d == "mzi" else [0]), "port")
             for angle, actual in zip(x, fields, strict=True):
                 reference = physics.field(d, p, angle, m)
-                for z, v in zip(actual, reference, strict=True):
+                for channel, (z, v) in enumerate(zip(actual, reference, strict=True)):
                     ports += 1
+                    comparisons.append([channel, z.real, z.imag, v.real, v.imag])
                     for key, a, b in [
                         ("real", z.real, v.real),
                         ("imag", z.imag, v.imag),
@@ -156,10 +174,14 @@ def run(suite, out, tmp):
                     ]:
                         diff[key] = max(diff[key], abs(a - b))
                         require(abs(a - b) <= ATOL + RTOL * abs(b), (key, a, b))
+                        max_scaled = max(
+                            max_scaled, abs(a - b) / (ATOL + RTOL * abs(b))
+                        )
         require(points == stats["work"]["evaluations"], "protocol accounting")
         if op["op"] == "test":
             require(
-                [int(i in new["compatible_indices"]) for i in (1, 2, 3)] == judge.support(q)[0],
+                [int(i in new["compatible_indices"]) for i in (1, 2, 3)]
+                == judge.support(q)[0],
                 "support",
             )
         record = dict(
@@ -173,6 +195,8 @@ def run(suite, out, tmp):
             inversions=backend.inversions,
             calls=backend.calls,
             max_abs=diff,
+            max_scaled_error=max_scaled,
+            fields=comparisons,
         )
         traces.append(record)
         return text, new, old, record
@@ -184,7 +208,9 @@ def run(suite, out, tmp):
 
         def finish(response):
             final = flows.choose(q, [(text, dict(result=response, remaining=3))], "B1")
-            v, feedback, _ = engine.act(q, dumps(final), rec["work"], 3, backend=blocked)
+            v, feedback, _ = engine.act(
+                q, dumps(final), rec["work"], 3, backend=blocked
+            )
             require(v is not None and feedback is None, "illegal final")
             return judge.grade(q, keys[q["id"]], v), v
 
@@ -207,16 +233,24 @@ def run(suite, out, tmp):
                 samples=sum(c["cost"]["samples"] for c in calls),
                 comparisons=rec["measurements"],
                 inverse=rec["inversions"],
+                max_scaled_error=rec["max_scaled_error"],
                 **rec["max_abs"],
             )
         )
-        if suite == "demo" and q["variant"] == "process" and q["device"] not in check_seen:
+        if (
+            suite == "demo"
+            and q["variant"] == "process"
+            and q["device"] not in check_seen
+        ):
             check_seen.add(q["device"])
             _, checked, _, _ = act(q, dict(op="check", values=v, **rec["config"]))
             require(checked["meets_config"], "explicit check")
     require(len(check_seen) == (2 if suite == "demo" else 0), "check coverage")
     require(not any(hidden.iterdir()), "private home touched")
-    require({"split", "neighbor", "single", "mzi"} <= set(mechanisms), "effective models missing")
+    require(
+        {"split", "neighbor", "single", "mzi"} <= set(mechanisms),
+        "effective models missing",
+    )
     result = dict(
         suite=suite,
         source=source,
@@ -233,7 +267,17 @@ def run(suite, out, tmp):
         warm_up_seconds=warm_s,
         warm_up=warm,
         elapsed_s=time.perf_counter() - start,
-        max_abs={k: max(r[k] for r in rows) for k in ("real", "imag", "complex", "power")},
+        max_abs={
+            k: max(r[k] for r in rows) for k in ("real", "imag", "complex", "power")
+        },
+        max_scaled_error=max(r["max_scaled_error"] for r in rows),
+        field_columns=[
+            "port_index",
+            "actual_re",
+            "actual_im",
+            "reference_re",
+            "reference_im",
+        ],
         totals={
             k: sum(r[k] for r in rows)
             for k in ("probes", "old_units", "samples", "comparisons", "inverse")
@@ -252,7 +296,9 @@ def run(suite, out, tmp):
         wr = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         wr.writeheader()
         wr.writerows(rows)
-    (out / "summary.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    (out / "summary.json").write_text(
+        json.dumps(result, indent=2, allow_nan=False) + "\n"
+    )
     print(suite, result["passed"], "/", len(rows), result["totals"], result["max_abs"])
 
 

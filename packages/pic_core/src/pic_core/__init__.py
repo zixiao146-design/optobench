@@ -10,7 +10,7 @@ jax.config.update("jax_enable_x64", True)
 from .contracts import ModelSpec, SweepSpec, PortSpec, CircuitSpec, REGISTRY  # noqa: E402
 from .api import SimulationResult, simulate, from_document  # noqa: E402
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = [
     "ModelSpec",
     "SweepSpec",

@@ -1,13 +1,12 @@
 """Explicit model registry and wire validation. All dimensional parameters use SI."""
 
 from dataclasses import asdict, dataclass
-from decimal import Decimal
 import hashlib
 import json
 import math
 
 BAND = (1.52e-6, 1.58e-6)
-SCALE = {"m": "1", "um": "1e-6", "nm": "1e-9", "rad": "1"}
+SI_EXPONENT = {"m": 0, "um": -6, "nm": -9, "rad": 0}
 COMMON = ("lambda0_m", "n0", "ng0")
 GUIDE = COMMON + ("length_m", "alpha_power_per_m")
 
@@ -84,6 +83,16 @@ def scalar(x):
     return float(x)
 
 
+def to_si(value, unit):
+    """Shift the shortest round-trip decimal's exponent, then round once to binary64."""
+    x = scalar(value)
+    shift = SI_EXPONENT[unit]
+    if not shift:
+        return x
+    mantissa, _, exponent = repr(x).partition("e")
+    return float(f"{mantissa}e{int(exponent or 0) + shift}")
+
+
 def unique_names(x, allowed, label):
     check(
         isinstance(x, (list, tuple))
@@ -109,7 +118,7 @@ def normalize(m, parameters, sweep, ports, observables, mode):
         isinstance(sweep.values, (list, tuple)) and len(sweep.values) > 0,
         "expected a nonempty vector",
     )
-    values = [float(Decimal(str(scalar(x))) * Decimal(SCALE[sweep.unit])) for x in sweep.values]
+    values = [to_si(x, sweep.unit) for x in sweep.values]
     unique_names(ports, m.outputs, "port")
     unique_names(observables, ("complex", "power"), "observable")
     full = isinstance(m, CircuitSpec)

@@ -46,7 +46,9 @@ def main():
         result.diagnostics.append(str(exc))
     save(args.out, result.to_dict())
     print(result.execution, result.model_scope, *result.diagnostics)
-    return {"COMPLETED": 0, "INPUT_ERROR": 2, "BACKEND_ERROR": 3}[result.execution]
+    return {"COMPLETED": 0, "INPUT_ERROR": 2, "BACKEND_ERROR": 3, "NUMERICAL_RISK": 4}[
+        result.execution
+    ]
 
 
 if __name__ == "__main__":

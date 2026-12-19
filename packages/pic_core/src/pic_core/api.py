@@ -9,6 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from . import physics
+from .accuracy import ring_budget
 from .contracts import (
     REGISTRY,
     CircuitSpec,
@@ -143,6 +144,17 @@ def simulate(model_or_circuit, parameters, sweep, requested_ports, observables, 
                 model=m.name, version=m.version, model_sha256=digest(asdict(m))
             )
         norm = normalize(m, parameters, sweep, requested_ports, observables, mode)
+    except (Invalid, ArithmeticError, ValueError, TypeError, KeyError) as exc:
+        if isinstance(exc, Invalid) and exc.domain:
+            result.model_scope = "OUT_OF_DOMAIN"
+            result.scope_basis = str(exc)
+        result.diagnostics.append(str(exc))
+        result.cost["elapsed_seconds"] = time.perf_counter() - start
+        return result
+
+    result.model_scope = "IN_DOMAIN"
+    result.scope_basis = "declared intervals, units, single-mode ports"
+    try:
         result.provenance.update(
             normalized=norm,
             input_sha256=digest(norm),
@@ -154,8 +166,14 @@ def simulate(model_or_circuit, parameters, sweep, requested_ports, observables, 
             from .circuit import BACKEND
 
             result.provenance["backend"] = "sax." + BACKEND
-        result.model_scope = "IN_DOMAIN"
-        result.scope_basis = "declared intervals, units, single-mode ports"
+        if m.name in ("ring", "ring_phase"):
+            budget = ring_budget(norm)
+            result.numerical_checks["field_accuracy"] = budget
+            if budget["status"] != "PASS":
+                result.execution = "NUMERICAL_RISK"
+                result.diagnostics.append("ring field error budget exceeded before evaluation")
+                result.cost["elapsed_seconds"] = time.perf_counter() - start
+                return result
         arr = calculate(m, norm, result.cost)
         result.numerical_checks["finite"] = "PASS"
         if "complex" in observables:
@@ -167,13 +185,6 @@ def simulate(model_or_circuit, parameters, sweep, requested_ports, observables, 
                 valid=True, unit="normalized_power", values=(np.abs(arr) ** 2).tolist()
             )
         result.execution = "COMPLETED"
-    except (Invalid, ValueError, TypeError, OverflowError, KeyError) as exc:
-        if result.model_scope == "IN_DOMAIN":
-            result.execution = "BACKEND_ERROR"
-        elif isinstance(exc, Invalid) and exc.domain:
-            result.model_scope = "OUT_OF_DOMAIN"
-            result.scope_basis = str(exc)
-        result.diagnostics.append(str(exc))
     except Exception as exc:
         result.execution = "BACKEND_ERROR"
         if isinstance(exc, FloatingPointError):

@@ -27,7 +27,9 @@ def require(condition, detail):
 
 
 def save(name, data):
-    (OUT / name).write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
+    (OUT / name).write_text(
+        json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+    )
 
 
 def table(name, rows):
@@ -65,13 +67,20 @@ def encode(z):
 
 
 def G1():
-    require(sys.flags.isolated and find_spec("optobench") is None, "need an isolated native venv")
+    require(
+        sys.flags.isolated and find_spec("optobench") is None,
+        "need an isolated native venv",
+    )
     pkg = Path(pc.__file__).resolve()
-    require(pkg.is_relative_to(Path(sys.prefix)) and "site-packages" in pkg.parts, "wheel install")
+    require(
+        pkg.is_relative_to(Path(sys.prefix)) and "site-packages" in pkg.parts,
+        "wheel install",
+    )
     require(jax.config.x64_enabled and jax.default_backend() == "cpu", "CPU x64")
     for name in ("ring", "mzi", "outside"):
         require(
-            getattr(samples, name.upper()) == json.loads((INPUT / (name + ".json")).read_text()),
+            getattr(samples, name.upper())
+            == json.loads((INPUT / (name + ".json")).read_text()),
             name,
         )
     r = pc.from_document(samples.RING)
@@ -81,7 +90,9 @@ def G1():
         and r.cost["samples"] == r.cost["wavelength_samples"] == 101,
         "cost",
     )
-    require(r.provenance["normalized"]["axes"]["outgoing"] == ["through"], "transmission")
+    require(
+        r.provenance["normalized"]["axes"]["outgoing"] == ["through"], "transmission"
+    )
     save("ring.json", r.to_dict())
     return dict(
         wheel_import=True,
@@ -100,7 +111,8 @@ def G3():
     result = pc.from_document(base)
     z = quantities(result)[:, 0, 0]
     require(
-        result.cost["jit_executable_reused"] and result.cost["execute_seconds"] is not None,
+        result.cost["jit_executable_reused"]
+        and result.cost["execute_seconds"] is not None,
         "jit hit",
     )
     p = base["parameters"]
@@ -141,11 +153,17 @@ def G3():
         ],
     )
     err = {}
-    for unit, values in [("m", w.tolist()), ("um", [i / 10000 for i in range(15450, 15551)])]:
+    for unit, values in [
+        ("m", w.tolist()),
+        ("um", [i / 10000 for i in range(15450, 15551)]),
+    ]:
         doc = dict(base, sweep=dict(kind="wavelength", unit=unit, values=values))
         r = pc.from_document(doc)
         err[unit] = compare(z, quantities(r)[:, 0, 0])
-        require(r.provenance["input_sha256"] == result.provenance["input_sha256"], "SI identity")
+        require(
+            r.provenance["input_sha256"] == result.provenance["input_sha256"],
+            "SI identity",
+        )
     params = dict(p)
     del params["K"]
     explicit = compare(measure(dict(base, parameters=dict(params, t=t)))[:, 0, 0], z)
@@ -166,7 +184,8 @@ def G3():
     b_slope = derivative(physics.beta)
     target = -2 * math.pi * ng / l0**2
     require(
-        math.isclose(ng_calc, ng, rel_tol=1e-8) and math.isclose(b_slope, target, rel_tol=1e-8),
+        math.isclose(ng_calc, ng, rel_tol=1e-8)
+        and math.isclose(b_slope, target, rel_tol=1e-8),
         "slope",
     )
     unitary = measure(dict(base, parameters=dict(p, alpha_power_per_m=0.0)))
@@ -234,7 +253,10 @@ def G4():
         s = quantities(r)
         require(s.shape == (5, 4, 4), "full S")
         prov = r.provenance["normalized"]
-        require(prov["axes"]["incident"] == prov["axes"]["outgoing"] == list(circuit.PORTS), "axes")
+        require(
+            prov["axes"]["incident"] == prov["axes"]["outgoing"] == list(circuit.PORTS),
+            "axes",
+        )
         save("mzi.json" if kind == "lossy" else "lossless.json", r.to_dict())
         save("netlist.json", prov["netlist"])
         wl = np.asarray(prov["sweep"]["values"])
@@ -244,7 +266,9 @@ def G4():
         B = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
         refs = []
         for b in beta:
-            trans = B @ np.diag([u * np.exp(-1j * b * l1), v * np.exp(-1j * b * l2)]) @ B
+            trans = (
+                B @ np.diag([u * np.exp(-1j * b * l1), v * np.exp(-1j * b * l2)]) @ B
+            )
             zero = np.zeros((2, 2))
             refs.append(np.block([[zero, trans.T], [trans, zero]]))
         ref = np.array(refs)
@@ -264,7 +288,9 @@ def G4():
             ["out0", "out1"],
             ["complex", "power"],
         )
-        mapped = compare(s[:, 2:, 0] * np.exp(1j * beta[:, None] * l1), quantities(old)[:, :, 0])
+        mapped = compare(
+            s[:, 2:, 0] * np.exp(1j * beta[:, None] * l1), quantities(old)[:, :, 0]
+        )
         for k, w in enumerate(spec["sweep"]["values"]):
             for i, dst in enumerate(circuit.PORTS):
                 for j, src in enumerate(circuit.PORTS):
@@ -294,7 +320,9 @@ def G4():
             complex_elements=int(s.size),
         )
     table("scattering.csv", points)
-    return dict(**report, asymmetric_fixture=True, backend=circuit.BACKEND, sax=sax.__version__)
+    return dict(
+        **report, asymmetric_fixture=True, backend=circuit.BACKEND, sax=sax.__version__
+    )
 
 
 def G5():
@@ -328,7 +356,9 @@ def G5():
     require(
         abs(
             float(value)
-            - json.loads((OUT / "mzi.json").read_text())["quantities"]["power"]["values"][2][2][0]
+            - json.loads((OUT / "mzi.json").read_text())["quantities"]["power"][
+                "values"
+            ][2][2][0]
         )
         < 1e-10,
         "target mismatch",
@@ -381,11 +411,18 @@ def G5():
 def G6():
     import pic_core.api as api
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import regression
+
+    targeted = regression.produce(OUT)
+    records = json.loads((OUT / "targeted.json").read_text())
+
     q = deepcopy(samples.RING)
     p = q["parameters"]
     doc = pc.from_document(q)
     require(
-        doc.to_dict() == json.loads(json.dumps(doc.to_dict(), allow_nan=False)), "JSON round trip"
+        doc.to_dict() == json.loads(json.dumps(doc.to_dict(), allow_nan=False)),
+        "JSON round trip",
     )
     ports = deepcopy(samples.MZI)
     ports["requested_ports"].reverse()
@@ -397,10 +434,13 @@ def G6():
     standard = pc.from_document(samples.MZI)
     compare(quantities(reverse), quantities(standard)[:, ::-1, ::-1], 0.0)
     require(
-        reverse.provenance["input_sha256"] != standard.provenance["input_sha256"], "port identity"
+        reverse.provenance["input_sha256"] != standard.provenance["input_sha256"],
+        "port identity",
     )
     changed = pc.from_document(dict(q, parameters=dict(p, ng0=4.0)))
-    rev = pc.from_document(dict(q, sweep=dict(q["sweep"], values=q["sweep"]["values"][::-1])))
+    rev = pc.from_document(
+        dict(q, sweep=dict(q["sweep"], values=q["sweep"]["values"][::-1]))
+    )
     compare(quantities(rev), quantities(doc)[::-1], 0.0)
     grid = pc.from_document(dict(q, sweep=dict(q["sweep"], values=[1550.0])))
     hashes = [x.provenance["input_sha256"] for x in (doc, changed, rev, grid)]
@@ -408,13 +448,22 @@ def G6():
     failures = []
 
     def reject(name, r, status="INPUT_ERROR", scope="NOT_CHECKED"):
-        require(r.execution == status and r.model_scope == scope and not r.quantities, (name, r))
+        require(
+            r.execution == status and r.model_scope == scope and not r.quantities,
+            (name, r),
+        )
         require(r.physical_validation == "NOT_VALIDATED" and r.diagnostics, name)
         if status == "INPUT_ERROR":
             require(r.cost["backend_evaluations"] == 0, "bad input sent to backend")
         json.dumps(r.to_dict(), allow_nan=False)
         failures.append(
-            dict(case=name, execution=r.execution, scope=r.model_scope, reason=r.diagnostics[0])
+            dict(
+                case=name,
+                execution=r.execution,
+                scope=r.model_scope,
+                reason=r.diagnostics[0],
+                result=r.to_dict(),
+            )
         )
 
     outside = pc.from_document(samples.OUTSIDE)
@@ -449,22 +498,37 @@ def G6():
         pc.from_document(dict(q, parameters=dict(p, alpha_power_per_m=-1.0))),
         scope="OUT_OF_DOMAIN",
     )
-    reject("K>1", pc.from_document(dict(q, parameters=dict(p, K=1.1))), scope="OUT_OF_DOMAIN")
+    reject(
+        "K>1",
+        pc.from_document(dict(q, parameters=dict(p, K=1.1))),
+        scope="OUT_OF_DOMAIN",
+    )
     unsupported = pc.from_document(dict(q, version="2.0.0"))
     require(
-        unsupported.provenance["model_sha256"] != doc.provenance["model_sha256"], "version identity"
+        unsupported.provenance["model_sha256"] != doc.provenance["model_sha256"],
+        "version identity",
     )
     reject("unsupported_version", unsupported)
-    with patch.object(api, "calculate", side_effect=RuntimeError("injected test fault")):
+    with patch.object(
+        api, "calculate", side_effect=RuntimeError("injected test fault")
+    ):
         reject("injected_backend", pc.from_document(q), "BACKEND_ERROR", "IN_DOMAIN")
+    below = records["contexts"][1]["readings"][-1]["result"]
+    reject("decimal_below", pc.SimulationResult(**below), scope="OUT_OF_DOMAIN")
+    for name in sorted(regression.RISK):
+        raw = records["precision"][name]["result"]
+        reject(name, pc.SimulationResult(**raw), "NUMERICAL_RISK", "IN_DOMAIN")
     require("optobench" not in sys.modules, "benchmark imported")
     require(
-        all(x.physical_validation == "NOT_VALIDATED" for x in (doc, grid, rev, standard)),
+        all(
+            x.physical_validation == "NOT_VALIDATED" for x in (doc, grid, rev, standard)
+        ),
         "evidence",
     )
     save("rejections.json", failures)
     return dict(
         rejected=len(failures),
+        targeted=targeted,
         json_round_trip=True,
         port_permutation=True,
         models=[doc.provenance["model_sha256"], unsupported.provenance["model_sha256"]],
