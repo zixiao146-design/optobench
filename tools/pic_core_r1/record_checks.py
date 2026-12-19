@@ -36,9 +36,11 @@ def digest(value):
 
 
 def comparisons(trace):
-    """Recompute the mixed tolerance at each reference, including additional checks."""
+    """Check point tolerances strictly; allow bounded rounding in derived summaries."""
     maxima = dict(real=0.0, imag=0.0, complex=0.0, power=0.0)
-    scaled = 0.0
+    roundoff = dict.fromkeys(maxima, 0.0)
+    scaled = scaled_roundoff = 0.0
+    eps = math.ulp(1.0)
     fields = trace["fields"]
     require(len(fields) == trace["measurements"] > 0, "V1 字段数量")
     width = len(trace["calls"][0]["ports"])
@@ -55,12 +57,44 @@ def comparisons(trace):
         ]:
             delta = abs(left - right)
             maxima[key] = max(maxima[key], delta)
-            ratio = delta / (1e-12 + 1e-10 * abs(right))
+            denominator = 1e-12 + 1e-10 * abs(right)
+            ratio = delta / denominator
+            # This is the physical acceptance test. Its threshold is unchanged.
             require(0 <= ratio <= 1, f"V1 {key} 超过逐点混合容差")
             scaled = max(scaled, ratio)
-    require(maxima == trace["max_abs"], "V1 最大绝对差与逐点场不一致")
+            # Summaries of |z|^2 differences suffer cancellation: use the
+            # underlying power scale, not the ulp of the tiny final difference.
+            if key == "power":
+                delta_roundoff = 8 * eps * (abs(left) + abs(right))
+                ref_roundoff = 8 * eps * abs(right)
+            elif key == "complex":
+                delta_roundoff = 8 * eps * delta
+                ref_roundoff = 8 * eps * abs(right)
+            else:
+                delta_roundoff = ref_roundoff = 0.0
+            roundoff[key] = max(roundoff[key], delta_roundoff)
+            denominator_roundoff = 1e-10 * ref_roundoff
+            require(denominator > denominator_roundoff, "V1 摘要舍入预算")
+            ratio_roundoff = (
+                (delta_roundoff + ratio * denominator_roundoff)
+                / (denominator - denominator_roundoff)
+                + 8 * eps * ratio
+            )
+            scaled_roundoff = max(scaled_roundoff, ratio_roundoff)
+    saved = trace["max_abs"]
+    require(set(saved) == set(maxima), "V1 最大绝对差字段")
+    for key, value in maxima.items():
+        require(
+            math.isfinite(saved[key])
+            and saved[key] >= 0
+            and abs(saved[key] - value) <= roundoff[key],
+            "V1 最大绝对差与逐点场不一致: " + key,
+        )
+    saved_scaled = trace["max_scaled_error"]
     require(
-        0 <= trace["max_scaled_error"] <= 1 and trace["max_scaled_error"] == scaled,
+        math.isfinite(saved_scaled)
+        and 0 <= saved_scaled <= 1
+        and abs(saved_scaled - scaled) <= scaled_roundoff,
         "V1 最大归一化误差不符或超限",
     )
     return scaled

@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from frozen import ROOT, sha, require, run as check_frozen  # noqa: E402
 
 
-EVIDENCE = ROOT / "artifacts/pic_core_r1_1"
+EVIDENCE = ROOT / "artifacts/pic_core_r1_records"
+WHEEL_DIR = ROOT / "artifacts/pic_core_r1_1/wheels"
 PACKAGE = ROOT / "packages/pic_core"
 ADAPTER = ROOT / "integrations/pic_core_v11/verify_public.py"
 VALIDATE = PACKAGE / "tests/validate_native.py"
@@ -78,7 +79,7 @@ def check_install(processes):
     for r in packages:
         require(metadata.version(r["name"]) == r["version"], r["name"])
     (wheel,) = [x for x in packages if x["name"] == "pic-core"]
-    file = EVIDENCE / "wheels" / wheel["wheel"]
+    file = WHEEL_DIR / wheel["wheel"]
     require(sha(file) == wheel["sha256"], "wheel digest")
     with zipfile.ZipFile(file) as z:
         source_files = sorted((PACKAGE / "src/pic_core").glob("*.py"))
@@ -367,7 +368,7 @@ def inputs():
         (PACKAGE / "tests", "*.json"),
         (ADAPTER.parent, "*.py"),
         (EXAMPLES, "*.json"),
-        (EVIDENCE / "wheels", "*.whl"),
+        (WHEEL_DIR, "*.whl"),
     ]:
         files.extend(directory.glob(pattern))
     files.extend(
@@ -376,6 +377,7 @@ def inputs():
             "verify_r1",
             "record_checks",
             "probe_records",
+            "probe_portability",
             "check_bundle",
             "frozen",
         ]

@@ -15,6 +15,8 @@ LEGACY = "OptoBench-v1.1-82dbbf718.zip"
 ZIP_SHA = "3746d8a35b66638c7e558e491ad289459b6caebf22a54840e1f4855258022fbb"
 ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = (
+    "artifacts/pic_core_r1_records/",
+    "docs/pic_core_r1_records/",
     "packages/pic_core/",
     "tools/pic_core_r1/",
     "docs/pic_core_r1/",
@@ -65,6 +67,19 @@ def snapshot(target):
 
 
 def git_check():
+    records_base = "89fd9ac29218c3a22c040cf85556f5c3cf1d98fe"
+    git("merge-base", "--is-ancestor", records_base, "HEAD")
+    git(
+        "diff",
+        "--exit-code",
+        records_base,
+        "--",
+        "artifacts/pic_core_r1_1",
+        "docs/pic_core_r1_1",
+        "packages/pic_core",
+        "integrations/pic_core_v11",
+        "examples/pic_core_r1",
+    )
     previous = "a83b173399017b496086233bc78d9a95b4dfec70"
     git("merge-base", "--is-ancestor", previous, "HEAD")
     git(
@@ -87,6 +102,7 @@ def git_check():
     return {
         "git_base": BASE,
         "revision_base": previous,
+        "records_base": records_base,
         "unchanged_tracked": len(
             git("ls-tree", "-r", "--name-only", BASE).splitlines()
         ),

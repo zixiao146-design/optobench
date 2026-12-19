@@ -1,0 +1,20 @@
+{
+  "mac_commit": "89fd9ac29218c3a22c040cf85556f5c3cf1d98fe",
+  "mac_manifest": "d4712578254e48478e7f878dc06af915f777707aafb4292c46450c741519e062",
+  "audit_zip": "OptoBench_PIC_Core_R1_rev1_独立复核证据_20261219.zip",
+  "audit_zip_sha256": "6cd105980f972dafd6d8819646d996b56f3253b7393107ee66bcd39035c1ad70",
+  "candidate": "3fd8e42204bf78d9dbc5a78d95c086fa0765d522a079b7123ccfe35e7f2b4a9d",
+  "patch": "99f51cdee341482b6435e0db578fceddd49db945372b12673f3cf3c71707b115",
+  "audit_validation": "ecd4f9e9f3b5fb4396c8cbefda4b0ebb8338a785daa180088e76cc01b3371525",
+  "original_failed_receipt": "4d63a9f5dec9cb8395623887349d57023343f3dc79490c04d4fee3b508267911",
+  "linux_source": "engineering/fresh",
+  "linux_manifest": "9f6c21d9c7b55927613e918f66eb06ac481abcb9df72441f55f942e317e200ac",
+  "linux_files": {
+    "demo/questions.csv": "7cc6475e6f748356961a3200e2c528f0f0e34fe012935d2cac0ce910e55750d8",
+    "demo/sidecar.jsonl": "8141840765a931f8d870bef9154ef056bcfb763756ba41d0a2444f430a83c655",
+    "demo/summary.json": "66da1867998b159c32e2189792c4fa6ab917fa3bbce751d25d5e82401c028d71",
+    "dev/questions.csv": "8ebf99d7cd4e3bcc60dc7f8f0a3535f48963516de660b73418e18b4f2ca541da",
+    "dev/sidecar.jsonl": "642f82e6ad16df31f15ad7fc7892df55ca56ccb989ae7621ba5273f40298681f",
+    "dev/summary.json": "a687dd677046e4e618dd487d3f5ac5c4c4d72402f9cb0e6cfb2a6889c42a6791"
+  }
+}
