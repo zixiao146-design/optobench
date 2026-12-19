@@ -44,7 +44,7 @@ python -m optobench.v11 run --suite dev --device mzi --task predict --limit 1 --
 python -m optobench.v11 verify --run results/v11-model
 ```
 
-可用本机完整标签或 qwen、gemma、llama。直接作答用 `--track direct`。同一目录按原配置恢复，未知发送不补发。模型 CLI 体验共用本地检查阶段的 12 次额度，所有发送都有持久账本。正式排程已完成。score、report、verify 不重新请求模型。
+单题显示的是物理通过数。本轮开发抽查得到 0/1，命令运行及重放成功，详情见[失败轨迹](docs/v1.1/report.md)。可用本机完整标签或 qwen、gemma、llama。直接作答用 `--track direct`。同一目录按原配置恢复，未知发送不补发。模型 CLI 体验共用本地检查阶段的 12 次额度，所有发送都有持久账本。正式排程已完成。score、report、verify 不重新请求模型。
 
 **3　公开复核**　只用 Python 标准库。复算匿名母组统计、同题边际、区间与资源账。
 

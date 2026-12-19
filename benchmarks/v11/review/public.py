@@ -1,5 +1,6 @@
 """Public verification needs no private key, model service or inference journal."""
 
+import csv
 from collections import Counter
 from pathlib import Path
 from optobench.v1.common import digest, read, require, hash_bytes, lines
@@ -72,6 +73,18 @@ def verify_hist(root, data, matched):
     require(metrics.cluster(h, matched) == data[file], "bootstrap differs")
 
 
+def verify_csv(rows, file):
+    """JSON objects are stored with sorted keys. Restore the declared CSV column order."""
+    content = file.read_bytes().decode("utf-8")
+    fields = next(csv.reader(content.splitlines()), [])
+    require(
+        len(fields) == len(set(fields)) and rows and all(set(r) == set(fields) for r in rows),
+        f"CSV keys {file.name}",
+    )
+    ordered = [{k: r[k] for k in fields} for r in rows]
+    require(csv_text(ordered) == content, f"CSV disagrees with JSON {file.name}")
+
+
 def public(root=HERE / "results"):
     plan = read(HERE / "freeze.json")
     require(digest(plan) == PLAN and plan["sources"] == sources(), "freeze mismatch")
@@ -85,6 +98,11 @@ def public(root=HERE / "results"):
         "dev audit",
     )
     require(len(set(read(HERE / "test-index.json"))) == 384, "test commitments")
+    require(
+        hash_bytes((HERE / "trace-counts.csv").read_bytes())
+        == "d76c22c70caadf389566667136839d6f17dfe4a07abda09a4b49d67e190d0b06",
+        "trace supplement",
+    )
     proof = read(root / "verification.json")
     require(
         hash_bytes((root / "verification.json").read_bytes())
@@ -102,10 +120,7 @@ def public(root=HERE / "results"):
     )
     data = read(root / "summary.json")
     for name, rows in data.items():
-        require(
-            csv_text(rows) == (root / (name + ".csv")).read_text(),
-            "CSV disagrees with JSON " + name,
-        )
+        verify_csv(rows, root / (name + ".csv"))
     require(
         len(data["cells"]) == 54 and len(data["overall"]) == 9 and len(data["variants"]) == 108,
         "tables",

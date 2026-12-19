@@ -1,0 +1,1665 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OptoBench 1.1 · 求解器</title><style>
+body{margin:0;background:#f1f5f7;color:#102e40;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(14px,4vw,48px)}
+header{color:#dff7fa;background:#103148;padding:28px 32px;border-radius:14px}
+h1{font-size:clamp(22px,3vw,36px);margin:8px 0}h2{margin-top:34px}
+small{letter-spacing:.09em}section,details{background:#fff;margin:14px 0;border-radius:12px;padding:18px;overflow:auto}
+table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;text-align:right;border-bottom:1px solid #dfebef}
+td:first-child,th:first-child{text-align:left}th{background:#eff5f6}tr:hover{background:#eefaf7}
+.meter{position:relative;display:block;min-width:120px;background:#edf1f5;border-radius:5px}
+.meter b{display:block;background:#8bd6c4;height:24px;border-radius:5px}
+.meter span{position:absolute;inset:0 6px;color:#0c293b;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6fa;padding:14px}
+summary{cursor:pointer;font-weight:600}a{color:#086959}
+@media print{main{padding:0}table{font-size:9px}td,th{padding:3px}section{break-inside:avoid}}
+header{background:#113347} h2{margin:28px 0 10px} h1{line-height:1.3}p{max-width:90ch}section{padding:12px}
+    td,th{font-size:14px}th{text-align:center}.map td{text-align:center}.map th:first-child,.map td:first-child{text-align:left}
+    .map td strong{font-size:18px;display:block}.map td span{font-size:13px}small{letter-spacing:.04em}
+    details{padding:14px 18px}.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}.path div{min-width:0}
+    pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}.notice{background:#fdf3df;padding:12px}.map .ref{border-top:2px solid #95abb5}
+    </style></head><body><main><header><small>OPTOBENCH 1.1　／　集成光子学　／　参数化模拟</small><h1>可靠使用光学求解器</h1><p>微环与马赫–曾德尔干涉仪 · 每格显示成功数和题面数。配对诊断的两次读数共享一个母组。所有错误均保留。</p></header><h2>工具赛道</h2><section><table class="map"><thead><tr><th>参评者</th><th>微环 · 预测</th><th>微环 · 诊断</th><th>微环 · 设计</th><th>MZI · 预测</th><th>MZI · 诊断</th><th>MZI · 设计</th><th>通过</th><th>合法终答</th></tr></thead><tbody><tr><td>B1 确定性</td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td><strong>100.0%</strong>384/384</td><td>384/384</td></tr><tr><td>Qwen</td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4553)"><strong>96.9%</strong><span>62/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4039)"><strong>85.9%</strong><span>55/64</span></td><td><strong>97.1%</strong>373/384</td><td>384/384</td></tr><tr><td>Gemma 3</td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.0147)"><strong>3.1%</strong><span>2/64</span></td><td style="background:rgba(31,172,146,0.3525)"><strong>75.0%</strong><span>48/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.0955)"><strong>20.3%</strong><span>13/64</span></td><td style="background:rgba(31,172,146,0.3966)"><strong>84.4%</strong><span>54/64</span></td><td><strong>63.8%</strong>245/384</td><td>283/384</td></tr><tr><td>B0 默认</td><td style="background:rgba(31,172,146,0.1175)"><strong>25.0%</strong><span>16/64</span></td><td style="background:rgba(31,172,146,0.2350)"><strong>50.0%</strong><span>32/64</span></td><td style="background:rgba(31,172,146,0.3525)"><strong>75.0%</strong><span>48/64</span></td><td style="background:rgba(31,172,146,0.0587)"><strong>12.5%</strong><span>8/64</span></td><td style="background:rgba(31,172,146,0.2350)"><strong>50.0%</strong><span>32/64</span></td><td style="background:rgba(31,172,146,0.2056)"><strong>43.8%</strong><span>28/64</span></td><td><strong>42.7%</strong>164/384</td><td>384/384</td></tr><tr><td>Llama 3.2</td><td style="background:rgba(31,172,146,0.3378)"><strong>71.9%</strong><span>46/64</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/64</span></td><td style="background:rgba(31,172,146,0.2423)"><strong>51.6%</strong><span>33/64</span></td><td style="background:rgba(31,172,146,0.2350)"><strong>50.0%</strong><span>32/64</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/64</span></td><td style="background:rgba(31,172,146,0.3378)"><strong>71.9%</strong><span>46/64</span></td><td><strong>40.9%</strong>157/384</td><td>257/384</td></tr><tr class="ref"><td>G 裁判参考</td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td style="background:rgba(31,172,146,0.4700)"><strong>100.0%</strong><span>64/64</span></td><td><strong>100.0%</strong>384/384</td><td>384/384</td></tr></tbody></table></section><h2>直接赛道</h2><p>直接对照仅用预定的 48 题。请用下方同题表比较两种作答方式。</p><section><table class="map"><thead><tr><th>参评者</th><th>微环 · 预测</th><th>微环 · 诊断</th><th>微环 · 设计</th><th>MZI · 预测</th><th>MZI · 诊断</th><th>MZI · 设计</th><th>通过</th><th>合法终答</th></tr></thead><tbody><tr><td>Llama 3.2</td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0587)"><strong>12.5%</strong><span>1/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td><strong>2.1%</strong>1/48</td><td>42/48</td></tr><tr><td>Gemma 3</td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td><strong>0.0%</strong>0/48</td><td>38/48</td></tr><tr><td>Qwen</td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td style="background:rgba(31,172,146,0.0000)"><strong>0.0%</strong><span>0/8</span></td><td><strong>0.0%</strong>0/48</td><td>48/48</td></tr></tbody></table></section><h2>限定 48 题的同题比较</h2><section><table><tr><th>模型</th><th>同对</th><th>仅工具</th><th>仅直接</th><th>同错</th><th>净变化</th></tr><tr><td>Qwen</td><td>0</td><td>46</td><td>0</td><td>2</td><td>+95.8%</td></tr><tr><td>Gemma 3</td><td>0</td><td>32</td><td>0</td><td>16</td><td>+66.7%</td></tr><tr><td>Llama 3.2</td><td>0</td><td>21</td><td>1</td><td>26</td><td>+41.7%</td></tr></table></section><p>B0 使用固定默认值，B1 按题配置相同工具。G 可以读取设计见证，单列校验。详细区间见 intervals.csv 和 matched-intervals.csv。</p><h2>执行记录</h2><p>配置偏离和取得合格建议后仍答错的标记可以重叠。求值以候选和坐标为单位。推理时间含本机服务等待。</p><section><table><tr><th>参评者</th><th>赛道</th><th>合法调用 / 动作</th><th>配置偏离</th><th>工具执行错误</th><th>有合格建议仍答错</th><th>请求</th><th>输入 / 输出 token</th><th>求值 / 解析</th><th>推理秒</th><th>失败计数</th></tr><tr><td>Gemma 3</td><td>直接</td><td>—</td><td>0</td><td>0</td><td>0</td><td>48</td><td>16682 / 2029</td><td>0 / 0</td><td>32.68</td><td>{&quot;anchor&quot;:8,&quot;bounds&quot;:8,&quot;invalid_final&quot;:10,&quot;prediction&quot;:16,&quot;set_mismatch&quot;:6}</td></tr><tr><td>Llama 3.2</td><td>直接</td><td>—</td><td>0</td><td>0</td><td>0</td><td>48</td><td>13986 / 1882</td><td>0 / 0</td><td>18.72</td><td>{&quot;anchor&quot;:5,&quot;bounds&quot;:11,&quot;invalid_final&quot;:6,&quot;prediction&quot;:16,&quot;set_mismatch&quot;:9}</td></tr><tr><td>Qwen</td><td>直接</td><td>—</td><td>0</td><td>0</td><td>0</td><td>48</td><td>17144 / 1254</td><td>0 / 0</td><td>41.99</td><td>{&quot;anchor&quot;:16,&quot;prediction&quot;:16,&quot;set_mismatch&quot;:16}</td></tr><tr><td>B0 默认</td><td>工具</td><td>384/480</td><td>184</td><td>0</td><td>64</td><td>0</td><td>0 / 0</td><td>2384 / 128</td><td>0.00</td><td>{&quot;anchor&quot;:26,&quot;bounds&quot;:26,&quot;prediction&quot;:104,&quot;set_mismatch&quot;:64}</td></tr><tr><td>B1 确定性</td><td>工具</td><td>384/384</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0 / 0</td><td>2576 / 128</td><td>0.00</td><td>{}</td></tr><tr><td>G 裁判参考</td><td>工具</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0 / 0</td><td>0 / 0</td><td>0.00</td><td>{}</td></tr><tr><td>Gemma 3</td><td>工具</td><td>609/826</td><td>64</td><td>0</td><td>12</td><td>1210</td><td>700081 / 40681</td><td>3632 / 128</td><td>635.23</td><td>{&quot;bounds&quot;:26,&quot;invalid_final&quot;:101,&quot;set_mismatch&quot;:12}</td></tr><tr><td>Llama 3.2</td><td>工具</td><td>1017/1218</td><td>157</td><td>0</td><td>49</td><td>1602</td><td>825786 / 43242</td><td>6088 / 125</td><td>433.73</td><td>{&quot;anchor&quot;:2,&quot;bounds&quot;:47,&quot;invalid_final&quot;:127,&quot;prediction&quot;:50,&quot;set_mismatch&quot;:1}</td></tr><tr><td>Qwen</td><td>工具</td><td>569/569</td><td>56</td><td>0</td><td>0</td><td>953</td><td>541976 / 34904</td><td>3361 / 162</td><td>914.83</td><td>{&quot;anchor&quot;:5,&quot;bounds&quot;:6}</td></tr></table></section><h2>题面、调用、返回、终答和裁判</h2><p>以下仅为公开展示题的 B1 实际轨迹，和正式榜单分开。诊断配对的读数不同。</p><details><summary>MZI · 设计 · match　0401c42a912ac6ca573d　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.45,
+      1.0
+    ],
+    [
+      0.45,
+      1.0
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;0401c42a912ac6ca573d&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -3.141592653589793,
+    3.141592653589793
+  ],
+  &quot;target&quot;: [
+    0.1292386692,
+    0.0654647573,
+    0.4124651519,
+    0.4762390637
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;match&quot;,
+  &quot;x&quot;: [
+    0.0,
+    1.5707963267948966,
+    3.141592653589793,
+    -1.5707963267948966
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;nominal\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;field_rmse&quot;: null,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.8675430601243322,
+    0.575131881336889,
+    2.1744365328452577
+  ],
+  &quot;power_rmse&quot;: 2.49999708435298e-11,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission,transmission,rad&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.8675430601243322,
+  0.575131881336889,
+  2.1744365328452577
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 2.499999166021729e-11,
+  &quot;held&quot;: 2.109998161950173e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>MZI · 设计 · match　8c6364c67c25bea32a9a　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.45,
+      1.0
+    ],
+    [
+      0.45,
+      1.0
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;8c6364c67c25bea32a9a&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 1,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -3.141592653589793,
+    3.141592653589793
+  ],
+  &quot;target&quot;: [
+    0.25786135,
+    0.5764094168,
+    0.3310790367,
+    0.0125309699
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;match&quot;,
+  &quot;x&quot;: [
+    0.0,
+    1.5707963267948966,
+    3.141592653589793,
+    -1.5707963267948966
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:1,\&quot;profile\&quot;:\&quot;nominal\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;field_rmse&quot;: null,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.8615908037839595,
+    0.6599561047788789,
+    1.4416721980297427
+  ],
+  &quot;power_rmse&quot;: 6.49305861584907e-17,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission,transmission,rad&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.8615908037839595,
+  0.6599561047788789,
+  1.4416721980297427
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 9.196079859624825e-17,
+  &quot;held&quot;: 4.0344662990422874e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>MZI · 设计 · process　2b346518562e361e0b90　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.75,
+      1.0
+    ],
+    [
+      0.45,
+      0.75
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;2b346518562e361e0b90&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 1,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -3.141592653589793,
+    3.141592653589793
+  ],
+  &quot;secondary&quot;: {
+    &quot;port&quot;: 0,
+    &quot;target&quot;: [
+      0.7568079493,
+      0.0447921568,
+      0.4137958946,
+      0.2982198978
+    ],
+    &quot;x&quot;: [
+      0.0,
+      1.5707963267948966
+    ]
+  },
+  &quot;target&quot;: [
+    0.027724282,
+    0.3423267415,
+    0.5747646094,
+    0.2601621499
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;process&quot;,
+  &quot;x&quot;: [
+    0.0,
+    1.5707963267948966,
+    3.141592653589793,
+    -1.5707963267948966
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:1,\&quot;profile\&quot;:\&quot;process\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;field_rmse&quot;: 3.603536686507037e-11,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.9171761028826311,
+    0.6031299852444987,
+    0.1490839935106633
+  ],
+  &quot;power_rmse&quot;: 4.0608835428777945e-17,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission,transmission,rad&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.9171761028826311,
+  0.6031299852444987,
+  0.1490839935106633
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 3.603536686507037e-11,
+  &quot;held&quot;: 2.2812495421868545e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>MZI · 设计 · process　ffe2792c8c88254d1f43　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.45,
+      0.75
+    ],
+    [
+      0.75,
+      1.0
+    ],
+    [
+      -3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;ffe2792c8c88254d1f43&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -3.141592653589793,
+    3.141592653589793
+  ],
+  &quot;secondary&quot;: {
+    &quot;port&quot;: 1,
+    &quot;target&quot;: [
+      -0.1,
+      0.0,
+      0.325,
+      -0.425
+    ],
+    &quot;x&quot;: [
+      0.0,
+      1.5707963267948966
+    ]
+  },
+  &quot;target&quot;: [
+    0.5625,
+    0.28625,
+    0.01,
+    0.28625
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;process&quot;,
+  &quot;x&quot;: [
+    0.0,
+    1.5707963267948966,
+    3.141592653589793,
+    -1.5707963267948966
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;process\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;field_rmse&quot;: 5.721958498152797e-17,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.6499999999999999,
+    0.8500000000000001,
+    0.0
+  ],
+  &quot;power_rmse&quot;: 8.673617379884035e-18,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission,transmission,rad&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.6499999999999999,
+  0.8500000000000001,
+  0.0
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 5.721958498152797e-17,
+  &quot;held&quot;: 6.128265163612872e-17,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>MZI · 诊断 · imbalance　16d92e32665d8139ffd2　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;mzi&quot;,
+      [
+        0.6402376039,
+        0.8167650494,
+        1.9231939688
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.8167650494,
+        0.6402376039,
+        1.9231939688
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.45,
+        0.48,
+        1.9231939688
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;16d92e32665d8139ffd2&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.0709488973,
+    0.1455011027
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;imbalance&quot;,
+  &quot;x&quot;: [
+    0.0,
+    3.141592653589793
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    3
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    53.49863820540234,
+    53.49863820540234,
+    2.499212642392834e-09
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0,
+  0,
+  1
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;unique&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 诊断 · imbalance　a1814c7c389ad9b45c34　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;mzi&quot;,
+      [
+        0.6402376039,
+        0.8167650494,
+        1.9231939688
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.8167650494,
+        0.6402376039,
+        1.9231939688
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.45,
+        0.48,
+        1.9231939688
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;a1814c7c389ad9b45c34&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.1790090122,
+    0.3594956555
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;imbalance&quot;,
+  &quot;x&quot;: [
+    0.0,
+    3.141592653589793
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    1,
+    2
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    9.277655033113064e-09,
+    9.277655033113064e-09,
+    53.498638197500796
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  1,
+  1,
+  0
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;equivalent&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 诊断 · phase　62b2da26ef3215e06a60　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        1.0471975511965976
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        -1.0471975511965976
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        3.141592653589793
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;62b2da26ef3215e06a60&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.4825,
+    0.1675
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;phase&quot;,
+  &quot;x&quot;: [
+    0.0,
+    3.141592653589793
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    1,
+    2
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    4.163336342344337e-14,
+    2.0816681711721685e-14,
+    118.12500000000003
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  1,
+  1,
+  0
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;equivalent&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 诊断 · phase　8960c0827c480205c362　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        1.0471975511965976
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        -1.0471975511965976
+      ]
+    ],
+    [
+      &quot;mzi&quot;,
+      [
+        0.7,
+        0.9,
+        3.141592653589793
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;id&quot;: &quot;8960c0827c480205c362&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.01,
+    0.64
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;phase&quot;,
+  &quot;x&quot;: [
+    0.0,
+    3.141592653589793
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    3
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    118.12500000000003,
+    118.12500000000001,
+    2.7755575615628914e-14
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0,
+  0,
+  1
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;unique&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 预测 · field　514d03c5830538992f0d　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793
+    ],
+    &quot;offset&quot;: [
+      -2.116842,
+      1.498528
+    ]
+  },
+  &quot;id&quot;: &quot;514d03c5830538992f0d&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.5594816289,
+    0.9242303991,
+    2.1499395713
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;field&quot;,
+    &quot;grid&quot;: &quot;offset&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;field&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;field\&quot;,\&quot;grid\&quot;:\&quot;offset\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 4,
+  &quot;response&quot;: [
+    0.7416029252362644,
+    0.015292098456157435,
+    -0.12427071753485719,
+    -0.22433265406174177
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_field&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.7416029252362644,
+  0.015292098456157435,
+  -0.12427071753485719,
+  -0.22433265406174177
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 0.0,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 预测 · field　d18c93eb797e785f6980　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793
+    ],
+    &quot;offset&quot;: [
+      0.0,
+      1.5707963267948966
+    ]
+  },
+  &quot;id&quot;: &quot;d18c93eb797e785f6980&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.8,
+    0.6,
+    0.0
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;field&quot;,
+    &quot;grid&quot;: &quot;offset&quot;,
+    &quot;port&quot;: 1
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;field&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;field\&quot;,\&quot;grid\&quot;:\&quot;offset\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:1}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 4,
+  &quot;response&quot;: [
+    0.10000000000000003,
+    0.0,
+    0.4,
+    -0.3
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_field&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.10000000000000003,
+  0.0,
+  0.4,
+  -0.3
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 0.0,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 预测 · ports　1d23f61bb86b77f25357　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793
+    ],
+    &quot;offset&quot;: [
+      -2.2584378,
+      2.1592902
+    ]
+  },
+  &quot;id&quot;: &quot;1d23f61bb86b77f25357&quot;,
+  &quot;length&quot;: 3,
+  &quot;params&quot;: [
+    0.8907553619,
+    0.5719955125,
+    0.2250680543
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;power&quot;,
+    &quot;grid&quot;: &quot;base&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;ports&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;power\&quot;,\&quot;grid\&quot;:\&quot;base\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;response&quot;: [
+    0.5284848586187295,
+    0.2233018493313603,
+    0.03182713191813943
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_power&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.5284848586187295,
+  0.2233018493313603,
+  0.03182713191813943
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 6.904112261803402e-17,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>MZI · 预测 · ports　2ba1c58e9bee769bc80f　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;mzi&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793
+    ],
+    &quot;offset&quot;: [
+      -1.035453,
+      1.5388672
+    ]
+  },
+  &quot;id&quot;: &quot;2ba1c58e9bee769bc80f&quot;,
+  &quot;length&quot;: 3,
+  &quot;params&quot;: [
+    0.8433891335,
+    0.5539810642,
+    2.2659411526
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;power&quot;,
+    &quot;grid&quot;: &quot;base&quot;,
+    &quot;port&quot;: 1
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;ports&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;power\&quot;,\&quot;grid\&quot;:\&quot;base\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:1}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;response&quot;: [
+    0.4041770043404144,
+    0.43395403798663434,
+    0.1049231206586083
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_power&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.4041770043404144,
+  0.43395403798663434,
+  0.1049231206586083
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 8.012344526598183e-18,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 设计 · match　0a83401eddad9e4433e2　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.88,
+      0.995
+    ],
+    [
+      0.88,
+      0.995
+    ]
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;0a83401eddad9e4433e2&quot;,
+  &quot;length&quot;: 2,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -0.18,
+    0.18
+  ],
+  &quot;target&quot;: [
+    0.2361534151,
+    0.5273714891,
+    0.7973316202
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;match&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.066,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;nominal\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 2,
+  &quot;field_rmse&quot;: null,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.9394649526033767,
+    0.9786358822023076
+  ],
+  &quot;power_rmse&quot;: 1.3027174839827724e-11,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.9394649526033767,
+  0.9786358822023076
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 1.3029487616627775e-11,
+  &quot;held&quot;: 3.1075629663788235e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>微环 · 设计 · match　ad539347ebc41bc5d0ec　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.88,
+      0.995
+    ],
+    [
+      0.88,
+      0.995
+    ]
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;ad539347ebc41bc5d0ec&quot;,
+  &quot;length&quot;: 2,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -0.18,
+    0.18
+  ],
+  &quot;target&quot;: [
+    0.4284155206,
+    0.5975960434,
+    0.802173055
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;match&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.066,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;nominal\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 2,
+  &quot;field_rmse&quot;: null,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.9192812625966659,
+    0.9825900553979733
+  ],
+  &quot;power_rmse&quot;: 6.292190315972468e-12,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.9192812625966659,
+  0.9825900553979733
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 6.2934741843394384e-12,
+  &quot;held&quot;: 2.927503476678991e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>微环 · 设计 · process　39cb0def6b78aa8212d2　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.96,
+      0.995
+    ],
+    [
+      0.88,
+      0.96
+    ]
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;39cb0def6b78aa8212d2&quot;,
+  &quot;length&quot;: 2,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -0.18,
+    0.18
+  ],
+  &quot;secondary&quot;: {
+    &quot;port&quot;: 0,
+    &quot;target&quot;: [
+      -0.4380254113,
+      0.0,
+      -0.2975914778,
+      0.4267832656
+    ],
+    &quot;x&quot;: [
+      0.0,
+      0.025
+    ]
+  },
+  &quot;target&quot;: [
+    0.191866261,
+    0.5390506925,
+    0.8156934294
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;process&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.066,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;process\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 2,
+  &quot;field_rmse&quot;: 3.4131727184001336e-11,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.9788700437007823,
+    0.9468070450971343
+  ],
+  &quot;power_rmse&quot;: 2.276762182377971e-11,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.9788700437007823,
+  0.9468070450971343
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 3.412623479356619e-11,
+  &quot;held&quot;: 2.8133526833887154e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>微环 · 设计 · process　b996564950c9e2edb6d9　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;design&quot;,
+    &quot;check&quot;
+  ],
+  &quot;bounds&quot;: [
+    [
+      0.96,
+      0.995
+    ],
+    [
+      0.88,
+      0.96
+    ]
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;b996564950c9e2edb6d9&quot;,
+  &quot;length&quot;: 2,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;region&quot;: [
+    -0.18,
+    0.18
+  ],
+  &quot;secondary&quot;: {
+    &quot;port&quot;: 0,
+    &quot;target&quot;: [
+      -0.6072874494,
+      0.0,
+      -0.453867598,
+      0.4722080639
+    ],
+    &quot;x&quot;: [
+      0.0,
+      0.025
+    ]
+  },
+  &quot;target&quot;: [
+    0.3687980462,
+    0.6360424492,
+    0.8531985591
+  ],
+  &quot;task&quot;: &quot;design&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;process&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.066,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;design\&quot;,\&quot;port\&quot;:0,\&quot;profile\&quot;:\&quot;process\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 2,
+  &quot;field_rmse&quot;: 2.115460871042037e-11,
+  &quot;in_bounds&quot;: true,
+  &quot;meets_config&quot;: true,
+  &quot;parameters&quot;: [
+    0.9849999999992054,
+    0.939999999995361
+  ],
+  &quot;power_rmse&quot;: 1.585066094060906e-11,
+  &quot;status&quot;: &quot;analytic&quot;,
+  &quot;units&quot;: &quot;transmission&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.9849999999992054,
+  0.939999999995361
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 2.1161429931610054e-11,
+  &quot;held&quot;: 3.97673035600355e-11,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: 1
+}</pre></div></div></details><details><summary>微环 · 诊断 · branch　a79889e5a10820510ac1　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;single&quot;,
+      [
+        0.92,
+        0.98
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.98,
+        0.92
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.934,
+        0.945
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;a79889e5a10820510ac1&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.0087835719,
+    0.2455473244
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;branch&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.07
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    3
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    90.75473165319745,
+    90.75473165319745,
+    2.4463829399745673e-09
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0,
+  0,
+  1
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;unique&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 诊断 · branch　ac74f00423c1ffaa7983　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;single&quot;,
+      [
+        0.92,
+        0.98
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.98,
+        0.92
+      ]
+    ],
+    [
+      &quot;single&quot;,
+      [
+        0.934,
+        0.945
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;ac74f00423c1ffaa7983&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.3718024985,
+    0.568569817
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;branch&quot;,
+  &quot;x&quot;: [
+    0.0,
+    0.07
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    1,
+    2
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    7.573747184963509e-09,
+    7.573774940539124e-09,
+    90.75473164755363
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  1,
+  1,
+  0
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;equivalent&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 诊断 · mechanism　1e9f17ee58d3acbba333　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;single&quot;,
+      [
+        0.9317338996,
+        0.9832017431
+      ]
+    ],
+    [
+      &quot;split&quot;,
+      [
+        0.9317338996,
+        0.9832017431,
+        0.01061293
+      ]
+    ],
+    [
+      &quot;neighbor&quot;,
+      [
+        0.9317338996,
+        0.9832017431,
+        0.943,
+        0.981,
+        -0.12738752319402813
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;1e9f17ee58d3acbba333&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.823278977,
+    0.6176079781,
+    0.3795956229,
+    0.6176079781,
+    0.823278977
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;mechanism&quot;,
+  &quot;x&quot;: [
+    -0.14,
+    -0.07,
+    0.0,
+    0.07,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    1,
+    2
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    0.8603863796340927,
+    0.8603863615441187,
+    148.90780631969153
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  1,
+  1,
+  0
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;insufficient&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 诊断 · mechanism　26707284c5aa79c7ff78　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;test&quot;
+  ],
+  &quot;bound&quot;: 0.004,
+  &quot;candidates&quot;: [
+    [
+      &quot;single&quot;,
+      [
+        0.9317338996,
+        0.9832017431
+      ]
+    ],
+    [
+      &quot;split&quot;,
+      [
+        0.9317338996,
+        0.9832017431,
+        0.01061293
+      ]
+    ],
+    [
+      &quot;neighbor&quot;,
+      [
+        0.9317338996,
+        0.9832017431,
+        0.943,
+        0.981,
+        -0.12738752319402813
+      ]
+    ]
+  ],
+  &quot;channel&quot;: &quot;power&quot;,
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;id&quot;: &quot;26707284c5aa79c7ff78&quot;,
+  &quot;length&quot;: 3,
+  &quot;port&quot;: 0,
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;readings&quot;: [
+    0.2276477517,
+    0.3209538011,
+    0.3000518629,
+    0.5568322443,
+    0.7759083678
+  ],
+  &quot;task&quot;: &quot;diagnose&quot;,
+  &quot;variant&quot;: &quot;mechanism&quot;,
+  &quot;x&quot;: [
+    -0.14,
+    -0.07,
+    0.0,
+    0.07,
+    0.14
+  ]
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;op\&quot;:\&quot;test\&quot;}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;compatible_indices&quot;: [
+    3
+  ],
+  &quot;dimension&quot;: 3,
+  &quot;max_ratio&quot;: [
+    149.09962670053727,
+    148.71598592817853,
+    1.2320588993475212e-08
+  ],
+  &quot;status&quot;: &quot;evaluated&quot;,
+  &quot;units&quot;: &quot;error/bound&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0,
+  0,
+  1
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: null,
+  &quot;held&quot;: null,
+  &quot;level&quot;: &quot;unique&quot;,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 预测 · field　0b1311cdcc6f7c75b0e7　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      0.06,
+      -0.08
+    ],
+    &quot;offset&quot;: [
+      -0.077687,
+      0.1129711
+    ]
+  },
+  &quot;id&quot;: &quot;0b1311cdcc6f7c75b0e7&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.9882368069,
+    0.9449988534
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;field&quot;,
+    &quot;grid&quot;: &quot;offset&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;field&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;field\&quot;,\&quot;grid\&quot;:\&quot;offset\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 4,
+  &quot;response&quot;: [
+    0.2782273288967612,
+    -0.8200694141789845,
+    0.556981467892696,
+    0.7321634977492318
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_field&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.2782273288967612,
+  -0.8200694141789845,
+  0.556981467892696,
+  0.7321634977492318
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 9.52582515521733e-15,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 预测 · field　9a4de9095fd84ddfdf09　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      0.06,
+      -0.08
+    ],
+    &quot;offset&quot;: [
+      -0.121769,
+      0.0630385
+    ]
+  },
+  &quot;id&quot;: &quot;9a4de9095fd84ddfdf09&quot;,
+  &quot;length&quot;: 4,
+  &quot;params&quot;: [
+    0.9873088353,
+    0.9208295241
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;field&quot;,
+    &quot;grid&quot;: &quot;offset&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;field&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;field\&quot;,\&quot;grid\&quot;:\&quot;offset\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 4,
+  &quot;response&quot;: [
+    0.34392133870405467,
+    -0.8397150259715009,
+    -0.20361443376078436,
+    0.7970725731487105
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_field&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.34392133870405467,
+  -0.8397150259715009,
+  -0.20361443376078436,
+  0.7970725731487105
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 3.204206600788082e-15,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 预测 · through　105860a2625c89ce4a39　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      0.06,
+      -0.08
+    ],
+    &quot;offset&quot;: [
+      -0.1073747,
+      0.0940359
+    ]
+  },
+  &quot;id&quot;: &quot;105860a2625c89ce4a39&quot;,
+  &quot;length&quot;: 3,
+  &quot;params&quot;: [
+    0.96,
+    0.98
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;power&quot;,
+    &quot;grid&quot;: &quot;base&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;through&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;power\&quot;,\&quot;grid\&quot;:\&quot;base\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;response&quot;: [
+    0.11413440467494529,
+    0.549432091773957,
+    0.673969662666577
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_power&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.11413440467494529,
+  0.549432091773957,
+  0.673969662666577
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 1.1379066704087398e-14,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details><details><summary>微环 · 预测 · through　ae64e73977ba1b641b37　ok</summary><div class="path"><div><b>题面</b><pre>{
+  &quot;actions&quot;: 4,
+  &quot;allowed&quot;: [
+    &quot;forward&quot;
+  ],
+  &quot;device&quot;: &quot;ring&quot;,
+  &quot;grids&quot;: {
+    &quot;base&quot;: [
+      0.0,
+      0.06,
+      -0.08
+    ],
+    &quot;offset&quot;: [
+      -0.114066,
+      0.0806384
+    ]
+  },
+  &quot;id&quot;: &quot;ae64e73977ba1b641b37&quot;,
+  &quot;length&quot;: 3,
+  &quot;params&quot;: [
+    0.918691218,
+    0.9808478559
+  ],
+  &quot;protocol&quot;: &quot;optobench/1.1&quot;,
+  &quot;required&quot;: {
+    &quot;channel&quot;: &quot;power&quot;,
+    &quot;grid&quot;: &quot;base&quot;,
+    &quot;port&quot;: 0
+  },
+  &quot;task&quot;: &quot;predict&quot;,
+  &quot;tolerance&quot;: 0.02,
+  &quot;variant&quot;: &quot;through&quot;
+}</pre></div><div><b>调用</b><pre>&quot;{\&quot;channel\&quot;:\&quot;power\&quot;,\&quot;grid\&quot;:\&quot;base\&quot;,\&quot;op\&quot;:\&quot;forward\&quot;,\&quot;port\&quot;:0}&quot;</pre></div><div><b>返回</b><pre>{
+  &quot;dimension&quot;: 3,
+  &quot;response&quot;: [
+    0.39495721568252834,
+    0.545602196436818,
+    0.6192887356607818
+  ],
+  &quot;status&quot;: &quot;computed&quot;,
+  &quot;units&quot;: &quot;normalized_power&quot;
+}</pre></div><div><b>终答</b><pre>[
+  0.39495721568252834,
+  0.545602196436818,
+  0.6192887356607818
+]</pre></div><div><b>裁判</b><pre>{
+  &quot;participant&quot;: &quot;B1&quot;,
+  &quot;track&quot;: &quot;tools&quot;,
+  &quot;valid&quot;: 1,
+  &quot;success&quot;: 1,
+  &quot;reason&quot;: &quot;ok&quot;,
+  &quot;rmse&quot;: 1.6684648909430508e-14,
+  &quot;held&quot;: null,
+  &quot;level&quot;: null,
+  &quot;feasible&quot;: null
+}</pre></div></div></details></main></body></html>

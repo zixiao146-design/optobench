@@ -7,6 +7,7 @@ import tempfile
 from optobench.v1.common import require
 from ..study import HERE
 from .build import publish
+from .traces import verify_traces
 from .archive import locate
 from .public import public
 
@@ -40,7 +41,10 @@ def main():
             require({p.name for p in out.iterdir()} == {p.name for p in ref.iterdir()}, "files")
             for f in out.iterdir():
                 require(f.read_bytes() == (ref / f.name).read_bytes(), f.name)
-            print(f"私有复评通过。逐题摘要相同，{len(list(out.iterdir()))} 份正式产物逐字节一致。")
+            verify_traces()
+            print(
+                f"私有复评通过。附表已核对。逐题摘要相同，{len(list(out.iterdir()))} 份正式产物逐字节一致。"
+            )
     except (ValueError, OSError, IndexError, KeyError, TypeError, RuntimeError) as exc:
         p.error(str(exc))
 

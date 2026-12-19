@@ -1,0 +1,4 @@
+model,constrained,no_design_setup,nominal_only,process_other_port,process_right_port,no_design_setup_failed,nominal_only_failed,process_other_port_failed,process_right_port_failed,diagnostics,nonbinary_final,exact_error_ratios
+qwen,64,0,24,1,39,0,10,1,0,128,0,0
+gemma,64,0,64,0,0,0,26,0,0,128,101,0
+llama,64,36,27,0,1,36,10,0,0,128,127,32

@@ -1,0 +1,7 @@
+device,reader,n,parents,level_hits,set_hits
+ring,metadata,64,32,32,10
+ring,metadata+candidates,64,32,32,32
+mzi,metadata,64,32,32,9
+mzi,metadata+candidates,64,32,32,32
+all,metadata,128,64,64,19
+all,metadata+candidates,128,64,64,64

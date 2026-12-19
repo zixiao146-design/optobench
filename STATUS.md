@@ -26,6 +26,38 @@ freeze 和 check 均退出 0。384 道测试题、320 个母组，64 个诊断�
 
 旧版与本版分别跑完展示题，旧版数值流程 12/12，本版 B1 24/24。安装 wheel 后运行 python -m unittest discover -s tests -v 共 25 项、python benchmarks/microring/run.py --suite smoke、客户端交互、单独评分与验证均退出 0。WebKit 展开 24 题、120 个题面与轨迹区块。读取 60 项冻结摘要与 38 项历史源码、开发输入和说明文件一致。只读回放 B1 正式全 384 题通过。缺少私有档案的负测试按预期退出 2，列出必需材料。采集进程持有互斥锁时另一控制命令被拒绝，改用只读函数检查，无重复生成。采集完成后下一条命令为 python -m optobench.v11 run --suite dev --device mzi --task predict --limit 1 --participant llama3.2:3b --track tools --out results/v11-model。
 
+- 2026-12-19 18:26:30 qwen/tools 已完成 320/384，累计 320/1296（24.7%），正式已预占 800 次，累计 1155/8000。最近回复落盘 2026-12-19 18:26:29，近期 24.7 题/分。估计余 22.2 分，后续 qwen/direct、gemma/tools、gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:28:53 qwen/tools 已完成 384/384，累计 384/1296（29.6%），正式已预占 953 次，累计 1308/8000。最近回复落盘 2026-12-19 18:28:53，近期 26.8 题/分。估计余 19.6 分，后续 qwen/direct、gemma/tools、gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:29:36 qwen/direct 已完成 48/48，累计 432/1296（33.3%），正式已预占 1001 次，累计 1356/8000。最近回复落盘 2026-12-19 18:29:36，近期 67.8 题/分。估计余 19.0 分，后续 gemma/tools、gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:30:50 gemma/tools 已完成 43/384，累计 475/1296（36.7%），正式已预占 1131 次，累计 1486/8000。最近回复落盘 2026-12-19 18:30:49，近期 34.8 题/分。估计余 18.2 分，后续 gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:35:10 gemma/tools 已完成 193/384，累计 625/1296（48.2%），正式已预占 1612 次，累计 1967/8000。最近回复落盘 2026-12-19 18:35:09，近期 34.6 题/分。估计余 13.9 分，后续 gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:39:30 gemma/tools 已完成 350/384，累计 782/1296（60.3%），正式已预占 2108 次，累计 2464/8000。最近回复落盘 2026-12-19 18:39:30，近期 36.2 题/分。估计余 9.3 分，后续 gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:40:24 gemma/tools 已完成 384/384，累计 816/1296（63.0%），正式已预占 2211 次，累计 2566/8000。最近回复落盘 2026-12-19 18:40:24，近期 37.6 题/分。估计余 8.4 分，后续 gemma/direct、llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:40:57 gemma/direct 已完成 48/48，累计 864/1296（66.7%），正式已预占 2259 次，累计 2614/8000。最近回复落盘 2026-12-19 18:40:57，近期 86.4 题/分。估计余 7.9 分，后续 llama/tools、llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:43:50 llama/tools 已完成 143/384，累计 1007/1296（77.7%），正式已预占 2856 次，累计 3211/8000。最近回复落盘 2026-12-19 18:43:50，近期 49.8 题/分。估计余 5.1 分，后续 llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:48:10 llama/tools 已完成 365/384，累计 1229/1296（94.8%），正式已预占 3790 次，累计 4145/8000。最近回复落盘 2026-12-19 18:48:10，近期 51.2 题/分。估计余 0.7 分，后续 llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:48:31 llama/tools 已完成 384/384，累计 1248/1296（96.3%），正式已预占 3861 次，累计 4216/8000。最近回复落盘 2026-12-19 18:48:31，近期 54.5 题/分。估计余 0.3 分，后续 llama/direct。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+- 2026-12-19 18:48:50 llama/direct 已完成 48/48，累计 1296/1296（100.0%），正式已预占 3909 次，累计 4264/8000。最近回复落盘 2026-12-19 18:48:50，近期 148.6 题/分。估计余 0.0 分，后续 独立复评。阻塞 无。下一条命令为 python -m benchmarks.v11.review。
+
+## 18:49 · 正式全量、抽查与只读归档
+
+python -m benchmarks.v11.study collect 退出 0。正式发送 3909 次均有回复，1296 个模型会话，另有 1152 个无模型会话，第一条请求至最后回复 2119.34 秒。开发 MZI 单题抽查及 verify 均退出 0，Llama 3.2 共生成 4 次，合法但物理失分 0/1，保留。全程 355+3909+4=4268 次。python -m benchmarks.v11.study check 和 python -m benchmarks.v11.review.archive 均退出 0。只读快照含 7555 份文件和清单。下一条命令为 python -m benchmarks.v11.review --publish --private-report .optobench-private/v11/private-report（已执行一次，不覆盖）。
+
+## 18:51 · 公开与私有复评
+
+首次发布退出 0。首次公开核验报 CSV disagrees with JSON blind 并退出 2，定位为 JSON 键排序与 CSV 表头顺序不同。仅更正公开核验器，按表头次序核对全量字段和值，增加重复列、错值、多行少行和归档链接回归。原表、首答、配置与冻结口径不变。python scripts/verify_v11.py、python scripts/verify_v11.py --full 及 python -m benchmarks.v11.review 已通过。2448 行逐题分数摘要一致，15 个正式文件逐字节一致。事后附表由 python -m benchmarks.v11.review.traces 重建。384 个封存题号及随机键全部未出现在本版公开数据内，快照无写位。B1 384、Qwen 373、Gemma 245、B0 164、Llama 157，共同分母 384。下一条命令为 python -m unittest discover -s tests -v，在独立禁网检出运行。
+
 <!-- V11-NEXT -->
 
 ---
