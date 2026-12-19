@@ -1,0 +1,64 @@
+{
+  "backend": "sax.filipsson_gunnar",
+  "objective": "power[out0,in0]",
+  "lambda_m": 1.55e-06,
+  "value": 0.7183692459969963,
+  "gradient": [
+    0.3337819466240115,
+    -0.19652524052554238
+  ],
+  "checks": [
+    {
+      "parameter": "length2_m",
+      "scale": 1e-07,
+      "step": 0.001,
+      "plus": 0.7187028967726512,
+      "minus": 0.7180353329846871,
+      "autodiff": 0.3337819466240115,
+      "central": 0.3337818939820325,
+      "abs_error": 5.264197899812473e-08,
+      "relative_error": 1.577137045095635e-07
+    },
+    {
+      "parameter": "length2_m",
+      "scale": 1e-07,
+      "step": 0.0001,
+      "plus": 0.7184026228804312,
+      "minus": 0.7183358664911943,
+      "autodiff": 0.3337819466240115,
+      "central": 0.3337819461846081,
+      "abs_error": 4.394034025523297e-10,
+      "relative_error": 1.316438493978055e-09
+    },
+    {
+      "parameter": "alpha2_per_m",
+      "scale": 10000.0,
+      "step": 0.001,
+      "plus": 0.7181727650384818,
+      "minus": 0.7185658155340784,
+      "autodiff": -0.19652524052554238,
+      "central": -0.19652524779828484,
+      "abs_error": 7.272742463815263e-09,
+      "relative_error": 3.7006657135881424e-08
+    },
+    {
+      "parameter": "alpha2_per_m",
+      "scale": 10000.0,
+      "step": 0.0001,
+      "plus": 0.7183495939158291,
+      "minus": 0.7183888989639488,
+      "autodiff": -0.19652524052554238,
+      "central": -0.196525240598322,
+      "abs_error": 7.277961566742874e-11,
+      "relative_error": 3.7033215400653306e-10
+    }
+  ],
+  "cost": {
+    "compile_seconds": 2.6374333323910832,
+    "execute_seconds": 0.053261042572557926,
+    "gradient_requests": 1,
+    "backend_evaluations": 9,
+    "wavelength_samples": 9,
+    "flops": null
+  }
+}

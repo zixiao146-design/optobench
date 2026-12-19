@@ -28,10 +28,10 @@ from frozen import (  # noqa: E402
 )
 from render import render  # noqa: E402
 
-DOC = "docs/pic_core_r1/"
-ART = "artifacts/pic_core_r1/"
+DOC = "docs/pic_core_r1_1/"
+ART = "artifacts/pic_core_r1_1/"
 MANIFEST = "tools/pic_core_r1/release_files.txt"
-DEPS = "PIC-Core-R1-wheels-macos-arm64-cp313"
+DEPS = "PIC-Core-R1-rev1-wheels-macos-arm64-cp313"
 
 
 def digest(data):
@@ -83,7 +83,11 @@ def gather(head, wheels):
     require(not git("status", "--porcelain"), "仅打包干净的 R1 提交")
     audit = git_check()
     names = (ROOT / MANIFEST).read_text().splitlines()
-    tracked = git("ls-tree", "-r", "--name-only", head, "--", *ALLOWED).splitlines()
+    current = [
+        d for d in ALLOWED if d not in ("artifacts/pic_core_r1/", "docs/pic_core_r1/")
+    ]
+    current.extend(["docs/pic_core_r1/licenses/", "docs/pic_core_r1/conventions.md"])
+    tracked = git("ls-tree", "-r", "--name-only", head, "--", *current).splitlines()
     require(sorted(set(names)) == names == sorted(tracked), "请逐项审查发布清单")
     files = {}
     for name in names:
@@ -93,7 +97,35 @@ def gather(head, wheels):
     for line in files[ART + "evidence.sha256"].decode().splitlines():
         h, name = line.split("  ", 1)
         require(digest(files[name]) == h, name)
-    proof = json.loads(files[ART + "verification.json"])
+    proof = json.loads(files[ART + "records/verification.json"])
+    fresh = json.loads(files[ART + "fresh/verification.json"])
+    require(
+        proof["mode"] == "records"
+        and not proof["executed_backend"]
+        and not proof["production"]
+        and fresh["mode"] == "fresh"
+        and fresh["executed_backend"]
+        and len(fresh["production"]) == 3
+        and fresh["exit_code"] == proof["exit_code"] == 0,
+        "fresh/records",
+    )
+    require(
+        proof["producer_receipt_sha256"]
+        == digest(files[ART + "fresh/verification.json"])
+        and proof["manifest_sha256"] == digest(files[ART + "fresh/manifest.sha256"]),
+        "receipt binding",
+    )
+    for name, h in fresh["inputs"].items():
+        require(digest(files[name]) == h, name)
+    for name, h in fresh["evidence"].items():
+        require(digest(files[ART + "fresh/" + name]) == h, name)
+    mutations = json.loads(files[ART + "mutations/probes.json"])
+    require(
+        not mutations["manifest_used"]
+        and mutations["checks"] == len(mutations["rejections"]) == 17
+        and all(m["rejected"] for m in mutations["rejections"]),
+        "semantic tests",
+    )
     require(list(proof["gates"]) == ["G" + str(i) for i in range(7)], "missing gates")
     require(all(v["state"] == "PASS" for v in proof["gates"].values()), "verification")
     require(sha(legacy_path()) == ZIP_SHA, "原始 ZIP 已改变")
@@ -127,16 +159,18 @@ def gather(head, wheels):
             data = deps[name] = (wheels / name).read_bytes()
         require(len(data) == int(row["bytes"]) and digest(data) == row["sha256"], name)
     require(len(deps) == 40, "需要 39 个第三方 wheel")
-    notice = DOC + "licenses/scikit-rf-1.13.0.txt"
+    notice = "docs/pic_core_r1/licenses/scikit-rf-1.13.0.txt"
     deps[notice] = files[notice]
     deps["README.md"] = (
-        "# R1 运行依赖\n\n仅验收 macOS arm64 CPython 3.13.13。"
+        "# R1 修订版 1.0.1 运行依赖\n\n仅验收 macOS arm64 CPython 3.13.13。"
         "与主包并排解压，在主包中按 README.md 安装。"
         "39 个第三方 wheel 保留原始许可和声明。wheels.csv 还列出位于主包的 pic-core。"
         "另见 docs/pic_core_r1/licenses/scikit-rf-1.13.0.txt。\n"
     ).encode()
     meta = dict(
-        project="OptoBench PIC Core R1",
+        project="OptoBench PIC Core R1 修订版",
+        revision_base=audit["revision_base"],
+        pic_core="1.0.1",
         commit=head,
         base=BASE,
         source_archive=LEGACY,
@@ -183,7 +217,7 @@ def main():
     dest = args.dest.resolve()
     require(not dest.is_relative_to(ROOT), "选择工作树外的发布目录")
     dest.mkdir(exist_ok=True, parents=True)
-    folder = "OptoBench-PIC-Core-R1-" + head[:9]
+    folder = "OptoBench-PIC-Core-R1-rev1-" + head[:9]
     main_zip = dest / (folder + ".zip")
     dep_zip = dest / ("OptoBench-" + DEPS + "-" + head[:9] + ".zip")
     hashes = dest / (folder + ".sha256")

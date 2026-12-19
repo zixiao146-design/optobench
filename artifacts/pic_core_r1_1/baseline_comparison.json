@@ -1,0 +1,514 @@
+{
+  "source_commit": "a83b173399017b496086233bc78d9a95b4dfec70",
+  "manifests": {
+    "OptoBench-PIC-Core-R1-a83b17339": {
+      "sha256": "68702c24de6f9f5330225f9bb8586bcd3bc03162b9db76fdaa4f8d466741214d",
+      "matched": 59
+    },
+    "PIC-Core-R1-wheels-macos-arm64-cp313": {
+      "sha256": "0deff01d044090076c67e9bae0a2229b22825351d8ce5317b086454acc2e2ed4",
+      "matched": 42
+    },
+    "OptoBench-v1.1-82dbbf718": {
+      "sha256": "5ebdae473077819cf9916dd6fabf47296ee1450d14cba5537438c34190423af2",
+      "matched": 140
+    },
+    "OptoBench_PIC_Core_R1_Review_20261219": {
+      "sha256": "a35491df52cbd6533689e4526e1ce8564f0e0bb47602dc4d7792103fb2f0feeb",
+      "matched": 77
+    }
+  },
+  "source_hashes": {
+    "OptoBench-PIC-Core-R1-wheels-macos-arm64-cp313-a83b17339.zip": "2fded9d0e782650052bfcfdee4e9c9ef6cf78fc2de86fc5d43f5714aa5baae8f",
+    "OptoBench-PIC-Core-R1-a83b17339.zip": "d246288d21e8c46081632d69c1cd3647d1b92e45846f5390c92c13eec3ef5cea",
+    "OptoBench-PIC-Core-R1-a83b17339.receipt.json": "7429a6c300da76ddbd5c36ec68c73d26b86242ae43afd8aed964c8337cc02a33",
+    "OptoBench-v1.1-82dbbf718.zip": "3746d8a35b66638c7e558e491ad289459b6caebf22a54840e1f4855258022fbb",
+    "OptoBench_PIC_Core_R1_复核证据_20261219.zip": "610a1374f650519d6af94ddcdad51b386be80cc1cf20c8c3e768c8ebf36a4266"
+  },
+  "audit_scripts": {
+    "root_decimal_reproduction.py": "8203d5da39e627c8d871bc8290c424254e707c83dcd7a21f849c8181b1764d5a",
+    "physics_audit/core_boundary_probe.py": "660cd9a916972fd1ed7219a3b53fe296ed714fe16f4db9cf8352605d83b65561",
+    "physics_audit/high_precision_review.py": "706bdf11f0bbc56c6122f5f351256f4bc09ad39d0c43adb5ec2a3b99f29af278",
+    "evidence_audit/probe_record_gates.py": "59aa09f45c83022a85638176697d278203a7b9eaf34a7d06554f8be6770e8490"
+  },
+  "old_install": "pic-core 1.0.0 / a83b17339 wheel, macOS arm64 CPython 3.13.13",
+  "reproduction_commands": [
+    "python -I root_decimal_reproduction.py",
+    "python -I physics_audit/core_boundary_probe.py",
+    "python -I physics_audit/high_precision_review.py",
+    "python -I evidence_audit/probe_record_gates.py"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "decimal": [
+    {
+      "wavelength_nm": 1549.99,
+      "prec": 28,
+      "trap": false,
+      "execution": "COMPLETED",
+      "scope": "IN_DOMAIN",
+      "si": {
+        "kind": "wavelength",
+        "unit": "m",
+        "values": [
+          1.54999e-06
+        ]
+      },
+      "quantities": {
+        "complex": {
+          "valid": true,
+          "unit": "normalized_field",
+          "real": [
+            [
+              [
+                -0.053417755480008294
+              ]
+            ]
+          ],
+          "imag": [
+            [
+              [
+                0.0805798440461531
+              ]
+            ]
+          ]
+        },
+        "power": {
+          "valid": true,
+          "unit": "normalized_power",
+          "values": [
+            [
+              [
+                0.009346567867024314
+              ]
+            ]
+          ]
+        }
+      },
+      "backend_evaluations": 1
+    },
+    {
+      "wavelength_nm": 1549.99,
+      "prec": 5,
+      "trap": false,
+      "execution": "COMPLETED",
+      "scope": "IN_DOMAIN",
+      "si": {
+        "kind": "wavelength",
+        "unit": "m",
+        "values": [
+          1.55e-06
+        ]
+      },
+      "quantities": {
+        "complex": {
+          "valid": true,
+          "unit": "normalized_field",
+          "real": [
+            [
+              [
+                -0.059587381864480246
+              ]
+            ]
+          ],
+          "imag": [
+            [
+              [
+                -2.798434093444361e-13
+              ]
+            ]
+          ]
+        },
+        "power": {
+          "valid": true,
+          "unit": "normalized_power",
+          "values": [
+            [
+              [
+                0.003550656077463389
+              ]
+            ]
+          ]
+        }
+      },
+      "backend_evaluations": 1
+    },
+    {
+      "wavelength_nm": 1549.99,
+      "prec": 5,
+      "trap": true,
+      "execution": "BACKEND_ERROR",
+      "scope": "NOT_CHECKED",
+      "si": null,
+      "quantities": {},
+      "backend_evaluations": 0
+    },
+    {
+      "wavelength_nm": 1519.9991,
+      "prec": 28,
+      "trap": false,
+      "execution": "INPUT_ERROR",
+      "scope": "OUT_OF_DOMAIN",
+      "si": null,
+      "quantities": {},
+      "backend_evaluations": 0
+    },
+    {
+      "wavelength_nm": 1519.9991,
+      "prec": 5,
+      "trap": false,
+      "execution": "COMPLETED",
+      "scope": "IN_DOMAIN",
+      "si": {
+        "kind": "wavelength",
+        "unit": "m",
+        "values": [
+          1.52e-06
+        ]
+      },
+      "quantities": {
+        "complex": {
+          "valid": true,
+          "unit": "normalized_field",
+          "real": [
+            [
+              [
+                0.9981211241430196
+              ]
+            ]
+          ],
+          "imag": [
+            [
+              [
+                0.030732636915152222
+              ]
+            ]
+          ]
+        },
+        "power": {
+          "valid": true,
+          "unit": "normalized_power",
+          "values": [
+            [
+              [
+                0.9971902734322836
+              ]
+            ]
+          ]
+        }
+      },
+      "backend_evaluations": 1
+    }
+  ],
+  "old_precision": [
+    {
+      "name": "phase_regular_control",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": 0.33783783783783794,
+            "imag": 0.0,
+            "power": 0.11413440467494529
+          },
+          "reference_120dp": {
+            "real": "0.337837837837837841892706444942134966212508388692943740990256768007395098361824521733435517415731289318944747330190512316",
+            "imag": "0.0",
+            "power": "0.114134404674945218225532112177848697045736089646175740190318079468677738135810445092911359849703692875030741764203812905"
+          },
+          "reference_float": {
+            "real": 0.33783783783783783,
+            "imag": 0.0,
+            "power": 0.11413440467494522
+          },
+          "absolute_complex_error": 9.796562554763982e-17,
+          "power_error": 6.619299023489178e-17,
+          "reference_90_to_120_abs": "4.15731289319e-91"
+        },
+        {
+          "sample": 1,
+          "actual": {
+            "real": 0.4667182036257954,
+            "imag": 0.2620618788554333,
+            "power": 0.28650230994492926
+          },
+          "reference_120dp": {
+            "real": "0.466718203625795268374150112625866671005530822989836546439621440341686453226376702314639796094808577977404751898353215301",
+            "imag": "0.262061878855433223109553113432093241267551297476844210105528129332637886049117162180573002251814924003952898461255517788",
+            "power": "0.28650230994492905422972283884658000755760953618708991907091005969063738966925211390825736387018359033624565732099552217"
+          },
+          "reference_float": {
+            "real": 0.46671820362579525,
+            "imag": 0.26206187885543325,
+            "power": 0.28650230994492903
+          },
+          "absolute_complex_error": 1.6706178787393818e-16,
+          "power_error": 1.78840487693155e-16,
+          "reference_90_to_120_abs": "2.6907140764e-91"
+        }
+      ]
+    },
+    {
+      "name": "long_lossless_regular_t",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": -1.0,
+            "imag": -2.001987092360662e-10,
+            "power": 1.0
+          },
+          "reference_120dp": {
+            "real": "-0.99999999999999999999755216229396522236593108385453070954351295495263520429069459544958127046768221313740274382674884101",
+            "imag": "-0.0000000000699691032675820082796524433544010601548716328243747637161746464422812939947208148901000342201193265755218152800157140901",
+            "power": "0.999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998"
+          },
+          "reference_float": {
+            "real": -1.0,
+            "imag": -6.9969103267582e-11,
+            "power": 1.0
+          },
+          "absolute_complex_error": 1.3022960596848418e-10,
+          "power_error": 4.0079523179786976e-20,
+          "reference_90_to_120_abs": "6.0794385661e-86"
+        }
+      ]
+    },
+    {
+      "name": "long_lossless_near_t1",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": 0.9821474035220176,
+            "imag": -0.18811293883447064,
+            "power": 1.0000000000019822
+          },
+          "reference_120dp": {
+            "real": "0.86265649034701212615019642319775504300377340821000004731566978141775846816134122962216491534427203603275183050721838473",
+            "imag": "-0.505790252636579953314340693195459315277748076914977359791997891089954543543757850278744604715580883415492731257263696204",
+            "power": "0.999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999989953161804"
+          },
+          "reference_float": {
+            "real": 0.8626564903470121,
+            "imag": -0.50579025263658,
+            "power": 1.0
+          },
+          "absolute_complex_error": 0.3394067678110154,
+          "power_error": 1.9821028929115463e-12,
+          "reference_90_to_120_abs": "4.39452962382e-76"
+        }
+      ]
+    },
+    {
+      "name": "long_critical_near_t1",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": 0.9652260159020749,
+            "imag": -0.1832068615768731,
+            "power": 0.9652260159030401
+          },
+          "reference_120dp": {
+            "real": "0.772235868486680286406703850457172632164384118323474856494592266786863282803875579190485060585109560454543648435403467908",
+            "imag": "-0.419389594421825049439551476301015374728461603840114350866609832394803522882204791607193025329663687986680469064658625983",
+            "power": "0.772235868486680279685300013841032064372476356586611617170170273589979310229717068678773320538173214498537506243571158763"
+          },
+          "reference_float": {
+            "real": 0.7722358684866802,
+            "imag": -0.41938959442182505,
+            "power": 0.7722358684866802
+          },
+          "absolute_complex_error": 0.30500406602785757,
+          "power_error": 0.19299014741635984,
+          "reference_90_to_120_abs": "3.64401392218e-76"
+        }
+      ]
+    },
+    {
+      "name": "phase_of_rounded_long_wavelength",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": 0.9821474035220176,
+            "imag": -0.18811293883447064,
+            "power": 1.0000000000019822
+          },
+          "reference_120dp": {
+            "real": "0.982147403521044212028882973249044964268277426910418518227834422095941772805666348057691348962294814328422205537413245951",
+            "imag": "-0.188112938834284207096338170439661090417803627813317409289923465164624061452564914381827050397999403853833150507780694232",
+            "power": "0.999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999340197981"
+          },
+          "reference_float": {
+            "real": 0.9821474035210442,
+            "imag": -0.1881129388342842,
+            "power": 1.0
+          },
+          "absolute_complex_error": 9.910514464575824e-13,
+          "power_error": 1.9821028929115463e-12,
+          "reference_90_to_120_abs": "5.02497598576e-81"
+        }
+      ]
+    },
+    {
+      "name": "decimal_default",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": -0.053417755480008294,
+            "imag": 0.0805798440461531,
+            "power": 0.009346567867024312
+          },
+          "reference_120dp": {
+            "real": "-0.0534177554801290751934202641946206040389209452824368077395614130639243698846429899720953596954732507565671943027129085144",
+            "imag": "0.0805798440453790311369713093694866109325191523320461165137913819443517438732276338592715661723607865786880656231147935953",
+            "power": "0.00934656786691246634647716936552419213925556080377690480859990419673212510759526469133638359359779483875041547374359088354"
+          },
+          "reference_float": {
+            "real": -0.05341775548012907,
+            "imag": 0.08057984404537903,
+            "power": 0.009346567866912465
+          },
+          "absolute_complex_error": 7.83441868683861e-13,
+          "power_error": 1.1184610741155299e-13,
+          "reference_90_to_120_abs": "8.83159518454e-88"
+        }
+      ]
+    },
+    {
+      "name": "decimal_precision_5",
+      "rows": [
+        {
+          "sample": 0,
+          "actual": {
+            "real": -0.059587381864480246,
+            "imag": -2.798434093444361e-13,
+            "power": 0.003550656077463389
+          },
+          "reference_120dp": {
+            "real": "-0.0595873818644807291235426887463919243830501676187198888042089791590624772232160763661016025693574023838771453769221640648",
+            "imag": "0.000000000000126633631104710598553984784124711628189276587887998839276602733346511525927061357600391203823602733872174401623192097097",
+            "power": "0.0035506560774634468942116155902398509864643794366480060833057953653971190200536587320085842480285213015782616786880606258"
+          },
+          "reference_float": {
+            "real": -0.05958738186448073,
+            "imag": 1.266336311047106e-13,
+            "power": 0.003550656077463447
+          },
+          "absolute_complex_error": 4.064773274458141e-13,
+          "power_error": 5.756464230652449e-17,
+          "reference_90_to_120_abs": "5.91512178321e-88"
+        }
+      ]
+    }
+  ],
+  "old_helpers": {
+    "scope": "Per-gate helper coverage probes only; unchanged original hash manifest is not bypassed or tested here",
+    "original_helpers": "PASS",
+    "counterexamples": [
+      {
+        "gate": "G2",
+        "mutation": "All four saved maximum errors for one passing case and their aggregates set to 1.0",
+        "expected": "Reject tolerance violation",
+        "observed": "ACCEPTED",
+        "current_release_changed": false
+      },
+      {
+        "gate": "G5",
+        "mutation": "Change top-level value, gradient and wavelength identically in the two duplicated records; leave actual finite-difference checks unchanged",
+        "before": {
+          "value": 0.7183692459969963,
+          "gradient": [
+            0.3337819466240115,
+            -0.19652524052554238
+          ],
+          "lambda_m": 1.55e-06
+        },
+        "after": {
+          "value": 123.0,
+          "gradient": [
+            0.0,
+            0.0
+          ],
+          "lambda_m": 99.0
+        },
+        "expected": "Reject mismatch to the working point and per-parameter derivatives",
+        "observed": "ACCEPTED",
+        "current_release_changed": false
+      },
+      {
+        "gate": "G3/G6",
+        "mutation": "One saved ring power set to 100.0 while complex field remains unchanged",
+        "before": 0.9979916232898614,
+        "after": 100.0,
+        "expected": "Reject power != abs(field)**2",
+        "observed": "ACCEPTED",
+        "current_release_changed": false
+      },
+      {
+        "gate": "G6",
+        "mutation": "Invalid unit record changed from INPUT_ERROR/NOT_CHECKED to BACKEND_ERROR/IN_DOMAIN",
+        "expected": "Reject wrong per-case state",
+        "observed": "ACCEPTED",
+        "current_release_changed": false
+      }
+    ]
+  },
+  "equal_quantities": {
+    "ring": true,
+    "mzi": true,
+    "lossless": true,
+    "arm": true
+  },
+  "equal_columns": {
+    "demo": {
+      "rows": 24,
+      "names": [
+        "id",
+        "device",
+        "task",
+        "variant",
+        "action",
+        "port",
+        "passes",
+        "probes",
+        "old_units",
+        "samples",
+        "comparisons",
+        "inverse",
+        "real",
+        "imag",
+        "complex",
+        "power"
+      ]
+    },
+    "dev": {
+      "rows": 192,
+      "names": [
+        "id",
+        "device",
+        "task",
+        "variant",
+        "action",
+        "port",
+        "passes",
+        "probes",
+        "old_units",
+        "samples",
+        "comparisons",
+        "inverse",
+        "real",
+        "imag",
+        "complex",
+        "power"
+      ]
+    }
+  }
+}

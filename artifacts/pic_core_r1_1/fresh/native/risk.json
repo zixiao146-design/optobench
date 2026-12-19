@@ -1,0 +1,129 @@
+{
+  "execution": "NUMERICAL_RISK",
+  "model_scope": "IN_DOMAIN",
+  "scope_basis": "declared intervals, units, single-mode ports",
+  "numerical_checks": {
+    "finite": "NOT_CHECKED",
+    "reference": "NOT_CHECKED",
+    "iteration": "NOT_APPLICABLE",
+    "field_accuracy": {
+      "policy": "ring-binary64-v1",
+      "status": "REJECT",
+      "target_abs": 1e-08,
+      "estimated_abs": null,
+      "denominator_floor": 9.999778782798785e-13,
+      "perturbation": 1.0714998479408427e-10,
+      "phase_scale_rad": 60318.57894892403,
+      "worst_index": 0
+    }
+  },
+  "physical_validation": "NOT_VALIDATED",
+  "quantities": {},
+  "provenance": {
+    "versions": {
+      "pic-core": "1.0.1",
+      "jax": "0.8.2",
+      "jaxlib": "0.8.2",
+      "numpy": "2.3.5",
+      "sax": "0.18.2"
+    },
+    "parameter_source": "DECLARED",
+    "calibration": "none",
+    "level": "ANALYTIC",
+    "jax_x64": true,
+    "model": "ring",
+    "version": "1.0.0",
+    "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc",
+    "normalized": {
+      "model": {
+        "name": "ring",
+        "coordinate": "wavelength",
+        "parameters": [
+          "lambda0_m",
+          "n0",
+          "ng0",
+          "length_m",
+          "alpha_power_per_m",
+          "t"
+        ],
+        "outputs": [
+          "through"
+        ],
+        "version": "1.0.0",
+        "parameter_source": "DECLARED"
+      },
+      "parameters": {
+        "lambda0_m": 1.55e-06,
+        "n0": 2.4,
+        "ng0": 4.2,
+        "length_m": 0.0062,
+        "alpha_power_per_m": 0.0,
+        "t": 0.999999999999
+      },
+      "sweep": {
+        "kind": "wavelength",
+        "unit": "m",
+        "values": [
+          1.55e-06
+        ]
+      },
+      "ports": [
+        {
+          "name": "in",
+          "mode": "TE0",
+          "reference_plane": "component boundary"
+        },
+        {
+          "name": "through",
+          "mode": "TE0",
+          "reference_plane": "component boundary"
+        }
+      ],
+      "observables": [
+        "complex",
+        "power"
+      ],
+      "domain": {
+        "wavelength_m": [
+          1.52e-06,
+          1.58e-06
+        ],
+        "dispersion": "local first order"
+      },
+      "axes": {
+        "order": [
+          "sample",
+          "outgoing",
+          "incident"
+        ],
+        "outgoing": [
+          "through"
+        ],
+        "incident": [
+          "in"
+        ]
+      },
+      "phase_convention": "exp(+i omega t)",
+      "normalization": "unit incident power"
+    },
+    "input_sha256": "5e63502aca76e7e3a1b7e04268d830c074190f31ed09927c2b76155045562ce9",
+    "dtype": "float64/complex128",
+    "backend": "jax",
+    "platform": "cpu"
+  },
+  "diagnostics": [
+    "ring field error budget exceeded before evaluation"
+  ],
+  "cost": {
+    "api_calls": 1,
+    "backend_evaluations": 0,
+    "samples": 0,
+    "wavelength_samples": 0,
+    "gradient_requests": 0,
+    "jit_executable_reused": null,
+    "compile_seconds": null,
+    "execute_seconds": null,
+    "elapsed_seconds": 0.005114958621561527,
+    "flops": null
+  }
+}
