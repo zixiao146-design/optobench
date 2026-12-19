@@ -1,0 +1,84 @@
+{
+  "id": "openEBL-MZI-FSR-1",
+  "version": "2.0.0",
+  "group": "one GDS cell and all of its data; no chip claim",
+  "groups": {
+    "development": [
+      25,
+      150
+    ],
+    "calibration": [
+      75,
+      200,
+      400
+    ],
+    "holdout": [
+      50,
+      100,
+      250,
+      300,
+      500
+    ]
+  },
+  "reference": "MZIcalib",
+  "opened": [
+    "open.mat",
+    "MZIcalib",
+    "MZIa25",
+    "MZIa150"
+  ],
+  "question": "同版 TE 设计族的单一有效群折射率能否改进未拟合 MZI 的平均频率 FSR 预测？",
+  "model": "FSR_GHz = 299792458 / (deltaL_m * ng * 1e9)",
+  "A0": "R1 beta affine slope, nominal ng from SiEPIC",
+  "B0": "bounded analytic least squares on q_i=c/(deltaL_i*meanFSR_i), equal calibration devices",
+  "bounds": [
+    3,
+    6
+  ],
+  "optimizer": "clip(mean(q),3,6), one exact solve, no seeds",
+  "work": "no selection, no retries, >=2 accepted calibration devices",
+  "channel": 2,
+  "band_nm": [
+    1522,
+    1578
+  ],
+  "box_points": 41,
+  "prominence_db": 6,
+  "distance_points": 125,
+  "min_dips": 3,
+  "min_peak_db": -45,
+  "max_spacing_ratio": 1.35,
+  "grid_nm": [
+    1500.004,
+    1580.0,
+    0.004
+  ],
+  "objective": "group mean absolute percentage error on mean adjacent dip FSR (GHz); also MAE and signed differences",
+  "metric_unit": "device",
+  "threshold": null,
+  "uncertainty": "no independent repeatability, descriptive only",
+  "inputs": {
+    "ebl/open.mat": "be335e01d348ccf09a22017698c754b35171578793b39ccdf815fea4fc81e9af",
+    "ebl/layout.gds": "3bdd29a8c7fa784c460eb2d3af111d9fb5302fe2b42ff8c748cc7546522ddd40",
+    "ebl/ebl.license": "5e48eb83397e0dba72eebbdfa626c3dab1e65ca1da31d39691bdaeccbeb904cd",
+    "pdk/pdk.txt": "337eb53881a39a03741cee40f277b5e9f0997dc186915c074c97bbb975198edc",
+    "pdk/pdk.license": "b8b85ca6b2c23e333309b9bd75ca1274cdc0de95e4ed973a81b8d1ac074aaa22",
+    "ime/ime.license": "06ffaf4e4573d258afc03635dd1f86b36941322b407c6a4ed6a58777e28c9dc3",
+    "ebl/MZIa100.mat": "5b43046cda8c224dc30dd444081ea760a75b21782ec2ccc518a2ccd9f7de4579",
+    "ebl/MZIa150.mat": "dbe58e44b4a0f6819879ecff78755d7319ce04ea8643cfc2245385c063e470c8",
+    "ebl/MZIa200.mat": "f29c89a78e22edd95c989b524d85add326dfa4cf953d7b2deb2bcd86747f1b7f",
+    "ebl/MZIa25.mat": "71f5fa2bec58d9f07bc374c76f909c425002e9838f6af8a0771a37d564d8afa3",
+    "ebl/MZIa250.mat": "617a9fa4434f700ee4023062640df42721651a7dabfbefedfd922c3bc1c24140",
+    "ebl/MZIa300.mat": "13cfc6e6e7582de7621a294e768d494f1fcbf1b13e122faf9b676711f8d0a4c9",
+    "ebl/MZIa400.mat": "fa60beb9bede9954a7becd23c4f5a13f5f8b8c90f89e7e2790aa830f58800d2a",
+    "ebl/MZIa50.mat": "89746a39e7d246c9d981411224f59e06828db2bb5a8e6c696e7ea47f824d2862",
+    "ebl/MZIa500.mat": "f62fe6ce3170705a3f92bcdbc03816cee6e323b283e4e5bc2eaa69208264e6b6",
+    "ebl/MZIa75.mat": "15defaa957c461e81ebaafc1efa438dc8db64dd09e3cb657d38ff53cd094bc4c",
+    "ebl/MZIcalib.mat": "99ddf64081aecfb1aded663abf834fbf45e073dd9135df01ef13a7a008c82e7c",
+    "ime/chip10.mat": "2ebc6b94569eb2f00b5ba8e57d7e1a15992c820c399501d3367d5b170fb76746",
+    "zen/overcouple.mat": "446cace40c3221243af28b7f84c7d09e335d859c37f6860d2fb90d0ec381bdaf",
+    "zen/undercouple.mat": "6ec1895b171b2f7fb0e0ddf711dce81c0d5f11f34a07802c1b6e2075e43da2d8"
+  },
+  "eligibility_sha256": "8e6a1ba7075356654d79fcb23bd0e0a3cc7bd98a8a5e8c080fb2ae6b7106a204",
+  "index_sha256": "f56a0bf67118118e9a0096f3481ff697c3040871ac87bd48511ca35c903718d3"
+}

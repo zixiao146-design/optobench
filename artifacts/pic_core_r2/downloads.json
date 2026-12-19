@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-19",
+  "transfers": [
+    {
+      "name": "pdk.repo",
+      "url": "https://api.github.com/repos/SiEPIC/SiEPIC_EBeam_PDK",
+      "code": "403 0",
+      "status": 56,
+      "bytes": 0
+    },
+    {
+      "name": "ime.repo",
+      "url": "https://api.github.com/repos/lukasc-ubc/SiP-variability",
+      "code": "403 0",
+      "status": 56,
+      "bytes": 0
+    },
+    {
+      "name": "ebl.repo",
+      "url": "https://api.github.com/repos/SiEPIC/openEBL-2024-10",
+      "code": "403 0",
+      "status": 56,
+      "bytes": 0
+    },
+    {
+      "name": "sim.repo",
+      "url": "https://api.github.com/repos/BYUCamachoLab/simphony",
+      "code": "403 0",
+      "status": 56,
+      "bytes": 0
+    },
+    {
+      "name": "zen.json",
+      "url": "https://zenodo.org/api/records/5083349",
+      "code": "200 4616",
+      "status": 0,
+      "bytes": 4616,
+      "sha256": "424eb5455010a68f088d6cf4d568159db0819de6c1ac7d570d31e682e04a5649"
+    },
+    {
+      "name": "sd.html",
+      "url": "https://simphonyphotonics.readthedocs.io/en/latest/_modules/simphony/libraries/siepic/models.html",
+      "code": "200 128277",
+      "status": 0,
+      "bytes": 128277,
+      "sha256": "c7a4b51234520a6f588ef046dd09d8b6b33dbec35a13319b87284c2f27f056ad"
+    },
+    {
+      "name": "paper.pdf",
+      "url": "https://research.chalmers.se/publication/525131/file/525131_Fulltext.pdf",
+      "code": "200 5129997",
+      "status": 0,
+      "bytes": 5129997,
+      "sha256": "0c1935428c25f953e0ae5326f3e0a4a7484a196f04f0cbd932c9cf2adc99e526"
+    },
+    {
+      "name": "zen.tail",
+      "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+      "code": "206 131072",
+      "status": 0,
+      "bytes": 131072,
+      "sha256": "6b74333a5fb7ca9f91b519b674366b1f70ad215d6185c7179dac188fcd862d20"
+    },
+    {
+      "name": "ime.readme",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/README.md",
+      "code": "200 2558",
+      "status": 0,
+      "bytes": 2558,
+      "sha256": "216c356e2ed988b68dff4a421e8182fd818aeb2ab7921e5d92502a069fcd2374"
+    },
+    {
+      "name": "ebl.license",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/LICENSE",
+      "code": "200 1063",
+      "status": 0,
+      "bytes": 1063,
+      "sha256": "5e48eb83397e0dba72eebbdfa626c3dab1e65ca1da31d39691bdaeccbeb904cd"
+    },
+    {
+      "name": "pdk.readme",
+      "url": "https://raw.githubusercontent.com/SiEPIC/SiEPIC_EBeam_PDK/363fbb52eefa8669100499ab531d3fe7befc4867/README.md",
+      "code": "200 9088",
+      "status": 0,
+      "bytes": 9088,
+      "sha256": "9116df006a34a6c1302a0c16b381997f4af7daee1a5df42bedad0304284731ad"
+    },
+    {
+      "name": "sim.readme",
+      "url": "https://raw.githubusercontent.com/BYUCamachoLab/simphony/5a5e826fb58b2b5ce0355189b3e3b33e2bd8828c/README.md",
+      "code": "200 6216",
+      "status": 0,
+      "bytes": 6216,
+      "sha256": "e7e1c1fab6c8fe11f84557028a3613ed88b5f463b5b17cc4bfaabd18ee4330ee"
+    },
+    {
+      "name": "ebl.readme",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/README.md",
+      "code": "200 8887",
+      "status": 0,
+      "bytes": 8887,
+      "sha256": "bf347cd29ca612134086fe10c731de73afaa37c12c17e3e745599522ee0a51a5"
+    },
+    {
+      "name": "ime.license",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/LICENSE",
+      "code": "200 1074",
+      "status": 0,
+      "bytes": 1074,
+      "sha256": "06ffaf4e4573d258afc03635dd1f86b36941322b407c6a4ed6a58777e28c9dc3"
+    },
+    {
+      "name": "pdk.license",
+      "url": "https://raw.githubusercontent.com/SiEPIC/SiEPIC_EBeam_PDK/363fbb52eefa8669100499ab531d3fe7befc4867/LICENSE.md",
+      "code": "200 1147",
+      "status": 0,
+      "bytes": 1147,
+      "sha256": "b8b85ca6b2c23e333309b9bd75ca1274cdc0de95e4ed973a81b8d1ac074aaa22"
+    },
+    {
+      "name": "sim.license",
+      "url": "https://raw.githubusercontent.com/BYUCamachoLab/simphony/5a5e826fb58b2b5ce0355189b3e3b33e2bd8828c/LICENSE",
+      "code": "200 1204",
+      "status": 0,
+      "bytes": 1204,
+      "sha256": "1615168bfdac38c62f162f252eb831cf73804471b0dfe717a09795133804d378"
+    },
+    {
+      "name": "viewer.py",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/viewer.py",
+      "code": "200 12698",
+      "status": 0,
+      "bytes": 12698,
+      "sha256": "5eb782680dc2186f0e8ef88f4aba18bcd1de2780b129c0b0dcda9639fa76550e"
+    },
+    {
+      "name": "mzi.py",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/submissions/KLayout%20Python/EBeam_LukasChrostowski_MZI.py",
+      "code": "200 7334",
+      "status": 0,
+      "bytes": 7334,
+      "sha256": "adac8c54a2c581ac4110ef8a5b69b88e21640c1adfb3dfd2a6fb3a5a80f725e1"
+    },
+    {
+      "name": "ime.info",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/README.md",
+      "code": "200 751",
+      "status": 0,
+      "bytes": 751,
+      "sha256": "3662f2329673b7fe3cce82c4579b6b1d973efccbcc7090c2453a731700d71116"
+    },
+    {
+      "name": "ime.attr",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/.gitattributes",
+      "code": "200 369",
+      "status": 0,
+      "bytes": 369,
+      "sha256": "8d5f2a19d72e65f3c161f2be1e4cc4a8a38b09987d82b3524cdded66a4faf1a8"
+    },
+    {
+      "name": "open.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_OpenEBL/rmicanek_MRR01/10-Nov-2024%2010.44.51.mat",
+      "code": "200 183467",
+      "status": 0,
+      "bytes": 183467,
+      "sha256": "be335e01d348ccf09a22017698c754b35171578793b39ccdf815fea4fc81e9af"
+    },
+    {
+      "name": "sim.txt",
+      "url": "https://raw.githubusercontent.com/BYUCamachoLab/simphony/5a5e826fb58b2b5ce0355189b3e3b33e2bd8828c/simphony/libraries/siepic/source_data/wg_integral_source/WaveGuideTETMStrip,w=500,h=220.txt",
+      "code": "200 64",
+      "status": 0,
+      "bytes": 64,
+      "sha256": "337eb53881a39a03741cee40f277b5e9f0997dc186915c074c97bbb975198edc"
+    },
+    {
+      "name": "models.py",
+      "url": "https://raw.githubusercontent.com/BYUCamachoLab/simphony/5a5e826fb58b2b5ce0355189b3e3b33e2bd8828c/simphony/libraries/siepic/models.py",
+      "code": "200 34408",
+      "status": 0,
+      "bytes": 34408,
+      "sha256": "4639c35fffdfe596bc0555eddb7aa44f16be054bec2eaab539f37928202bdf8c"
+    },
+    {
+      "name": "A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip",
+      "code": "200 133",
+      "status": 0,
+      "bytes": 133,
+      "sha256": "c98833d1d2fc7b6144ceb16f705f46bde14cfef6fd7f6d30c162857500bc89b9"
+    },
+    {
+      "name": "pdk.txt",
+      "url": "https://raw.githubusercontent.com/SiEPIC/SiEPIC_EBeam_PDK/363fbb52eefa8669100499ab531d3fe7befc4867/Lumerical_EBeam_CML/EBeam/source_data/wg_integral_source/WaveGuideTETMStrip,w=500,h=220.txt",
+      "code": "200 64",
+      "status": 0,
+      "bytes": 64,
+      "sha256": "337eb53881a39a03741cee40f277b5e9f0997dc186915c074c97bbb975198edc"
+    },
+    {
+      "name": "A1S3Chip13_2014_02_19.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1S3Chip13_2014_02_19.zip",
+      "code": "200 134",
+      "status": 0,
+      "bytes": 134,
+      "sha256": "6485bdd04b703509118a364c201328d0d5b2114f89d2addc4993f2883dd1bfbe"
+    },
+    {
+      "name": "A1S3Chip13_2014_03_08.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1S3Chip13_2014_03_08.zip",
+      "code": "200 133",
+      "status": 0,
+      "bytes": 133,
+      "sha256": "99294ae8881a2fca4f52c0b16ce6dd552765354f13cbdd2158b8bacaeea29412"
+    },
+    {
+      "name": "ANT_2019_measurement_data.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/ANT_2019_measurement_data.zip",
+      "code": "200 134",
+      "status": 0,
+      "bytes": 134,
+      "sha256": "c3c7be7e3064999a071afce729c457ce1ab7f9a8f2fee7c05f79c83fb0724a30"
+    },
+    {
+      "name": "IME_A4_2015_02.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/IME_A4_2015_02.zip",
+      "code": "200 134",
+      "status": 0,
+      "bytes": 134,
+      "sha256": "88dbc67ca2f6b5ec73cb2c3765fa631b67b45986d42fce351d7d2f70565bd2e1"
+    },
+    {
+      "name": "SiEPIC_A1_371_Rings_New.zip.pointer",
+      "url": "https://raw.githubusercontent.com/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/SiEPIC_A1_371_Rings_New.zip",
+      "code": "200 134",
+      "status": 0,
+      "bytes": 134,
+      "sha256": "2d05f54afb112ca1d861d00c8ddc52d462e7723014d206cc91c003979276bc5d"
+    },
+    {
+      "name": "layout.gds",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/submissions/EBeam_AnandaMajid.gds",
+      "code": "200 445416",
+      "status": 0,
+      "bytes": 445416,
+      "sha256": "3bdd29a8c7fa784c460eb2d3af111d9fb5302fe2b42ff8c748cc7546522ddd40"
+    },
+    {
+      "name": "ime.tail",
+      "url": "https://media.githubusercontent.com/media/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip",
+      "code": "206 262144",
+      "status": 0,
+      "bytes": 262144,
+      "sha256": "d7da5b6023989665dc4f677834ada517a20265175ca6f13c25987a8b1a06a3ad"
+    },
+    {
+      "name": "zen.processing",
+      "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+      "code": "206 1914",
+      "status": 0,
+      "bytes": 1914,
+      "sha256": "1288841745da17c819750f36f1d29c644c42d12347739b646521a96632470bb1"
+    },
+    {
+      "name": "zen.examples",
+      "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+      "code": "206 26307",
+      "status": 0,
+      "bytes": 26307,
+      "sha256": "7711a3857bd59e68ad3b5c72b789826615534ed33fb76d8089651eab1ff700af"
+    },
+    {
+      "name": "MZIcalib.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIcalib/09-Nov-2024%2004.12.11.mat",
+      "code": "200 196455",
+      "status": 0,
+      "bytes": 196455,
+      "sha256": "99ddf64081aecfb1aded663abf834fbf45e073dd9135df01ef13a7a008c82e7c"
+    },
+    {
+      "name": "MZIa25.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa25/09-Nov-2024%2004.19.52.mat",
+      "code": "200 185356",
+      "status": 0,
+      "bytes": 185356,
+      "sha256": "71f5fa2bec58d9f07bc374c76f909c425002e9838f6af8a0771a37d564d8afa3"
+    },
+    {
+      "name": "MZIa150.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa150/09-Nov-2024%2004.23.36.mat",
+      "code": "200 210297",
+      "status": 0,
+      "bytes": 210297,
+      "sha256": "dbe58e44b4a0f6819879ecff78755d7319ce04ea8643cfc2245385c063e470c8"
+    },
+    {
+      "name": "ime.head",
+      "url": "https://media.githubusercontent.com/media/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip",
+      "code": "206 131072",
+      "status": 0,
+      "bytes": 131072,
+      "sha256": "b44a107503f20f56e55105a356ceb56bdc277d4e508177cc4811afddbabdd914"
+    },
+    {
+      "name": "MZIa200.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa200/09-Nov-2024%2004.14.48.mat",
+      "code": "200 210955",
+      "status": 0,
+      "bytes": 210955,
+      "sha256": "f29c89a78e22edd95c989b524d85add326dfa4cf953d7b2deb2bcd86747f1b7f"
+    },
+    {
+      "name": "MZIa400.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa400/09-Nov-2024%2004.26.06.mat",
+      "code": "200 213219",
+      "status": 0,
+      "bytes": 213219,
+      "sha256": "fa60beb9bede9954a7becd23c4f5a13f5f8b8c90f89e7e2790aa830f58800d2a"
+    },
+    {
+      "name": "MZIa50.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa50/09-Nov-2024%2004.21.06.mat",
+      "code": "200 196202",
+      "status": 0,
+      "bytes": 196202,
+      "sha256": "89746a39e7d246c9d981411224f59e06828db2bb5a8e6c696e7ea47f824d2862"
+    },
+    {
+      "name": "MZIa75.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa75/09-Nov-2024%2004.16.02.mat",
+      "code": "200 200818",
+      "status": 0,
+      "bytes": 200818,
+      "sha256": "15defaa957c461e81ebaafc1efa438dc8db64dd09e3cb657d38ff53cd094bc4c"
+    },
+    {
+      "name": "MZIa100.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa100/09-Nov-2024%2004.22.20.mat",
+      "code": "200 204030",
+      "status": 0,
+      "bytes": 204030,
+      "sha256": "5b43046cda8c224dc30dd444081ea760a75b21782ec2ccc518a2ccd9f7de4579"
+    },
+    {
+      "name": "MZIa250.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa250/09-Nov-2024%2004.17.18.mat",
+      "code": "200 213189",
+      "status": 0,
+      "bytes": 213189,
+      "sha256": "617a9fa4434f700ee4023062640df42721651a7dabfbefedfd922c3bc1c24140"
+    },
+    {
+      "name": "MZIa300.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa300/09-Nov-2024%2004.24.50.mat",
+      "code": "200 212543",
+      "status": 0,
+      "bytes": 212543,
+      "sha256": "13cfc6e6e7582de7621a294e768d494f1fcbf1b13e122faf9b676711f8d0a4c9"
+    },
+    {
+      "name": "MZIa500.mat",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa500/09-Nov-2024%2004.13.32.mat",
+      "code": "200 215332",
+      "status": 0,
+      "bytes": 215332,
+      "sha256": "f62fe6ce3170705a3f92bcdbc03816cee6e323b283e4e5bc2eaa69208264e6b6"
+    }
+  ],
+  "metadata_git_packs": {
+    "ebl": 164271,
+    "ime": 2358,
+    "sim": 18472,
+    "pdk": 80926
+  },
+  "payload_bytes": 8790405,
+  "git_bytes": 266027,
+  "budget": 536870912,
+  "accounting": "curl 落盘正文与无 blob 的 Git 元数据包分别计，不计 HTTP 头、网页查阅、代理与 TLS 开销。重复核算解压成员不另计。"
+}
