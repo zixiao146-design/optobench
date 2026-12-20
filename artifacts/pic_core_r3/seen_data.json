@@ -1,0 +1,151 @@
+{
+  "R2_DEVELOPMENT_ONLY": {
+    "ebl/open.mat": {
+      "bytes": 183467,
+      "sha256": "be335e01d348ccf09a22017698c754b35171578793b39ccdf815fea4fc81e9af",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_OpenEBL/rmicanek_MRR01/10-Nov-2024%2010.44.51.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "007c239126ed2be66f363d2e20a852a30ec4ef34",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa100.mat": {
+      "bytes": 204030,
+      "sha256": "5b43046cda8c224dc30dd444081ea760a75b21782ec2ccc518a2ccd9f7de4579",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa100/09-Nov-2024%2004.22.20.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "4c934705b87333b525bf72c19cff8a6dbc1db2e3",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa150.mat": {
+      "bytes": 210297,
+      "sha256": "dbe58e44b4a0f6819879ecff78755d7319ce04ea8643cfc2245385c063e470c8",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa150/09-Nov-2024%2004.23.36.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "48997ad485904cab6dcb66fd9691147647909194",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa200.mat": {
+      "bytes": 210955,
+      "sha256": "f29c89a78e22edd95c989b524d85add326dfa4cf953d7b2deb2bcd86747f1b7f",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa200/09-Nov-2024%2004.14.48.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "40a2cb7897b8493519275f239b31f1f02db1a38a",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa25.mat": {
+      "bytes": 185356,
+      "sha256": "71f5fa2bec58d9f07bc374c76f909c425002e9838f6af8a0771a37d564d8afa3",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa25/09-Nov-2024%2004.19.52.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "1e5a876dff42f8f284b81d33cde7764fcd494d00",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa250.mat": {
+      "bytes": 213189,
+      "sha256": "617a9fa4434f700ee4023062640df42721651a7dabfbefedfd922c3bc1c24140",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa250/09-Nov-2024%2004.17.18.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "deaeaf13e74c7e3bde51c177058acfd6e204c09a",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa300.mat": {
+      "bytes": 212543,
+      "sha256": "13cfc6e6e7582de7621a294e768d494f1fcbf1b13e122faf9b676711f8d0a4c9",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa300/09-Nov-2024%2004.24.50.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "4f190d52a475b403b19f55dd2c6a6bb606b52e9b",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa400.mat": {
+      "bytes": 213219,
+      "sha256": "fa60beb9bede9954a7becd23c4f5a13f5f8b8c90f89e7e2790aa830f58800d2a",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa400/09-Nov-2024%2004.26.06.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "d2c7157bec333e2a07674e1ada61f9bd5a49bb20",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa50.mat": {
+      "bytes": 196202,
+      "sha256": "89746a39e7d246c9d981411224f59e06828db2bb5a8e6c696e7ea47f824d2862",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa50/09-Nov-2024%2004.21.06.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "e0fa25b16bd5f6a271fd10347d1d40fc8edbbebc",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa500.mat": {
+      "bytes": 215332,
+      "sha256": "f62fe6ce3170705a3f92bcdbc03816cee6e323b283e4e5bc2eaa69208264e6b6",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa500/09-Nov-2024%2004.13.32.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "048f9f881352623a6126d6d03efa30fce28d8c77",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIa75.mat": {
+      "bytes": 200818,
+      "sha256": "15defaa957c461e81ebaafc1efa438dc8db64dd09e3cb657d38ff53cd094bc4c",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIa75/09-Nov-2024%2004.16.02.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "997e35cad56b873c25d751d4558e89412b92fe9b",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ebl/MZIcalib.mat": {
+      "bytes": 196455,
+      "sha256": "99ddf64081aecfb1aded663abf834fbf45e073dd9135df01ef13a7a008c82e7c",
+      "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_edX/AnandaMajid_MZIcalib/09-Nov-2024%2004.12.11.mat",
+      "dataset": "ebl",
+      "redistributed": true,
+      "blob": "81c2ab199ebf7c1f4ad396d476be3e17d9887b9c",
+      "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+    },
+    "ime/chip10.mat": {
+      "bytes": 127742,
+      "sha256": "2ebc6b94569eb2f00b5ba8e57d7e1a15992c820c399501d3367d5b170fb76746",
+      "url": "https://media.githubusercontent.com/media/lukasc-ubc/SiP-variability/b96e26205358fef3215b9ea7316120d2fc388595/datasets/A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3.zip",
+      "dataset": "ime",
+      "redistributed": true,
+      "member": "A1-waferS3-1-chip10_1st_run_TE_in_2_out_1_3/outputAlignGC1_Ring_x321.735_y16659.7.mat",
+      "offset": 221,
+      "compressed_size": 127483,
+      "deflate": true,
+      "crc32": 2489925629,
+      "revision": "b96e26205358fef3215b9ea7316120d2fc388595"
+    },
+    "zen/overcouple.mat": {
+      "bytes": 11923,
+      "sha256": "446cace40c3221243af28b7f84c7d09e335d859c37f6860d2fb90d0ec381bdaf",
+      "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+      "dataset": "zen",
+      "redistributed": true,
+      "member": "OE_open_access_final/Figure 2/Fig. 2d-2h/overcouple.mat",
+      "offset": 3972217866,
+      "compressed_size": 11915,
+      "deflate": true,
+      "crc32": 2456075193,
+      "revision": "10.5281/zenodo.5083349 rev 2"
+    },
+    "zen/undercouple.mat": {
+      "bytes": 12321,
+      "sha256": "6ec1895b171b2f7fb0e0ddf711dce81c0d5f11f34a07802c1b6e2075e43da2d8",
+      "url": "https://zenodo.org/api/records/5083349/files/Frequency-comb-calibrated%20swept-wavelength%20interferometry.zip/content",
+      "dataset": "zen",
+      "redistributed": true,
+      "member": "OE_open_access_final/Figure 2/Fig. 2d-2h/undercouple.mat",
+      "offset": 3972230516,
+      "compressed_size": 12321,
+      "deflate": true,
+      "crc32": 2154465375,
+      "revision": "10.5281/zenodo.5083349 rev 2"
+    }
+  }
+}
