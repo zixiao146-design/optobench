@@ -121,10 +121,11 @@ def check_design(p, d, selected):
         )
 
 
-def check_one(r, cal, root):
+def check_one(r, cal, root, *, state=None, revision=None):
     row = r["run"]
-    p, h = synth(row, cal)
-    need(uid(row) == r["key"], "RUN_ID")
+    p, h = synth(row, cal) if state is None else state
+    key_fn = uid if revision is None else revision.uid
+    need(key_fn(row) == r["key"], "RUN_ID")
     if r["score"]["state"] in ("INFRA", "TIMEOUT"):
         need(r.get("error") and not r["score"]["success"], "FAILURE")
         return
@@ -239,7 +240,7 @@ def check_one(r, cal, root):
     ordered = sorted(final.values(), key=lambda t: t["chi2"])
     if sub.get("candidates"):
         need(ordered == sub["candidates"], "FIT_ORDER")
-        if row["actor"] != "local":
+        if revision is None and row["actor"] != "local":
             need(
                 sub["support"]
                 == sorted(
@@ -247,7 +248,7 @@ def check_one(r, cal, root):
                 ),
                 "SELECTION",
             )
-    if replies and not b["error"]:
+    if revision is None and replies and not b["error"]:
         obj = json.loads(replies[-1])
         need((obj["decision"] == "accept") == (sub["decision"] == "accept"), "REPLY")
         if paid:
@@ -280,6 +281,8 @@ def check_one(r, cal, root):
                 )
                 costs += v["cost"]
             same(costs, charge, "CHARGES", 0, 0)
+    if revision is not None:
+        return revision.verify(r, p, h, ordered, replies, root)
     valid = b["error"] is None and sub.get("decision") in ("accept", "reject")
     if valid and sub["decision"] == "accept":
         valid = (
@@ -293,7 +296,7 @@ def check_one(r, cal, root):
     match(r["score"], score(p, h, row, sub, paid, charge, valid), "GRADE")
 
 
-def review(a, root, subset=False, identity=True):
+def review(a, root, subset=False, identity=True, *, states=None):
     manifest = [
         json.loads(r) for r in (root / "manifest.jsonl").read_text().splitlines()
     ]
@@ -325,7 +328,12 @@ def review(a, root, subset=False, identity=True):
             == m,
             "PAIR",
         )
-        check_one(r, cal, root)
+        state = None
+        if states is not None:
+            v = states[row["group"]]
+            need(v["keys"][key]==m["sha256"] and v["hidden_hash"]==r["hidden_hash"], "DEVICE_BINDING")
+            state = v["public"], v["latent"]
+        check_one(r, cal, root, state=state)
         if identity:
             need(sha(p) == m["sha256"], "ARCHIVE")
         tally[m["state"]] += 1

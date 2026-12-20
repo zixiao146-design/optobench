@@ -238,7 +238,11 @@ def main():
     else:
         out.mkdir(parents=True, exist_ok=False)
         if op == "records":
-            review_all(a, out, not args.numeric_only)
+            if args.numeric_only:
+                from ..rev1.legacy import legacy
+                legacy(a, out)
+            else:
+                review_all(a, out, True)
         if op == "demo":
             demo(a, out)
         if op == "check":

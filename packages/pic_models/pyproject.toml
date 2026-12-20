@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pic-models"
-version = "3.0.0"
-description = "OptoBench PIC Core R3, calibrated spectra and decision experiments"
+version = "3.1.0"
+description = "OptoBench PIC Core R3-rev1, calibrated spectra and decision experiments"
 requires-python = ">=3.13,<3.14"
 license = "MIT"
 license-files = ["LICENSE"]
