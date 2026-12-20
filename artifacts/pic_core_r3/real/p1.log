@@ -1,0 +1,21 @@
+62 scans 49 targets 552 rows {'mzi': {'A0': [4.19088, -0.0008511456875000001], 'B1': [np.float64(4.175430536630158), np.float64(-0.002136347470568442)], 'low': [np.float64(4.17316339699029), np.float64(-0.002136347470568442)], 'high': [np.float64(4.178935747320892), np.float64(-0.002136347470568442)], 'linear': [np.float64(4.175430536630158), 0]}, 'ring': {'A0': [4.19088, -0.0008511456875000001], 'B1': [np.float64(4.172618904291839), np.float64(-0.000901451033106573)], 'low': [np.float64(4.171594954744461), np.float64(-0.000901451033106573)], 'high': [np.float64(4.1734086677476805), np.float64(-0.000901451033106573)], 'linear': [np.float64(4.172618904291839), 0]}}
+real 40.33
+user 32.21
+sys 3.34
+           533725184  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               49254  page reclaims
+                   5  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  91  voluntary context switches
+                1052  involuntary context switches
+        707435487967  instructions retired
+        144428873177  cycles elapsed
+           157205752  peak memory footprint

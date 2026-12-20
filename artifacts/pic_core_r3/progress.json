@@ -1,1 +1,1 @@
-{"stage":"P0","base":"ffbdceecdf9e36de5e5d854710ff379baaa457ea","start":"2026-12-20T10:47:00+08:00","hours_limit":24,"download_limit":8589934592,"generations_limit":2000,"generations":0,"formal":0}
+{"base":"ffbdceecdf9e36de5e5d854710ff379baaa457ea","download_limit":8589934592,"formal":0,"generations":0,"generations_limit":2000,"history":"passed","hours_limit":24,"new_inputs":62,"stage":"P2_registered","start":"2026-12-20T10:47:00+08:00"}

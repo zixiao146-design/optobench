@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pic-models"
-version = "2.0.0"
-description = "OptoBench PIC Core R2, a traceable SiEPIC waveguide and measured MZI fringe-spacing pilot"
+version = "3.0.0"
+description = "OptoBench PIC Core R3, calibrated spectra and decision experiments"
 requires-python = ">=3.13,<3.14"
 license = "MIT"
 license-files = ["LICENSE"]

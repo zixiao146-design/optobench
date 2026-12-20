@@ -1,3 +1,2 @@
-"""PIC Core R2. No network operations on import or during computation."""
-
-__version__ = "2.0.0"
+"""PIC Core. Importing this module does not start a numerical backend."""
+__version__ = "3.0.0"
