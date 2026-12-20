@@ -103,6 +103,26 @@ class Regression(unittest.TestCase):
                 )
             )
 
+    def test_full_box_controls_and_trivial_strategies(self):
+        import csv
+
+        groups = read(A / "controls/controls.gz")
+        with (A / "controls/sessions.csv").open() as f:
+            items = list(csv.DictReader(f))
+        self.assertEqual({i["group"] for i in items}, set(groups))
+        self.assertEqual(len(groups), 64)
+        for row in items:
+            q = groups[row["group"]]
+            proof = q["a"]
+            verify.proof(q["p"], q["ids"], q["y"], proof)
+            self.assertTrue(proof["resolved"])
+            if row["domain"] == "S1" and int(row["n"]) > 8:
+                self.assertNotEqual(sorted(LABELS), proof["confirmed"])
+            if row["domain"] == "S2":
+                self.assertNotEqual([row["truth"]], proof["confirmed"])
+            if row["domain"] != "S3":
+                self.assertIn(row["truth"], proof["outer"])
+
     def test_intent(self):
         v = dict(domain_ok=True, support=["plain+"], chosen="plain+", feasible=True)
         self.assertEqual(protect(v, "accept"), "accept")
@@ -125,6 +145,38 @@ class Regression(unittest.TestCase):
         alt = list(self.states.values())[1]
         with self.assertRaises(ValueError):
             check_one(r, None, OLD / "formal", state=(row["public"], alt["latent"]))
+
+    def test_device_rounding_without_identity_bypass(self):
+        """只扰动平台重演路径，归档字节与分片保持不变。"""
+        from pic_models.rev1 import legacy
+        from pic_models.r3.protocol import groups
+
+        original = legacy.synth
+        row = next(groups("formal"))
+        key = row["group"]
+
+        def trial(large):
+            def perturb(current, calibration):
+                p, h = original(current, calibration)
+                if current["group"] == key:
+                    z = h["z"]
+                    z[0] = (
+                        z[0] + 0.001
+                        if large
+                        else np.nextafter(self.states[key]["latent"]["z"][0], np.inf)
+                    )
+                    self.assertNotEqual(digest(h), self.states[key]["hidden_hash"])
+                return p, h
+
+            return perturb
+
+        with patch.object(legacy, "synth", side_effect=trial(False)):
+            result = legacy.verify_states(OLD, self.states)
+            self.assertEqual(result["numerically_same"], 256)
+            self.assertLess(result["identical"], 256)
+        with patch.object(legacy, "synth", side_effect=trial(True)):
+            with self.assertRaisesRegex(ValueError, "SEED_REPLAY"):
+                legacy.verify_states(OLD, self.states)
 
     def test_no_second_call(self):
         with (

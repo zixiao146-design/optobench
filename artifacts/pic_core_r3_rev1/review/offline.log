@@ -1,0 +1,26 @@
+独立核对目录 /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/OB-PIC-3.1-review-o7b3buea
+Looking in links: /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/OB-PIC-deps-hm1yd4ej
+Processing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/OB-PIC-deps-hm1yd4ej/numpy-2.3.5-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/numeric-mac.lock (line 1))
+Processing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/OB-PIC-deps-hm1yd4ej/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/numeric-mac.lock (line 2))
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.3.5 scipy-1.18.1
+No broken requirements found.
+reviewed 500
+reviewed 1000
+reviewed 1500
+reviewed 2000
+reviewed 2500
+reviewed 3000
+reviewed 3500
+spectra 20
+spectra 40
+spectra 60
+spectra 80
+legacy {'groups': 256, 'identical': 256, 'numerically_same': 256} 3984 {'spectra': 97, 'registry': 115, 'max_complex_error': 2.456465886896898e-12} 11 16.44167250022292
+{'protocol': 'OB-PIC-3.1', 'count': 3984, 'requests': 396, 'generated': 0, 'logical': array([  112040,   495678,   213630, 14773094]), 'judge_samples': 100287802, 'resolved': 1239, 'diagnostics': 1242, 'tally': {'SUCCESS': 3180, 'PHYSICAL_FAIL': 463, 'CORRECT_REJECT': 338, 'JUDGE_UNRESOLVED': 3}, 'seconds': 16.577522124163806}
+holdout 210 failures 0 iteration limit 4
+records 3984 circuits Counter({'MEETS': 16, 'INFEASIBLE': 4, 'DOMAIN': 4}) tables 9 elapsed 20.671720624901354
+legacy 逐条核验 3984 汇总表 11 新增请求 0
+revision 逐条核验 3984 汇总表 9 新增请求 0
+收据 /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/OB-PIC-3.1-review-o7b3buea/check 耗时秒 54.41

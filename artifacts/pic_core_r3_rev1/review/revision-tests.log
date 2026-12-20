@@ -1,0 +1,17 @@
+test_cascade (__main__.Regression.test_cascade) ... ok
+test_device_rounding_without_identity_bypass (__main__.Regression.test_device_rounding_without_identity_bypass)
+只扰动平台重演路径，归档字节与分片保持不变。 ... ok
+test_edges (__main__.Regression.test_edges) ... ok
+test_intent (__main__.Regression.test_intent) ... ok
+test_legacy_state (__main__.Regression.test_legacy_state) ... ok
+test_legacy_timing (__main__.Regression.test_legacy_timing) ... ok
+test_mutate_revision (__main__.Regression.test_mutate_revision) ... ok
+test_nine (__main__.Regression.test_nine) ... ok
+test_no_second_call (__main__.Regression.test_no_second_call) ... ok
+test_old_records (__main__.Regression.test_old_records) ... ok
+test_raw_axis (__main__.Regression.test_raw_axis) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.385s
+
+OK

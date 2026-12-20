@@ -1,0 +1,11 @@
+{
+  "capped_starts": 11336,
+  "diagnosed": 1242,
+  "distinct_id": 3984,
+  "fit_starts": 30132,
+  "requests": 396,
+  "rows": 3984,
+  "selected": 4386,
+  "selected_capped": 560,
+  "truth_in_outer": 1242
+}

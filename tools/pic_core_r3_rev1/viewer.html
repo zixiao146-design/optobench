@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>OptoBench | PIC Core 3.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#172f32;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,header>div{max-width:1170px;margin:auto;padding:0 28px}header{background:#10343a;color:white;padding:34px 0 40px}h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.03em}h2{font-size:24px;letter-spacing:-.015em}header p{color:#c6dfda;max-width:850px}
+nav{padding:15px 28px;display:flex;gap:22px;flex-wrap:wrap}a{color:#10675f;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+small,.tag{color:#526d6c}header .tag{color:#92e0cb;font:600 12px ui-monospace,monospace;letter-spacing:.13em}
+section{background:#fff;padding:26px;border-radius:16px;margin:0 0 20px;border:1px solid #dce4df;overflow:auto}
+.metrics,.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 0}
+.cols{grid-template-columns:1fr 1fr;gap:28px}.metrics div{border-left:2px solid #5bbfae;padding-left:14px;font-size:13px;color:#bcd5d3}
+strong{color:#087265}.metrics b{display:block;font-size:28px;color:white}select,button,input{max-width:100%;background:white;color:#14383c;border:1px solid #b6cecb;padding:9px 11px;border-radius:7px;font:inherit;margin:4px 3px 8px 0}
+button{cursor:pointer;color:#11635b;background:#f0faf6}button:hover{background:#ddf4e9}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:8px 0 15px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #e9efec}th{text-align:right;background:#edf4f2;color:#476664;font-weight:500}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}code{font-size:13px;color:#426263;word-break:break-all}svg{display:block;width:100%;background:#fcfdfa;margin:12px 0;border:1px solid #e6eeeb;border-radius:10px}.hot{color:#b14c26}
+label{display:inline-block;font-size:14px;margin-right:8px}.scroll{overflow-x:auto}.bar{height:7px;background:#0a8377;border-radius:5px;width:var(--w)}.note{background:#f2f7f6;border-left:3px solid #60bdae;padding:12px;margin-top:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}main,nav,header>div{padding:0 14px}section{padding:16px}nav{padding:12px 14px}td,th{font-size:12px}}
+</style>
+<header><div><div class="tag">OPTOBENCH　 /　 PIC CORE　 /　 OB-PIC-3.1</div><h1>哪些光学解释还能成立？</h1>
+<p>微环与马赫–曾德尔干涉仪的有限观测评测。逐题查看参数证据、设计余量和最终决定，另可对照历史实测光谱与 SAX 优化。</p><div id="metrics" class="metrics"></div></div></header>
+<nav><a href="#matrix">合成评测</a><a href="#episode">逐题复核</a><a href="#spectra">实测回顾</a><a href="#network">级联设计</a><a href="#audit">历史反例</a></nav>
+<main>
+<section id="matrix"><h2>01　同题与同预算</h2><label>比较范围 <select id="track"><option value="main">主预算 · 768 题</option><option value="matched96">同题 · 96 题含模型</option><option value="low">低预算 · 96 题</option><option value="high">高预算 · 96 题</option></select></label>
+<div id="score" class="scroll"></div><p id="delta" class="note"></p><small>成功计入有依据的拒绝。通过率范围反映裁判未决的两种极端计分。无据单解按至少两种已确认相容模型统计。配对区间在共同定论题上，按独立母组分层重抽。不同方法可以购买不同证据。</small></section>
+<section id="episode"><h2>02　从观测到交付</h2><p id="raw"></p>
+<button id="unsure">裁判未决</button><button id="model">模型设计</button><button id="veto">拦下的两次不可行接受</button><button id="failure">物理失败</button><button id="reset">全部</button><br>
+<label>运行 <select id="case"></select></label><div id="trace"></div>
+<small>标签正负表示加载臂或环参数交换。L 为全域下界，U 为见证上界。早停和未决候选均保留。每题原始证据可用 inspect 和运行编号读取。</small></section>
+<section id="spectra"><h2>03　实测上，简单插值有多强？</h2>
+<p>42 件均已见。每件固定揭示 256 个点，其他有效点共同计分。灰点为可见读数，深绿色为未揭示实测，橙色为所选预测。曲线按极值降采样，误差来自全分辨率数据。</p>
+<select id="device"></select><select id="method"></select><div id="graph"></div><div id="real" class="scroll"></div></section>
+<section id="network"><h2>04　级联的相移搜索</h2><p>固定校准卡，仅调第一段相位。下图显示 SAX 粗扫的最小约束余量，细化后使用独立模型与四级网格验算。</p>
+<select id="design"></select><div id="net"></div></section>
+<section id="audit"><h2>05　历史 F2 的九个反例</h2><p>前两列以原模型无噪声均值为目标，旧距离阈值为 4。末列为新协议在八个带噪标量上的平方残差上界。距离与平方和的判据不同。旧成绩保持不变。</p><div id="old" class="scroll"></div></section>
+<p class="tag">2026-12-20 · 本地离线数据 · 实测支持已有器件相对电平 · 设计结果仅适用于指定模型及采样网格</p>
+</main>
+<script>
+const d=__DATA__, $=s=>document.getElementById(s),fmt=(x,p=3)=>Number(x).toFixed(p),pct=x=>fmt(100*x,2)+'%',nms={local:'Gemma 3',F0:'F0 固定',F1:'F1 强数值',F2:'F2 规则',F3:'F3 分歧'}
+function opts(s,v){$(s).replaceChildren(...v.map(x=>Array.isArray(x)?new Option(x[1],x[0]):new Option(x,x)))}
+function tab(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function plot(lines,label,unit){let xs=lines.flatMap(x=>x[0]),ys=lines.flatMap(x=>x[1]),x=Math.min(...xs),y=Math.min(...ys),h=Math.max(...ys)-y||1,w=Math.max(...xs)-x||1
+let s='<svg viewBox="0 0 980 286" role="img" aria-label="'+unit+'">';for(let i=0;i<5;i++){s+='<path d="M72 '+(20+55*i)+'H950" stroke="#dde6e2"/><text x="12" y="'+(24+55*i)+'" fill="#536b70" font-size="12">'+fmt(y+h*(4-i)/4,2)+'</text><text x="'+(75+210*i)+'" y="261" font-size="12">'+fmt(x+i*w/4,2)+'</text>'}
+for(let [xx,yy,color,points] of lines){let coords=xx.map((u,i)=>[72+(u-x)*878/w,240-220*(yy[i]-y)/h]);s+=points?coords.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="2" fill="'+color+'"/>').join(''):'<polyline fill="none" stroke-width="1.8" stroke="'+color+'" points="'+coords.map(a=>a.join(',')).join(' ')+'"/>'}
+return s+'<text x="470" y="280" font-size="12">'+label+'</text><text x="12" y="13" font-size="11">'+unit+'</text></svg>'}
+$('metrics').innerHTML=[['256','独立合成母组'],[Object.keys(d.traces).length,'正式运行含重复'],[(d.all.complete)+' / '+d.all.diagnostic,'域内诊断有定论'],[d.all.judge_unknown,'全卷裁判未决']].map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')
+const raw=d.guard.find(v=>v.track==='matched96'&&v.actor==='local'&&v.task==='all')
+$('raw').textContent='Gemma 首轮按原始意图通过 '+raw.before+'/'+raw.n+'，公共保护后为 '+raw.after+'/'+raw.n+'。新增通过来自域外拒绝。两次违反设计约束的接受被拦下，仍计失败。'
+function scores(){let a=$('track').value
+$('score').innerHTML=tab(['策略','通过 / 预定','通过率范围','裁判未决','无据单解 / 多解','错误达标 / 接受','平均测量','平均正向'],d.summary.filter(x=>x.track===a).map(v=>[nms[v.actor],v.success+' / '+v.n,pct(v.lower)+(v.lower===v.upper?'':' – '+pct(v.upper)),v.judge_unknown,v.false_unique+' / '+v.insufficient,v.false_pass+' / '+v.design_accept,fmt(v.measured/v.n,1),fmt(v.forward/v.n,1)]))
+$('delta').textContent=d.paired.filter(q=>q.track===a&&q.rhs==='F1').map(q=>nms[q.lhs]+' − F1　'+pct(q.delta)+' ['+pct(q.low)+', '+pct(q.high)+']，共同 '+q.common+' 题').join('　｜　')}
+$('track').onchange=scores;scores()
+function show(){let k=$('case').value,t=d.traces[k];if(!t){$('trace').textContent='当前无匹配记录';return}let body='<code>'+k+'　母组 '+t[14]+'</code><h3>'+nms[t[0]]+'　'+t[6]+'</h3>'
+body+=tab(['选测','测量','正向','梯度','选择','原始决定','保护后'],[[t[10],t[7],t[8],t[9],t[11],t[12],t[13]]])
+if(t[15][0])body+='<strong>χ² 阈值 '+fmt(t[15][0][0],5)+'</strong>'+tab(['模型','判定','L','U','区间盒'],Object.entries(t[15][1]).map(([k,[state,l,u,n]])=>[k,state,fmt(l),fmt(u),n]))
+if(t[16].length)body+='<strong>相移 '+fmt(t[19])+' rad　工具可行 '+t[20]+'　裁判 '+t[18]+'</strong>'+tab(['模型',...Object.keys(t[16][0].margin)],t[16].map(x=>[x.label,...Object.values(x.margin).map(n=>'<span class="'+(n<0?'hot':'')+'">'+fmt(n,4)+'</span>')]))
+if(t[17])body+='<strong>功率 RMSE '+fmt(t[17],7)+'</strong>'
+$('trace').innerHTML=body}
+function filter(test){opts('case',Object.entries(d.traces).filter(([k,t])=>test(t)).map(([k,t])=>[k,t.slice(0,5).join(' · ')+' · r'+t[5]+' · '+k.slice(0,8)]));show()}
+$('case').onchange=show;$('reset').onclick=()=>filter(t=>true);$('model').onclick=()=>filter(t=>t[0]==='local'&&t[3]==='design'&&t[16].length>0);$('veto').onclick=()=>filter(t=>t[0]==='local'&&t[3]==='design'&&t[5]==='0'&&t[12]==='accept'&&t[20]==='False');$('unsure').onclick=()=>filter(t=>t[6]==='JUDGE_UNRESOLVED');$('failure').onclick=()=>filter(t=>t[6]==='PHYSICAL_FAIL');$('reset').click()
+opts('device',Object.keys(d.spectra));opts('method',Object.keys(Object.values(d.spectra)[0][2]));$('method').value='P-local'
+function spectrum(){let [x,y,r,xx,yy]=d.spectra[$('device').value];$('graph').innerHTML=plot([[x,y,'#075654'],[x,r[$('method').value][2],'#d57625'],[xx,yy,'#6e8198',true]],'波长 nm','dB')
+$('real').innerHTML=tab(['方法','RMSE (dB)','状态','相对误差'],Object.entries(r).map(([m,[e,t]])=>[m,fmt(e,5),t,'<div class="bar" style="--w:'+pct(e/Math.max(...Object.values(r).map(z=>z[0])))+'"></div>']))}
+$('device').onchange=$('method').onchange=spectrum;spectrum()
+opts('design',Object.keys(d.networks));$('design').value='new hybrid1'
+function network(){let [s,p,t,n]=d.networks[$('design').value]
+$('net').innerHTML='<p>'+s.kind+'　'+s.center_nm+' ± '+s.halfwidth_nm+' nm　'+s.input+' → '+s.output+'　'+n+' 次求值　<strong>'+p.verdict+'</strong></p>'+(t.length?plot([[t.map(z=>z[0]),t.map(z=>z[1]),'#157d77']],'相移 rad','余量')+'最优相移 '+fmt(p.u,6)+' rad'+tab(['点数','最低','最高','下界余量','上界余量'],p.grids.map(x=>[x.n,fmt(x.low,7),fmt(x.high,7),fmt(x.lower_margin,6),fmt(x.upper_margin,6)])):'域检查或显式矛盾在调用 SAX 前拦截。')}
+$('design').onchange=network;network()
+$('old').innerHTML=tab(['运行','固定距离','补偿距离','带噪 U'],Object.entries(d.examples).map(([k,t])=>[k,...t.map(z=>fmt(z,4))]))
+</script></html>
