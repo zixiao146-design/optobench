@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptoBench · PIC Core R3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#1a333a;font:15px/1.65 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main,header>div{margin:auto;width:min(1120px,94vw)}header{background:#0a2f37;color:#e8f4f2;padding:28px 0 40px}nav{display:flex;flex-wrap:wrap;gap:22px}nav b{margin-right:auto;color:#8de7d2;letter-spacing:1px}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(28px,4.2vw,48px);letter-spacing:-1px;margin:34px 0 4px;line-height:1.25}h2{font-size:23px;margin:0 0 8px}p{margin:6px 0 14px}header p{color:#cae2e0}section,article{background:white;border:1px solid #dbe6e4;padding:23px 28px;border-radius:14px;margin:22px 0}article{padding:14px 20px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:-24px}.grid b{display:block;font:600 28px/1.4 ui-monospace,monospace;color:#007462}small,.muted{color:#526a70;font-size:13px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.scroll{overflow-x:auto}select,input,button{max-width:100%;border:1px solid #b3c8c5;border-radius:6px;padding:7px 10px;background:#fafdfc;color:#133d44;font:inherit}button{cursor:pointer}button:hover{background:#e2f4ee}strong{color:#007462}#id{max-width:100%}svg{display:block;width:100%;height:auto}table{font-size:14px;border-collapse:collapse;white-space:nowrap;width:100%}td,th{text-align:right;padding:8px 10px;border-bottom:1px solid #e0e9e6}th{color:#475d61}td:first-child,th:first-child{text-align:left}.tag{font:600 12px ui-monospace,monospace;color:#0a776a;letter-spacing:1px}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f3;border-radius:8px;padding:14px}#legend span{margin-right:20px;font-weight:600}.fail{color:#ae4829}.note{border-left:3px solid #c57037;padding-left:13px}footer{margin:24px 0 45px;color:#51676a}#metrics{font-size:17px} @media(max-width:780px){.pair{grid-template-columns:1fr}section{padding:16px}.grid{grid-template-columns:1fr 1fr}.grid b{font-size:20px}article{padding:11px}.row{display:block}}
+</style>
+<header><div><nav><b>OPTOBENCH / PIC CORE R3</b><a href="#real">实测谱</a><a href="#design">设计</a><a href="#budget">同题比较</a><a href="#audit">逐题证据</a></nav>
+<h1>从测量谱到设计决策</h1><p>42 件留出器件 · 256 个合成母组 · 本地首答复核　 /　2026.12.20</p></div></header>
+<main><div class="grid"><article>MZI 留出平均误差<b>1.82 → 1.30</b><small>18 件 · dB RMSE</small></article><article>环留出平均误差<b>1.03 → 0.53</b><small>24 件 · 4 个 die · dB RMSE</small></article><article>集合设计错误达标<b>0 / 215</b><small>合成 · 放弃 9 个可达目标</small></article><article>Gemma / 固定多起点<b>57 vs 95</b><small>同 96 题 · 首次会话</small></article></div>
+<section id="real"><div class="tag">01 · MEASUREMENT</div><div class="row"><h2>看一件器件的未揭示谱</h2><select id="id" aria-label="器件"></select></div>
+<p>固定 256 点适配后，比较其余有效点。图中每格保留电平极值，指标使用全部未揭示点。</p>
+<div class="row"><div id="legend"><span style="color:#253f52">● 实测</span><span style="color:#cc692b">● 标称 A0</span><span style="color:#008476">● 标定 B1</span></div><b id="metrics"></b></div>
+<div id="spectrum"></div><div id="resid"></div><div class="row"><span class="muted" id="desc"></span><button id="counter">查看退步的微环</button></div>
+<p class="note">MZI 显示与参考通道之差，环显示仪器相对电平。未知参考面限制了绝对相位和传播损耗解释。开发及复扫不计入留出主分母。</p></section>
+<section id="design"><div class="tag">02 · MODEL DESIGN</div><h2>同一调谐量在不同解释下的后果</h2><p>实测标定后，由 SAX 优化模型内相移。独立矩阵在另一组波长验证。MZI 看通带下界，环看停带上界。下表各列给出有限集合最坏值，未制造新器件。</p>
+<div class="pair"><div class="scroll" id="control"></div><div><div id="branches"></div><small>微环功率相同，交换 a、t 后共振复场反号。单个功率谷无法确定方向。</small></div></div>
+<h3>合成参考 · 240 个域内设计</h3><div class="scroll" id="trade"></div><p class="muted">含 224 个植入合格设计和 16 个约束矛盾。后者正确拒绝也算成功。另有 16 个域外请求。</p></section>
+<section id="budget"><div class="tag">03 · DECISION</div><h2>增加预算是否改善决策</h2><p>相同 96 题。折线按 16、32、64 个标量上限比较。Gemma 仅运行主预算，模型重复不加权。</p><div class="pair"><div id="curve"></div><div class="scroll" id="comparison"></div></div>
+<p class="note">F1 与 F3 的主预算成功集合完全相同。F2 减少观测，但在证据不足的微环诊断中损失成功题。点击下方逐题检查。</p></section>
+<section id="audit"><div class="tag">04 · RECORDS</div><h2>逐题查阅 · 3,984 行</h2><div class="row"><select id="method" aria-label="方法"></select><select id="task" aria-label="任务"></select><select id="state" aria-label="状态"></select><input id="search" aria-label="搜索" placeholder="题号、母组、情形或器件"><span id="count"></span></div>
+<p><select id="case" aria-label="运行"></select></p><div id="result"></div><pre id="detail"></pre>
+<div class="row"><button id="failure">相容分支无法同时达标</button><button id="llm">同一题看 Gemma</button><a id="source">原始压缩记录</a></div></section>
+<footer>离线可读 · <a href="plots/episodes.csv">逐题 CSV</a>　<a href="plots/by_die.csv">逐片</a>　<a href="plots/paired.csv">配对区间</a>　<a href="../../docs/pic_core_r3/report.md">中文报告</a>　原始压缩记录需同步解压证据包。</footer></main>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s), fmt=(v,n=3)=>Number(v).toFixed(n),colors=['#273f57','#cd682f','#008575','#866ab7'], option=(a,b)=>new Option(b,a)
+function graph(id,X,lines,H,label,domain,wide=1030) {
+ let W=wide, left=65,right=W-34,top=19,bottom=H-36,all=lines.flatMap(v=>v[0]),lo=domain?.[0]??Math.min(...all),hi=domain?.[1]??Math.max(...all),xx=t=>left+(t-X[0])/(X.at(-1)-X[0])*(right-left),yy=v=>bottom-(v-lo)/Math.max(1e-12,hi-lo)*(bottom-top)
+ let html='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'"><g font-size="12" fill="#47666c">'
+ for(let i=0;i<=4;i++){let y=lo+(hi-lo)*i/4;html+='<path d="M'+left+' '+yy(y)+'H'+right+'" stroke="#dfe9e7"/><text text-anchor="end" x="56" y="'+(yy(y)+4)+'">'+fmt(y,hi-lo<2?2:1)+'</text>'}
+ for(let i=0;i<=4;i++){let x=X[0]+(X.at(-1)-X[0])*i/4;html+='<text x="'+xx(x)+'" y="'+(H-16)+'" text-anchor="middle">'+fmt(x,X.length===3?0:2)+'</text>'}
+ for(let [arr,color,stroke] of lines)html+='<polyline stroke="'+color+'" opacity=".91" stroke-width="'+(stroke||1.5)+'" fill="none" points="'+arr.map((v,i)=>fmt(xx(X[i]),2)+','+fmt(yy(v),2)).join(' ')+'"/>'
+ $(id).innerHTML='<small>'+label+'</small>'+html+'</g></svg>'
+}
+function table(id,heads,rows){$(id).innerHTML='<table>'+[heads,...rows].map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+data.spectra.forEach((d,i)=>$('id').add(option(i,d.id)))
+function draw(){
+ const v=data.spectra[+$('id').value],[x,y,z,p,r]=v.curves
+ graph('spectrum',x,[[y,colors[0],2.4],[z,colors[1]],[p,colors[2]]],245,'仪器观测 / dB　·　波长 / nm')
+ graph('resid',x,[[r,colors[2]]],138,'标定预测减实测 / dB　·　波长 / nm')
+ $('metrics').textContent='RMSE　'+v.metrics.map(t=>fmt(t)).join(' → ')+' dB'
+ $('desc').textContent=v.role+' · '+v.status+'　有效评分点 '+v.N+'　有效群折射率 '+fmt(v.ng,6)
+}
+$('id').onchange=draw
+function choose(name){$('id').value=data.spectra.findIndex(x=>x.id===name);draw()}
+$('counter').onclick=()=>choose('IME_die32_421')
+choose('IME_die35_426')
+table('control',['器件','依据','调谐 / rad','最坏功率'],data.designs.map(r=>[r.kind,({nominal:'标称',point:'点估计',set:'有限集'})[r.method],fmt(r.trim,5),fmt(r.worst,5)]))
+let phi=Array.from({length:241},(_,i)=>(i-120)*.0015)
+function h(a,t){return phi.map(x=>(t*(1+a*a)-a*(1+t*t)*Math.cos(x))/(1+(a*t)**2-2*a*t*Math.cos(x)))}
+graph('branches',phi,[[h(.96,.98),colors[2],2.4],[h(.98,.96),colors[1],2.4]],222,'Re H 对失谐 / rad　绿为欠耦合　橙为过耦合',[-.5,1],460)
+table('trade',['依据','成功 / 域内','接受','误报 / 接受','相移求值'],Object.entries(data.ctrl).map(([k,r])=>[k,r.passed+'/'+r.n,r.accepted,r.false_pass+'/'+r.accepted,r.cost[1]]))
+const stat=(m,t)=>data.stats.find(x=>x.track===t&&x.method===m)
+graph('curve',[16,32,64],['F0','F1','F2','F3'].map((m,i)=>[['low','subset','high'].map(t=>+stat(m,t).passed),colors[i],i===1?6:2]),200,'成功数 / 96　·　观测上限　F1 与 F3 重叠',[45,100],470)
+table('comparison',['方法','低','主','高','误报 / 接受'],['F0','F1','F2','F3','local'].map((m,i)=>{let s=stat(m,'subset');return ['<b style="color:'+(colors[i]||'#38434a')+'">'+(i===4?'Gemma':m)+'</b>',...['low','subset','high'].map(t=>stat(m,t)?.passed??'—'),s.false_pass_k+'/'+s.false_pass_n]}))
+for(let [s,i] of [['method',1],['task',4],['state',6]]){let f=$(s);f.add(option('',({method:'全部方法',task:'全部任务',state:'全部状态'})[s]));for(let t of new Set(data.episodes.map(x=>x[i])))f.add(option(t,t));f.onchange=filter}
+function filter(){let sel=$('case');sel.innerHTML='';for(let [i,v] of data.episodes.entries()){if([['method',1],['task',4],['state',6]].every(([s,j])=>!$(s).value||$(s).value===v[j])&&v.slice(0,9).join(' ').toLowerCase().includes($('search').value.toLowerCase()))sel.add(option(i,[...v.slice(1,7),v[0].slice(0,9),'复次 '+v[8]].join(' · ')))}$('count').textContent=sel.length+' 条';show()}
+function show(){let i=$('case').value;if(!i){$('result').textContent='无记录';$('detail').textContent='';$('source').hidden=true;return}
+let [key,m,k,s,t,l,state,group,rep,support,reason,n,f,g,v,e,w,plan]=data.episodes[+i];$('result').textContent='提交 '+support+'　观测 '+n+'　正向 '+f+'　梯度 '+g+'　频点 '+v+'　'+state
+$('detail').textContent='母组 '+group+'　运行 '+key+'\n'+(t==='design'?'相移、独立检查与逐项硬约束':t==='diagnose'?'实际证据下的相容集合':'功率 RMSE 与最差段')+'\n'+JSON.stringify(data.traces[key]??(e?[+e,+w]:reason),null,2)+ (data.replies[key]?'\nGemma 原始回复\n'+data.replies[key].join('\n'):'')+'\npython -I -m pic_models.r3 inspect '+key
+$('source').hidden=false;$('source').href='formal/shards/'+key+'.gz'}
+$('case').onchange=show;$('search').oninput=filter
+function jump(group,actor){$('state').value='';$('task').value='design';$('method').value=actor;$('search').value=group;filter()}
+$('failure').onclick=()=>jump(data.episodes.find(v=>v[1]==='F1'&&v[6]==='PHYSICAL_FAIL'&&data.episodes.some(t=>t[1]==='local'&&t[7]===v[7]))[7],'F1')
+$('llm').onclick=()=>{ $('failure').click();jump($('search').value,'local') }
+filter()
+</script></html>

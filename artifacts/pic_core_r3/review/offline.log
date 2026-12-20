@@ -1,0 +1,14 @@
+No broken requirements found.
+reviewed 500
+reviewed 1000
+reviewed 1500
+reviewed 2000
+reviewed 2500
+reviewed 3000
+reviewed 3500
+spectra 20
+spectra 40
+spectra 60
+spectra 80
+records 3984 {'SUCCESS': 3170, 'PHYSICAL_FAIL': 496, 'CORRECT_REJECT': 300, 'INVALID': 18} {'spectra': 97, 'registry': 115, 'max_complex_error': 2.456465886896898e-12} tables 11
+{"count":3984,"elapsed":18.125734499655664,"features":{"features":198,"repeated":18},"generated":0,"identity":true,"imports":[],"logical":[109216,499250,215171,14951104],"real":{"max_complex_error":2.456465886896898e-12,"registry":115,"spectra":97},"requests":270,"tables":{"by_die.csv":"34c1f52aae7375fa6584ef213ce8e01a1ebae13352c433414b69416f9c73d064","design.csv":"3a0abf69a503ede120b01faad4571f2afe2fdf848115e315ea214eb84bebef26","episodes.csv":"edaa103a873a5bc99c6a20ad01f2200e38cf42d8b0a62b9a458ff3121dafa883","linewidth.csv":"9f17d9272130dc290cbff184628a7b0412b7bf7a187c0a4f1d3032cab30ae699","paired.csv":"ad475adc4ac49586e9986d39d74fce2076723d7345bdd165b71a41fd5e9c229a","paired_groups.csv":"67b0764835cf058ee0590567f2beb9bd0be271819ac58741c1d996cc7d7481b4","repeat.csv":"f69e65ab84217e79c773dd26acf0e7b51a594316168b217a795eb7b5528536b1","repeats.csv":"d21654bc63021e7f7b603e9be866e6d48165ed7e1916a6c8aa8d4c11daf3e452","sensitivity.csv":"602a12e46fa2ff2082c8e763b3e95857742e205daefb4b1fccf006631541ecb1","strata.csv":"fa27a36095eac1f0ce1064389351d26bf6e97ee47e1dd441c5042165023970e7","summary.csv":"dcc9fba96776202dbdc392293d64b4472498f06f6e288bdf5557e87db8ce89ff"},"tally":{"CORRECT_REJECT":300,"INVALID":18,"PHYSICAL_FAIL":496,"SUCCESS":3170},"totals":{"changed":0,"design":{"nominal":{"accepted":224,"cost":[0,1380,660,240180],"false_pass":51,"n":240,"passed":189},"point":{"accepted":224,"cost":[0,1371,651,240027],"false_pass":12,"n":240,"passed":228},"set":{"accepted":215,"cost":[0,1750,710,342790],"false_pass":0,"n":240,"passed":231}},"flipped":0,"gross":[109216,499250,215171,14951104],"repeats":48,"totals":{"calls":270,"elapsed_s":266.0413256622851,"gradient_s":4.20709690824151,"inference_s":228.374041626,"judge_s":0.8181900000199676,"judge_samples":9943542,"participant_cpu":29.37473399999993,"primitives":998500,"prompt_tokens":467691,"tokens":2659,"transfer_elements":21892356}}}

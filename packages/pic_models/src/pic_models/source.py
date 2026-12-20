@@ -156,25 +156,44 @@ def inspect(spec, out):
 
 def authorize(record, claim):
     """A capability needs positive, scoped, traceable evidence."""
+
     def known(x):
-        return (isinstance(x,str) and x.strip()==x and
-                x.casefold() not in {"", "missing","unknown","null","n/a","none","unspecified","?"})
-    rules={
-      "complex_field": ("phase", "CALIBRATED_COMMON_REFERENCE","NO_PHASE"),
-      "deembedded_power": ("reference","DEEMBEDDED_POWER","NO_REFERENCE_PLANE"),
-      "chip_test": ("independence","VERIFIED_DISTINCT_DIE","NO_INDEPENDENT_CHIP")}
+        return (
+            isinstance(x, str)
+            and x.strip() == x
+            and x.casefold()
+            not in {"", "missing", "unknown", "null", "n/a", "none", "unspecified", "?"}
+        )
+
+    rules = {
+        "complex_field": ("phase", "CALIBRATED_COMMON_REFERENCE", "NO_PHASE"),
+        "deembedded_power": ("reference", "DEEMBEDDED_POWER", "NO_REFERENCE_PLANE"),
+        "chip_test": ("independence", "VERIFIED_DISTINCT_DIE", "NO_INDEPENDENT_CHIP"),
+    }
     require(claim in rules, "UNSUPPORTED_CLAIM")
-    key,status,error=rules[claim]
-    require(isinstance(record,dict) and record.get(key)==status,error)
-    ev=record.get("evidence")
-    require(isinstance(ev,dict) and known(ev.get(key)) and known(record.get("device")),error)
-    if claim=="chip_test":
-        require(known(record.get("chip")) and record.get("role")=="HOLDOUT"
-          and isinstance(record.get("training_dies"),list) and record["training_dies"]
-          and all(known(d) and d!=record["chip"] for d in record["training_dies"]),error)
+    key, status, error = rules[claim]
+    require(isinstance(record, dict) and record.get(key) == status, error)
+    ev = record.get("evidence")
+    require(
+        isinstance(ev, dict) and known(ev.get(key)) and known(record.get("device")),
+        error,
+    )
+    if claim == "chip_test":
+        require(
+            known(record.get("chip"))
+            and record.get("role") == "HOLDOUT"
+            and isinstance(record.get("training_dies"), list)
+            and record["training_dies"]
+            and all(known(d) and d != record["chip"] for d in record["training_dies"]),
+            error,
+        )
     else:
-        require(known(record.get("reference_plane")) and known(record.get("port"))
-                and record.get("mode") in ("TE","TM"),error)
+        require(
+            known(record.get("reference_plane"))
+            and known(record.get("port"))
+            and record.get("mode") in ("TE", "TM"),
+            error,
+        )
     return True
 
 

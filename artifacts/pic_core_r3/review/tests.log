@@ -1,0 +1,15 @@
+test_acquisition (__main__.Contracts.test_acquisition) ... ok
+test_cross_platform_roundoff (__main__.Contracts.test_cross_platform_roundoff) ... ok
+test_dropped_denominator (__main__.Contracts.test_dropped_denominator) ... ok
+test_fixed_denominators (__main__.Contracts.test_fixed_denominators) ... ok
+test_no_overwrite (__main__.Contracts.test_no_overwrite) ... ok
+test_no_resend_on_uncertain_delivery (__main__.Contracts.test_no_resend_on_uncertain_delivery) ... ok
+test_original_input_gate (__main__.Contracts.test_original_input_gate) ... ok
+test_parse_binding (__main__.Contracts.test_parse_binding) ... ok
+test_reachability (__main__.Contracts.test_reachability) ... ok
+test_shared_calls (__main__.Contracts.test_shared_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.095s
+
+OK
