@@ -1,0 +1,10 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=packages/pic_models/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /workspace/scratch/35dfc45c225e/r2_review/linux_env/bin/python -m pic_models.r3 records --numeric-only --out /workspace/scratch/35dfc45c225e/r3_review/numeric_records",
+  "result": {
+    "chunk_id": "266177",
+    "wall_time_seconds": 0.146394129,
+    "exit_code": 1,
+    "original_token_count": 365,
+    "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/__main__.py\", line 290, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/__main__.py\", line 241, in main\n    review_all(a, out, not args.numeric_only)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/__main__.py\", line 106, in review_all\n    report = review(a, a / \"formal\", identity=identity)\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/records.py\", line 328, in review\n    check_one(r, cal, root)\n    ~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/records.py\", line 132, in check_one\n    need(r[\"hidden_hash\"] == digest(h), \"DEVICE\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/35dfc45c225e/r3_review/source/OptoBench-PIC-Core-R3/packages/pic_models/src/pic_models/r3/io.py\", line 42, in need\n    if not x: raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: DEVICE\n"
+  }
+}

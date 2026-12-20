@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "scope": "read-only artifact identity and numeric-component checks; no macOS fresh claim",
+  "archives": {
+    "OptoBench-PIC-Core-R3-97afa3bd4.zip": {
+      "sha256": "46b63ea99b9fe63c4140ac3a1d29fda648881c3cb87a7233ba5102cab6f60586",
+      "matches": true
+    },
+    "OptoBench-PIC-Core-R3-97afa3bd4-evidence.zip": {
+      "sha256": "05c9f41cf951602a798ccdaa51efe49b82f40ee86610f74a6a5baf276992d736",
+      "matches": true
+    },
+    "OptoBench-PIC-Core-R1-rev1-wheels-macos-arm64-cp313-89fd9ac29(1).zip": {
+      "sha256": "65045d3213c5f26023810b5294405957e038268a01415b3fa08fbd3e4d93f9d0",
+      "matches": true
+    }
+  },
+  "release_manifest": {
+    "count": 7331,
+    "mismatches": []
+  },
+  "dependency_manifest": {
+    "count": 42,
+    "mismatches": []
+  },
+  "wheel": {
+    "sha256": "775c085a687348b2ddbe0590ad36d8b5ac5fdaf0bf8949a85f47e1e142014996",
+    "source_files": 49,
+    "mismatches": []
+  },
+  "freeze_bindings_match": true,
+  "formal_archive_identity": {
+    "count": 3984,
+    "mismatches": []
+  },
+  "states": {
+    "SUCCESS": 3170,
+    "PHYSICAL_FAIL": 496,
+    "CORRECT_REJECT": 300,
+    "INVALID": 18
+  },
+  "regenerated_hidden_identity": {
+    "groups": 256,
+    "exact_matches": 256,
+    "nonmatching_groups": 0,
+    "max_observation_difference": 0.0,
+    "examples": [],
+    "interpretation": "Strict identity regeneration fails on this Linux environment. Original archive bytes are unchanged; numeric-only CLI stops with DEVICE. Exact source of platform difference not isolated."
+  },
+  "outer_final_receipt_attached": false
+}

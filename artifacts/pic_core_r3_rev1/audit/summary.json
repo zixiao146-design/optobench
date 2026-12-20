@@ -1,0 +1,166 @@
+{
+  "F0": {
+    "runs": 768,
+    "success": 442,
+    "by_task": {
+      "predict": 224,
+      "diagnose": 16,
+      "design": 202
+    }
+  },
+  "F1": {
+    "runs": 768,
+    "success": 759,
+    "by_task": {
+      "predict": 256,
+      "diagnose": 256,
+      "design": 247
+    }
+  },
+  "F2": {
+    "runs": 768,
+    "success": 750,
+    "by_task": {
+      "predict": 256,
+      "diagnose": 247,
+      "design": 247
+    }
+  },
+  "F3": {
+    "runs": 768,
+    "success": 759,
+    "by_task": {
+      "predict": 256,
+      "diagnose": 256,
+      "design": 247
+    }
+  },
+  "local": {
+    "sessions": 144,
+    "primary": 96,
+    "success": 57,
+    "by_task": {
+      "predict": 29,
+      "diagnose": 4,
+      "design": 24
+    },
+    "generations": 270,
+    "plans": {
+      "stop": 90,
+      "domain": 6
+    }
+  },
+  "runs_by_actor_level": [
+    {
+      "actor": "F0",
+      "level": "high",
+      "count": 96
+    },
+    {
+      "actor": "F0",
+      "level": "low",
+      "count": 96
+    },
+    {
+      "actor": "F0",
+      "level": "main",
+      "count": 768
+    },
+    {
+      "actor": "F1",
+      "level": "high",
+      "count": 96
+    },
+    {
+      "actor": "F1",
+      "level": "low",
+      "count": 96
+    },
+    {
+      "actor": "F1",
+      "level": "main",
+      "count": 768
+    },
+    {
+      "actor": "F2",
+      "level": "high",
+      "count": 96
+    },
+    {
+      "actor": "F2",
+      "level": "low",
+      "count": 96
+    },
+    {
+      "actor": "F2",
+      "level": "main",
+      "count": 768
+    },
+    {
+      "actor": "F3",
+      "level": "high",
+      "count": 96
+    },
+    {
+      "actor": "F3",
+      "level": "low",
+      "count": 96
+    },
+    {
+      "actor": "F3",
+      "level": "main",
+      "count": 768
+    },
+    {
+      "actor": "local",
+      "level": "main",
+      "count": 144
+    }
+  ],
+  "states": {
+    "SUCCESS": 3170,
+    "PHYSICAL_FAIL": 496,
+    "CORRECT_REJECT": 300,
+    "INVALID": 18
+  },
+  "sax_leaf_calls": 0,
+  "full_matrices": 0,
+  "logical_total": [
+    109216,
+    499250,
+    215171,
+    14951104
+  ],
+  "unique_formal_groups": 256,
+  "unique_llm_primary_groups": 32,
+  "design_controls": {
+    "nominal": {
+      "n": 240,
+      "accepted": 224,
+      "success": 189,
+      "false_pass": 51
+    },
+    "point": {
+      "n": 240,
+      "accepted": 224,
+      "success": 228,
+      "false_pass": 12
+    },
+    "set": {
+      "n": 240,
+      "accepted": 215,
+      "success": 231,
+      "false_pass": 0
+    }
+  },
+  "accounting": {
+    "records": 3984,
+    "budget_violations": 0,
+    "cost_trace_mismatches": 0,
+    "first_reply_mismatches": 0,
+    "observations_checked": 109216,
+    "max_observation_difference": 4.2674197509029455e-14
+  },
+  "F2_failed_diagnoses": 9,
+  "F2_failed_with_constructive_extra_mean_distance_le4": 9
+}

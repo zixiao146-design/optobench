@@ -1,0 +1,721 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+  "start": "2026-12-20T11:20:20.889328+08:00",
+  "exit": 0,
+  "generated": 0,
+  "steps": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python3.13",
+        "-I",
+        "-m",
+        "venv",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env"
+      ],
+      "status": 0,
+      "seconds": 0.9721513334661722,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--require-hashes",
+        "--find-links",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313",
+        "--find-links",
+        "artifacts/pic_core_r3/wheels",
+        "-r",
+        "packages/pic_models/requirements.lock"
+      ],
+      "status": 0,
+      "seconds": 13.212801749818027,
+      "stdout": "Looking in links: /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313, artifacts/pic_core_r3/wheels\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/absl_py-2.5.1-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 2))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/annotated_types-0.8.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 3))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 4))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/cycler-0.12.1-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 5))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/fonttools-4.69.1-cp313-cp313-macosx_10_13_universal2.whl (from -r packages/pic_models/requirements.lock (line 6))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/jax-0.8.2-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 7))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/jaxellip-0.0.1-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 8))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/jaxlib-0.8.2-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 9))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/jaxtyping-0.3.11-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 10))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 11))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/klujax-0.5.0-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 12))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/lark-1.3.1-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 13))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 14))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/ml_dtypes-0.7.0-cp313-cp313-macosx_10_13_universal2.whl (from -r packages/pic_models/requirements.lock (line 15))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/mpmath-1.3.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 16))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/natsort-8.4.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 17))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/networkx-3.7-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 18))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/numpy-2.3.5-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 19))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/opt_einsum-3.4.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 20))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/optax-0.2.7-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 21))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/orjson-3.13.0-cp313-cp313-macosx_15_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 22))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/packaging-26.4-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 23))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pandas-3.1.2-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 24))\nProcessing ./artifacts/pic_core_r3/wheels/pic_core-1.0.1-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 25))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 26))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pydantic-2.14.4-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 27))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pydantic_core-2.50.5-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 28))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pyparsing-3.3.4-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 29))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/python_dateutil-4.0.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 30))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/pyyaml-6.0.5-cp313-cp313-macosx_11_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 31))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/sax-0.18.2-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 32))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/scikit_rf-1.13.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 33))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/requirements.lock (line 34))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/sympy-1.14.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 35))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/tqdm-4.70.2-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 36))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/typing_extensions-4.16.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 37))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/typing_inspection-0.4.5-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 38))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/tzdata-2026.6-py2.py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 39))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/wadler_lindig-0.1.8-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 40))\nProcessing /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/xarray-2026.12.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 41))\nProcessing ./artifacts/pic_core_r3/wheels/pic_models-3.0.0-py3-none-any.whl (from -r packages/pic_models/requirements.lock (line 42))\nInstalling collected packages: mpmath, wadler_lindig, tzdata, typing_extensions, tqdm, sympy, PyYAML, pyparsing, pillow, packaging, orjson, opt_einsum, numpy, networkx, natsort, lark, kiwisolver, fonttools, cycler, annotated-types, absl-py, typing-inspection, scipy, python-dateutil, pydantic_core, ml_dtypes, jaxtyping, contourpy, pydantic, pandas, matplotlib, jaxlib, xarray, scikit-rf, jax, optax, klujax, jaxellip, sax, pic-core, pic-models\n\nSuccessfully installed PyYAML-6.0.5 absl-py-2.5.1 annotated-types-0.8.0 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 jax-0.8.2 jaxellip-0.0.1 jaxlib-0.8.2 jaxtyping-0.3.11 kiwisolver-1.5.1 klujax-0.5.0 lark-1.3.1 matplotlib-3.11.2 ml_dtypes-0.7.0 mpmath-1.3.0 natsort-8.4.0 networkx-3.7 numpy-2.3.5 opt_einsum-3.4.0 optax-0.2.7 orjson-3.13.0 packaging-26.4 pandas-3.1.2 pic-core-1.0.1 pic-models-3.0.0 pillow-13.0.0 pydantic-2.14.4 pydantic_core-2.50.5 pyparsing-3.3.4 python-dateutil-4.0.0 sax-0.18.2 scikit-rf-1.13.0 scipy-1.18.1 sympy-1.14.0 tqdm-4.70.2 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 wadler_lindig-0.1.8 xarray-2026.12.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "status": 0,
+      "seconds": 0.14377033431082964,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-c",
+        "import pic_models,pic_core,sys,numpy,scipy,jax,sax,importlib.metadata as m\nfrom pathlib import Path\ns=Path(pic_models.__file__).parent\nfor lib in [pic_core,pic_models,numpy,scipy,jax,sax]:\n print(lib.__name__,lib.__file__,m.version(lib.__name__))\n assert Path(lib.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())\nassert m.version('pic-models')=='3.0.0' and m.version('pic-core')=='1.0.1'\nd=Path('packages/pic_models/src/pic_models')\nfor q in d.rglob('*'):\n if q.is_file(): assert (s/q.relative_to(d)).read_bytes()==q.read_bytes()\nprint(jax.devices())"
+      ],
+      "status": 0,
+      "seconds": 30.18505929224193,
+      "stdout": "pic_core /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/pic_core/__init__.py 1.0.1\npic_models /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/pic_models/__init__.py 3.0.0\nnumpy /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/numpy/__init__.py 2.3.5\nscipy /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/scipy/__init__.py 1.18.1\njax /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/jax/__init__.py 0.8.2\nsax /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/lib/python3.13/site-packages/sax/__init__.py 0.18.2\n[CpuDevice(id=0)]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "tools/pic_core_r3/test_r3.py"
+      ],
+      "status": 0,
+      "seconds": 0.6493174582719803,
+      "stdout": "",
+      "stderr": "test_acquisition (__main__.Contracts.test_acquisition) ... ok\ntest_cross_platform_roundoff (__main__.Contracts.test_cross_platform_roundoff) ... ok\ntest_dropped_denominator (__main__.Contracts.test_dropped_denominator) ... ok\ntest_fixed_denominators (__main__.Contracts.test_fixed_denominators) ... ok\ntest_no_overwrite (__main__.Contracts.test_no_overwrite) ... ok\ntest_no_resend_on_uncertain_delivery (__main__.Contracts.test_no_resend_on_uncertain_delivery) ... ok\ntest_original_input_gate (__main__.Contracts.test_original_input_gate) ... ok\ntest_parse_binding (__main__.Contracts.test_parse_binding) ... ok\ntest_reachability (__main__.Contracts.test_reachability) ... ok\ntest_shared_calls (__main__.Contracts.test_shared_calls) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.550s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "qualify",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/qualify"
+      ],
+      "status": 0,
+      "seconds": 0.6026098746806383,
+      "stdout": "113 rechecked, 2 metadata only\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "demo",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/demo"
+      ],
+      "status": 0,
+      "seconds": 5.74573624972254,
+      "stdout": "SAX 38808 max error 2.456465886896898e-12\nArminTabesh523_W500DL100MachZehnder1 N 11245 dB RMSE 1.2801132585676345 trim rad 0.8395711751664017 worst 0.9009929265877474\nIME_die35_426 N 4345 dB RMSE 0.40461068560714614 trim rad 2.688108222164816 worst 0.04558931992970709\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "check",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/check"
+      ],
+      "status": 0,
+      "seconds": 2.2357192086055875,
+      "stdout": "rejections 72 directional checks 32\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "run",
+        "sample",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/sample"
+      ],
+      "status": 0,
+      "seconds": 0.6187853747978806,
+      "stdout": "formal 24 / 24 Sun Dec 20 11:21:16 2026\nelapsed 0.54 s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "resume",
+        "sample",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/sample"
+      ],
+      "status": 0,
+      "seconds": 0.2045449586585164,
+      "stdout": "formal 24 / 24 Sun Dec 20 11:21:17 2026\nelapsed 0.13 s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/env/bin/python",
+        "-I",
+        "-m",
+        "pic_models.r3",
+        "records",
+        "--out",
+        "/private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/ob-pic-r3-check-2b74e28l/records"
+      ],
+      "status": 0,
+      "seconds": 15.679686083458364,
+      "stdout": "reviewed 500\nreviewed 1000\nreviewed 1500\nreviewed 2000\nreviewed 2500\nreviewed 3000\nreviewed 3500\nspectra 20\nspectra 40\nspectra 60\nspectra 80\nrecords 3984 {'SUCCESS': 3170, 'PHYSICAL_FAIL': 496, 'CORRECT_REJECT': 300, 'INVALID': 18} {'spectra': 97, 'registry': 115, 'max_complex_error': 2.456465886896898e-12} tables 11\n",
+      "stderr": ""
+    }
+  ],
+  "artifacts": [
+    "46b63ea99b9fe63c4140ac3a1d29fda648881c3cb87a7233ba5102cab6f60586  OptoBench-PIC-Core-R3-97afa3bd4.zip",
+    "05c9f41cf951602a798ccdaa51efe49b82f40ee86610f74a6a5baf276992d736  OptoBench-PIC-Core-R3-97afa3bd4-evidence.zip",
+    "65045d3213c5f26023810b5294405957e038268a01415b3fa08fbd3e4d93f9d0  OptoBench-PIC-Core-R1-rev1-wheels-macos-arm64-cp313-89fd9ac29.zip"
+  ],
+  "files": 7331,
+  "dependencies": 42,
+  "version": {
+    "commit": "97afa3bd4cd561124773a2774ef4872a363a83bd",
+    "base": "ffbdceecdf9e36de5e5d854710ff379baaa457ea",
+    "protocol": "e195dc14957170317d5f26d857d37dc503af02a5",
+    "version": "3.0.0",
+    "tracked": [
+      157,
+      7171
+    ],
+    "dependency": "OptoBench-PIC-Core-R1-rev1-wheels-macos-arm64-cp313-89fd9ac29.zip"
+  },
+  "records/verification.json": {
+    "count": 3984,
+    "elapsed": 15.602720332331955,
+    "features": {
+      "features": 198,
+      "repeated": 18
+    },
+    "generated": 0,
+    "identity": true,
+    "imports": [],
+    "logical": [
+      109216,
+      499250,
+      215171,
+      14951104
+    ],
+    "real": {
+      "max_complex_error": 2.456465886896898e-12,
+      "registry": 115,
+      "spectra": 97
+    },
+    "requests": 270,
+    "tables": {
+      "by_die.csv": "34c1f52aae7375fa6584ef213ce8e01a1ebae13352c433414b69416f9c73d064",
+      "design.csv": "3a0abf69a503ede120b01faad4571f2afe2fdf848115e315ea214eb84bebef26",
+      "episodes.csv": "edaa103a873a5bc99c6a20ad01f2200e38cf42d8b0a62b9a458ff3121dafa883",
+      "linewidth.csv": "9f17d9272130dc290cbff184628a7b0412b7bf7a187c0a4f1d3032cab30ae699",
+      "paired.csv": "ad475adc4ac49586e9986d39d74fce2076723d7345bdd165b71a41fd5e9c229a",
+      "paired_groups.csv": "67b0764835cf058ee0590567f2beb9bd0be271819ac58741c1d996cc7d7481b4",
+      "repeat.csv": "f69e65ab84217e79c773dd26acf0e7b51a594316168b217a795eb7b5528536b1",
+      "repeats.csv": "d21654bc63021e7f7b603e9be866e6d48165ed7e1916a6c8aa8d4c11daf3e452",
+      "sensitivity.csv": "602a12e46fa2ff2082c8e763b3e95857742e205daefb4b1fccf006631541ecb1",
+      "strata.csv": "fa27a36095eac1f0ce1064389351d26bf6e97ee47e1dd441c5042165023970e7",
+      "summary.csv": "dcc9fba96776202dbdc392293d64b4472498f06f6e288bdf5557e87db8ce89ff"
+    },
+    "tally": {
+      "CORRECT_REJECT": 300,
+      "INVALID": 18,
+      "PHYSICAL_FAIL": 496,
+      "SUCCESS": 3170
+    },
+    "totals": {
+      "changed": 0,
+      "design": {
+        "nominal": {
+          "accepted": 224,
+          "cost": [
+            0,
+            1380,
+            660,
+            240180
+          ],
+          "false_pass": 51,
+          "n": 240,
+          "passed": 189
+        },
+        "point": {
+          "accepted": 224,
+          "cost": [
+            0,
+            1371,
+            651,
+            240027
+          ],
+          "false_pass": 12,
+          "n": 240,
+          "passed": 228
+        },
+        "set": {
+          "accepted": 215,
+          "cost": [
+            0,
+            1750,
+            710,
+            342790
+          ],
+          "false_pass": 0,
+          "n": 240,
+          "passed": 231
+        }
+      },
+      "flipped": 0,
+      "gross": [
+        109216,
+        499250,
+        215171,
+        14951104
+      ],
+      "repeats": 48,
+      "totals": {
+        "calls": 270,
+        "elapsed_s": 266.0413256622851,
+        "gradient_s": 4.20709690824151,
+        "inference_s": 228.374041626,
+        "judge_s": 0.8181900000199676,
+        "judge_samples": 9943542,
+        "participant_cpu": 29.37473399999993,
+        "primitives": 998500,
+        "prompt_tokens": 467691,
+        "tokens": 2659,
+        "transfer_elements": 21892356
+      }
+    }
+  },
+  "sample/verified.json": {
+    "count": 24,
+    "identity": true,
+    "logical": [
+      576,
+      2484,
+      1110,
+      99500
+    ],
+    "requests": 0,
+    "tally": {
+      "CORRECT_REJECT": 6,
+      "SUCCESS": 18
+    }
+  },
+  "check/tests.json": {
+    "counterexamples": {
+      "H0": [
+        0.337837837837838,
+        -0.337837837837838
+      ],
+      "extended_worst": 0.28728803198574443,
+      "gain_loss": 3.3306690738754696e-16,
+      "narrow_rmse": 6.228968847990131e-06,
+      "ng_length": 1.6653345369377348e-15,
+      "parameters": [
+        [
+          100,
+          4.18
+        ],
+        [
+          102,
+          4.098039215686274
+        ]
+      ],
+      "ring_exchange": 8.881784197001252e-16
+    },
+    "derivatives": {
+      "fit": [
+        {
+          "error": 5.810027259611674e-12,
+          "kind": "mzi",
+          "label": "plain+",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 5.810027259611674e-12,
+          "kind": "mzi",
+          "label": "plain+",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 1.0124094413518045e-11,
+          "kind": "mzi",
+          "label": "plain+",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 1.0124094413518045e-11,
+          "kind": "mzi",
+          "label": "plain+",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 5.765536293745586e-12,
+          "kind": "mzi",
+          "label": "plain-",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 5.765536293745586e-12,
+          "kind": "mzi",
+          "label": "plain-",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 9.815512272254552e-12,
+          "kind": "mzi",
+          "label": "plain-",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 8.706698320726507e-12,
+          "kind": "mzi",
+          "label": "plain-",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 5.612611747189649e-12,
+          "kind": "mzi",
+          "label": "extra+",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 5.207471839546765e-12,
+          "kind": "mzi",
+          "label": "extra+",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 9.385018208056874e-12,
+          "kind": "mzi",
+          "label": "extra+",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 9.385018208056874e-12,
+          "kind": "mzi",
+          "label": "extra+",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 5.766868789705162e-12,
+          "kind": "mzi",
+          "label": "extra-",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 5.766868789705162e-12,
+          "kind": "mzi",
+          "label": "extra-",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 8.310080647955014e-12,
+          "kind": "mzi",
+          "label": "extra-",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 8.310080647955014e-12,
+          "kind": "mzi",
+          "label": "extra-",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 2.797009427733995e-09,
+          "kind": "ring",
+          "label": "plain+",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 2.797009427733995e-09,
+          "kind": "ring",
+          "label": "plain+",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 6.907475594435344e-10,
+          "kind": "ring",
+          "label": "plain+",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 6.907475594435344e-10,
+          "kind": "ring",
+          "label": "plain+",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 1.7699488147446693e-09,
+          "kind": "ring",
+          "label": "plain-",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 1.7699488147446693e-09,
+          "kind": "ring",
+          "label": "plain-",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 4.381822594513759e-10,
+          "kind": "ring",
+          "label": "plain-",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 4.381822594513759e-10,
+          "kind": "ring",
+          "label": "plain-",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 7.42088127974938e-10,
+          "kind": "ring",
+          "label": "extra+",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 7.42088127974938e-10,
+          "kind": "ring",
+          "label": "extra+",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 1.8139407261428178e-10,
+          "kind": "ring",
+          "label": "extra+",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 1.8139407261428178e-10,
+          "kind": "ring",
+          "label": "extra+",
+          "port": 1,
+          "step": 2.5e-05
+        },
+        {
+          "error": 4.4377276050203484e-10,
+          "kind": "ring",
+          "label": "extra-",
+          "port": 0,
+          "step": 5e-05
+        },
+        {
+          "error": 4.4377276050203484e-10,
+          "kind": "ring",
+          "label": "extra-",
+          "port": 1,
+          "step": 5e-05
+        },
+        {
+          "error": 1.1661735428215975e-10,
+          "kind": "ring",
+          "label": "extra-",
+          "port": 0,
+          "step": 2.5e-05
+        },
+        {
+          "error": 1.1661735428215975e-10,
+          "kind": "ring",
+          "label": "extra-",
+          "port": 1,
+          "step": 2.5e-05
+        }
+      ],
+      "reduced_sax": [
+        {
+          "kind": "mzi",
+          "max_error": 6.689261867064038e-14
+        },
+        {
+          "kind": "ring",
+          "max_error": 5.135658192052558e-13
+        }
+      ]
+    },
+    "rejected": {
+      "axis0": "DOMAIN",
+      "axis1": "DOMAIN",
+      "axis2": "DOMAIN",
+      "bandwidth": "CONSTRAINTS.fsr",
+      "chip_test.chip.''": "NO_INDEPENDENT_CHIP",
+      "chip_test.chip.'unknown'": "NO_INDEPENDENT_CHIP",
+      "chip_test.chip.None": "NO_INDEPENDENT_CHIP",
+      "chip_test.device.''": "NO_INDEPENDENT_CHIP",
+      "chip_test.device.'unknown'": "NO_INDEPENDENT_CHIP",
+      "chip_test.device.None": "NO_INDEPENDENT_CHIP",
+      "chip_test.evidence.''": "NO_INDEPENDENT_CHIP",
+      "chip_test.evidence.'unknown'": "NO_INDEPENDENT_CHIP",
+      "chip_test.evidence.None": "NO_INDEPENDENT_CHIP",
+      "chip_test.independence.''": "NO_INDEPENDENT_CHIP",
+      "chip_test.independence.'?'": "NO_INDEPENDENT_CHIP",
+      "chip_test.independence.'invalid-enum'": "NO_INDEPENDENT_CHIP",
+      "chip_test.independence.'unknown'": "NO_INDEPENDENT_CHIP",
+      "chip_test.independence.None": "NO_INDEPENDENT_CHIP",
+      "claim": "GRADE.independent.fine.tests.length",
+      "complex_field.device.''": "NO_PHASE",
+      "complex_field.device.'unknown'": "NO_PHASE",
+      "complex_field.device.None": "NO_PHASE",
+      "complex_field.evidence.''": "NO_PHASE",
+      "complex_field.evidence.'unknown'": "NO_PHASE",
+      "complex_field.evidence.None": "NO_PHASE",
+      "complex_field.phase.''": "NO_PHASE",
+      "complex_field.phase.'?'": "NO_PHASE",
+      "complex_field.phase.'invalid-enum'": "NO_PHASE",
+      "complex_field.phase.'unknown'": "NO_PHASE",
+      "complex_field.phase.None": "NO_PHASE",
+      "complex_field.reference_plane.''": "NO_PHASE",
+      "complex_field.reference_plane.'unknown'": "NO_PHASE",
+      "complex_field.reference_plane.None": "NO_PHASE",
+      "count": "LEDGER",
+      "db": "LEVEL",
+      "deembedded_power.device.''": "NO_REFERENCE_PLANE",
+      "deembedded_power.device.'unknown'": "NO_REFERENCE_PLANE",
+      "deembedded_power.device.None": "NO_REFERENCE_PLANE",
+      "deembedded_power.evidence.''": "NO_REFERENCE_PLANE",
+      "deembedded_power.evidence.'unknown'": "NO_REFERENCE_PLANE",
+      "deembedded_power.evidence.None": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference.''": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference.'?'": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference.'invalid-enum'": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference.'unknown'": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference.None": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference_plane.''": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference_plane.'unknown'": "NO_REFERENCE_PLANE",
+      "deembedded_power.reference_plane.None": "NO_REFERENCE_PLANE",
+      "derivative-step": "STEP",
+      "die-leak": "NO_INDEPENDENT_CHIP",
+      "dropped-branch": "SET",
+      "gradient": "WORKING_POINT",
+      "lambda_nm": "DOMAIN",
+      "mask": "MASK",
+      "missing-prediction": "FORECAST",
+      "mode": "PORT_MODE",
+      "near-pole-0.0": "NUMERICAL_RISK",
+      "near-pole-3.2257350912270276e-10": "NUMERICAL_RISK",
+      "opt-gradient": "OPT_GRAD",
+      "parameter-disconnected": "CARD",
+      "plane": "DOMAIN",
+      "port": "PORT_MODE",
+      "port-map": "PORTS",
+      "power": "POWER",
+      "reading": "READING",
+      "reassign": "SPLIT",
+      "reset": "LEDGER",
+      "summary": "GRADE.rmse",
+      "test-rule": "GRADE.success",
+      "wavelength": "AXIS",
+      "workpoint": "WORKING_POINT"
+    }
+  },
+  "demo/networks/verification.json": {
+    "ad_primal": 93,
+    "backend": "filipsson_gunnar",
+    "cascades": [
+      {
+        "center": 1528.0,
+        "index": 0,
+        "kind": "double",
+        "meets": false,
+        "minimum": 0.5,
+        "observed": 0.16586523146006094
+      },
+      {
+        "center": 1540.0,
+        "index": 1,
+        "kind": "double",
+        "meets": false,
+        "minimum": 0.2,
+        "observed": 0.08541863081479822
+      },
+      {
+        "center": 1554.0,
+        "index": 2,
+        "kind": "double",
+        "meets": false,
+        "minimum": 0.5,
+        "observed": 0.26238246253699504
+      },
+      {
+        "center": 1570.0,
+        "index": 3,
+        "kind": "double",
+        "meets": false,
+        "minimum": 0.2,
+        "observed": 0.015152272958235413
+      },
+      {
+        "center": 1528.0,
+        "index": 0,
+        "kind": "hybrid",
+        "meets": false,
+        "minimum": 0.5,
+        "observed": 0.1311981588120538
+      },
+      {
+        "center": 1540.0,
+        "index": 1,
+        "kind": "hybrid",
+        "meets": false,
+        "minimum": 0.2,
+        "observed": 0.07527115833241606
+      },
+      {
+        "center": 1554.0,
+        "index": 2,
+        "kind": "hybrid",
+        "meets": false,
+        "minimum": 0.5,
+        "observed": 0.41630491389210167
+      },
+      {
+        "center": 1570.0,
+        "index": 3,
+        "kind": "hybrid",
+        "meets": true,
+        "minimum": 0.2,
+        "observed": 0.2665940775737774
+      }
+    ],
+    "endpoint_evaluations": 24,
+    "hp_max": 4.786445033129172e-14,
+    "matrix_entries": 38808,
+    "max_error": 2.456465886896898e-12,
+    "measured_design": "MODEL_PARAMETERS_ONLY",
+    "networks": 20
+  },
+  "elapsed": 73.57880170922726,
+  "peak_child_rss_bytes": 669892608
+}
