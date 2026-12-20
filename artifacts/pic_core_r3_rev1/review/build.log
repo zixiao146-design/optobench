@@ -1,0 +1,15 @@
+Looking in links: /private/tmp/obR3-20261220
+Processing /var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/tmpallm_6ob/src
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pic-models
+  Building wheel for pic-models (pyproject.toml): started
+  Building wheel for pic-models (pyproject.toml): finished with status 'done'
+  Created wheel for pic-models: filename=pic_models-3.1.0-py3-none-any.whl size=2480682 sha256=10b335ca28da78093edf0fd974594940569799e3ee368ffd5d1d40444c5f5526
+  Stored in directory: /private/var/folders/kf/5dxf93lj7zdd_d3712r9l0dm0000gn/T/pip-ephem-wheel-cache-94i5uvz5/wheels/34/48/4e/9ea3aeeb4a7563f301762c0f26376fd750ebb765b5835defa0
+Successfully built pic-models
+pic_models-3.1.0-py3-none-any.whl 10b335ca28da78093edf0fd974594940569799e3ee368ffd5d1d40444c5f5526

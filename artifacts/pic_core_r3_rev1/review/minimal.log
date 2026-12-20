@@ -1,0 +1,24 @@
+Looking in links: /private/tmp/obR3-20261220/PIC-Core-R1-rev1-wheels-macos-arm64-cp313
+Processing /private/tmp/obR3-20261220/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/numpy-2.3.5-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/numeric-mac.lock (line 1))
+Processing /private/tmp/obR3-20261220/PIC-Core-R1-rev1-wheels-macos-arm64-cp313/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl (from -r packages/pic_models/numeric-mac.lock (line 2))
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.3.5 scipy-1.18.1
+No broken requirements found.
+Package Version
+------- -------
+numpy   2.3.5
+pip     26.0.1
+scipy   1.18.1
+reviewed 500
+reviewed 1000
+reviewed 1500
+reviewed 2000
+reviewed 2500
+reviewed 3000
+reviewed 3500
+spectra 20
+spectra 40
+spectra 60
+spectra 80
+legacy {'groups': 256, 'identical': 256, 'numerically_same': 256} 3984 {'spectra': 97, 'registry': 115, 'max_complex_error': 2.456465886896898e-12} 11 21.825150541961193

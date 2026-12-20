@@ -1,0 +1,3 @@
+{'protocol': 'OB-PIC-3.1', 'count': 3984, 'requests': 396, 'generated': 0, 'logical': array([  112040,   495678,   213630, 14773094]), 'judge_samples': 100287802, 'resolved': 1239, 'diagnostics': 1242, 'tally': {'SUCCESS': 3180, 'PHYSICAL_FAIL': 463, 'CORRECT_REJECT': 338, 'JUDGE_UNRESOLVED': 3}, 'seconds': 15.66449045855552}
+holdout 210 failures 0 iteration limit 4
+records 3984 circuits Counter({'MEETS': 16, 'INFEASIBLE': 4, 'DOMAIN': 4}) tables 9 elapsed 19.64968741685152
