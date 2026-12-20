@@ -1,0 +1,44 @@
+Counter({'SOLVABLE': 84, 'OUT': 6, 'INFEASIBLE': 6})
+dev 96 / 1152 Sun Dec 20 11:01:27 2026
+dev 192 / 1152 Sun Dec 20 11:01:28 2026
+dev 288 / 1152 Sun Dec 20 11:01:29 2026
+dev 384 / 1152 Sun Dec 20 11:01:30 2026
+dev 480 / 1152 Sun Dec 20 11:01:31 2026
+dev 576 / 1152 Sun Dec 20 11:01:31 2026
+dev 672 / 1152 Sun Dec 20 11:01:32 2026
+dev 768 / 1152 Sun Dec 20 11:01:34 2026
+dev 864 / 1152 Sun Dec 20 11:01:35 2026
+dev 960 / 1152 Sun Dec 20 11:01:36 2026
+dev 1056 / 1152 Sun Dec 20 11:01:37 2026
+dev 1152 / 1152 Sun Dec 20 11:01:38 2026
+Counter({'SUCCESS': 925, 'PHYSICAL_FAIL': 137, 'CORRECT_REJECT': 90})
+Counter({'SOLVABLE': 56, 'OUT': 4, 'INFEASIBLE': 4})
+select 96 / 768 Sun Dec 20 11:01:39 2026
+select 192 / 768 Sun Dec 20 11:01:40 2026
+select 288 / 768 Sun Dec 20 11:01:41 2026
+select 384 / 768 Sun Dec 20 11:01:42 2026
+select 480 / 768 Sun Dec 20 11:01:43 2026
+select 576 / 768 Sun Dec 20 11:01:44 2026
+select 672 / 768 Sun Dec 20 11:01:45 2026
+select 768 / 768 Sun Dec 20 11:01:46 2026
+Counter({'SUCCESS': 616, 'PHYSICAL_FAIL': 92, 'CORRECT_REJECT': 60})
+real 20.69
+user 19.42
+sys 1.14
+            81903616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               26924  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               21011  voluntary context switches
+                 527  involuntary context switches
+         74763064861  instructions retired
+         19143186559  cycles elapsed
+            40371064  peak memory footprint

@@ -1,0 +1,7 @@
+exit_before_resume 73
+dev 12 / 12 Sun Dec 20 11:02:11 2026
+12
+artifacts/pic_core_r3/pilot/recovery/shards/0053a99353837620236e539a.gz: OK
+artifacts/pic_core_r3/pilot/recovery/shards/23a3d707947c6d53b2bf50c7.gz: OK
+artifacts/pic_core_r3/pilot/recovery/shards/9949d3a344723f169bf97d55.gz: OK
+      24 artifacts/pic_core_r3/pilot/recovery/events.jsonl

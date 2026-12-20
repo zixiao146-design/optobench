@@ -1,0 +1,23 @@
+dev 12 / 12 Sun Dec 20 11:00:58 2026
+Counter({'SUCCESS': 6, 'PHYSICAL_FAIL': 3, 'INVALID': 3})
+ValueError LABEL main local
+real 22.83
+user 0.57
+sys 0.10
+            77922304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14991  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  43  messages sent
+                 108  messages received
+                   0  signals received
+                 214  voluntary context switches
+                 454  involuntary context switches
+          1904798846  instructions retired
+           707970550  cycles elapsed
+            31015680  peak memory footprint

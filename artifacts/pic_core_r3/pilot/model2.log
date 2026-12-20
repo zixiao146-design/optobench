@@ -1,0 +1,22 @@
+dev 12 / 12 Sun Dec 20 11:02:03 2026
+Counter({'SUCCESS': 8, 'PHYSICAL_FAIL': 4})
+real 25.97
+user 0.62
+sys 0.11
+            77168640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               15157  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  49  messages sent
+                 163  messages received
+                   0  signals received
+                 235  voluntary context switches
+                 357  involuntary context switches
+          2095511679  instructions retired
+           755257916  cycles elapsed
+            34587704  peak memory footprint

@@ -5,3 +5,4 @@
 - 10:55 8132a41 后执行 collect.py dev 与 selection，62 个成员含参考、归档和网络，preflight 耗时 40.33 s，49 个带非零几何的谱含复扫，拟合成功与否均留。真实零样本 48 条预测 SHA-256 60a35f900836f7cffb53a249f347c23bd3a5be09a3caab3b818d67136dd546f5。四拓扑三点预检可执行。下一条为 python tools/pic_core_r3/collect.py holdout。
 - 10:56 实测协议提交 21ccafe。collect.py holdout 与 study.py holdout 返回 0，23.41 s。预存 48 条 FSR 预测 cmp 一致，42 主件、6 复扫、5 参考，零缺档。18 件 MZI 与 24 件环 B1 少点后误差 1.302 和 0.527 dB。未实证跨工艺。下一条为 python -m pic_models.r3 demo。
 - 10:57 demo.build 首次四拓扑正式数值运行返回 0，4.35 s。独立矩阵 38808 元素，6 个工作点 × 2 步长，6 个模型相位设计。8 个级联规格仅 1 个达标。网络实收 81673562 B，生成 0。下一条为 python -m pic_models.r3 run dev --out results/dev。
+- 11:02 开发 1152/1152、选择 768/768，20.69 s。开发端点差已修正，另留 288 条三档预检与 45 个真实开发请求，收到 45 份，第一版 3 次重复标签拒绝。实际 os._exit(73) 在第 3 条后退出，续至 12，三份 SHA 不变，事件恰好 24 条。下一条为 python -m pic_models.r3 run formal，先执行四基线、再执行本机模型。
