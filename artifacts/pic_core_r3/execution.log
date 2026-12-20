@@ -1,0 +1,62 @@
+formal 96 / 3984 Sun Dec 20 11:03:11 2026
+formal 192 / 3984 Sun Dec 20 11:03:12 2026
+formal 288 / 3984 Sun Dec 20 11:03:13 2026
+formal 384 / 3984 Sun Dec 20 11:03:14 2026
+formal 480 / 3984 Sun Dec 20 11:03:15 2026
+formal 576 / 3984 Sun Dec 20 11:03:16 2026
+formal 672 / 3984 Sun Dec 20 11:03:17 2026
+formal 768 / 3984 Sun Dec 20 11:03:18 2026
+formal 864 / 3984 Sun Dec 20 11:03:19 2026
+formal 960 / 3984 Sun Dec 20 11:03:20 2026
+formal 1056 / 3984 Sun Dec 20 11:03:20 2026
+formal 1152 / 3984 Sun Dec 20 11:03:21 2026
+formal 1248 / 3984 Sun Dec 20 11:03:22 2026
+formal 1344 / 3984 Sun Dec 20 11:03:23 2026
+formal 1440 / 3984 Sun Dec 20 11:03:24 2026
+formal 1536 / 3984 Sun Dec 20 11:03:25 2026
+formal 1632 / 3984 Sun Dec 20 11:03:26 2026
+formal 1728 / 3984 Sun Dec 20 11:03:26 2026
+formal 1824 / 3984 Sun Dec 20 11:03:27 2026
+formal 1920 / 3984 Sun Dec 20 11:03:28 2026
+formal 2016 / 3984 Sun Dec 20 11:03:29 2026
+formal 2112 / 3984 Sun Dec 20 11:03:30 2026
+formal 2208 / 3984 Sun Dec 20 11:03:31 2026
+formal 2304 / 3984 Sun Dec 20 11:03:32 2026
+formal 2400 / 3984 Sun Dec 20 11:03:33 2026
+formal 2496 / 3984 Sun Dec 20 11:03:34 2026
+formal 2592 / 3984 Sun Dec 20 11:03:35 2026
+formal 2688 / 3984 Sun Dec 20 11:03:36 2026
+formal 2784 / 3984 Sun Dec 20 11:03:37 2026
+formal 2880 / 3984 Sun Dec 20 11:03:38 2026
+formal 2976 / 3984 Sun Dec 20 11:03:39 2026
+formal 3072 / 3984 Sun Dec 20 11:03:40 2026
+formal 3168 / 3984 Sun Dec 20 11:03:42 2026
+formal 3264 / 3984 Sun Dec 20 11:03:43 2026
+formal 3360 / 3984 Sun Dec 20 11:03:44 2026
+formal 3456 / 3984 Sun Dec 20 11:03:44 2026
+formal 3552 / 3984 Sun Dec 20 11:03:45 2026
+formal 3648 / 3984 Sun Dec 20 11:03:46 2026
+formal 3744 / 3984 Sun Dec 20 11:03:47 2026
+formal 3840 / 3984 Sun Dec 20 11:03:48 2026
+formal 3936 / 3984 Sun Dec 20 11:06:19 2026
+formal 3984 / 3984 Sun Dec 20 11:07:43 2026
+real 273.48
+user 40.05
+sys 2.86
+            83296256  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               18072  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 541  messages sent
+                1314  messages received
+                   0  signals received
+               44688  voluntary context switches
+                5082  involuntary context switches
+        160760756178  instructions retired
+         41255908483  cycles elapsed
+            48972616  peak memory footprint

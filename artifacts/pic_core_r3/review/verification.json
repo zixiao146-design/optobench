@@ -1,0 +1,1 @@
+{"count":3984,"identity":true,"logical":[109216,499250,215171,14951104],"real":{"max_complex_error":2.456465886896898e-12,"registry":115,"spectra":97},"requests":270,"requests_generated":0,"solver_imports":[],"tally":{"CORRECT_REJECT":300,"INVALID":18,"PHYSICAL_FAIL":496,"SUCCESS":3170}}

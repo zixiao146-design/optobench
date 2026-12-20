@@ -1,0 +1,18 @@
+spectra 20
+Traceback (most recent call last):
+  File "/private/tmp/obR3-20261220/realcheck.py", line 2, in <module>
+    print(real_review(Path('artifacts/pic_core_r3')))
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r3/packages/pic_models/src/pic_models/r3/records.py", line 262, in real_review
+    check_spectrum(r,d,a/'data',cal,by)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r3/packages/pic_models/src/pic_models/r3/records.py", line 222, in check_spectrum
+    same(g['pred'][k],instrument(xx),'RAW_DB',atol=3e-8)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r3/packages/pic_models/src/pic_models/r3/records.py", line 13, in same
+    need(a.shape==b.shape and np.isfinite(a).all() and np.isfinite(b).all() and np.all(abs(a-b)<=atol+rtol*abs(b)),why)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lizixiao/Desktop/光学设计agent/optobench-pic-core-r3/packages/pic_models/src/pic_models/r3/io.py", line 42, in need
+    if not x: raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: RAW_DB

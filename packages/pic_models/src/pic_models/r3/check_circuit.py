@@ -1,7 +1,7 @@
 """NumPy / mpmath reference, independent of SAX, the leaf code and optimizers."""
 import numpy as np
 from .io import need,digest
-def ref(kind,cards,wl,u=0.,mp=False):
+def ref(kind,cards,wl,u=0.,mp=False,frequency=None):
     if mp:
         import mpmath as math
         wl=math.mpf(float(wl))
@@ -11,7 +11,7 @@ def ref(kind,cards,wl,u=0.,mp=False):
     for i,c in enumerate(cards):
         a,t,L,n,phi,s=[c[k] for k in ['a','t','length_um','ng','phase_rad','slope_per_THz']]
         if mp:a,t,L,n,phi,s=map(math.mpf,(a,t,L,n,phi,s))
-        q=299792458*(1550-wl)/(1550000*wl)
+        q=299792458*(1550-wl)/(1550000*wl) if frequency is None else frequency
         psi=phi+(u if i==0 else 0)+math.pi*1e6/299792458*L*(2*n*q+s*q*q)
         z=a*(math.cos(psi)-1j*math.sin(psi))
         if mp:return (1+z)/2 if kind=='mzi' else (t-z)/(1-t*z)
@@ -68,5 +68,5 @@ def verify(data):
             sc=[objective(d['kind'],c,d['nm'],v['u']) for c in d['cards']]
             need(np.allclose(v['powers'],sc,rtol=1e-10,atol=1e-12),'DESIGN_VALUE')
         verify=[objective(d['kind'],c,d['verify_nm'],d['trim']) for c in d['all_cards']]
-        need(np.allclose(verify,d['check'],rtol=1e-10,atol=1e-12),'SET')
+        need(len(verify)==len(d['check']) and np.allclose(verify,d['check'],rtol=1e-10,atol=1e-12),'SET')
     return float(max(errors))

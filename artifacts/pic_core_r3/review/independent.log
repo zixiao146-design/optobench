@@ -1,0 +1,32 @@
+reviewed 500
+reviewed 1000
+reviewed 1500
+reviewed 2000
+reviewed 2500
+reviewed 3000
+reviewed 3500
+{'count': 3984, 'tally': {'SUCCESS': 3170, 'PHYSICAL_FAIL': 496, 'CORRECT_REJECT': 300, 'INVALID': 18}, 'logical': array([  109216,   499250,   215171, 14951104]), 'requests': 270, 'identity': True}
+spectra 20
+spectra 40
+spectra 60
+spectra 80
+real 11.65
+user 11.22
+sys 0.41
+           452771840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               36707  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 257  voluntary context switches
+                 381  involuntary context switches
+        212384004942  instructions retired
+         46607435701  cycles elapsed
+           105448504  peak memory footprint
