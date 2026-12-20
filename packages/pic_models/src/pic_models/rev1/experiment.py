@@ -103,6 +103,7 @@ def source():
         "r3/" + n
         for n in (
             "protocol",
+            "run",
             "solver",
             "judge",
             "records",

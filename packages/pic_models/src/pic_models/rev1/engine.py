@@ -164,6 +164,16 @@ def execute(out, split, cal, rows, identity, interrupt=0):
             for r in rows
         ):
             check_local()
+        events = out / "events.jsonl"
+        completed = (
+            {
+                v["key"]: v
+                for v in map(json.loads, events.read_text().splitlines())
+                if v["event"] == "end"
+            }
+            if events.exists()
+            else {}
+        )
         manifest = []
         tot = 0
         for i, row in enumerate(rows):
@@ -172,7 +182,23 @@ def execute(out, split, cal, rows, identity, interrupt=0):
             if p.exists():
                 rec = read(p)
                 need(rec["run"] == row and rec["identity"] == identity, "RESUME")
+                if k not in completed:
+                    append(
+                        events,
+                        dict(
+                            key=k,
+                            event="end",
+                            recovered=True,
+                            time=time.time(),
+                            state=rec["score"]["state"],
+                            cost=rec.get("client", {}).get("cost"),
+                            sha256=sha(p),
+                        ),
+                    )
+                elif "sha256" in completed[k]:
+                    need(completed[k]["sha256"] == sha(p), "RESUME_HASH")
             else:
+                need(k not in completed, "MISSING_SHARD")
                 append(
                     out / "events.jsonl", dict(key=k, event="begin", time=time.time())
                 )
@@ -200,6 +226,7 @@ def execute(out, split, cal, rows, identity, interrupt=0):
                     dict(
                         key=k,
                         event="end",
+                        sha256=sha(p),
                         state=rec["score"]["state"],
                         time=time.time(),
                         cost=rec.get("client", {}).get("cost"),

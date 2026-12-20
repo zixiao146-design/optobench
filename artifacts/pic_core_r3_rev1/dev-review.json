@@ -1,0 +1,1 @@
+{"count":504,"diagnostics":144,"generated":0,"judge_samples":12719865,"logical":[13304,55615,23820,1714479],"protocol":"OB-PIC-3.1","requests":72,"resolved":144,"seconds":1.7658454161137342,"tally":{"CORRECT_REJECT":80,"PHYSICAL_FAIL":60,"SUCCESS":364}}

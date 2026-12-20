@@ -1,0 +1,35 @@
+double 1526.25 MEETS 115 1.951
+double 1538.8 MEETS 111 0.022
+double 1551.2 MEETS 117 0.023
+double 1567.5 MEETS 112 0.022
+double 1535.0 INFEASIBLE 0 0.0
+double 1558.0 INFEASIBLE 0 0.0
+double 1519.0 DOMAIN 0 0.0
+double 1563.0 DOMAIN 0 0.0
+hybrid 1526.25 MEETS 114 0.374
+hybrid 1538.8 MEETS 124 0.026
+hybrid 1551.2 MEETS 110 0.023
+hybrid 1567.5 MEETS 120 0.025
+hybrid 1535.0 INFEASIBLE 0 0.0
+hybrid 1558.0 INFEASIBLE 0 0.0
+hybrid 1519.0 DOMAIN 0 0.0
+hybrid 1563.0 DOMAIN 0 0.0
+holdout 210 failures 0 iteration limit 4
+        8.09 real        10.54 user         0.42 sys
+           644530176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               61637  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 261  voluntary context switches
+               12611  involuntary context switches
+        174816639429  instructions retired
+         43294329575  cycles elapsed
+           364709592  peak memory footprint
