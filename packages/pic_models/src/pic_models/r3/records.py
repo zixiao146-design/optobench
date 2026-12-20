@@ -142,6 +142,9 @@ def check_one(r, cal, root, *, state=None, revision=None):
             same(reply, measurements(p, h, arg), "READING")
             paid.extend(arg)
         elif op == "prior":
+            if revision is not None and h["blocked"]:
+                need(i == 0 and reply and arg == {"rejected": True},"DOMAIN_PRIOR")
+                continue
             need(i == 0 and reply and arg["z"] == [0.0, p["ng0"], p["base"]], "PRIOR")
             same(arg["grid"], GRID, "GRID")
             same(
