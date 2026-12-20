@@ -1,0 +1,43 @@
+{
+  "execution": "INPUT_ERROR",
+  "model_scope": "OUT_OF_DOMAIN",
+  "scope_basis": "wavelength band",
+  "numerical_checks": {
+    "finite": "NOT_CHECKED",
+    "reference": "NOT_CHECKED",
+    "iteration": "NOT_APPLICABLE"
+  },
+  "physical_validation": "NOT_VALIDATED",
+  "quantities": {},
+  "provenance": {
+    "versions": {
+      "pic-core": "1.0.1",
+      "jax": "0.8.2",
+      "jaxlib": "0.8.2",
+      "numpy": "2.3.5",
+      "sax": "0.18.2"
+    },
+    "parameter_source": "DECLARED",
+    "calibration": "none",
+    "level": "ANALYTIC",
+    "jax_x64": true,
+    "model": "ring",
+    "version": "1.0.0",
+    "model_sha256": "aa109bfe17c2b36162373bf3e7817e8ed2335b312aa4c7ee4d6a1705bb90a6bc"
+  },
+  "diagnostics": [
+    "wavelength band"
+  ],
+  "cost": {
+    "api_calls": 1,
+    "backend_evaluations": 0,
+    "samples": 0,
+    "wavelength_samples": 0,
+    "gradient_requests": 0,
+    "jit_executable_reused": null,
+    "compile_seconds": null,
+    "execute_seconds": null,
+    "elapsed_seconds": 1.954101026058197e-05,
+    "flops": null
+  }
+}

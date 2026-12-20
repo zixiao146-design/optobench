@@ -1,0 +1,57 @@
+{
+  "rejected": [
+    {
+      "case": "unit",
+      "reason": "UNIT"
+    },
+    {
+      "case": "nan",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "case": "infinite",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "case": "wavelength",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "case": "mode",
+      "reason": "DISCRETE_CONFIGURATION"
+    },
+    {
+      "case": "width",
+      "reason": "DISCRETE_CONFIGURATION"
+    },
+    {
+      "case": "bad_port",
+      "reason": "PORT_ORDER"
+    },
+    {
+      "case": "length",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "case": "missing",
+      "reason": "MISSING_OR_UNKNOWN_KEY"
+    },
+    {
+      "case": "d_width",
+      "reason": "UNSUPPORTED_DERIVATIVE"
+    },
+    {
+      "case": "d_height",
+      "reason": "UNSUPPORTED_DERIVATIVE"
+    },
+    {
+      "case": "d_lambda",
+      "reason": "UNSUPPORTED_DERIVATIVE"
+    },
+    {
+      "case": "d_loss",
+      "reason": "UNSUPPORTED_DERIVATIVE"
+    }
+  ],
+  "same_si": true
+}

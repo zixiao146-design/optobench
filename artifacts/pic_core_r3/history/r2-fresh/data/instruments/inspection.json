@@ -1,0 +1,36 @@
+{
+  "dataset": "rmicanek_MRR01",
+  "file": {
+    "bytes": 183467,
+    "sha256": "be335e01d348ccf09a22017698c754b35171578793b39ccdf815fea4fc81e9af",
+    "url": "https://raw.githubusercontent.com/SiEPIC/openEBL-2024-10/090cd97ceaf7805570ad756166686133b5eefe04/measurements/mat_files/TE_1550_25C_OpenEBL/rmicanek_MRR01/10-Nov-2024%2010.44.51.mat",
+    "dataset": "ebl",
+    "redistributed": true,
+    "blob": "007c239126ed2be66f363d2e20a852a30ec4ef34",
+    "revision": "090cd97ceaf7805570ad756166686133b5eefe04"
+  },
+  "role": "DEVELOPMENT_ONLY",
+  "axes": [
+    "instrument_channel",
+    "wavelength_nm"
+  ],
+  "shape": [
+    4,
+    20000
+  ],
+  "quantity": "instrument_dB",
+  "domain_nm": [
+    1500.004,
+    1580.0
+  ],
+  "valid_points": 80000,
+  "reference": "unknown",
+  "phase": "missing",
+  "chip": "unknown",
+  "unit_basis": "viewer.py L138-151",
+  "refusals": {
+    "complex_field": "NO_PHASE",
+    "deembedded_power": "NO_REFERENCE_PLANE",
+    "chip_test": "NO_INDEPENDENT_CHIP"
+  }
+}

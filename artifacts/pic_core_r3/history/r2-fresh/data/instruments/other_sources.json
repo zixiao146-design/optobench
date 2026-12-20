@@ -1,0 +1,72 @@
+{
+  "ime/chip10.mat": {
+    "wavelengths": {
+      "shape": [
+        10000,
+        1
+      ],
+      "minimum": 1.5e-06,
+      "maximum": 1.59999e-06
+    },
+    "power_matrix": {
+      "shape": [
+        10000,
+        2
+      ],
+      "minimum": -100.0,
+      "maximum": -11.243751965406695
+    }
+  },
+  "zen/overcouple.mat": {
+    "freq": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": 186908648052058.94,
+      "maximum": 186909447988217.7
+    },
+    "tx": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": 0.04767759446220769,
+      "maximum": 1.0
+    },
+    "phi": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": -6.144593640536765,
+      "maximum": -0.13859166664282085
+    }
+  },
+  "zen/undercouple.mat": {
+    "freq": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": 189224007028147.12,
+      "maximum": 189224807016328.28
+    },
+    "tx": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": 0.07810232194262905,
+      "maximum": 1.0
+    },
+    "phi": {
+      "shape": [
+        1,
+        801
+      ],
+      "minimum": -0.6109707587856974,
+      "maximum": 0.6109707587856974
+    }
+  }
+}

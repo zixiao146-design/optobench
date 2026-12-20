@@ -1,0 +1,37 @@
+{
+  "not_a_device": true,
+  "axes": [
+    "outgoing",
+    "incident"
+  ],
+  "order": [
+    "a",
+    "b"
+  ],
+  "matrix": {
+    "real": [
+      [
+        0.0,
+        3.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "imag": [
+      [
+        0.0,
+        -4.0
+      ],
+      [
+        2.0,
+        0.0
+      ]
+    ]
+  },
+  "sdict_order": [
+    "incident",
+    "outgoing"
+  ]
+}

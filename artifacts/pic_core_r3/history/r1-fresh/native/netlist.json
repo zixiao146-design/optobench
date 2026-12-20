@@ -1,0 +1,20 @@
+{
+  "instances": {
+    "split": "equal",
+    "upper": "guide",
+    "lower": "guide",
+    "join": "equal"
+  },
+  "connections": {
+    "split,r0": "upper,a",
+    "split,r1": "lower,a",
+    "upper,b": "join,l0",
+    "lower,b": "join,l1"
+  },
+  "ports": {
+    "in0": "split,l0",
+    "in1": "split,l1",
+    "out0": "join,r0",
+    "out1": "join,r1"
+  }
+}
