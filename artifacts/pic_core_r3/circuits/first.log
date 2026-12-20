@@ -1,0 +1,21 @@
+{'max_error': 2.456465886896898e-12, 'matrix_entries': 38808, 'backend': 'filipsson_gunnar', 'ad_primal': 93, 'endpoint_evaluations': 24, 'networks': 20, 'measured_design': 'MODEL_PARAMETERS_ONLY', 'cascades': [{'kind': 'double', 'index': 0, 'center': 1528.0, 'minimum': 0.5, 'observed': 0.16586523146006094, 'meets': False}, {'kind': 'double', 'index': 1, 'center': 1540.0, 'minimum': 0.2, 'observed': 0.08541863081479822, 'meets': False}, {'kind': 'double', 'index': 2, 'center': 1554.0, 'minimum': 0.5, 'observed': 0.26238246253699504, 'meets': False}, {'kind': 'double', 'index': 3, 'center': 1570.0, 'minimum': 0.2, 'observed': 0.015152272958235413, 'meets': False}, {'kind': 'hybrid', 'index': 0, 'center': 1528.0, 'minimum': 0.5, 'observed': 0.1311981588120538, 'meets': False}, {'kind': 'hybrid', 'index': 1, 'center': 1540.0, 'minimum': 0.2, 'observed': 0.07527115833241606, 'meets': False}, {'kind': 'hybrid', 'index': 2, 'center': 1554.0, 'minimum': 0.5, 'observed': 0.41630491389210167, 'meets': False}, {'kind': 'hybrid', 'index': 3, 'center': 1570.0, 'minimum': 0.2, 'observed': 0.2665940775737774, 'meets': True}], 'hp_max': 4.786445033129172e-14}
+real 4.35
+user 8.71
+sys 0.37
+           602521600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               59136  page reclaims
+                   3  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   8  voluntary context switches
+               17784  involuntary context switches
+        126005259962  instructions retired
+         35385988368  cycles elapsed
+           398935792  peak memory footprint
