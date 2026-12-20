@@ -1,0 +1,28 @@
+nine Counter({('extra-', 'plain+', 'plain-'): 9})
+8 0.173 {'group': '45b8fbf8e2ff0c7a35d1', 'kind': 'mzi', 'domain': 'S1', 'n': 64, 'resolved': True, 'truth': 'plain+', 'confirmed': ['plain+'], 'outer': ['plain+'], 'boxes': 25}
+16 0.22 {'group': 'b157ef38f86f87aee762', 'kind': 'mzi', 'domain': 'S2', 'n': 64, 'resolved': True, 'truth': 'plain+', 'confirmed': ['plain+', 'plain-'], 'outer': ['plain+', 'plain-'], 'boxes': 9}
+24 0.278 {'group': '0c360deae5042a69564e', 'kind': 'mzi', 'domain': 'S3', 'n': 64, 'resolved': True, 'truth': 'extra-', 'confirmed': ['extra-'], 'outer': ['extra-'], 'boxes': 9}
+32 0.333 {'group': '0e649d02cf09aeaa5b08', 'kind': 'mzi', 'domain': 'S4', 'n': 64, 'resolved': True, 'truth': 'plain-', 'confirmed': ['plain-'], 'outer': ['plain-'], 'boxes': 9}
+40 0.515 {'group': '02e495a59543bcd85f30', 'kind': 'ring', 'domain': 'S1', 'n': 64, 'resolved': True, 'truth': 'plain-', 'confirmed': ['plain-'], 'outer': ['plain-'], 'boxes': 633}
+48 0.676 {'group': 'd0a3e6ae804795863914', 'kind': 'ring', 'domain': 'S2', 'n': 64, 'resolved': True, 'truth': 'plain+', 'confirmed': ['plain+', 'plain-'], 'outer': ['plain+', 'plain-'], 'boxes': 3049}
+56 0.861 {'group': '13ecc40ef61ac43d650c', 'kind': 'ring', 'domain': 'S3', 'n': 64, 'resolved': True, 'truth': 'extra-', 'confirmed': ['extra-'], 'outer': ['extra-'], 'boxes': 793}
+64 1.087 {'group': 'dabc8e8eff0a1467aa82', 'kind': 'ring', 'domain': 'S4', 'n': 64, 'resolved': True, 'truth': 'plain-', 'confirmed': ['plain-'], 'outer': ['plain-'], 'boxes': 985}
+unresolved [('ring', 'S2', 8)]
+        1.59 real         1.51 user         0.06 sys
+           165462016  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               17549  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  24  voluntary context switches
+                 107  involuntary context switches
+         23122316163  instructions retired
+          6447546836  cycles elapsed
+            86000456  peak memory footprint
