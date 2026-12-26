@@ -1,0 +1,63 @@
+{
+  "schema_version": "pic-workbench/4",
+  "project_id": "challenge",
+  "template": "double",
+  "instances": [
+    {
+      "id": "bias",
+      "model": "AdanW_MZI1.A0"
+    },
+    {
+      "id": "arm",
+      "model": "AdanW_MZI2.A0"
+    }
+  ],
+  "input": "in0",
+  "output": "out0",
+  "mode": "TE",
+  "plane": "component; relative instrument phase unavailable",
+  "power": "normalized",
+  "wavelength": {
+    "unit": "nm",
+    "start_nm": 1550.42,
+    "stop_nm": 1550.52,
+    "points": 49
+  },
+  "conditions": {
+    "process": "Applied Nanotools SOI 220 nm",
+    "temperature_C": 25,
+    "lot": null
+  },
+  "control": {
+    "id": "bias.trim",
+    "bounds": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "scale": 1.0,
+    "value": 0.0,
+    "unit": "rad"
+  },
+  "requirements": {
+    "minimum": 0.97,
+    "maximum": 1.0
+  },
+  "intent": "指定端口在检查网格内保持足够透射",
+  "assumptions": [
+    "首段理想相移",
+    "采用已见开发模型，独立元件级联"
+  ],
+  "objective": "max_min_margin",
+  "acceptance": "finite_grid",
+  "numeric": {
+    "precision": "float64",
+    "backend": "sax/filipsson_gunnar",
+    "validation": "nested-v1"
+  },
+  "budget": {
+    "actions": 24,
+    "forward": 512,
+    "gradients": 64,
+    "points": 262144
+  }
+}

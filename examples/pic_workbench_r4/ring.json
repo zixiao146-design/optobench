@@ -1,0 +1,59 @@
+{
+  "schema_version": "pic-workbench/4",
+  "project_id": "throughSpec",
+  "template": "ring",
+  "instances": [
+    {
+      "id": "loop",
+      "model": "IME_die6_418.A0"
+    }
+  ],
+  "input": "input",
+  "output": "through",
+  "mode": "TE",
+  "plane": "component; relative instrument phase unavailable",
+  "power": "normalized",
+  "wavelength": {
+    "unit": "nm",
+    "start_nm": 1549.37,
+    "stop_nm": 1549.63,
+    "points": 65
+  },
+  "conditions": {
+    "process": null,
+    "temperature_C": null,
+    "lot": null
+  },
+  "control": {
+    "id": "loop.trim",
+    "bounds": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "scale": 1.0,
+    "value": 0.23,
+    "unit": "rad"
+  },
+  "requirements": {
+    "minimum": 0.6,
+    "maximum": 1.0
+  },
+  "intent": "指定端口在检查网格内保持足够透射",
+  "assumptions": [
+    "首段理想相移",
+    "采用已见开发模型，独立元件级联"
+  ],
+  "objective": "max_min_margin",
+  "acceptance": "finite_grid",
+  "numeric": {
+    "precision": "float64",
+    "backend": "sax/filipsson_gunnar",
+    "validation": "nested-v1"
+  },
+  "budget": {
+    "actions": 24,
+    "forward": 512,
+    "gradients": 64,
+    "points": 262144
+  }
+}
