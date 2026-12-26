@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "JunLin615/os-optics",
+    "path": "docs/engine/ENGINE_ARCHITECTURE.md",
+    "sha": "aab36b2c57b25b774b1e1ade9b22782e043ae67c",
+    "bytes": 20231
+  },
+  {
+    "repo": "JunLin615/os-optics",
+    "path": "src/os_optics/evaluation/state.py",
+    "sha": "7980fea82c45e17a4936f9ea12d72c1f31f9af87",
+    "bytes": 7494
+  },
+  {
+    "repo": "JunLin615/os-optics",
+    "path": "src/os_optics/contracts/basis.py",
+    "sha": "d727134aaf21dfd4db09aa7fe8dd143b82a988ac",
+    "bytes": 19069
+  },
+  {
+    "repo": "JunLin615/os-optics-kit",
+    "path": "docs/en/design-tree.md",
+    "sha": "eee77c27f4a09584d1d1d4851a795603e083216d",
+    "bytes": 59285
+  },
+  {
+    "repo": "JunLin615/os-optics-kit",
+    "path": "skills/optical-design/guides/knowledge.md",
+    "sha": "3d0ffadf806aa283812f155b8d57b07594d5f3d0",
+    "bytes": 3072
+  },
+  {
+    "repo": "JunLin615/os-optics-kit",
+    "path": "skills/optical-design/SKILL.md",
+    "sha": "9c5e6b1e563ba36d170e8846d628e704a6aea245",
+    "bytes": 3934
+  },
+  {
+    "repo": "JunLin615/os-optics-kit",
+    "path": "docs/en/studies.md",
+    "sha": "81d1932587bc1f12e915cecdc56a33d38c449b18",
+    "bytes": 37694
+  }
+]
