@@ -22,3 +22,7 @@ git rev-parse HEAD、git status、git worktree list，原主包及 evidence 包 
 原仓库回归命令和输出摘要见 regression.json，全部退出 0。独立旧包环境的 27 个测试、smoke、R1 D1/D2、公开 demo 24/24、dev 192/192、原 R3-rev1 hybrid1 级联与 verify。仅公开走查，旧正式重验未运行。
 
 自检重点仍是实际使用。优先核对真实导入、预算失败、中断、退回原候选和重绑，不增加展示系统。
+
+## G3 功能验收
+
+冻结提交 7bb48363f8b33e48725ae49869e48ffb9ba77419，后续未编辑被冻结的输入、判据或实现。16:20 起 python -I tools/pic_workbench_r4/qualify.py --out "$T/qualification" 退出 0，F2/F3/F4/F7/F8 通过，26.90 秒，峰值 1700921344 字节。A、B、C、unknown、stress 实际调用存入同级 PIC-Workbench-R4-session-7bb48363/commands.jsonl。live.py --mode archive 与 --mode check 都退出 0，53 次操作中 50 次退出 0，3 次预期拒绝退出 2，累计命令墙钟 55.35 秒。高要求工程未达标，方法暂停。完整动作按序见 operations.json.gz 的 log 序列。构建使用冻结树 git archive、固定 SOURCE_DATE_EPOCH、pip wheel --no-index --find-links 指向临时离线 setuptools 缓存，产出 4.0.0 wheel。下一步从独立检出离线运行 install.py 和 replay.py。
