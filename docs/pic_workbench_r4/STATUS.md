@@ -10,3 +10,7 @@ git rev-parse HEAD、git status、git worktree list，原主包及 evidence 包 
 - 适配 cascade 的导入门禁、局部模型和端口约定。既有 gradient 绑定单卡特定端口，新增工作点 AD 与差分；不改原验证器、固定三步客户端或历史资产。
 - 新增工程图、缓存、预算日志、数值研究、动作排序、方法证据、工作指南与 CLI。任意网表、器件电控、工艺标定、连续域证明和跨平台验收不在本版内。
 - 参考 [OS Optics 状态](https://github.com/JunLin615/os-optics/blob/main/src/os_optics/evaluation/state.py) 与 [依据](https://github.com/JunLin615/os-optics/blob/main/src/os_optics/contracts/basis.py)，区分会话、身份、执行和未计算。参考 [Kit 设计树](https://github.com/JunLin615/os-optics-kit/blob/main/docs/en/design-tree.md) 与 [经验条件](https://github.com/JunLin615/os-optics-kit/blob/main/skills/optical-design/guides/knowledge.md)，拆开节点与方法。[SAX 文档](https://gdsfactory.github.io/sax/) 仅作接口参考，本机 sax 0.18.2。未移入外部实现。artifacts/pic_workbench_r4/references.json 列出 7 份 GitHub 文件实际 blob 与字节，另有网页工具返回约 12k 字符，不含传输开销。无新下载依赖或数据文件，预算 512 MiB。
+
+## G1 数值最小闭环
+
+16:09，临时环境 python -I /private/tmp/pic-r4-20261226/pilot.py 退出 0。四模板各 1 个开发点，33 点试算、两方向各两步差分、17 点扫描加局部细化、四网格独立矩阵核对。double 优化最低透射约 0.821，hybrid 约 0.689，后者未达开发目标 0.72；ring 有一次达到局部迭代上限，保留 UNRESOLVED，独立网格判定分列。默认每工程 24 次数值决策、512 正向、64 梯度、262144 点足够，保留该配置。下一步接入预算计划、可追溯模型替换及经验复用。
