@@ -26,3 +26,17 @@ git rev-parse HEAD、git status、git worktree list，原主包及 evidence 包 
 ## G3 功能验收
 
 冻结提交 7bb48363f8b33e48725ae49869e48ffb9ba77419，后续未编辑被冻结的输入、判据或实现。16:20 起 python -I tools/pic_workbench_r4/qualify.py --out "$T/qualification" 退出 0，F2/F3/F4/F7/F8 通过，26.90 秒，峰值 1700921344 字节。A、B、C、unknown、stress 实际调用存入同级 PIC-Workbench-R4-session-7bb48363/commands.jsonl。live.py --mode archive 与 --mode check 都退出 0，53 次操作中 50 次退出 0，3 次预期拒绝退出 2，累计命令墙钟 55.35 秒。高要求工程未达标，方法暂停。完整动作按序见 operations.json.gz 的 log 序列。构建使用冻结树 git archive、固定 SOURCE_DATE_EPOCH、pip wheel --no-index --find-links 指向临时离线 setuptools 缓存，产出 4.0.0 wheel。下一步从独立检出离线运行 install.py 和 replay.py。
+
+## G4 独立安装与复演
+
+以 958f601b5655a9961f4f8d50a3677120e9ad4e05 建立新的只读用途 detached 检出，运行前后干净。在源码目录外无 PYTHONPATH，使用 python3.13 -I tools/pic_workbench_r4/install.py --env "$B/.pic-workbench-r4-7bb48363" --wheels "$B/OptoBench-PIC-Core-R1-rev1-wheels-macos-arm64-cp313-89fd9ac29.zip"（脚本用检出绝对路径），22.62 秒退出 0。42 份 wheel 哈希、pip check、导入位置和源码比对通过。以该环境 python -I tools/pic_workbench_r4/replay.py --out "$T/freshcheck" 运行，100.67 秒退出 0。身份、4 项轻量回归、归档、五项边界、53 步操作及成本匹配。完整命令记录见 independent.json。边界双份摘要 d50e53cf822b80838e5956799c99c4963ea3a02206654f720a8fe056dc916cb1。硬件与阈值不变。
+
+## G5 固定与交付
+
+后续只增补交付文档、独立收据及导出设计，执行器与验收条件保持冻结。发布 ZIP 含检查清单，外层收据列最终 Git 身份、验证命令、制品摘要和退出码，避免在提交中自引用。开发环境和中断注入目录不随包发布。原发布物和原工作树保持原样。Linux、Windows 未运行。CALIBRATION_UPDATE 无新标定运行，保留阻塞；现有真实模型对照可执行。方法示范库已因压力工程的反例暂停。
+
+当前 Mac 可从工作树根目录直接复核，使用一条命令
+```sh
+../.pic-workbench-r4-7bb48363/bin/python -I tools/pic_workbench_r4/replay.py --out "$(mktemp -d)/review"
+```
+已完成本轮，下一次按用户指定的外部工程开始。不自动发起新研究。
